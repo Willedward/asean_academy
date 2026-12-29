@@ -48,6 +48,7 @@ const current: NextQuestionResponse = {
         marks: 1,
         response_type: "numeric",
         input_placeholder: "Enter a number",
+        exact_form: false,
       },
     ],
     assets: [],

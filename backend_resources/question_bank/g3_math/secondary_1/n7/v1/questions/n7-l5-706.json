@@ -1,0 +1,448 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 2,
+  "stable_key": "n7-l5-706",
+  "bank_key": "g3-sec1-n7-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_1",
+  "topic_code": "N7",
+  "primary_outcome": "7.4",
+  "title": "Two gyms",
+  "difficulty": 4,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "Gym "
+    },
+    {
+      "type": "inline_math",
+      "latex": "A"
+    },
+    {
+      "type": "text",
+      "text": " charges a $40 joining fee and then $6 for each visit. Gym "
+    },
+    {
+      "type": "inline_math",
+      "latex": "B"
+    },
+    {
+      "type": "text",
+      "text": " has no joining fee and charges $10 for each visit, but every 5th visit (the 5th, 10th, 15th, ...) is free."
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": "a",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the smallest number of visits for which gym "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": " costs less than gym "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "marks": 4,
+      "primary_outcome": "7.4",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "18",
+        "canonical_latex": "18",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Write the cost of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "v"
+            },
+            {
+              "type": "text",
+              "text": " visits at each gym. For gym "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": ", count the free visits: there is one in every 5."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Check whole blocks of 5 first: after "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5k"
+            },
+            {
+              "type": "text",
+              "text": " visits, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " costs "
+            },
+            {
+              "type": "inline_math",
+              "latex": "40+30k"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": " costs "
+            },
+            {
+              "type": "inline_math",
+              "latex": "40k"
+            },
+            {
+              "type": "text",
+              "text": ". Then look inside the block."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Write "
+            },
+            {
+              "type": "inline_math",
+              "latex": "v=5k+j"
+            },
+            {
+              "type": "text",
+              "text": " with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0\\le j\\le4"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A=40+6(5k+j)"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B=10(4k+j)"
+            },
+            {
+              "type": "text",
+              "text": ", since "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": " visits are free."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "B-A=10k+4j-40"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " is cheaper when "
+            },
+            {
+              "type": "inline_math",
+              "latex": "10k+4j>40"
+            },
+            {
+              "type": "text",
+              "text": ". "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k\\le2"
+            },
+            {
+              "type": "text",
+              "text": " gives at most 36; "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k=3"
+            },
+            {
+              "type": "text",
+              "text": " needs "
+            },
+            {
+              "type": "inline_math",
+              "latex": "j\\ge3"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "18 visits."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the largest number of visits for which gym "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": " costs no more than gym "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "7.4",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "20",
+        "canonical_latex": "20",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The free 20th visit lets gym "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": " catch up."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "After 20 visits, check whether "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": " can ever catch up again."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": " costs no more when "
+            },
+            {
+              "type": "inline_math",
+              "latex": "10k+4j\\le40"
+            },
+            {
+              "type": "text",
+              "text": ", using "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B-A=10k+4j-40"
+            },
+            {
+              "type": "text",
+              "text": " from (a)."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "k=4"
+            },
+            {
+              "type": "text",
+              "text": " allows only "
+            },
+            {
+              "type": "inline_math",
+              "latex": "j=0"
+            },
+            {
+              "type": "text",
+              "text": ", and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k\\ge5"
+            },
+            {
+              "type": "text",
+              "text": " allows none, so the largest is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "v=5\\times4+0"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "20 visits."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_marks": 7,
+  "assets": [],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "Approved December maths pilot",
+      "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+    ],
+    "created_at": "2026-12-15T00:00:00Z",
+    "authored_by": "Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
+  }
+}

@@ -1,0 +1,364 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 3,
+  "stable_key": "g5-l5-771",
+  "bank_key": "g3-sec2-g5-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "G5",
+  "primary_outcome": "5.6",
+  "title": "A tetrahedron cut from a cube",
+  "difficulty": 5,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "A solid cube has edges of 6 cm. Four of its corners are chosen so that no two of them are at the two ends of the same edge. Each of the other four corners is sliced off by a flat cut through the three chosen corners nearest to it. The solid that is left has four faces, and each face is an equilateral triangle."
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": "a",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the volume of one of the pieces that is sliced off, in cm³."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "5.6",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "36",
+        "canonical_latex": "36",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "cm³",
+          "accepted": [
+            "cm³"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Each piece is a pyramid. Its base can be taken as a right-angled triangle on one face of the cube."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The base is half of a face of the cube, and the height is an edge of the cube."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Base "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=\\frac{1}{2}\\times6\\times6=18"
+            },
+            {
+              "type": "text",
+              "text": " cm², height "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=6"
+            },
+            {
+              "type": "text",
+              "text": " cm."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "\\frac{1}{3}\\times18\\times6=36"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the volume of the solid that is left, in cm³."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "5.6",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "72",
+        "canonical_latex": "72",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "cm³",
+          "accepted": [
+            "cm³"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Four pieces are sliced off the cube."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Subtract the four pieces from the volume of the cube."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "6^3-4\\times36"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "=72"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "label": "c",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The perpendicular distance from one corner of the solid that is left to the face opposite it is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "d"
+        },
+        {
+          "type": "text",
+          "text": " cm. Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "d^2"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "marks": 4,
+      "primary_outcome": "5.6",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "48",
+        "canonical_latex": "48",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Find the square of the area of one face, then use the volume from part (b)."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Volume "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=\\frac{1}{3}\\times\\text{area of a face}\\times d"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d=\\frac{3\\times72}{\\text{area}}"
+            },
+            {
+              "type": "text",
+              "text": ". Square both sides."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Each edge of the solid is a diagonal of a face of the cube, so its square is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6^2+6^2=72"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Each face is equilateral: (height)"
+            },
+            {
+              "type": "inline_math",
+              "latex": "^2=72-18=54"
+            },
+            {
+              "type": "text",
+              "text": ", so (area)"
+            },
+            {
+              "type": "inline_math",
+              "latex": "^2=\\frac{1}{4}\\times72\\times54=972"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{3}\\times\\text{area}\\times d=72"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d=\\frac{216}{\\text{area}}"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d^2=\\frac{216^2}{972}=\\frac{46656}{972}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "d^2=48"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_marks": 8,
+  "assets": [],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "Approved December maths pilot",
+      "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+    ],
+    "created_at": "2026-12-15T00:00:00Z",
+    "authored_by": "Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 5 after independent audit; needs re-approval before publishing again."
+  }
+}

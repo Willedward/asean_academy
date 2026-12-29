@@ -1,0 +1,414 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 2,
+  "stable_key": "g4-l5-772",
+  "bank_key": "g3-sec2-g4-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "G4",
+  "primary_outcome": "4.3",
+  "title": "A ladder that slides",
+  "difficulty": 3,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "A ladder 5 m long leans against a vertical wall, with its foot on level ground. The angle "
+    },
+    {
+      "type": "inline_math",
+      "latex": "\\theta"
+    },
+    {
+      "type": "text",
+      "text": " between the ladder and the ground has "
+    },
+    {
+      "type": "inline_math",
+      "latex": "\\cos\\theta=\\frac{3}{5}"
+    },
+    {
+      "type": "text",
+      "text": ". The foot of the ladder then slides away from the wall, and the top slides down the wall by exactly the same distance as the foot moves."
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": "a",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find how high up the wall the top of the ladder is at first, in m."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "4.3",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "4",
+        "canonical_latex": "4",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Find the distance of the foot from the wall first."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "5\\cos\\theta=3"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The foot is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5\\times\\frac{3}{5}=3"
+            },
+            {
+              "type": "text",
+              "text": " m from the wall."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "\\sqrt{5^2-3^2}=4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the distance that the foot of the ladder slides, in m."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "4.1",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "1",
+        "canonical_latex": "1",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Let the distance be "
+            },
+            {
+              "type": "inline_math",
+              "latex": "s"
+            },
+            {
+              "type": "text",
+              "text": ". Write Pythagoras' theorem for the new position."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "(3+s)^2+(4-s)^2=25"
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "9+6s+s^2+16-8s+s^2=25\\;\\Rightarrow\\;2s^2-2s=0"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "s\\ne0"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "s=1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "label": "c",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the new value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\tan\\theta"
+        },
+        {
+          "type": "text",
+          "text": ". Give your answer as a fraction."
+        }
+      ],
+      "marks": 1,
+      "primary_outcome": "4.3",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "3/4",
+        "canonical_latex": "3/4",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "simplest_fraction"
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The foot is now 4 m out and the top 3 m up."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Opposite over adjacent."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "\\frac{3}{4}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 4,
+      "label": "d",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A longer ladder leans at the same first angle, with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\cos\\theta=\\frac{3}{5}"
+        },
+        {
+          "type": "text",
+          "text": ". Its foot slides out, and its top slides down, by the same distance as each other, 1.5 m. Find the length of this ladder, in m. Give your answer as a fraction."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "4.3",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "15/2",
+        "canonical_latex": "15/2",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "simplest_fraction"
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "From parts (a) to (c): sliding out and down by the same amount swaps the two distances."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "With length "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5k"
+            },
+            {
+              "type": "text",
+              "text": ", the foot starts "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3k"
+            },
+            {
+              "type": "text",
+              "text": " out and the top "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4k"
+            },
+            {
+              "type": "text",
+              "text": " up; the slide is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4k-3k"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Sliding the same distance swaps the foot distance and the height (as in parts (b) and (c)), so the slide is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4k-3k=k"
+            },
+            {
+              "type": "text",
+              "text": " for a ladder of length "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5k"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "k=1.5"
+            },
+            {
+              "type": "text",
+              "text": ", so the length is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5\\times1.5=\\frac{15}{2}"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_marks": 7,
+  "assets": [],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "Approved December maths pilot",
+      "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+    ],
+    "created_at": "2026-12-15T00:00:00Z",
+    "authored_by": "Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 3 after independent audit; needs re-approval before publishing again."
+  }
+}

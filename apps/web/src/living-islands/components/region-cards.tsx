@@ -1,6 +1,9 @@
 import type { Stage } from "../art/hornbill-art";
 import type { RegionHud, UpNext } from "../types";
 import { GOLD_BTN } from "./game-ui";
+import { lockFor } from "../billing/plan-rules";
+import { usePlanKind } from "../billing/plan-store";
+import { LockIcon } from "./plan-lock";
 import { HornbillPortrait } from "./hornbills";
 import { ThinBar, WeekIslands, useWeek } from "./calm-app/calm-ui";
 
@@ -43,6 +46,18 @@ export function KbButton({ children, ghost, small, disabled, onClick }: { childr
 }
 
 /** A quiet text link (critique 8 Nov 2026): the gold Continue is the only button that shouts on the map. */
+/** A HUD action: on the free plan, a part it does not include (English, mocks, GAT) carries a padlock, and the tap
+ *  opens the "full course" sheet (the shell's planGate). */
+export function PlanQuickLink({ label, target, onAction }: { label: string; target: string; onAction?: (target: string) => void }) {
+  const locked = lockFor(usePlanKind(), target) !== null;
+  return (
+    <QuickLink onClick={() => onAction?.(target)}>
+      {label}
+      {locked && <>{" "}<LockIcon size={12} className="ml-1 text-[#5c3d07]" /><span className="sr-only">(full course)</span></>}
+    </QuickLink>
+  );
+}
+
 export function QuickLink({ children, onClick }: { children: React.ReactNode; onClick?: () => void }) {
   return (
     <button type="button" onClick={onClick} className="inline-flex cursor-pointer items-center rounded-md text-[13px] font-extrabold text-[#1b7f88] underline decoration-2 underline-offset-[3px] hover:text-ns-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ns-ink">
@@ -60,7 +75,7 @@ export function AfterThis({ items, onAction }: { items?: UpNext["after"]; onActi
       {items.map((a, i) => (
         <span key={a.target} className="inline-flex items-center gap-2">
           {i > 0 && <span aria-hidden>·</span>}
-          <QuickLink onClick={() => onAction?.(a.target)}>{a.label}</QuickLink>
+          <PlanQuickLink label={a.label} target={a.target} onAction={onAction} />
         </span>
       ))}
     </p>
@@ -80,7 +95,7 @@ export function JourneyCard({ hud, fade, onAction }: { hud: RegionHud; fade: Car
       <WeekIslands days={week} compact className="mt-1 border-t border-[#e4e1d8] pt-2" />
       <div className="flex flex-wrap gap-x-4 gap-y-1">
         {hud.actions.map((a) => (
-          <QuickLink key={a.label} onClick={() => onAction?.(a.target)}>{a.label}</QuickLink>
+          <PlanQuickLink key={a.label} label={a.label} target={a.target} onAction={onAction} />
         ))}
       </div>
     </section>

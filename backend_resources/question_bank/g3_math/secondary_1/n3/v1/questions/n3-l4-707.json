@@ -1,0 +1,333 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 2,
+  "stable_key": "n3-l4-707",
+  "bank_key": "g3-sec1-n3-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_1",
+  "topic_code": "N3",
+  "primary_outcome": "3.1",
+  "title": "Two papers, two kinds of average",
+  "difficulty": 4,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "An exam has two papers. Paper 1 is marked out of 50 and Paper 2 is marked out of 75. A student's overall percentage is the total of the two marks as a percentage of 125. Every mark is a whole number."
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": "a",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Ben's overall percentage is 4 percentage points lower than the mean of his two paper percentages. He scored 39 marks on Paper 2. How many marks did he score on Paper 1?"
+        }
+      ],
+      "marks": 4,
+      "primary_outcome": "3.1",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "46",
+        "canonical_latex": "46",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Call the two paper percentages "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a\\%"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b\\%"
+            },
+            {
+              "type": "text",
+              "text": ". Write the overall percentage in terms of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
+            },
+            {
+              "type": "text",
+              "text": ": Paper 1 is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{50}{125}"
+            },
+            {
+              "type": "text",
+              "text": " of the exam."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Subtract the overall percentage from the mean "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{a+b}{2}"
+            },
+            {
+              "type": "text",
+              "text": ". What is left?"
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Overall "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=\\frac{50}{125}a+\\frac{75}{125}b=0.4a+0.6b"
+            },
+            {
+              "type": "text",
+              "text": "; mean "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=0.5a+0.5b"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Mean "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-"
+            },
+            {
+              "type": "text",
+              "text": " overall "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=0.1(a-b)=4"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a-b=40"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "b=\\frac{39}{75}\\times100=52"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a=92"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "92\\%"
+            },
+            {
+              "type": "text",
+              "text": " of 50 "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=46"
+            },
+            {
+              "type": "text",
+              "text": " marks."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Mei's overall percentage is 10 percentage points lower than the mean of her two paper percentages. How many marks did she score on Paper 1?"
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "3.1",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "50",
+        "canonical_latex": "50",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Use the same subtraction as in part (a)."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "How far apart can two percentages be?"
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "0.1(a-b)=10"
+            },
+            {
+              "type": "text",
+              "text": " gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a-b=100"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "This needs "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a=100"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b=0"
+            },
+            {
+              "type": "text",
+              "text": ": she scored 50 marks on Paper 1 (and 0 on Paper 2)."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_marks": 6,
+  "assets": [],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "Approved December maths pilot",
+      "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+    ],
+    "created_at": "2026-12-15T00:00:00Z",
+    "authored_by": "Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
+  }
+}

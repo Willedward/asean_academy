@@ -1,0 +1,286 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 2,
+  "stable_key": "n6-l4-721",
+  "bank_key": "g3-sec1-n6-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_1",
+  "topic_code": "N6",
+  "primary_outcome": "6.5",
+  "title": "Steps on a staircase",
+  "difficulty": 4,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "A staircase rises 2.52 m and has gradient "
+    },
+    {
+      "type": "inline_math",
+      "latex": "\\frac{3}{4}"
+    },
+    {
+      "type": "text",
+      "text": ". All its steps have the same height and the same depth, and both are whole numbers of centimetres."
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": "a",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "No step may be more than 20 cm high. Find the fewest number of steps the staircase can have."
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "6.5",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "14",
+        "canonical_latex": "14",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Height : depth "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=3:4"
+            },
+            {
+              "type": "text",
+              "text": " with whole numbers, so the height is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3k"
+            },
+            {
+              "type": "text",
+              "text": " cm and the depth "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4k"
+            },
+            {
+              "type": "text",
+              "text": " cm."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The height "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3k"
+            },
+            {
+              "type": "text",
+              "text": " must divide 252 exactly. Fewest steps means the tallest step allowed."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Height "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3k"
+            },
+            {
+              "type": "text",
+              "text": " cm, depth "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4k"
+            },
+            {
+              "type": "text",
+              "text": " cm, and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3k"
+            },
+            {
+              "type": "text",
+              "text": " divides "
+            },
+            {
+              "type": "inline_math",
+              "latex": "252=2^2\\times3^2\\times7"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Multiples of 3 up to 20 that divide 252: 3, 6, 9, 12, 18. The tallest is 18 cm."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "252\\div18=14"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A second staircase also rises 2.52 m with gradient "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{4}"
+        },
+        {
+          "type": "text",
+          "text": " and whole-centimetre steps, but each step is between 25 cm and 30 cm deep. How many steps does it have?"
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "6.5",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "12",
+        "canonical_latex": "12",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The depth "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4k"
+            },
+            {
+              "type": "text",
+              "text": " is a multiple of 4 between 25 and 30."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Then check that the height "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3k"
+            },
+            {
+              "type": "text",
+              "text": " divides 252."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Depth 28 cm, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k=7"
+            },
+            {
+              "type": "text",
+              "text": " and the height is 21 cm (21 divides 252)."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "252\\div21=12"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_marks": 5,
+  "assets": [],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "Approved December maths pilot",
+      "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+    ],
+    "created_at": "2026-12-15T00:00:00Z",
+    "authored_by": "Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
+  }
+}

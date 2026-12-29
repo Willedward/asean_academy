@@ -1,0 +1,327 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 3,
+  "stable_key": "n3-l5-712",
+  "bank_key": "g3-sec1-n3-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_1",
+  "topic_code": "N3",
+  "primary_outcome": "3.5",
+  "title": "Income tax in bands",
+  "difficulty": 3,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "In a country, yearly income tax is worked out like this: there is no tax on the first $20000 of income; the next $30000 (the part from $20000 to $50000) is taxed at 10%; any income above $50000 is taxed at 20%."
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": "a",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Mei pays $5000 in tax for a year. Find her yearly income, in dollars."
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "3.5",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "60000",
+        "canonical_latex": "60000",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "$",
+          "accepted": [
+            "$"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "What is the most tax anyone with an income of $50000 or less can pay?"
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The rest of her tax comes from the 20% band."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The 10% band gives at most "
+            },
+            {
+              "type": "inline_math",
+              "latex": "10\\%\\times30000=\\$3000"
+            },
+            {
+              "type": "text",
+              "text": ", so Mei earns more than $50000."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The other $2000 is 20% of her income above $50000, which is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2000\\div0.2=\\$10000"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Income "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=\\$60000"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Her income then rises by 25%. Find the percentage increase in her tax."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "3.5",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "60",
+        "canonical_latex": "60",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "%",
+          "accepted": [
+            "%"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Find her new income and work out the tax band by band."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Compare the new tax with $5000."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "New income "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\$75000"
+            },
+            {
+              "type": "text",
+              "text": ": tax "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=3000+20\\%\\times25000=\\$8000"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Increase "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=\\frac{3000}{5000}\\times100\\%=60\\%"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "label": "c",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Ben earns more than $20000, and his tax is exactly 10% of his whole income. Find his yearly income, in dollars."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "3.5",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "70000",
+        "canonical_latex": "70000",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "$",
+          "accepted": [
+            "$"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "If Ben earned $50000 or less, could his tax be 10% of all his income?"
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Above $50000, write his tax with an unknown income and set it equal to 10% of the income."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Up to $50000 the first $20000 is untaxed, so the tax is less than 10% of the income. Above it: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3000+0.2(I-50000)=0.1I"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "0.1I=7000"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "I=\\$70000"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_marks": 7,
+  "assets": [],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "Approved December maths pilot",
+      "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+    ],
+    "created_at": "2026-12-15T00:00:00Z",
+    "authored_by": "Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
+  }
+}

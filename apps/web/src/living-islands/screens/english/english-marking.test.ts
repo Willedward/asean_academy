@@ -94,7 +94,7 @@ describe("reading and text", () => {
   });
   it("writes answers as text for the review", () => {
     const p = Q("ev-l1-001").parts[0]!;
-    expect(rightAnswerText(p)).toBe("B. hazardous");
+    expect(rightAnswerText(p)).toBe("D. hazardous");
     expect(givenText(p, undefined)).toBe("No answer");
     expect(givenText(p, "A")).toBe("A. safe");
   });

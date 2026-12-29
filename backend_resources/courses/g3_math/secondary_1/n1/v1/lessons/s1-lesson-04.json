@@ -1,76 +1,68 @@
 {
   "schema_version": "1.0.0",
-  "revision": 3,
+  "revision": 4,
   "stable_key": "s1-lesson-04",
   "course_key": "g3-sec1-math",
   "unit_key": "g3-sec1-s1",
   "position": 4,
   "status": "draft",
   "title": "Explaining why a statistical diagram leads to misinterpretation of data",
-  "summary": "Audit scales, symbols, labels, samples and selected time windows, quantify the distortion, and propose a fairer display.",
+  "summary": "Explain why a statistical diagram can give a false impression, such as an axis that does not start at 0, unequal scale steps, pictures scaled by area or volume, missing labels or a chosen time period, measure the false impression with numbers, and suggest a fair version.",
   "outcomes": [
     "1.4"
   ],
   "prerequisite_lessons": [
     "s1-lesson-03"
   ],
-  "estimated_minutes": 50,
+  "estimated_minutes": 55,
   "objectives": [
-    "Identify visual and contextual features that can distort a statistical diagram.",
-    "Quantify exaggeration caused by truncated axes or resized symbols.",
-    "Explain how to redraw or annotate a diagram so that it communicates fairly."
+    "Name the feature that makes a diagram misleading: an axis that does not start at 0, unequal scale steps, pictures scaled by area or volume, missing labels or units, or a chosen time period.",
+    "Measure the false impression with numbers, for example the ratio of the drawn heights or areas against the ratio of the real values.",
+    "Suggest a fair version of the diagram, and check claims against the data and the sample size."
   ],
   "mastery_policy_key": "s1-default-v1",
   "sections": [
     {
-      "stable_key": "s1-14-axis-audit",
+      "stable_key": "s1-04-key-ideas",
       "position": 1,
       "type": "explanation",
-      "title": "Audit the scale before trusting the shape",
+      "title": "Key ideas: how a diagram can mislead",
       "blocks": [
         {
           "type": "text",
-          "text": "Check where each axis begins, whether tick intervals are equal, whether any break is marked and whether two graphs use comparable scales. A bar graph normally begins at zero because bar length encodes magnitude. A truncated baseline can be legitimate when small changes need detailed study, but it must be conspicuous and the reader should not mistake the displayed height for the full value."
-        },
+          "text": "A diagram can show true numbers and still give a false picture. Before you believe what you see, check:\n• the vertical axis: does it start at 0? A bar graph shows size by the length of each bar, so the bars must start at 0;\n• the scale: are the steps equal? The same distance must always stand for the same amount;\n• the labels: is there a title, and do the axes have titles and units?\n• the pictures: if a picture is made twice as tall and twice as wide, its area is 4 times as big;\n• the time period: was a short period chosen to hide a fall or a rise?\n• the data: how many people were asked? Do the parts of a pie chart add up to 100%?\n\nWhy the eye is fooled: we compare lengths, areas and slopes, not the numbers on the axis. A diagram is fair when what we see is in the same ratio as the data."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-04-method",
+      "position": 2,
+      "type": "explanation",
+      "title": "A method that works every time",
+      "blocks": [
         {
           "type": "text",
-          "text": "The scores 84 and 92 in the diagram look very different above a baseline of 80. Their displayed heights are 4 and 12, a ratio of 3, although the actual values differ by only 8 and have a ratio close to 1.1."
+          "text": "Step 1. Name the feature: for example, \"the vertical axis starts at 84, not at 0\".\nStep 2. Say what false impression it gives: \"Shop A looks 3 times as big as Shop B\".\nStep 3. Prove it with numbers: compare the ratio you see with the ratio of the real values.\nStep 4. Suggest a fair version: \"start the axis at 0\", \"use equal steps\", \"use equal symbols\", \"show the whole year\".\n\nWhy numbers: \"the graph is misleading\" is not enough. An exam answer must say how it misleads and by how much."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-04-example-1",
+      "position": 3,
+      "type": "worked_example",
+      "title": "Example 1 (basic): an axis that does not start at 0",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A shop's poster shows its phone sales against a rival shop's.\n\n"
         },
         {
           "type": "asset_ref",
-          "asset_key": "s1-lesson-04-truncated-axis"
-        },
-        {
-          "type": "display_math",
-          "latex": "\\text{displayed height}=\\text{data value}-\\text{axis baseline}"
-        }
-      ]
-    },
-    {
-      "stable_key": "s1-14-symbol-context",
-      "position": 2,
-      "type": "explanation",
-      "title": "Inspect symbols, labels and missing context",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "A picture scaled in both width and height represents quantity by area, not by side length. Doubling the side of a square makes its area four times as large; doubling every dimension of a solid makes its volume eight times as large. Decorative three-dimensional bars also introduce perspective, making front objects appear larger than equal objects behind them."
+          "asset_key": "s1-lesson-04-phones-cut"
         },
         {
           "type": "text",
-          "text": "Misinterpretation can also come from missing units, an unclear key, unequal time intervals, sectors that do not total 360°, or selecting only dates that support a claim. A percentage without the original sample size can exaggerate a small change, and an average without its type or data spread may hide important differences."
-        }
-      ]
-    },
-    {
-      "stable_key": "s1-14-axis-example",
-      "position": 3,
-      "type": "worked_example",
-      "title": "Worked example: quantify a truncated-axis exaggeration",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "The bar chart in the diagram shows scores 84 and 92 above a baseline of 80. Compare the displayed-height ratio with the actual-value ratio and explain the risk."
+          "text": "(a) Why is the graph misleading?\n(b) How many times as tall does Shop A's bar look? How many times as big are its sales really?\n(c) How can the graph be made fair?"
         }
       ],
       "steps": [
@@ -79,11 +71,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Subtract the baseline to find the visible bar heights."
-            },
-            {
-              "type": "display_math",
-              "latex": "h_1=84-80=4,\\qquad h_2=92-80=12"
+              "text": "(a) The vertical axis starts at 84, not at 0. The break mark shows this. So the bars show only the part above 84."
             }
           ]
         },
@@ -92,11 +80,47 @@
           "content": [
             {
               "type": "text",
-              "text": "Compare the displayed heights."
+              "text": "(b) The drawn heights are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "96 - 84 = 12"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "88 - 84 = 4"
+            },
+            {
+              "type": "text",
+              "text": ". "
             },
             {
               "type": "display_math",
-              "latex": "\\frac{h_2}{h_1}=\\frac{12}{4}=3"
+              "latex": "\\frac{12}{4} = 3"
+            },
+            {
+              "type": "text",
+              "text": "So Shop A's bar looks 3 times as tall. The real sales are 96 and 88. "
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{96}{88} = \\frac{12}{11} \\approx 1.09"
+            },
+            {
+              "type": "text",
+              "text": "Shop A sold only "
+            },
+            {
+              "type": "inline_math",
+              "latex": "96 - 88 = 8"
+            },
+            {
+              "type": "text",
+              "text": " more phones, which is about 9% more."
             }
           ]
         },
@@ -105,121 +129,33 @@
           "content": [
             {
               "type": "text",
-              "text": "Compare the actual values."
+              "text": "(c) Start the vertical axis at 0. Then the bars are 96 and 88 units tall, and they look almost the same.\n\n"
             },
             {
-              "type": "display_math",
-              "latex": "\\frac{92}{84}\\approx1.095"
-            }
-          ]
-        },
-        {
-          "position": 4,
-          "content": [
-            {
-              "type": "text",
-              "text": "The graph makes the second score look three times the first in bar height, although it is only about 9.5% greater. Redraw the bars from zero, or keep the break mark and say clearly that the chart shows differences, not full sizes."
+              "type": "asset_ref",
+              "asset_key": "s1-lesson-04-phones-fair"
             }
           ]
         }
       ],
-      "verification_note": "The arithmetic separates the visual ratio 3 from the data ratio of about 1.095. Drawn from zero, the bars would be 84 and 92 units tall, almost equal."
-    },
-    {
-      "stable_key": "s1-14-area-example",
-      "position": 4,
-      "type": "worked_example",
-      "title": "Worked example: detect area distortion",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Two square icons represent values 20 and 40. The first has side length 3 cm and the second has side length 6 cm. Explain why the display exaggerates the increase."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "The data value doubles."
-            },
-            {
-              "type": "display_math",
-              "latex": "\\frac{40}{20}=2"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Calculate the two icon areas."
-            },
-            {
-              "type": "display_math",
-              "latex": "A_1=3^2=9\\text{ cm}^2,\\qquad A_2=6^2=36\\text{ cm}^2"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "content": [
-            {
-              "type": "text",
-              "text": "Compare the visible areas."
-            },
-            {
-              "type": "display_math",
-              "latex": "\\frac{A_2}{A_1}=\\frac{36}{9}=4"
-            }
-          ]
-        },
-        {
-          "position": 4,
-          "content": [
-            {
-              "type": "text",
-              "text": "The area appears four times as large for a value that is only twice as large. Use equal-sized repeated symbols, a bar whose length doubles, or square sides scaled by the square root of the value ratio."
-            }
-          ]
-        }
-      ],
-      "verification_note": "Equal-sized unit symbols or a zero-based bar graph would show a factor of 2, matching the data instead of the misleading area factor of 4."
-    },
-    {
-      "stable_key": "s1-14-repair",
-      "position": 5,
-      "type": "explanation",
-      "title": "Explain the effect and propose a repair",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "A strong critique names the feature, describes the false impression and supports the claim with numbers. ‘The graph is misleading’ is incomplete. A precise explanation might say that the non-zero baseline changes bar heights from 84 and 92 to 4 and 12, making a 9.5% increase look like a threefold comparison."
-        },
-        {
-          "type": "text",
-          "text": "Then recommend a repair: begin a magnitude-encoding bar chart at zero, use equal intervals, label units and sample sizes, preserve proportional symbol area, show the complete relevant time period and identify missing or estimated values. If a truncated axis is necessary for detailed fluctuation, mark the break and state that the chart focuses on differences rather than full magnitudes."
-        }
-      ]
+      "verification_note": "Check (b): 8 ÷ 88 = 1/11 ≈ 0.09 = 9%, so 96 is about 9% more than 88. In the fair graph the bars are in the ratio 96 : 88 = 12 : 11, which is the ratio of the sales."
     },
     {
       "stable_key": "s1-14-recall",
-      "position": 6,
+      "position": 4,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: drawn heights",
       "prompt": [
         {
           "type": "text",
-          "text": "Values 63 and 66 are drawn above a baseline of 60. By what factor is the second displayed bar height greater than the first?"
+          "text": "Two bars show the values 52 and 58. The vertical axis starts at 50. How many times as tall as the first bar does the second bar look? Type the number only, for example 2."
         }
       ],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "2",
-        "canonical_latex": "2",
+        "canonical_answer": "4",
+        "canonical_latex": "4",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -228,38 +164,848 @@
       "feedback": [
         {
           "type": "text",
-          "text": "The displayed heights are 63 − 60 = 3 and 66 − 60 = 6. Their ratio is 6 ÷ 3 = 2, even though 66 is less than 5% more than 63."
+          "text": "The drawn heights are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "52 - 50 = 2"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "58 - 50 = 8"
+        },
+        {
+          "type": "text",
+          "text": ", so the second bar looks "
+        },
+        {
+          "type": "inline_math",
+          "latex": "8 \\div 2 = 4"
+        },
+        {
+          "type": "text",
+          "text": " times as tall. The real values are 52 and 58, and 58 is only about 12% more than 52. A common wrong answer is about 1.1, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{58}{52}"
+        },
+        {
+          "type": "text",
+          "text": ", which is the real ratio, not the ratio you see."
         }
       ]
     },
     {
-      "stable_key": "s1-lesson-04-summary",
-      "position": 7,
-      "type": "summary",
-      "title": "Method checklist",
+      "stable_key": "s1-04-pictures",
+      "position": 5,
+      "type": "explanation",
+      "title": "Pictures scaled by area or volume",
       "blocks": [
         {
           "type": "text",
-          "text": "Inspect titles, units, baselines, tick intervals, axis breaks, keys, time windows, sample sizes and totals before accepting the visual impression."
+          "text": "Some posters use one big picture for a big value. If the value doubles, they double the height and the width.\n\n"
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "s1-lesson-04-square-icons"
         },
         {
           "type": "text",
-          "text": "Quantify the distortion by comparing displayed lengths or areas with the actual data relationship. Remember that area scales with length squared and volume with length cubed."
+          "text": "The second square has sides twice as long, so its area is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 \\times 2 = 4"
         },
         {
           "type": "text",
-          "text": "State the likely misinterpretation and propose a specific fairer scale, symbol, label set or time window. A critique should connect visual design to mathematical evidence."
+          "text": " times as big (from primary school: area of a square = side × side). The value is only twice as big, but the eye sees the area.\n\nWith solid pictures, such as cubes, it is worse. Doubling every edge makes the volume "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 \\times 2 \\times 2 = 8"
+        },
+        {
+          "type": "text",
+          "text": " times as big.\n\nWhy it misleads: we judge a picture by how much space it fills, not by its side.\n\nFair versions:\n• repeat the same symbol: 20 is 2 symbols and 40 is 4 symbols, with a key;\n• use bars of the same width, so only the length changes."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-04-example-2",
+      "position": 6,
+      "type": "worked_example",
+      "title": "Example 2: square and cube pictures",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) A poster uses a square of side 2 cm for 20 bags sold and a square of side 4 cm for 40 bags sold, as in the diagram above. How many times as big does the second picture look?\n(b) Another poster uses a cube of edge 1 cm for 10 kg of rice and a cube of edge 3 cm for 30 kg. How many times as big does the second cube look?\n(c) Suggest a fair picture for (b)."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Areas: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2 \\times 2 = 4 \\text{ cm}^2"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4 \\times 4 = 16 \\text{ cm}^2"
+            },
+            {
+              "type": "text",
+              "text": ". "
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{16}{4} = 4"
+            },
+            {
+              "type": "text",
+              "text": "The second square looks 4 times as big, but the value is only "
+            },
+            {
+              "type": "inline_math",
+              "latex": "40 \\div 20 = 2"
+            },
+            {
+              "type": "text",
+              "text": " times as big."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Volumes: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1 \\times 1 \\times 1 = 1 \\text{ cm}^3"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3 \\times 3 \\times 3 = 27 \\text{ cm}^3"
+            },
+            {
+              "type": "text",
+              "text": ".\nThe second cube looks 27 times as big, but the value is only "
+            },
+            {
+              "type": "inline_math",
+              "latex": "30 \\div 10 = 3"
+            },
+            {
+              "type": "text",
+              "text": " times as big."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Use the same small sack symbol for every 10 kg: 1 symbol for 10 kg and 3 symbols for 30 kg. Or use two bars of the same width, of lengths 10 and 30."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check (a): the area ratio 4 is the value ratio 2 squared, 2 × 2. Check (b): the volume ratio 27 is the value ratio 3 cubed, 3 × 3 × 3."
+    },
+    {
+      "stable_key": "s1-04-check-area",
+      "position": 7,
+      "type": "active_recall",
+      "title": "Quick check: how much is it exaggerated?",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Square pictures of side 3 cm and 9 cm stand for 10 and 30 visitors. Divide the area ratio you see by the real ratio of the values. Type the number only, for example 2."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "3",
+        "canonical_latex": "3",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The areas are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 \\times 3 = 9 \\text{ cm}^2"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "9 \\times 9 = 81 \\text{ cm}^2"
+        },
+        {
+          "type": "text",
+          "text": ", so the area ratio is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "81 \\div 9 = 9"
+        },
+        {
+          "type": "text",
+          "text": ". The real ratio is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "30 \\div 10 = 3"
+        },
+        {
+          "type": "text",
+          "text": ". So the picture exaggerates by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "9 \\div 3 = 3"
+        },
+        {
+          "type": "text",
+          "text": " times. A common wrong answer is 9, which is the area ratio itself. Another is 1, from comparing the side ratio, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "9 \\div 3 = 3"
+        },
+        {
+          "type": "text",
+          "text": ", with the real ratio 3."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-04-scales-and-time",
+      "position": 8,
+      "type": "explanation",
+      "title": "Unequal steps, missing labels and chosen time periods",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Unequal steps. On a time axis, the same distance must stand for the same time. In this graph, 2018 to 2022 is 4 years, but it is drawn the same width as each 1-year step.\n\n"
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "s1-lesson-04-members-unequal"
+        },
+        {
+          "type": "text",
+          "text": "Missing labels or units. A chart with the numbers 10, 20, 30 on the axis but no title and no unit could be counting litres, people or dollars. You cannot interpret it.\n\nA chosen time period. A report can show only the months when sales rose and leave out the fall before them. Always ask what happened before and after the period shown.\n\nOther things to check:\n• the sample: \"8 out of 10 people liked it\" means little if only 10 people were asked;\n• the totals: the sectors of a pie chart must add up to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "360°"
+        },
+        {
+          "type": "text",
+          "text": ", or 100%."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-04-example-3",
+      "position": 9,
+      "type": "worked_example",
+      "title": "Example 3: unequal steps on a time axis",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The line graph above shows the number of members of a club. The years are drawn at equal distances.\n(a) What false impression does the graph give?\n(b) Find the increase in members per year from 2016 to 2018, and from 2018 to 2022.\n(c) How wide should the 2018 to 2022 gap be, compared with one 1-year gap?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The line looks straight, as if the club grew at the same rate all the time."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) 2016 to 2018: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "48 - 40 = 8"
+            },
+            {
+              "type": "text",
+              "text": " members in 2 years, which is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "8 \\div 2 = 4"
+            },
+            {
+              "type": "text",
+              "text": " members per year.\n2018 to 2022: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "52 - 48 = 4"
+            },
+            {
+              "type": "text",
+              "text": " members in 4 years, which is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4 \\div 4 = 1"
+            },
+            {
+              "type": "text",
+              "text": " member per year.\nThe growth slowed down to a quarter of the rate, but the graph hides this."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) 2018 to 2022 is 4 years, so the gap should be 4 times as wide as one 1-year gap. Then the last part of the line would be much less steep."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check (b) with the totals: from 2016 to 2022 the club grew by 52 − 40 = 12 members, and 8 + 4 = 12. Over 6 years that is 2 per year on average, which is between 4 and 1."
+    },
+    {
+      "stable_key": "s1-04-check-unequal",
+      "position": 10,
+      "type": "active_recall",
+      "title": "Quick check: a squashed time step",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "On a line graph, the distance from 2014 to 2016 is 3 cm, and the distance from 2016 to 2022 is also 3 cm. If the first step has the right scale, how many times too short is the second step? Type the number only, for example 2."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "3",
+        "canonical_latex": "3",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The first step is 2 years in 3 cm. The second step is 6 years, which is 3 times as long, so it should be "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 \\times 3 = 9"
+        },
+        {
+          "type": "text",
+          "text": " cm. It is drawn 3 cm, so it is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "9 \\div 3 = 3"
+        },
+        {
+          "type": "text",
+          "text": " times too short. A common wrong answer is 6, the number of years in the second step. Another is 9, the length it should be."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-04-example-4",
+      "position": 11,
+      "type": "worked_example",
+      "title": "Example 4: a chosen time period and a bad total",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) A company's yearly profit, in thousands of dollars, was: 2019: 90, 2020: 70, 2021: 72, 2022: 76, 2023: 80, 2024: 78. A report shows only 2020 to 2023 and says \"Profits rose every year\". Find the change from 2019 to 2024, and say why the report misleads.\n(b) A pie chart is labelled \"Bus 45%, Walk 35%, Car 30%\". What is wrong?\n(c) An advert says \"4 out of 5 students prefer our pen\". Only 5 students were asked. Why is the claim weak?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The change from 2019 to 2024 is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "78 - 90 = -12"
+            },
+            {
+              "type": "text",
+              "text": ": a fall of 12 thousand dollars, or $12000.\nThe report chose the years 2020 to 2023, when the profit rose. It left out the big fall from 2019 to 2020 and the fall in 2024. The issue is a chosen time period."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "45\\% + 35\\% + 30\\% = 110\\%"
+            },
+            {
+              "type": "text",
+              "text": ". The parts of one whole must add up to 100%, so at least one label is wrong."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) 4 out of 5 is 80%, but with only 5 students, one student changing their mind changes the result by 20 percentage points. A fair survey asks many more students, chosen fairly."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check (a): the yearly changes are −20, +2, +4, +4 and −2, and they add up to −12, the same as 78 − 90. Check (b): 110% − 100% = 10% too much. Check (c): 1 student out of 5 is 1/5 = 20% of the students, so the result moves by 20 percentage points."
+    },
+    {
+      "stable_key": "s1-04-check-code",
+      "position": 12,
+      "type": "active_recall",
+      "title": "Quick check: name the issue",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Use code 1 for an axis that does not start at 0, 2 for unequal scale steps, 3 for pictures scaled by area or volume, 4 for missing labels or units, and 5 for a chosen time period. A line graph shows numbers 0, 50, 100 and 150 on its vertical axis, but nothing on the graph says what is being counted or in what unit. Which code fits? Type the code only, for example 2."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "4",
+        "canonical_latex": "4",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The numbers have no axis title and no unit, so the reader cannot tell what they mean: code 4. The axis does start at 0 and the steps are equal, so codes 1 and 2 do not fit."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-04-example-5",
+      "position": 13,
+      "type": "worked_example",
+      "title": "Example 5: write a full critique",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A bar graph shows the number of students in a school who own a bicycle: 2023: 315, 2024: 330. The vertical axis runs from 300 to 335, with no break mark. The title says \"Bicycle owners have shot up!\"\nWrite a critique: name the feature, give the false impression with numbers, and suggest a fair version."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Feature: the vertical axis starts at 300, not at 0, and no break mark shows it."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "False impression: the drawn heights are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "315 - 300 = 15"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "330 - 300 = 30"
+            },
+            {
+              "type": "text",
+              "text": ", so the 2024 bar looks "
+            },
+            {
+              "type": "inline_math",
+              "latex": "30 \\div 15 = 2"
+            },
+            {
+              "type": "text",
+              "text": " times as tall. Really the increase is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "330 - 315 = 15"
+            },
+            {
+              "type": "text",
+              "text": " students. "
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{15}{315} = \\frac{1}{21} \\approx 4.8\\%"
+            },
+            {
+              "type": "text",
+              "text": "So \"shot up\" is wrong: the number grew by less than 5%."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Fair version: start the axis at 0, so the bars are 315 and 330 units tall. Use a plain title such as \"Students who own a bicycle, 2023 and 2024\"."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check: 1/21 is a little less than 1/20 = 5%, so about 4.8% makes sense. In a fair graph the bars are in the ratio 315 : 330 = 21 : 22, almost equal."
+    },
+    {
+      "stable_key": "s1-04-example-6",
+      "position": 14,
+      "type": "worked_example",
+      "title": "Example 6 (challenge): find where the axis starts",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Two donations of $40 and $60 are shown as bars on the same scale. The vertical axis starts at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " dollars, not at 0. The $60 bar looks 5 times as tall as the $40 bar.\n(a) Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) Where should the axis start for the $60 bar to look 3 times as tall as the $40 bar?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The drawn heights are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "60 - b"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "40 - b"
+            },
+            {
+              "type": "text",
+              "text": ". The first is 5 times the second."
+            },
+            {
+              "type": "display_math",
+              "latex": "60 - b = 5(40 - b), \\qquad 60 - b = 200 - 5b, \\qquad 4b = 140, \\qquad b = 35"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Let the axis start at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c"
+            },
+            {
+              "type": "text",
+              "text": " dollars. "
+            },
+            {
+              "type": "display_math",
+              "latex": "60 - c = 3(40 - c), \\qquad 60 - c = 120 - 3c, \\qquad 2c = 60, \\qquad c = 30"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Why the bars look closer when the axis starts lower: the same difference, $20, is compared with a taller drawn bar. From 0, the ratio is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "60 : 40 = 3 : 2"
+            },
+            {
+              "type": "text",
+              "text": ", so the $60 bar is only 1.5 times as tall."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check (a): with b = 35 the drawn heights are 25 and 5, and 25 ÷ 5 = 5. Check (b): with c = 30 they are 30 and 10, and 30 ÷ 10 = 3."
+    },
+    {
+      "stable_key": "s1-04-mistakes",
+      "position": 15,
+      "type": "explanation",
+      "title": "Common mistakes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: comparing heights without looking at the axis.\nWrong working: \"Shop A's bar is 3 times as tall, so Shop A sold 3 times as many phones.\"\nWhy it is wrong: the axis starts at 84. The real sales are 96 and 88, only about 9% more.\nHow to spot it: read where the axis starts before you compare bars.\n\nMistake 2: using the real ratio for \"how it looks\".\nWrong working: \"The second bar looks "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{58}{52} \\approx 1.1"
+        },
+        {
+          "type": "text",
+          "text": " times as tall.\"\nWhy it is wrong: the drawn heights start at 50, so they are 2 and 8. It looks 4 times as tall.\nHow to spot it: \"looks\" means the drawn lengths. \"Really\" means the values.\n\nMistake 3: comparing the sides of pictures instead of their areas.\nWrong working: \"The sides are 2 cm and 4 cm, so the second square looks twice as big.\"\nWhy it is wrong: the eye sees area, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "16 \\div 4 = 4"
+        },
+        {
+          "type": "text",
+          "text": " times as big.\nHow to spot it: for flat pictures, compare areas. For solid pictures, compare volumes.\n\nMistake 4: not noticing unequal steps.\nWrong working: \"The club grew at the same rate every year.\"\nWhy it is wrong: the last step is 4 years, drawn as 1. The growth fell from 4 to 1 member per year.\nHow to spot it: read every label on the time axis and check the gaps.\n\nMistake 5: trusting a short time period.\nWrong working: \"Profits rose from 2020 to 2023, so the company is doing better than in 2019.\"\nWhy it is wrong: the profit in 2023 (80) is still less than in 2019 (90).\nHow to spot it: ask for the whole period, and compare the first and last values.\n\nMistake 6: a critique with no numbers.\nWrong working: \"The graph is misleading because it looks wrong.\"\nWhy it is wrong: you must name the feature and say by how much it misleads.\nHow to spot it: your answer should contain a ratio or a percentage.\n\nMistake 7: believing a claim from a tiny sample.\nWrong working: \"4 out of 5 students prefer the pen, so 80% of all students do.\"\nWhy it is wrong: 5 students are too few. One student changes the result by 20 percentage points.\nHow to spot it: always ask how many were asked, and how they were chosen.\n\nMistake 8: not checking that parts make a whole.\nWrong working: \"The pie chart shows 45%, 35% and 30%, so 45% take the bus.\"\nWhy it is wrong: the parts add up to 110%, so the chart cannot be right.\nHow to spot it: add the percentages (100%) or the angles ("
+        },
+        {
+          "type": "inline_math",
+          "latex": "360°"
+        },
+        {
+          "type": "text",
+          "text": ") first."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-04-exam-tips",
+      "position": 16,
+      "type": "explanation",
+      "title": "Exam tips",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"Explain why the diagram is misleading\": name the feature, give the false impression, and prove it with numbers.\n• \"How many times as tall does it look\": use the drawn heights, from where the axis starts.\n• \"How many times as large are the values\": use the real values.\n• \"Suggest an improvement\": say exactly what to change, for example \"start the vertical axis at 0\".\n\nLayout. Write three short sentences: feature, impression with numbers, fair version.\n\nCheck your answer by hand:\n1. Drawn height = value − the value where the axis starts.\n2. Area ratio = side ratio × side ratio. Volume ratio = side ratio × side ratio × side ratio.\n3. On a time axis, divide each change by the number of years in that step.\n4. Percentages of one whole add up to 100%, and pie-chart angles add up to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "360°"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nTyping answers. Type a number only, for example 4. For a code question, type the code only, for example 1."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-04-check-challenge",
+      "position": 17,
+      "type": "active_recall",
+      "title": "Challenge check: where does the axis start?",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Two bars show the values 75 and 90 on the same scale. The vertical axis starts at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "s"
+        },
+        {
+          "type": "text",
+          "text": ", not at 0. The bar for 90 looks 4 times as tall as the bar for 75. Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "s"
+        },
+        {
+          "type": "text",
+          "text": ". Type the number only, for example 2."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "70",
+        "canonical_latex": "70",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The drawn heights are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "90 - s"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "75 - s"
+        },
+        {
+          "type": "text",
+          "text": ". So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "90 - s = 4(75 - s)"
+        },
+        {
+          "type": "text",
+          "text": ", which gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "90 - s = 300 - 4s"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3s = 210"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "s = 70"
+        },
+        {
+          "type": "text",
+          "text": ". Check: the drawn heights are 20 and 5, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20 \\div 5 = 4"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 95, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4(90 - s) = 75 - s"
+        },
+        {
+          "type": "text",
+          "text": ", which puts the 4 on the wrong bar: an axis that starts at 95 would be above both values. Another is 15, which is the difference between the values."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-04-summary",
+      "position": 18,
+      "type": "summary",
+      "title": "Summary",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A diagram misleads when what you see is not in the same ratio as the data.\n\nCheck: where the axis starts, whether the steps are equal, the title, axis titles and units, pictures scaled by area or volume, the time period, the sample size and whether the parts add up to one whole.\n\nDrawn height = value − start of the axis. A bar graph should start at 0.\n\nDoubling the side of a picture makes its area 4 times and its volume 8 times as big. Use equal symbols or bars instead.\n\nA full critique: name the feature, give the false impression with numbers, and suggest a fair version."
         }
       ]
     }
   ],
   "assets": [
     {
-      "asset_key": "s1-lesson-04-truncated-axis",
+      "asset_key": "s1-lesson-04-phones-cut",
       "kind": "chart",
       "format": "svg",
-      "path": "assets/s1-lesson-04-truncated-axis-r3.svg",
-      "alt_text": "Bar chart of two scores, Team A 84 and Team B 92, with the vertical axis starting at 80, shown by a break mark, and ticks every 2 up to 94.",
+      "path": "assets/s1-lesson-04-phones-cut-r4.svg",
+      "alt_text": "Bar graph of the number of phones sold in March by two shops. The vertical axis starts at 84, shown by a break mark, and goes up in steps of 2 to 98. Shop A 96, Shop B 88. Shop A's bar looks 3 times as tall as Shop B's.",
       "generation_spec": {
         "renderer": "nextscholar-data-chart-svg-v1",
         "diagram_kind": "bar_chart",
@@ -267,19 +1013,21 @@
         "template": "bar_chart",
         "inputs": {
           "categories": [
-            "Team A",
-            "Team B"
+            "Shop A",
+            "Shop B"
           ],
           "values": [
-            84,
-            92
+            96,
+            88
           ],
-          "y_min": 80,
-          "y_max": 94,
+          "y_min": 84,
+          "y_max": 98,
           "tick_step": 2,
-          "y_label": "Score",
-          "title": "Scores drawn from a baseline of 80",
-          "alt_text": "Bar chart of two scores, Team A 84 and Team B 92, with the vertical axis starting at 80, shown by a break mark, and ticks every 2 up to 94."
+          "show_values": true,
+          "y_label": "Number of phones sold",
+          "x_label": "Shop",
+          "title": "Phones sold in March by two shops",
+          "alt_text": "Bar graph of the number of phones sold in March by two shops. The vertical axis starts at 84, shown by a break mark, and goes up in steps of 2 to 98. Shop A 96, Shop B 88. Shop A's bar looks 3 times as tall as Shop B's."
         },
         "viewbox": [
           720,
@@ -289,119 +1037,495 @@
           {
             "key": "bar-0",
             "kind": "bar",
-            "value": "84",
+            "value": "96",
             "tag": "rect",
             "geometry": {
               "x": "149",
-              "y": "305",
+              "y": "145",
               "width": "177",
-              "height": "80"
+              "height": "240"
             }
           },
           {
             "key": "bar-1",
             "kind": "bar",
-            "value": "92",
+            "value": "88",
             "tag": "rect",
             "geometry": {
               "x": "444",
-              "y": "145",
+              "y": "305",
               "width": "177",
-              "height": "240"
+              "height": "80"
             }
           }
         ],
         "chart_ticks": [
           {
-            "key": "y:80",
-            "axis": "y",
-            "value": "80",
-            "position": "385",
-            "label": "80"
-          },
-          {
-            "key": "y:82",
-            "axis": "y",
-            "value": "82",
-            "position": "345",
-            "label": "82"
-          },
-          {
             "key": "y:84",
             "axis": "y",
             "value": "84",
-            "position": "305",
+            "position": "385",
             "label": "84"
           },
           {
             "key": "y:86",
             "axis": "y",
             "value": "86",
-            "position": "265",
+            "position": "345",
             "label": "86"
           },
           {
             "key": "y:88",
             "axis": "y",
             "value": "88",
-            "position": "225",
+            "position": "305",
             "label": "88"
           },
           {
             "key": "y:90",
             "axis": "y",
             "value": "90",
-            "position": "185",
+            "position": "265",
             "label": "90"
           },
           {
             "key": "y:92",
             "axis": "y",
             "value": "92",
-            "position": "145",
+            "position": "225",
             "label": "92"
           },
           {
             "key": "y:94",
             "axis": "y",
             "value": "94",
-            "position": "105",
+            "position": "185",
             "label": "94"
           },
           {
-            "key": "x:Team A",
-            "axis": "x",
-            "value": "Team A",
-            "position": "237.5",
-            "label": "Team A"
+            "key": "y:96",
+            "axis": "y",
+            "value": "96",
+            "position": "145",
+            "label": "96"
           },
           {
-            "key": "x:Team B",
+            "key": "y:98",
+            "axis": "y",
+            "value": "98",
+            "position": "105",
+            "label": "98"
+          },
+          {
+            "key": "x:Shop A",
             "axis": "x",
-            "value": "Team B",
+            "value": "Shop A",
+            "position": "237.5",
+            "label": "Shop A"
+          },
+          {
+            "key": "x:Shop B",
+            "axis": "x",
+            "value": "Shop B",
             "position": "532.5",
-            "label": "Team B"
+            "label": "Shop B"
           }
         ],
         "forbidden_visible_labels": [],
         "min_phone_font_px": 12.43,
         "axis": {
-          "y_min": 80.0,
-          "y_max": 94.0,
+          "y_min": 84.0,
+          "y_max": 98.0,
           "tick_step": 2.0
         }
       },
-      "sha256": "ca4678f389592e93ac4ac135de0428e05b0d74e5a88f722402fdf7fa78f18922",
+      "sha256": "c663f2a48a90e19b24f4f2a24571b10e2294e42d3c5e61a862c72d9b42dc342b",
+      "width": 720,
+      "height": 480
+    },
+    {
+      "asset_key": "s1-lesson-04-phones-fair",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/s1-lesson-04-phones-fair-r4.svg",
+      "alt_text": "Bar graph of the same phone sales with the vertical axis starting at 0 and going up in steps of 20 to 120. Shop A 96, Shop B 88. The two bars look almost the same height.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "bar_chart",
+        "lesson_key": "s1-lesson-04",
+        "template": "bar_chart",
+        "inputs": {
+          "categories": [
+            "Shop A",
+            "Shop B"
+          ],
+          "values": [
+            96,
+            88
+          ],
+          "y_min": 0,
+          "y_max": 120,
+          "tick_step": 20,
+          "show_values": true,
+          "y_label": "Number of phones sold",
+          "x_label": "Shop",
+          "title": "Phones sold in March, drawn from 0",
+          "alt_text": "Bar graph of the same phone sales with the vertical axis starting at 0 and going up in steps of 20 to 120. Shop A 96, Shop B 88. The two bars look almost the same height."
+        },
+        "viewbox": [
+          720,
+          480
+        ],
+        "chart_marks": [
+          {
+            "key": "bar-0",
+            "kind": "bar",
+            "value": "96",
+            "tag": "rect",
+            "geometry": {
+              "x": "149",
+              "y": "161",
+              "width": "177",
+              "height": "224"
+            }
+          },
+          {
+            "key": "bar-1",
+            "kind": "bar",
+            "value": "88",
+            "tag": "rect",
+            "geometry": {
+              "x": "444",
+              "y": "179.666667",
+              "width": "177",
+              "height": "205.333333"
+            }
+          }
+        ],
+        "chart_ticks": [
+          {
+            "key": "y:0",
+            "axis": "y",
+            "value": "0",
+            "position": "385",
+            "label": "0"
+          },
+          {
+            "key": "y:20",
+            "axis": "y",
+            "value": "20",
+            "position": "338.333333",
+            "label": "20"
+          },
+          {
+            "key": "y:40",
+            "axis": "y",
+            "value": "40",
+            "position": "291.666667",
+            "label": "40"
+          },
+          {
+            "key": "y:60",
+            "axis": "y",
+            "value": "60",
+            "position": "245",
+            "label": "60"
+          },
+          {
+            "key": "y:80",
+            "axis": "y",
+            "value": "80",
+            "position": "198.333333",
+            "label": "80"
+          },
+          {
+            "key": "y:100",
+            "axis": "y",
+            "value": "100",
+            "position": "151.666667",
+            "label": "100"
+          },
+          {
+            "key": "y:120",
+            "axis": "y",
+            "value": "120",
+            "position": "105",
+            "label": "120"
+          },
+          {
+            "key": "x:Shop A",
+            "axis": "x",
+            "value": "Shop A",
+            "position": "237.5",
+            "label": "Shop A"
+          },
+          {
+            "key": "x:Shop B",
+            "axis": "x",
+            "value": "Shop B",
+            "position": "532.5",
+            "label": "Shop B"
+          }
+        ],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43,
+        "axis": {
+          "y_min": 0.0,
+          "y_max": 120.0,
+          "tick_step": 20.0
+        }
+      },
+      "sha256": "e1c221659060c7e746929e1a944200026538b4a37fe84c8983d1a319ef1e75d3",
+      "width": 720,
+      "height": 480
+    },
+    {
+      "asset_key": "s1-lesson-04-square-icons",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/s1-lesson-04-square-icons-r4.svg",
+      "alt_text": "Two squares on the same scale. The first, for 20 bags, has side 2 cm. The second, for 40 bags, has side 4 cm, so its area is 4 times as big although the value is only twice as big.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "scaled_icons",
+        "lesson_key": "s1-lesson-04",
+        "template": "scaled_icons",
+        "inputs": {
+          "shape": "square",
+          "items": [
+            {
+              "width": 2,
+              "label": "20 bags",
+              "caption": "side 2 cm"
+            },
+            {
+              "width": 4,
+              "label": "40 bags",
+              "caption": "side 4 cm"
+            }
+          ],
+          "title": "Bags sold, shown by square pictures",
+          "alt_text": "Two squares on the same scale. The first, for 20 bags, has side 2 cm. The second, for 40 bags, has side 4 cm, so its area is 4 times as big although the value is only twice as big."
+        },
+        "viewbox": [
+          720,
+          480
+        ],
+        "chart_marks": [
+          {
+            "key": "icon-0",
+            "kind": "square-icon",
+            "value": "2x2",
+            "tag": "rect",
+            "geometry": {
+              "x": "120",
+              "y": "220",
+              "width": "120",
+              "height": "120"
+            }
+          },
+          {
+            "key": "icon-1",
+            "kind": "square-icon",
+            "value": "4x4",
+            "tag": "rect",
+            "geometry": {
+              "x": "420",
+              "y": "100",
+              "width": "240",
+              "height": "240"
+            }
+          }
+        ],
+        "chart_ticks": [],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43
+      },
+      "sha256": "9fb585c6a08383cfe95ffe14e07ed05b797b8da8d8c15ddd1b77ee1dd6b9c159",
+      "width": 720,
+      "height": 480
+    },
+    {
+      "asset_key": "s1-lesson-04-members-unequal",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/s1-lesson-04-members-unequal-r4.svg",
+      "alt_text": "Line graph of the number of members of a club. The years 2016, 2017, 2018 and 2022 are drawn at equal distances, although the last step is 4 years. The vertical axis, number of members, goes from 0 to 60 in steps of 10. 2016 40, 2017 44, 2018 48, 2022 52. The line looks almost straight.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "line_chart",
+        "lesson_key": "s1-lesson-04",
+        "template": "line_chart",
+        "inputs": {
+          "categories": [
+            "2016",
+            "2017",
+            "2018",
+            "2022"
+          ],
+          "values": [
+            40,
+            44,
+            48,
+            52
+          ],
+          "y_min": 0,
+          "y_max": 60,
+          "tick_step": 10,
+          "show_values": true,
+          "y_label": "Number of members",
+          "x_label": "Year",
+          "title": "Club members, 2016 to 2022",
+          "alt_text": "Line graph of the number of members of a club. The years 2016, 2017, 2018 and 2022 are drawn at equal distances, although the last step is 4 years. The vertical axis, number of members, goes from 0 to 60 in steps of 10. 2016 40, 2017 44, 2018 48, 2022 52. The line looks almost straight."
+        },
+        "viewbox": [
+          720,
+          480
+        ],
+        "chart_marks": [
+          {
+            "key": "point-0",
+            "kind": "point",
+            "value": "40",
+            "tag": "circle",
+            "geometry": {
+              "cx": "163.75",
+              "cy": "198.333333",
+              "r": "6"
+            }
+          },
+          {
+            "key": "point-1",
+            "kind": "point",
+            "value": "44",
+            "tag": "circle",
+            "geometry": {
+              "cx": "311.25",
+              "cy": "179.666667",
+              "r": "6"
+            }
+          },
+          {
+            "key": "point-2",
+            "kind": "point",
+            "value": "48",
+            "tag": "circle",
+            "geometry": {
+              "cx": "458.75",
+              "cy": "161",
+              "r": "6"
+            }
+          },
+          {
+            "key": "point-3",
+            "kind": "point",
+            "value": "52",
+            "tag": "circle",
+            "geometry": {
+              "cx": "606.25",
+              "cy": "142.333333",
+              "r": "6"
+            }
+          }
+        ],
+        "chart_ticks": [
+          {
+            "key": "y:0",
+            "axis": "y",
+            "value": "0",
+            "position": "385",
+            "label": "0"
+          },
+          {
+            "key": "y:10",
+            "axis": "y",
+            "value": "10",
+            "position": "338.333333",
+            "label": "10"
+          },
+          {
+            "key": "y:20",
+            "axis": "y",
+            "value": "20",
+            "position": "291.666667",
+            "label": "20"
+          },
+          {
+            "key": "y:30",
+            "axis": "y",
+            "value": "30",
+            "position": "245",
+            "label": "30"
+          },
+          {
+            "key": "y:40",
+            "axis": "y",
+            "value": "40",
+            "position": "198.333333",
+            "label": "40"
+          },
+          {
+            "key": "y:50",
+            "axis": "y",
+            "value": "50",
+            "position": "151.666667",
+            "label": "50"
+          },
+          {
+            "key": "y:60",
+            "axis": "y",
+            "value": "60",
+            "position": "105",
+            "label": "60"
+          },
+          {
+            "key": "x:2016",
+            "axis": "x",
+            "value": "2016",
+            "position": "163.75",
+            "label": "2016"
+          },
+          {
+            "key": "x:2017",
+            "axis": "x",
+            "value": "2017",
+            "position": "311.25",
+            "label": "2017"
+          },
+          {
+            "key": "x:2018",
+            "axis": "x",
+            "value": "2018",
+            "position": "458.75",
+            "label": "2018"
+          },
+          {
+            "key": "x:2022",
+            "axis": "x",
+            "value": "2022",
+            "position": "606.25",
+            "label": "2022"
+          }
+        ],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43,
+        "axis": {
+          "y_min": 0.0,
+          "y_max": 60.0,
+          "tick_step": 10.0
+        }
+      },
+      "sha256": "fdb41df026e0e775ee1822ca7080c0a2324e4f9ef1c1334ecc5012c4e72abb28",
       "width": 720,
       "height": 480
     }
   ],
   "provenance": {
     "authoring_method": "original_authored",
-    "created_at": "2026-10-14T10:30:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "created_at": "2026-10-12T02:00:00+08:00",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Diagram regenerated from the content data with nextscholar-data-chart-svg-v1; awaiting Mathematics and editorial review."
+    "review_notes": "Revision 4: full lesson notes rewritten to the pilot standard (December 2026), building on S1 Lessons 1 to 3, the area of a square and the volume of a cube from primary school, and simple equations (N7). The checks use the same issue codes as the practice pool (1 axis not from 0, 2 unequal steps, 3 area or volume pictures, 4 missing labels or units, 5 chosen time period). Square roots are not needed: fair repairs use bars or equal symbols. The check s1-14-recall keeps its stable key with a new question. Four diagrams, each with a specific title and axis titles with units: phone sales from a baseline of 84 and from 0, two square icons, and club membership with unequal years, drawn with the checked chart renderer. Awaiting founder approval and Mathematics and editorial review."
   }
 }

@@ -40,7 +40,8 @@ def test_postgres_tutor_pins_grounding_and_reconciles_reserved_usage():
             """
             select banks.id as bank_id, versions.id as question_version_id,
                    questions.status::text as question_status,
-                   lesson_versions.status::text as lesson_status
+                   lesson_versions.status::text as lesson_status,
+                   versions.revision as question_revision
             from math_questions questions
             join math_question_banks banks on banks.id=questions.bank_id
             join math_question_versions versions
@@ -95,7 +96,7 @@ def test_postgres_tutor_pins_grounding_and_reconciles_reserved_usage():
             learner_id,
             practice_session_id=practice_session_id,
             question_key="n1-l1-01",
-            question_revision=1,
+            question_revision=source[4],
             model_policy_version="test-policy-v1",
         )
         assert session["answer_lock_state"] == {
@@ -113,7 +114,7 @@ def test_postgres_tutor_pins_grounding_and_reconciles_reserved_usage():
         with pytest.raises(TutorError) as denied:
             repository.create_session(
                 other, practice_session_id=practice_session_id, question_key="n1-l1-01",
-                question_revision=1, model_policy_version="test-policy-v1",
+                question_revision=source[4], model_policy_version="test-policy-v1",
             )
         assert denied.value.code == "tutor_grounding_unavailable"
         grounding = repository.grounding(learner_id, session["session_id"])

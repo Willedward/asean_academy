@@ -224,8 +224,7 @@ export function LivePracticeView({
 
       <Card className="gap-4">
         <div className="flex flex-wrap items-center gap-2">
-          <Tag>Level {question.difficulty}</Tag>
-          <Tag>Outcome {question.primary_outcome}</Tag>
+          {/* no difficulty or outcome while answering (William, 7 Dec 2026) */}
           <Tag tone={question.calculator_allowed ? "brand" : "neutral"}>
             {question.calculator_allowed
               ? "Calculator allowed"

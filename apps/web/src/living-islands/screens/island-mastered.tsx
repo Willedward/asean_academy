@@ -35,7 +35,7 @@ export function IslandMastered({ code, title, lessons, score, xp, onSail, n, liv
     <CeleLayer kind="unit" z="z-[35]" onClose={onSail}>
       <CeleEye>Island mastered</CeleEye>
       <CeleHero medal><CeleMedal icon="trophy" tier="gold" /></CeleHero>
-      <CeleTitle>{num !== undefined ? `Island ${num} mastered` : `${code} mastered`}</CeleTitle>
+      <CeleTitle>{num !== undefined ? `Island ${num} mastered` : `${title} mastered`}</CeleTitle>
       <CeleSub>{title} · checkpoint {score.got} of {score.total}</CeleSub>
       <CeleStats items={live ? [[String(lessons), "lessons mastered"], [`${score.got} of ${score.total}`, "checkpoint"]] : [[String(lessons), "lessons mastered"], [`+${xp.toLocaleString("en-US")}`, "XP"], ["Gold", `${code} master badge`]]} />
       {!live && <CeleNote>{BADGE_RARITY}</CeleNote>}

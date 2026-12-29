@@ -5,7 +5,7 @@ import { useEffect, useEffectEvent } from "react";
 import { type Stage } from "../art/hornbill-art";
 import { Blocks } from "../components/blocks";
 import { HornbillPortrait } from "../components/hornbills";
-import { MathsKeys, insertAtCaret } from "../components/maths-keys";
+import { MathsKeys, acceptsExact, insertAtCaret } from "../components/maths-keys";
 import type { Question, QuestionPart } from "../content/types";
 import { checkAnswer, readsAs } from "../lib/answer-check";
 import { CompactLayer } from "./compact-layer";
@@ -170,7 +170,7 @@ export function CheckpointScreen({ island, questions, lessonFor, run, setRun, st
                 <input className={P.ans()} id={`cpAns${k}`} aria-label={`Answer${p.label ? ` to part ${p.label}` : ""}`} placeholder="Your answer" autoComplete="off" spellCheck={false}
                   value={vals[k] ?? ""} onChange={(e) => setVal(k, e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); lock(); } }} />
               </div>
-              <MathsKeys onKey={(key) => { const el = document.getElementById(`cpAns${k}`) as HTMLInputElement | null; if (el) setVal(k, insertAtCaret(el, key)); }} />
+              <MathsKeys exact={acceptsExact(p.response)} onKey={(key) => { const el = document.getElementById(`cpAns${k}`) as HTMLInputElement | null; if (el) setVal(k, insertAtCaret(el, key)); }} />
               {vals[k] && readsAs(vals[k]!) !== vals[k] && <div className={P.reads} dangerouslySetInnerHTML={{ __html: readsAs(vals[k]!) }} />}
             </div>
           ))}

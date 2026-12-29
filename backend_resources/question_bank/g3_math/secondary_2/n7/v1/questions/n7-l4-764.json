@@ -1,0 +1,297 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 2,
+  "stable_key": "n7-l4-764",
+  "bank_key": "g3-sec2-n7-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "N7",
+  "primary_outcome": "7.9",
+  "title": "A sliding ladder",
+  "difficulty": 3,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "A ladder 25 m long leans against a vertical wall on level ground. Its foot is 7 m from the wall and its top is 24 m above the ground. The ladder starts to slide: its top moves down the wall and its foot moves away from the wall."
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": "a",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "How far, in m, has the top slid down when the foot is 15 m from the wall?"
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "7.9",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "4",
+        "canonical_latex": "4",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "m",
+          "accepted": [
+            "m"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Let the top slide down "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d"
+            },
+            {
+              "type": "text",
+              "text": " m. Use Pythagoras' theorem with the new height "
+            },
+            {
+              "type": "inline_math",
+              "latex": "24-d"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "(24-d)^2=625-225=400"
+            },
+            {
+              "type": "text",
+              "text": ". Write "
+            },
+            {
+              "type": "inline_math",
+              "latex": "400"
+            },
+            {
+              "type": "text",
+              "text": " as "
+            },
+            {
+              "type": "inline_math",
+              "latex": "20^2"
+            },
+            {
+              "type": "text",
+              "text": " and factorise."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "(24-d)^2+15^2=25^2\\;\\Rightarrow\\;(24-d)^2=400"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "(24-d)^2-20^2=0\\;\\Rightarrow\\;(4-d)(44-d)=0"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "d=4"
+            },
+            {
+              "type": "text",
+              "text": " ("
+            },
+            {
+              "type": "inline_math",
+              "latex": "d=44"
+            },
+            {
+              "type": "text",
+              "text": " is impossible, as the top is only 24 m high)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "At one moment, the top has slid down exactly as far as the foot has moved out. How far, in m, has the top slid down at that moment?"
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "7.9",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "17",
+        "canonical_latex": "17",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "m",
+          "accepted": [
+            "m"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Let both distances be "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d"
+            },
+            {
+              "type": "text",
+              "text": " m. The top is at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "24-d"
+            },
+            {
+              "type": "text",
+              "text": " and the foot at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "7+d"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Expand "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(24-d)^2+(7+d)^2=625"
+            },
+            {
+              "type": "text",
+              "text": "; the constant terms cancel."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "(24-d)^2+(7+d)^2=625"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "576-48d+d^2+49+14d+d^2=625\\;\\Rightarrow\\;2d^2-34d=0\\;\\Rightarrow\\;2d(d-17)=0"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "d\\neq0"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d=17"
+            },
+            {
+              "type": "text",
+              "text": " m (the top is then 7 m high and the foot 24 m out)."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_marks": 6,
+  "assets": [],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "Approved December maths pilot",
+      "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+    ],
+    "created_at": "2026-12-15T00:00:00Z",
+    "authored_by": "Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 3 follows the 21 Dec 2026 independent audit; needs re-approval before publishing again."
+  }
+}

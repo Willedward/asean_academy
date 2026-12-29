@@ -1,7 +1,7 @@
 [
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 4,
     "stable_key": "n2-l1-507",
     "bank_key": "g3-sec2-n2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -21,7 +21,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A footpath in a park is 600 m long. How long is it on a plan drawn to a scale of 1 : 10 000? Give your answer in centimetres. Enter the numerical value only."
+            "text": "A footpath in a park is 600 m long. How long is it on a plan drawn to a scale of 1 : 10000? Give your answer in centimetres. Enter the numerical value only."
           }
         ],
         "marks": 1,
@@ -52,7 +52,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Divide the real distance in centimetres by 10 000."
+                "text": "Divide the real distance in centimetres by 10000."
               }
             ]
           }
@@ -63,7 +63,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "600\\text{ m}=60\\,000\\text{ cm},\\quad 60\\,000\\div 10\\,000=6\\text{ cm}"
+                "latex": "600\\text{ m}=60000\\text{ cm},\\quad 60000\\div 10000=6\\text{ cm}"
               }
             ],
             "mark_type": "A",
@@ -92,7 +92,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 4,
     "stable_key": "n2-l1-508",
     "bank_key": "g3-sec2-n2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -154,7 +154,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "250\\text{ m}=25\\,000\\text{ cm, so the scale is }1:25\\,000"
+                "latex": "250\\text{ m}=25000\\text{ cm, so the scale is }1:25000"
               }
             ],
             "mark_type": "A",
@@ -183,7 +183,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 4,
     "stable_key": "n2-l1-509",
     "bank_key": "g3-sec2-n2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -203,7 +203,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A river section is 8 cm long on a map with scale 1 : 25 000. Find its real length in metres. Enter the numerical value only."
+            "text": "A river section is 8 cm long on a map with scale 1 : 25000. Find its real length in metres. Enter the numerical value only."
           }
         ],
         "marks": 1,
@@ -238,7 +238,7 @@
               },
               {
                 "type": "inline_math",
-                "latex": "8\\times 25\\,000"
+                "latex": "8\\times 25000"
               },
               {
                 "type": "text",
@@ -253,7 +253,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "8\\times 25\\,000\\text{ cm}=2000\\text{ m}"
+                "latex": "8\\times 25000\\text{ cm}=2000\\text{ m}"
               }
             ],
             "mark_type": "A",
@@ -282,7 +282,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 6,
     "stable_key": "n2-l2-509",
     "bank_key": "g3-sec2-n2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -291,18 +291,18 @@
     "primary_outcome": "2.4",
     "title": "Real length of a canal",
     "difficulty": 2,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
-            "text": "On a map with scale 1 : 40 000, a canal measures 7.5 cm. Find the real length of the canal in kilometres. Enter the numerical value only."
+            "text": "On a map with scale 1 : 40000, a canal measures 7.5 cm. Find the real length of the canal in kilometres. Enter the numerical value only."
           }
         ],
         "marks": 2,
@@ -337,7 +337,7 @@
               },
               {
                 "type": "inline_math",
-                "latex": "100\\,000"
+                "latex": "100000"
               },
               {
                 "type": "text",
@@ -352,7 +352,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "7.5\\times40\\,000=300\\,000\\text{ cm}"
+                "latex": "7.5\\times40000=300000\\text{ cm}"
               }
             ],
             "mark_type": "M",
@@ -363,7 +363,78 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "300\\,000\\text{ cm}=3\\text{ km}"
+                "latex": "300000\\text{ cm}=3\\text{ km}"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "The same route must be drawn on a second map with 1 cm representing 5 km. Find its length on this second map in cm."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "2.4",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "3/5",
+          "canonical_latex": "\\frac{3}{5}",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The actual distance stays fixed when the drawing changes scale."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Divide ground kilometres by the number of kilometres per map centimetre."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The actual distance stays fixed when the drawing changes scale."
+              },
+              {
+                "type": "inline_math",
+                "latex": "3/5"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "\\frac{3}{5}"
               }
             ],
             "mark_type": "A",
@@ -372,7 +443,7 @@
         ]
       }
     ],
-    "total_marks": 2,
+    "total_marks": 4,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -384,7 +455,7 @@
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
       "created_at": "2026-10-14T05:06:40.430413Z",
-      "authored_by": "OpenAI Codex",
+      "authored_by": "Codex",
       "reviewed_at": null,
       "reviewed_by": null,
       "review_notes": null
@@ -392,7 +463,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 6,
     "stable_key": "n2-l2-510",
     "bank_key": "g3-sec2-n2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -401,18 +472,18 @@
     "primary_outcome": "2.4",
     "title": "Map measurement in millimetres",
     "difficulty": 2,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
-            "text": "On a hiking map drawn at 1 : 25 000, how many millimetres apart are two huts that are 0.5 km apart on the ground? Enter the numerical value only."
+            "text": "On a hiking map drawn at 1 : 25000, how many millimetres apart are two huts that are 0.5 km apart on the ground? Enter the numerical value only."
           }
         ],
         "marks": 2,
@@ -454,7 +525,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "0.5\\text{ km}=50\\,000\\text{ cm},\\quad\\frac{50\\,000}{25\\,000}=2\\text{ cm}=20\\text{ mm}"
+                "latex": "0.5\\text{ km}=50000\\text{ cm},\\quad\\frac{50000}{25000}=2\\text{ cm}=20\\text{ mm}"
               }
             ],
             "mark_type": "M",
@@ -472,9 +543,80 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "The map used for the answer in part (a) is photocopied at 150% of the original length in each direction. Find the corresponding length on the enlarged copy in centimetres."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "2.4",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "30",
+          "canonical_latex": "30",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "A photocopier scales every linear dimension."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use the length multiplier once for a distance."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "A photocopier scales every linear dimension."
+              },
+              {
+                "type": "inline_math",
+                "latex": "20\\times \\frac{3}{2}"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "30"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 2,
+    "total_marks": 4,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -486,7 +628,7 @@
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
       "created_at": "2026-10-14T05:06:40.430413Z",
-      "authored_by": "OpenAI Codex",
+      "authored_by": "Codex",
       "reviewed_at": null,
       "reviewed_by": null,
       "review_notes": null
@@ -494,7 +636,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 4,
     "stable_key": "n2-l2-511",
     "bank_key": "g3-sec2-n2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -503,7 +645,7 @@
     "primary_outcome": "2.4",
     "title": "Area of an orchard in hectares",
     "difficulty": 2,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -514,11 +656,11 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A rectangular orchard measures 2 cm by 3 cm on a plan drawn at 1 : 10 000. How many hectares does the orchard cover? (1 hectare "
+            "text": "A rectangular orchard measures 2 cm by 3 cm on a plan drawn at 1 : 10000. How many hectares does the orchard cover? (1 hectare "
           },
           {
             "type": "inline_math",
-            "latex": "=10\\,000"
+            "latex": "=10000"
           },
           {
             "type": "text",
@@ -561,7 +703,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Convert both side lengths to metres, multiply, then use 1 hectare = 10 000 m²."
+                "text": "Convert both side lengths to metres, multiply, then use 1 hectare = 10000 m²."
               }
             ]
           }
@@ -572,7 +714,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "2\\text{ cm}\\mapsto 200\\text{ m},\\quad 3\\text{ cm}\\mapsto 300\\text{ m},\\quad \\frac{200\\times300}{10\\,000}=6\\text{ ha}"
+                "latex": "2\\text{ cm}\\mapsto 200\\text{ m},\\quad 3\\text{ cm}\\mapsto 300\\text{ m},\\quad \\frac{200\\times300}{10000}=6\\text{ ha}"
               }
             ],
             "mark_type": "M",
@@ -612,7 +754,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 3,
     "stable_key": "n2-l2-512",
     "bank_key": "g3-sec2-n2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -621,7 +763,7 @@
     "primary_outcome": "2.4",
     "title": "Use a statement scale",
     "difficulty": 2,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -714,7 +856,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 5,
     "stable_key": "n2-l3-509",
     "bank_key": "g3-sec2-n2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -722,8 +864,8 @@
     "topic_code": "N2",
     "primary_outcome": "2.4",
     "title": "Three-section journey",
-    "difficulty": 3,
-    "calculator_allowed": true,
+    "difficulty": 2,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -734,7 +876,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A cyclist's route on a 1 : 50 000 map is made of three straight stretches measuring 2 cm, 7 cm and 5 cm. How far does the cyclist ride, in kilometres? Enter the numerical value only."
+            "text": "A cyclist's route on a 1 : 50000 map is made of three straight stretches measuring 2 cm, 7 cm and 5 cm. How far does the cyclist ride, in kilometres? Enter the numerical value only."
           }
         ],
         "marks": 3,
@@ -765,7 +907,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Multiply 14 cm by 50 000, then convert centimetres to kilometres."
+                "text": "Multiply 14 cm by 50000, then convert centimetres to kilometres."
               }
             ]
           }
@@ -776,7 +918,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "(2+7+5)\\times 50\\,000=700\\,000\\text{ cm}=7\\text{ km}"
+                "latex": "(2+7+5)\\times 50000=700000\\text{ cm}=7\\text{ km}"
               }
             ],
             "mark_type": "M",
@@ -816,7 +958,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 3,
     "stable_key": "n2-l3-510",
     "bank_key": "g3-sec2-n2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -824,8 +966,8 @@
     "topic_code": "N2",
     "primary_outcome": "2.4",
     "title": "Infer an unlabelled map scale",
-    "difficulty": 3,
-    "calculator_allowed": true,
+    "difficulty": 2,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -918,7 +1060,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 6,
     "stable_key": "n2-l3-511",
     "bank_key": "g3-sec2-n2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -927,18 +1069,18 @@
     "primary_outcome": "2.4",
     "title": "Map area in square kilometres",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
-            "text": "A lake is drawn as a rectangle 4 cm long and 5 cm wide on a 1 : 25 000 map. What is the real area of the lake in square kilometres? Enter the numerical value only."
+            "text": "A lake is drawn as a rectangle 4 cm long and 5 cm wide on a 1 : 25000 map. What is the real area of the lake in square kilometres? Enter the numerical value only."
           }
         ],
         "marks": 3,
@@ -969,7 +1111,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Multiply each map length by the scale number to get centimetres, divide by 100 000 to get kilometres, then multiply the two real lengths."
+                "text": "Multiply each map length by the scale number to get centimetres, divide by 100000 to get kilometres, then multiply the two real lengths."
               }
             ]
           }
@@ -998,9 +1140,80 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "A new conservation strip occupies one fifth of the real area calculated in part (a). Find its area in hectares."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "2.4",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "25",
+          "canonical_latex": "25",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The strip takes the same fraction of the whole actual site."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "One square kilometre equals one hundred hectares."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The strip takes the same fraction of the whole actual site."
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{5}{4}\\times 100/5"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "25"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 3,
+    "total_marks": 5,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -1012,7 +1225,7 @@
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
       "created_at": "2026-10-14T05:06:40.430413Z",
-      "authored_by": "OpenAI Codex",
+      "authored_by": "Codex",
       "reviewed_at": null,
       "reviewed_by": null,
       "review_notes": null
@@ -1020,7 +1233,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 6,
     "stable_key": "n2-l3-512",
     "bank_key": "g3-sec2-n2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1029,18 +1242,18 @@
     "primary_outcome": "2.4",
     "title": "Actual area back to map area",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
-            "text": "A square farm has a real area of 6 250 000 m². How much area does it cover on a 1 : 50 000 map, in square centimetres? Enter the numerical value only."
+            "text": "A square farm has a real area of 6250000 m². How much area does it cover on a 1 : 50000 map, in square centimetres? Enter the numerical value only."
           }
         ],
         "marks": 3,
@@ -1082,7 +1295,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "\\sqrt{6250000}=2500\\text{ m},\\quad \\frac{250000}{50\\,000}=5\\text{ cm},\\quad A=5^2=25\\text{ cm}^2"
+                "latex": "\\sqrt{6250000}=2500\\text{ m},\\quad \\frac{250000}{50000}=5\\text{ cm},\\quad A=5^2=25\\text{ cm}^2"
               }
             ],
             "mark_type": "M",
@@ -1100,9 +1313,80 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "The map used for the answer in part (a) is photocopied at 150% of the original length in each direction. Find the corresponding area on the enlarged copy in square centimetres."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "2.4",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "225/4",
+          "canonical_latex": "\\frac{225}{4}",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "A photocopier scales every linear dimension."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use the square of the length multiplier for an area."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "A photocopier scales every linear dimension."
+              },
+              {
+                "type": "inline_math",
+                "latex": "25\\times \\frac{9}{4}"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "\\frac{225}{4}"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 3,
+    "total_marks": 5,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -1114,7 +1398,7 @@
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
       "created_at": "2026-10-14T05:06:40.430413Z",
-      "authored_by": "OpenAI Codex",
+      "authored_by": "Codex",
       "reviewed_at": null,
       "reviewed_by": null,
       "review_notes": null
@@ -1122,7 +1406,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 6,
     "stable_key": "n2-l4-505",
     "bank_key": "g3-sec2-n2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1130,19 +1414,19 @@
     "topic_code": "N2",
     "primary_outcome": "2.4",
     "title": "Compare two map scales",
-    "difficulty": 4,
-    "calculator_allowed": true,
+    "difficulty": 3,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
-            "text": "A cable route is 7 cm long on a 1 : 100 000 map. The same route is printed on a more detailed map at 1 : 80 000. How long is the route on the more detailed map, in centimetres? Enter the numerical value only."
+            "text": "A cable route is 7 cm long on a 1 : 100000 map. The same route is printed on a more detailed map at 1 : 80000. How long is the route on the more detailed map, in centimetres? Enter the numerical value only."
           }
         ],
         "marks": 4,
@@ -1184,7 +1468,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "d=7(100\\,000)=700\\,000\\text{ cm},\\quad \\text{Map B}=\\frac{700\\,000}{80\\,000}=8.75\\text{ cm}"
+                "latex": "d=7(100000)=700000\\text{ cm},\\quad \\text{Map B}=\\frac{700000}{80000}=8.75\\text{ cm}"
               }
             ],
             "mark_type": "M",
@@ -1202,9 +1486,80 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "The map used for the answer in part (a) is photocopied at 150% of the original length in each direction. Find the corresponding length on the enlarged copy in centimetres."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "2.4",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "105/8",
+          "canonical_latex": "\\frac{105}{8}",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "A photocopier scales every linear dimension."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use the length multiplier once for a distance."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "A photocopier scales every linear dimension."
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{35}{4}\\times \\frac{3}{2}"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "\\frac{105}{8}"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 4,
+    "total_marks": 6,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -1216,7 +1571,7 @@
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
       "created_at": "2026-10-14T05:06:40.430413Z",
-      "authored_by": "OpenAI Codex",
+      "authored_by": "Codex",
       "reviewed_at": null,
       "reviewed_by": null,
       "review_notes": null
@@ -1224,7 +1579,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 5,
     "stable_key": "n2-l4-506",
     "bank_key": "g3-sec2-n2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1232,8 +1587,8 @@
     "topic_code": "N2",
     "primary_outcome": "2.4",
     "title": "Determine scale from an area",
-    "difficulty": 4,
-    "calculator_allowed": true,
+    "difficulty": 3,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -1310,7 +1665,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "n=\\frac{6\\times100\\,000}{6}=100\\,000"
+                "latex": "n=\\frac{6\\times100000}{6}=100000"
               }
             ],
             "mark_type": "M",
@@ -1350,7 +1705,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 4,
     "stable_key": "n2-l1-510",
     "bank_key": "g3-sec2-n2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1370,7 +1725,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "The cost of ribbon is directly proportional to its length. 9 m of ribbon costs S$18. Find the cost of 11 m of ribbon in dollars. Type the number only."
+            "text": "The cost of ribbon is directly proportional to its length. 9 m of ribbon costs $18. Find the cost of 11 m of ribbon in dollars. Type the number only."
           }
         ],
         "marks": 1,
@@ -1703,7 +2058,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 3,
     "stable_key": "n2-l2-513",
     "bank_key": "g3-sec2-n2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1712,7 +2067,7 @@
     "primary_outcome": "2.5",
     "title": "Production in direct proportion",
     "difficulty": 2,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -1805,7 +2160,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "n2-l2-514",
     "bank_key": "g3-sec2-n2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1814,7 +2169,7 @@
     "primary_outcome": "2.5",
     "title": "Workers and time",
     "difficulty": 2,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -1917,7 +2272,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 4,
     "stable_key": "n2-l2-515",
     "bank_key": "g3-sec2-n2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1926,7 +2281,7 @@
     "primary_outcome": "2.5",
     "title": "Use a direct proportion equation",
     "difficulty": 2,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -2095,7 +2450,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 6,
     "stable_key": "n2-l2-516",
     "bank_key": "g3-sec2-n2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2104,14 +2459,14 @@
     "primary_outcome": "2.5",
     "title": "Speed and time for a fixed distance",
     "difficulty": 2,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -2183,9 +2538,80 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "After the new arrangement in part (a) is chosen, its rate of work or travel falls to three quarters of that rate throughout. How many hours will the same whole task or route now take?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "2.5",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "8/3",
+          "canonical_latex": "\\frac{8}{3}",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "For fixed output the rate and time vary inversely."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Divide the time from part (a) by the remaining fraction of the rate."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "For fixed output the rate and time vary inversely."
+              },
+              {
+                "type": "inline_math",
+                "latex": "2\\div\\frac34"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "\\frac{8}{3}"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 2,
+    "total_marks": 4,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -2197,7 +2623,7 @@
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
       "created_at": "2026-10-14T05:06:40.430413Z",
-      "authored_by": "OpenAI Codex",
+      "authored_by": "Codex",
       "reviewed_at": null,
       "reviewed_by": null,
       "review_notes": null
@@ -2205,7 +2631,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 4,
     "stable_key": "n2-l3-513",
     "bank_key": "g3-sec2-n2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2213,8 +2639,8 @@
     "topic_code": "N2",
     "primary_outcome": "2.5",
     "title": "Scale a direct proportion",
-    "difficulty": 3,
-    "calculator_allowed": true,
+    "difficulty": 2,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -2315,7 +2741,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 5,
     "stable_key": "n2-l3-514",
     "bank_key": "g3-sec2-n2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2324,14 +2750,14 @@
     "primary_outcome": "2.5",
     "title": "Machine-hours for a fixed order",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -2411,9 +2837,80 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "After the new arrangement in part (a) is chosen, its rate of work or travel falls to three quarters of that rate throughout. How many hours will the same whole task or route now take?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "2.5",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "15/2",
+          "canonical_latex": "\\frac{15}{2}",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "For fixed output the rate and time vary inversely."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Divide the time from part (a) by the remaining fraction of the rate."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "For fixed output the rate and time vary inversely."
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{45}{8}\\div\\frac34"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "\\frac{15}{2}"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 3,
+    "total_marks": 5,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -2425,7 +2922,7 @@
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
       "created_at": "2026-10-14T05:06:40.430413Z",
-      "authored_by": "OpenAI Codex",
+      "authored_by": "Codex",
       "reviewed_at": null,
       "reviewed_by": null,
       "review_notes": null
@@ -2433,7 +2930,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 4,
     "stable_key": "n2-l3-515",
     "bank_key": "g3-sec2-n2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2441,8 +2938,8 @@
     "topic_code": "N2",
     "primary_outcome": "2.5",
     "title": "Test and extend a proportional table",
-    "difficulty": 3,
-    "calculator_allowed": true,
+    "difficulty": 2,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -2647,7 +3144,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 5,
     "stable_key": "n2-l4-507",
     "bank_key": "g3-sec2-n2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2655,15 +3152,15 @@
     "topic_code": "N2",
     "primary_outcome": "2.5",
     "title": "Workload, team size and time",
-    "difficulty": 4,
-    "calculator_allowed": true,
+    "difficulty": 3,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -2735,9 +3232,80 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "After the new arrangement in part (a) is chosen, its rate of work or travel falls to three quarters of that rate throughout. How many hours will the same whole task or route now take?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "2.5",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "56/15",
+          "canonical_latex": "\\frac{56}{15}",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "For fixed output the rate and time vary inversely."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Divide the time from part (a) by the remaining fraction of the rate."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "For fixed output the rate and time vary inversely."
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{14}{5}\\div\\frac34"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "\\frac{56}{15}"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 4,
+    "total_marks": 6,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -2749,7 +3317,7 @@
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
       "created_at": "2026-10-14T05:06:40.430413Z",
-      "authored_by": "OpenAI Codex",
+      "authored_by": "Codex",
       "reviewed_at": null,
       "reviewed_by": null,
       "review_notes": null
@@ -2757,7 +3325,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 4,
     "stable_key": "n2-l4-508",
     "bank_key": "g3-sec2-n2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2765,8 +3333,8 @@
     "topic_code": "N2",
     "primary_outcome": "2.5",
     "title": "Team expansion during a project",
-    "difficulty": 4,
-    "calculator_allowed": true,
+    "difficulty": 3,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -2859,7 +3427,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 4,
     "stable_key": "n2-l5-501",
     "bank_key": "g3-sec2-n2-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2867,8 +3435,8 @@
     "topic_code": "N2",
     "primary_outcome": "2.5",
     "title": "Replan a partially completed task",
-    "difficulty": 5,
-    "calculator_allowed": true,
+    "difficulty": 3,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],

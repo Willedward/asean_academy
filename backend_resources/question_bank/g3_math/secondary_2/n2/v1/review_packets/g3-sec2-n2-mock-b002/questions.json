@@ -1,0 +1,2805 @@
+[
+  {
+    "schema_version": "1.0.0",
+    "revision": 3,
+    "stable_key": "n2-l4-757",
+    "bank_key": "g3-sec2-n2-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "N2",
+    "primary_outcome": "2.4",
+    "title": "A field in whole centimetres",
+    "difficulty": 4,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "A rectangular field is 360 m long and 240 m wide. It is drawn on a map with scale "
+      },
+      {
+        "type": "inline_math",
+        "latex": "1:n"
+      },
+      {
+        "type": "text",
+        "text": ", where "
+      },
+      {
+        "type": "inline_math",
+        "latex": "n"
+      },
+      {
+        "type": "text",
+        "text": " is a whole number. On the map, the length and the width of the field must both be whole numbers of centimetres."
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "The drawing of the field must fit on a sheet of paper 20 cm long and 15 cm wide, with the length of the field along the length of the sheet. Find the smallest possible value of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "n"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "2.4",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "2000",
+          "canonical_latex": "2000",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Write the length and the width of the field on the map in terms of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n"
+              },
+              {
+                "type": "text",
+                "text": ". Both must be whole numbers."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "n"
+              },
+              {
+                "type": "text",
+                "text": " must divide exactly into both 36000 and 24000, and the length on the map can be at most 20 cm."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "On the map the field is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{36000}{n}"
+              },
+              {
+                "type": "text",
+                "text": " cm by "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{24000}{n}"
+              },
+              {
+                "type": "text",
+                "text": " cm, so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n"
+              },
+              {
+                "type": "text",
+                "text": " is a factor of both numbers, that is, a factor of their HCF, 12000."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "To fit: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{36000}{n}\\le20"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{24000}{n}\\le15"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n\\ge1800"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "text",
+                "text": "The smallest factor of 12000 that is at least 1800 is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "12000\\div6=2000"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "On this map, a pond has an area of 4.5 cm². Find the actual area of the pond, in m²."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "2.4",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "1800",
+          "canonical_latex": "1800",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "m²",
+            "accepted": [
+              "m²"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Find how many metres 1 cm on the map stands for."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "1 cm stands for 20 m. What does 1 cm² stand for?"
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "1 cm stands for 20 m, so 1 cm² stands for "
+              },
+              {
+                "type": "inline_math",
+                "latex": "20^2=400"
+              },
+              {
+                "type": "text",
+                "text": " m²."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "4.5\\times400=1800"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 5,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 3,
+    "stable_key": "n2-l4-758",
+    "bank_key": "g3-sec2-n2-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "N2",
+    "primary_outcome": "2.4",
+    "title": "Two unusual map scales",
+    "difficulty": 3,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "On map "
+      },
+      {
+        "type": "inline_math",
+        "latex": "P"
+      },
+      {
+        "type": "text",
+        "text": ", the number of km² that 1 cm² stands for is equal to the number of km that 4 cm stands for. On map "
+      },
+      {
+        "type": "inline_math",
+        "latex": "Q"
+      },
+      {
+        "type": "text",
+        "text": ", the number of km² that 1 cm² stands for is equal to the number of km that 1 cm on map "
+      },
+      {
+        "type": "inline_math",
+        "latex": "P"
+      },
+      {
+        "type": "text",
+        "text": " stands for."
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "The scale of map "
+          },
+          {
+            "type": "inline_math",
+            "latex": "Q"
+          },
+          {
+            "type": "text",
+            "text": " is "
+          },
+          {
+            "type": "inline_math",
+            "latex": "1:n"
+          },
+          {
+            "type": "text",
+            "text": ". Find "
+          },
+          {
+            "type": "inline_math",
+            "latex": "n"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "2.4",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "200000",
+          "canonical_latex": "200000",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Suppose 1 cm on map "
+              },
+              {
+                "type": "inline_math",
+                "latex": "P"
+              },
+              {
+                "type": "text",
+                "text": " stands for "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k"
+              },
+              {
+                "type": "text",
+                "text": " km. What does 1 cm² stand for?"
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "For map "
+              },
+              {
+                "type": "inline_math",
+                "latex": "P"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k^2=4k"
+              },
+              {
+                "type": "text",
+                "text": ". Then do the same for map "
+              },
+              {
+                "type": "inline_math",
+                "latex": "Q"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "If 1 cm on "
+              },
+              {
+                "type": "inline_math",
+                "latex": "P"
+              },
+              {
+                "type": "text",
+                "text": " stands for "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k"
+              },
+              {
+                "type": "text",
+                "text": " km, then 1 cm² stands for "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k^2"
+              },
+              {
+                "type": "text",
+                "text": " km², so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k^2=4k"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "k=4"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "If 1 cm on "
+              },
+              {
+                "type": "inline_math",
+                "latex": "Q"
+              },
+              {
+                "type": "text",
+                "text": " stands for "
+              },
+              {
+                "type": "inline_math",
+                "latex": "m"
+              },
+              {
+                "type": "text",
+                "text": " km, then "
+              },
+              {
+                "type": "inline_math",
+                "latex": "m^2=4"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "m=2"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "text",
+                "text": "2 km "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=200000"
+              },
+              {
+                "type": "text",
+                "text": " cm, so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n=200000"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "A lake has an area of 2.5 cm² on map "
+          },
+          {
+            "type": "inline_math",
+            "latex": "P"
+          },
+          {
+            "type": "text",
+            "text": ". Find its area on map "
+          },
+          {
+            "type": "inline_math",
+            "latex": "Q"
+          },
+          {
+            "type": "text",
+            "text": ", in cm²."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "2.4",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "10",
+          "canonical_latex": "10",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "cm²",
+            "accepted": [
+              "cm²"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Find the actual area of the lake first."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "On map "
+              },
+              {
+                "type": "inline_math",
+                "latex": "P"
+              },
+              {
+                "type": "text",
+                "text": ", 1 cm² stands for 16 km². What does 1 cm² stand for on map "
+              },
+              {
+                "type": "inline_math",
+                "latex": "Q"
+              },
+              {
+                "type": "text",
+                "text": "?"
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Actual area "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=2.5\\times16=40"
+              },
+              {
+                "type": "text",
+                "text": " km²."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "On "
+              },
+              {
+                "type": "inline_math",
+                "latex": "Q"
+              },
+              {
+                "type": "text",
+                "text": ", 1 cm² stands for 4 km², so the lake is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "40\\div4=10"
+              },
+              {
+                "type": "text",
+                "text": " cm²."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 5,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 3 after independent audit; needs re-approval before publishing again."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 3,
+    "stable_key": "n2-l4-759",
+    "bank_key": "g3-sec2-n2-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "N2",
+    "primary_outcome": "2.4",
+    "title": "Two centimetres apart",
+    "difficulty": 4,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "On a map with scale "
+      },
+      {
+        "type": "inline_math",
+        "latex": "1:n"
+      },
+      {
+        "type": "text",
+        "text": ", towns "
+      },
+      {
+        "type": "inline_math",
+        "latex": "A"
+      },
+      {
+        "type": "text",
+        "text": " and "
+      },
+      {
+        "type": "inline_math",
+        "latex": "B"
+      },
+      {
+        "type": "text",
+        "text": " are 18 cm apart along a straight road. A car leaves "
+      },
+      {
+        "type": "inline_math",
+        "latex": "A"
+      },
+      {
+        "type": "text",
+        "text": " for "
+      },
+      {
+        "type": "inline_math",
+        "latex": "B"
+      },
+      {
+        "type": "text",
+        "text": " at 60 km/h. At the same moment, a van leaves "
+      },
+      {
+        "type": "inline_math",
+        "latex": "B"
+      },
+      {
+        "type": "text",
+        "text": " for "
+      },
+      {
+        "type": "inline_math",
+        "latex": "A"
+      },
+      {
+        "type": "text",
+        "text": " along the same road at 40 km/h. Exactly 1 hour later, the car and the van are 2 cm apart on the map. The van takes less than "
+      },
+      {
+        "type": "inline_math",
+        "latex": "2\\frac{1}{2}"
+      },
+      {
+        "type": "text",
+        "text": " hours to travel from "
+      },
+      {
+        "type": "inline_math",
+        "latex": "B"
+      },
+      {
+        "type": "text",
+        "text": " to "
+      },
+      {
+        "type": "inline_math",
+        "latex": "A"
+      },
+      {
+        "type": "text",
+        "text": "."
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "How far, in km, do the car and the van travel altogether in that hour?"
+          }
+        ],
+        "marks": 1,
+        "primary_outcome": "2.4",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "100",
+          "canonical_latex": "100",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "km",
+            "accepted": [
+              "km"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Each of them travels at a steady speed for 1 hour."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Add the distance the car travels to the distance the van travels."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "60+40=100"
+              }
+            ],
+            "mark_type": "B",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find "
+          },
+          {
+            "type": "inline_math",
+            "latex": "n"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ],
+        "marks": 4,
+        "primary_outcome": "2.4",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "500000",
+          "canonical_latex": "500000",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "After 1 hour, are the car and the van still coming towards each other, or have they already passed?"
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use the van's time to show that "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AB"
+              },
+              {
+                "type": "text",
+                "text": " is less than 100 km."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The van takes under 2.5 hours, so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AB<40\\times2.5=100"
+              },
+              {
+                "type": "text",
+                "text": " km. So after 1 hour they have already passed each other."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Together they have covered "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AB"
+              },
+              {
+                "type": "text",
+                "text": " and then 2 cm more: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "18+2=20"
+              },
+              {
+                "type": "text",
+                "text": " cm on the map stands for 100 km."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "text",
+                "text": "So 1 cm stands for 5 km "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=500000"
+              },
+              {
+                "type": "text",
+                "text": " cm."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 4,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "n=500000"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 5,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 3,
+    "stable_key": "n2-l5-760",
+    "bank_key": "g3-sec2-n2-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "N2",
+    "primary_outcome": "2.4",
+    "title": "A park on three maps",
+    "difficulty": 4,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "Map A has a scale of "
+      },
+      {
+        "type": "inline_math",
+        "latex": "1:20000"
+      },
+      {
+        "type": "text",
+        "text": ". On map B, 1 cm² represents 0.25 km². A rectangular park has an area 42 cm² larger on map A than on map B."
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the actual area of the park, in km²."
+          }
+        ],
+        "marks": 4,
+        "primary_outcome": "2.4",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "2",
+          "canonical_latex": "2",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "km²",
+            "accepted": [
+              "km²"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Work out what 1 cm² stands for on map A."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "If the park's area is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "P"
+              },
+              {
+                "type": "text",
+                "text": " km², its area on a map is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "P"
+              },
+              {
+                "type": "text",
+                "text": " divided by what 1 cm² stands for."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "On map A, 1 cm stands for 0.2 km, so 1 cm² stands for 0.04 km²."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "\\frac{P}{0.04}-\\frac{P}{0.25}=42"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "25P-4P=42"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 4,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "P=2\\text{ km}^2"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "The park is twice as long as it is wide. On map C its perimeter is 4 cm shorter than on map B. The scale of map C is "
+          },
+          {
+            "type": "inline_math",
+            "latex": "1:n"
+          },
+          {
+            "type": "text",
+            "text": ". Find "
+          },
+          {
+            "type": "inline_math",
+            "latex": "n"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ],
+        "marks": 4,
+        "primary_outcome": "2.4",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "75000",
+          "canonical_latex": "75000",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "On map B the park has an area of 8 cm². Use length "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=2\\times"
+              },
+              {
+                "type": "text",
+                "text": " width to find its sides on map B."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Find the actual perimeter, then what 1 cm on map C stands for."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "On map B: area "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{2}{0.25}=8"
+              },
+              {
+                "type": "text",
+                "text": " cm², so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2w^2=8"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "w=2"
+              },
+              {
+                "type": "text",
+                "text": " cm, length 4 cm, perimeter 12 cm."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "1 cm² stands for 0.25 km², so 1 cm stands for 0.5 km: actual perimeter 6 km."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "text",
+                "text": "On map C the perimeter is 8 cm, so 1 cm stands for 0.75 km "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=75000"
+              },
+              {
+                "type": "text",
+                "text": " cm."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 4,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "n=75000"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 8,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 2,
+    "stable_key": "n2-l4-761",
+    "bank_key": "g3-sec2-n2-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "N2",
+    "primary_outcome": "2.5",
+    "title": "Whole-number points on a curve",
+    "difficulty": 3,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "inline_math",
+        "latex": "y"
+      },
+      {
+        "type": "text",
+        "text": " is inversely proportional to "
+      },
+      {
+        "type": "inline_math",
+        "latex": "x^2"
+      },
+      {
+        "type": "text",
+        "text": ", and "
+      },
+      {
+        "type": "inline_math",
+        "latex": "y=4"
+      },
+      {
+        "type": "text",
+        "text": " when "
+      },
+      {
+        "type": "inline_math",
+        "latex": "x=6"
+      },
+      {
+        "type": "text",
+        "text": "."
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "How many points "
+          },
+          {
+            "type": "inline_math",
+            "latex": "(x,y)"
+          },
+          {
+            "type": "text",
+            "text": " on the graph of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "y"
+          },
+          {
+            "type": "text",
+            "text": " against "
+          },
+          {
+            "type": "inline_math",
+            "latex": "x"
+          },
+          {
+            "type": "text",
+            "text": " have both "
+          },
+          {
+            "type": "inline_math",
+            "latex": "x"
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "y"
+          },
+          {
+            "type": "text",
+            "text": " positive whole numbers?"
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "2.5",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "6",
+          "canonical_latex": "6",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Write "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y"
+              },
+              {
+                "type": "text",
+                "text": " in terms of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": ". For "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y"
+              },
+              {
+                "type": "text",
+                "text": " to be a whole number, "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x^2"
+              },
+              {
+                "type": "text",
+                "text": " must divide exactly into a certain number."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "144=2^4\\times3^2"
+              },
+              {
+                "type": "text",
+                "text": ". Which square numbers divide exactly into 144?"
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "x^2y=6^2\\times4=144"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "y=\\frac{144}{x^2}"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "144=2^4\\times3^2"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x^2"
+              },
+              {
+                "type": "text",
+                "text": " divides 144 exactly when "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": " divides "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2^2\\times3=12"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "x=1,2,3,4,6,12"
+              },
+              {
+                "type": "text",
+                "text": ", so there are 6 points."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Of these points, find the smallest possible value of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "x+y"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "2.5",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "10",
+          "canonical_latex": "10",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "List the points you found in part (a)."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Work out "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x+y"
+              },
+              {
+                "type": "text",
+                "text": " for each of them."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The points are "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(1,144)"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(2,36)"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(3,16)"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(4,9)"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(6,4)"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(12,1)"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The sums are 145, 38, 19, 13, 10 and 13, so the smallest is 10."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 5,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 3 after independent audit; needs re-approval before publishing again."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 2,
+    "stable_key": "n2-l4-762",
+    "bank_key": "g3-sec2-n2-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "N2",
+    "primary_outcome": "2.5",
+    "title": "Two springs",
+    "difficulty": 4,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "The extension of a spring (the amount by which it is longer than its natural length, when nothing hangs on it) is directly proportional to the mass hanging on it. Spring "
+      },
+      {
+        "type": "inline_math",
+        "latex": "A"
+      },
+      {
+        "type": "text",
+        "text": " is 20 cm long when a 3 kg mass hangs on it, and 24 cm long when a 5 kg mass hangs on it."
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the natural length of spring "
+          },
+          {
+            "type": "inline_math",
+            "latex": "A"
+          },
+          {
+            "type": "text",
+            "text": ", in cm."
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "2.5",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "14",
+          "canonical_latex": "14",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "cm",
+            "accepted": [
+              "cm"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The length itself is not proportional to the mass. Look at how the length changes."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "2 kg more makes the spring 4 cm longer."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "An extra 2 kg adds 4 cm, so the extension is 2 cm per kg."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "With 3 kg the extension is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "3\\times2=6"
+              },
+              {
+                "type": "text",
+                "text": " cm."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "text",
+                "text": "Natural length "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=20-6=14"
+              },
+              {
+                "type": "text",
+                "text": " cm."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Spring "
+          },
+          {
+            "type": "inline_math",
+            "latex": "B"
+          },
+          {
+            "type": "text",
+            "text": " has natural length 10 cm. When equal masses hang on spring "
+          },
+          {
+            "type": "inline_math",
+            "latex": "A"
+          },
+          {
+            "type": "text",
+            "text": " and spring "
+          },
+          {
+            "type": "inline_math",
+            "latex": "B"
+          },
+          {
+            "type": "text",
+            "text": ", the two springs are the same length. When each mass is increased by 2 kg, spring "
+          },
+          {
+            "type": "inline_math",
+            "latex": "B"
+          },
+          {
+            "type": "text",
+            "text": " becomes 2 cm longer than spring "
+          },
+          {
+            "type": "inline_math",
+            "latex": "A"
+          },
+          {
+            "type": "text",
+            "text": ". Find the length of each spring when they are the same length, in cm."
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "2.5",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "22",
+          "canonical_latex": "22",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "cm",
+            "accepted": [
+              "cm"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Adding 2 kg lengthens spring "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": " by 4 cm. How much does it lengthen spring "
+              },
+              {
+                "type": "inline_math",
+                "latex": "B"
+              },
+              {
+                "type": "text",
+                "text": "?"
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Find how many cm spring "
+              },
+              {
+                "type": "inline_math",
+                "latex": "B"
+              },
+              {
+                "type": "text",
+                "text": " stretches for each kg, then find the mass that makes the lengths equal."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Adding 2 kg lengthens "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": " by 4 cm and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "B"
+              },
+              {
+                "type": "text",
+                "text": " by "
+              },
+              {
+                "type": "inline_math",
+                "latex": "4+2=6"
+              },
+              {
+                "type": "text",
+                "text": " cm, so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "B"
+              },
+              {
+                "type": "text",
+                "text": " stretches 3 cm per kg."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "With "
+              },
+              {
+                "type": "inline_math",
+                "latex": "m"
+              },
+              {
+                "type": "text",
+                "text": " kg on each: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "14+2m=10+3m"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "m=4"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "text",
+                "text": "Length "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=14+2\\times4=22"
+              },
+              {
+                "type": "text",
+                "text": " cm."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 6,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 2,
+    "stable_key": "n2-l4-763",
+    "bank_key": "g3-sec2-n2-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "N2",
+    "primary_outcome": "2.5",
+    "title": "Round cakes",
+    "difficulty": 4,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "A bakery sells round cakes, all of the same thickness. The price of a cake is directly proportional to the area of its top. A cake of diameter 20 cm costs $16."
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the price, in dollars, of a cake of diameter 30 cm."
+          }
+        ],
+        "marks": 1,
+        "primary_outcome": "2.5",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "36",
+          "canonical_latex": "36",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "$",
+            "accepted": [
+              "$"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The area of a circle is proportional to the square of its diameter."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Multiply the price by "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\left(\\frac{30}{20}\\right)^2"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "16\\times\\left(\\frac{30}{20}\\right)^2=16\\times\\frac{9}{4}=36"
+              }
+            ],
+            "mark_type": "B",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Two cakes have diameters that differ by 6 cm. Together they cost the same as one cake of diameter 30 cm. Find the diameter of the larger of the two cakes, in cm."
+          }
+        ],
+        "marks": 4,
+        "primary_outcome": "2.5",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "24",
+          "canonical_latex": "24",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "cm",
+            "accepted": [
+              "cm"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The price is proportional to the square of the diameter, so compare the squares of the diameters."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "If the smaller diameter is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "d"
+              },
+              {
+                "type": "text",
+                "text": " cm, then "
+              },
+              {
+                "type": "inline_math",
+                "latex": "d^2+(d+6)^2=30^2"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Price is proportional to (diameter)², so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "d^2+(d+6)^2=30^2"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "2d^2+12d-864=0\\;\\Rightarrow\\;d^2+6d-432=0"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "(d+24)(d-18)=0"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 4,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "d>0"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "d=18"
+              },
+              {
+                "type": "text",
+                "text": " and the larger cake has diameter 24 cm."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 5,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 2,
+    "stable_key": "n2-l4-764",
+    "bank_key": "g3-sec2-n2-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_2",
+    "topic_code": "N2",
+    "primary_outcome": "2.5",
+    "title": "Two loudspeakers",
+    "difficulty": 4,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "Two loudspeakers "
+      },
+      {
+        "type": "inline_math",
+        "latex": "A"
+      },
+      {
+        "type": "text",
+        "text": " and "
+      },
+      {
+        "type": "inline_math",
+        "latex": "B"
+      },
+      {
+        "type": "text",
+        "text": " are 12 m apart. At a distance of "
+      },
+      {
+        "type": "inline_math",
+        "latex": "d"
+      },
+      {
+        "type": "text",
+        "text": " m from a speaker, the loudness of that speaker is inversely proportional to "
+      },
+      {
+        "type": "inline_math",
+        "latex": "d^2"
+      },
+      {
+        "type": "text",
+        "text": ". At equal distances, speaker "
+      },
+      {
+        "type": "inline_math",
+        "latex": "A"
+      },
+      {
+        "type": "text",
+        "text": " sounds 9 times as loud as speaker "
+      },
+      {
+        "type": "inline_math",
+        "latex": "B"
+      },
+      {
+        "type": "text",
+        "text": "."
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Point "
+          },
+          {
+            "type": "inline_math",
+            "latex": "P"
+          },
+          {
+            "type": "text",
+            "text": " lies on the straight line between "
+          },
+          {
+            "type": "inline_math",
+            "latex": "A"
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "B"
+          },
+          {
+            "type": "text",
+            "text": ", and at "
+          },
+          {
+            "type": "inline_math",
+            "latex": "P"
+          },
+          {
+            "type": "text",
+            "text": " the two speakers sound equally loud. Find "
+          },
+          {
+            "type": "inline_math",
+            "latex": "AP"
+          },
+          {
+            "type": "text",
+            "text": ", in m."
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "2.5",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "9",
+          "canonical_latex": "9",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "m",
+            "accepted": [
+              "m"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Loudness is inversely proportional to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "d^2"
+              },
+              {
+                "type": "text",
+                "text": ". How many times farther from "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": " than from "
+              },
+              {
+                "type": "inline_math",
+                "latex": "B"
+              },
+              {
+                "type": "text",
+                "text": " must "
+              },
+              {
+                "type": "inline_math",
+                "latex": "P"
+              },
+              {
+                "type": "text",
+                "text": " be?"
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "\\frac{9}{AP^2}=\\frac{1}{BP^2}"
+              },
+              {
+                "type": "text",
+                "text": ". Take the square root of both sides."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "\\frac{9}{AP^2}=\\frac{1}{BP^2}"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AP^2=9\\,BP^2"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "So "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AP=3\\,BP"
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AP+BP=12"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "BP=3"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AP=9"
+              },
+              {
+                "type": "text",
+                "text": " m."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "There is exactly one other point "
+          },
+          {
+            "type": "inline_math",
+            "latex": "Q"
+          },
+          {
+            "type": "text",
+            "text": " on the line through "
+          },
+          {
+            "type": "inline_math",
+            "latex": "A"
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "B"
+          },
+          {
+            "type": "text",
+            "text": " where the two speakers sound equally loud. Find the distance "
+          },
+          {
+            "type": "inline_math",
+            "latex": "BQ"
+          },
+          {
+            "type": "text",
+            "text": ", in m."
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "2.5",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "6",
+          "canonical_latex": "6",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "m",
+            "accepted": [
+              "m"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "Q"
+              },
+              {
+                "type": "text",
+                "text": " must still be 3 times as far from "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": " as from "
+              },
+              {
+                "type": "inline_math",
+                "latex": "B"
+              },
+              {
+                "type": "text",
+                "text": ". Where else on the line can that happen?"
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "Q"
+              },
+              {
+                "type": "text",
+                "text": " cannot be between "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "B"
+              },
+              {
+                "type": "text",
+                "text": ", so it is beyond one of them. Which one?"
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Again "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AQ=3\\,BQ"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "Q"
+              },
+              {
+                "type": "text",
+                "text": " is nearer "
+              },
+              {
+                "type": "inline_math",
+                "latex": "B"
+              },
+              {
+                "type": "text",
+                "text": ": it lies beyond "
+              },
+              {
+                "type": "inline_math",
+                "latex": "B"
+              },
+              {
+                "type": "text",
+                "text": ", on the side away from "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "BQ+12=3\\,BQ"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "BQ=6"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 6,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 after independent audit; needs re-approval before publishing again."
+    }
+  }
+]

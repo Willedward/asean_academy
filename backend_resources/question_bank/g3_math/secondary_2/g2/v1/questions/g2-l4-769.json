@@ -1,0 +1,266 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 2,
+  "stable_key": "g2-l4-769",
+  "bank_key": "g3-sec2-g2-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "G2",
+  "primary_outcome": "2.4",
+  "title": "Cutting a strip from a card",
+  "difficulty": 4,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "A rectangular card is 12 cm wide. A strip 7 cm wide is cut off one end of the card, parallel to its 12 cm sides. The rectangle that is left is a reduction of the original card."
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": "a",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the length of the original card, in cm."
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "2.4",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "16",
+        "canonical_latex": "16",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "cm",
+          "accepted": [
+            "cm"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The rectangle left is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(L-7)"
+            },
+            {
+              "type": "text",
+              "text": " cm by 12 cm, and it is smaller than the card. Which of its sides matches the card's length "
+            },
+            {
+              "type": "inline_math",
+              "latex": "L"
+            },
+            {
+              "type": "text",
+              "text": "?"
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Its 12 cm side is now its longer side, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{L}{12}=\\frac{12}{L-7}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The 12 cm side of the piece left matches the length "
+            },
+            {
+              "type": "inline_math",
+              "latex": "L"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{L}{12}=\\frac{12}{L-7}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "L^2-7L-144=0\\;\\Rightarrow\\;(L-16)(L+9)=0"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "L=16"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A second strip is cut off the end of the rectangle that is left, parallel to its shorter sides, so that what remains is again a reduction of it. Find the width of this second strip, in cm."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "2.4",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "5.25",
+        "canonical_latex": "5.25",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "cm",
+          "accepted": [
+            "cm"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The 12 cm by 9 cm rectangle is the original card reduced by the scale factor "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{12}{16}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Every length in the second cut is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{3}{4}"
+            },
+            {
+              "type": "text",
+              "text": " of the matching length in the first cut, including the strip."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Scale factor "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{12}{16}=\\frac{3}{4}"
+            },
+            {
+              "type": "text",
+              "text": ", so the second strip is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{3}{4}"
+            },
+            {
+              "type": "text",
+              "text": " of the first."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "\\frac{3}{4}\\times7=5.25"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_marks": 5,
+  "assets": [],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "Approved December maths pilot",
+      "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+    ],
+    "created_at": "2026-12-15T00:00:00Z",
+    "authored_by": "Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
+  }
+}

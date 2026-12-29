@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 6,
   "stable_key": "g5-lesson-03",
   "course_key": "g3-sec1-math",
   "unit_key": "g3-sec1-g5",
   "position": 3,
   "status": "draft",
   "title": "Volume and surface area of prism and cylinder",
-  "summary": "Use cross-sections and nets to calculate prism and cylinder measures.",
+  "summary": "Find the volume and surface area of prisms and cylinders from the cross-section, the net and the length, and work backwards to a missing length.",
   "outcomes": [
     "5.3"
   ],
@@ -16,106 +16,309 @@
   ],
   "estimated_minutes": 55,
   "objectives": [
-    "Calculate a prism volume from cross-sectional area and length.",
-    "Calculate cylinder volume using πr²h.",
-    "Build total surface area from end faces and lateral faces."
+    "Explain why the volume of a prism is the area of its cross-section × its length, and use it for cuboids, triangular prisms, trapezoidal prisms and cylinders (V = πr²h).",
+    "Find the total surface area of a prism from its net, as two ends plus perimeter × length, and of a closed or open cylinder from its circular ends and its curved surface 2πrh.",
+    "Give answers in terms of π or with π = 22/7, and work backwards from a volume or surface area to a missing height or length."
   ],
   "mastery_policy_key": "g5-default-v1",
   "sections": [
     {
-      "stable_key": "g5-53-method",
+      "stable_key": "g5-03-key-ideas",
       "position": 1,
       "type": "explanation",
-      "title": "Core method",
+      "title": "Key ideas: the volume of a prism",
       "blocks": [
         {
           "type": "text",
-          "text": "Use cross-sections and nets to calculate prism and cylinder measures. Keep every measurement in compatible units before substituting."
+          "text": "A prism is a solid with the same cross-section all the way along its length. The two ends are equal and parallel, and the other faces are rectangles. A cuboid is a prism with a rectangle as its cross-section.\nFact 1. Volume of a prism:"
         },
         {
           "type": "display_math",
-          "latex": "V_{prism}=A_{cross-section}\\ell,\\qquad V_{cylinder}=\\pi r^2h"
-        }
-      ]
-    },
-    {
-      "stable_key": "g5-lesson-03-visual",
-      "position": 2,
-      "type": "explanation",
-      "title": "Read the diagram",
-      "blocks": [
+          "latex": "V = \\text{area of cross-section} \\times \\text{length}"
+        },
         {
           "type": "text",
-          "text": "The diagram shows a triangular prism. Its cross-section, the shaded right-angled triangle at the front, is the same all the way along its 9 cm length, so volume = cross-sectional area × length. A cylinder is a prism whose cross-section is a circle, so its volume is πr²h. Surface area unfolds every exposed face: for a closed solid, two equal ends plus the faces around the side."
+          "text": "Why. Cut the prism into slices 1 cm thick, across its length. Each slice has the same shape as the cross-section, so each holds "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": " cm³, where "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": " is the cross-section area in cm². A prism of length "
+        },
+        {
+          "type": "inline_math",
+          "latex": "l"
+        },
+        {
+          "type": "text",
+          "text": " cm has "
+        },
+        {
+          "type": "inline_math",
+          "latex": "l"
+        },
+        {
+          "type": "text",
+          "text": " slices, so its volume is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A \\times l"
+        },
+        {
+          "type": "text",
+          "text": ". For a cuboid this is the rule you know: length × width × height.\nThe triangular prism below has a right-angled cross-section with perpendicular sides 8 cm and 5 cm, and length 9 cm.\n"
         },
         {
           "type": "asset_ref",
           "asset_key": "g5-lesson-03-diagram"
+        },
+        {
+          "type": "display_math",
+          "latex": "A = \\frac{1}{2} \\times 8 \\times 5 = 20 \\text{ cm}^2, \\qquad V = 20 \\times 9 = 180 \\text{ cm}^3"
+        },
+        {
+          "type": "text",
+          "text": "Volume is in cubic units: cm³ or m³. Capacity uses litres: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 \\text{ litre} = 1000 \\text{ cm}^3"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 \\text{ ml} = 1 \\text{ cm}^3"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ]
     },
     {
-      "stable_key": "g5-lesson-03-reasoning",
-      "position": 3,
+      "stable_key": "g5-03-surface",
+      "position": 2,
       "type": "explanation",
-      "title": "Reasoning method",
+      "title": "Surface area: unfold the net",
       "blocks": [
         {
           "type": "text",
-          "text": "For a right prism, the lateral area is perimeter of cross-section×length. For a cylinder, curved area=2πrh and total surface area=2πr²+2πrh. Check whether a container is open or closed before including circular ends."
+          "text": "The surface area of a solid is the total area of all its faces. Unfold the solid into a net and add the areas.\nFor a prism there is a shortcut. The two ends are the cross-section. The other faces, laid side by side, make one long rectangle. Its width is the length of the prism, and its length is the perimeter of the cross-section."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\text{total surface area} = 2 \\times \\text{cross-section} + \\text{perimeter of cross-section} \\times \\text{length}"
+        },
+        {
+          "type": "text",
+          "text": "Why it works: as you walk once round the edge of the cross-section, you pass along every side face. Each side face is a rectangle with one side of the cross-section and the length of the prism.\nFor a cuboid "
+        },
+        {
+          "type": "inline_math",
+          "latex": "l \\times w \\times h"
+        },
+        {
+          "type": "text",
+          "text": ", the faces come in three equal pairs:"
+        },
+        {
+          "type": "display_math",
+          "latex": "\\text{surface area} = 2lw + 2lh + 2wh"
+        },
+        {
+          "type": "text",
+          "text": "To find the surface area of a triangular prism, you need all three sides of the triangle. In this lesson they are always given. Finding a missing side of a right-angled triangle is Sec 2 work (Pythagoras' theorem)."
         }
       ]
     },
     {
-      "stable_key": "g5-53-example",
-      "position": 4,
-      "type": "worked_example",
-      "title": "Worked example: volume of a triangular prism",
-      "prompt": [
+      "stable_key": "g5-03-cylinder",
+      "position": 3,
+      "type": "explanation",
+      "title": "Cylinders",
+      "blocks": [
         {
           "type": "text",
-          "text": "The triangular prism in the diagram has a right-angled triangular cross-section with perpendicular sides 8 cm and 5 cm, and length 9 cm. Find its volume."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "The cross-section is a right-angled triangle, so its area is ½ × base × height."
-            },
-            {
-              "type": "display_math",
-              "latex": "A=\\frac12\\times8\\times5=20\\text{ cm}^2"
-            }
-          ]
+          "text": "A cylinder is like a prism with a circle as its cross-section. For radius "
         },
         {
-          "position": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Multiply the cross-sectional area by the length of the prism."
-            },
-            {
-              "type": "display_math",
-              "latex": "V=20\\times9=180\\text{ cm}^3"
-            }
-          ]
+          "type": "inline_math",
+          "latex": "r"
+        },
+        {
+          "type": "text",
+          "text": " and height "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h"
+        },
+        {
+          "type": "text",
+          "text": ":"
+        },
+        {
+          "type": "display_math",
+          "latex": "V = \\pi r^2 h"
+        },
+        {
+          "type": "text",
+          "text": "The curved surface unrolls into a rectangle. Its height is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h"
+        },
+        {
+          "type": "text",
+          "text": ", and its length is the circumference of the circle, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2\\pi r"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\text{curved surface area} = 2\\pi r h"
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{l|l} \\text{cylinder} & \\text{total surface area} \\\\ \\hline \\text{closed (two ends)} & 2\\pi r^2 + 2\\pi r h \\\\ \\text{open at one end} & \\pi r^2 + 2\\pi r h \\\\ \\text{a tube, open at both ends} & 2\\pi r h \\end{array}"
+        },
+        {
+          "type": "text",
+          "text": "Two ways to work with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi"
+        },
+        {
+          "type": "text",
+          "text": " by hand:\n• \"In terms of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi"
+        },
+        {
+          "type": "text",
+          "text": "\": keep "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi"
+        },
+        {
+          "type": "text",
+          "text": " as a letter. With "
+        },
+        {
+          "type": "inline_math",
+          "latex": "r = 3"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h = 8"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "V = \\pi \\times 9 \\times 8 = 72\\pi"
+        },
+        {
+          "type": "text",
+          "text": " cm³.\n• \"Use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi = \\frac{22}{7}"
+        },
+        {
+          "type": "text",
+          "text": "\": choose this when the radius is a multiple of 7, so that the 7 cancels. With "
+        },
+        {
+          "type": "inline_math",
+          "latex": "r = 7"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi r^2 = \\frac{22}{7} \\times 49 = 154"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
-      ],
-      "verification_note": "The prism is half of an 8 cm by 5 cm by 9 cm cuboid, and 8 × 5 × 9 = 360, so half is 180 cm³."
+      ]
     },
     {
-      "stable_key": "g5-lesson-03-example-2",
+      "stable_key": "g5-03-method",
+      "position": 4,
+      "type": "explanation",
+      "title": "A method that works every time",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Step 1. Find the cross-section: the face that stays the same all along the solid. Mark the length at 90° to it.\nStep 2. Find the area of the cross-section with the right formula (triangle, trapezium, circle, or a composite shape).\nStep 3. Volume: multiply by the length.\nStep 4. Surface area: add 2 cross-sections and perimeter × length. For a cylinder, use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2\\pi r^2 + 2\\pi r h"
+        },
+        {
+          "type": "text",
+          "text": ", and leave out an end that is open.\nStep 5. To find a missing length, put the numbers you know into the formula and solve the equation.\nStep 6. Write the units: cm³ for volume and cm² for area.\nStep 7. Check: the volume of a prism is not more than the cuboid round it, and a triangular prism is half of the matching cuboid when the triangle is half a rectangle."
+        }
+      ]
+    },
+    {
+      "stable_key": "g5-03-example-1",
       "position": 5,
       "type": "worked_example",
-      "title": "Worked example: surface area of a closed cylinder",
+      "title": "Example 1 (basic): volumes",
       "prompt": [
         {
           "type": "text",
-          "text": "A closed cylinder has radius 3 cm and height 8 cm. Find its total surface area in terms of π."
+          "text": "Answer each part.\n(a) Find the volume of the triangular prism in the diagram, with perpendicular sides 8 cm and 5 cm and length 9 cm.\n"
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "g5-lesson-03-diagram"
+        },
+        {
+          "type": "text",
+          "text": "(b) Find the volume and the total surface area of a cuboid 6 cm by 4 cm by 3 cm.\n(c) A prism has a cross-section of area 24 cm² and length 15 cm. How many litres does it hold?"
         }
       ],
       "steps": [
@@ -124,11 +327,11 @@
           "content": [
             {
               "type": "text",
-              "text": "The two circular ends:"
+              "text": "(a) The cross-section is a right-angled triangle."
             },
             {
               "type": "display_math",
-              "latex": "2\\pi r^2=2\\pi(3)^2=18\\pi\\text{ cm}^2"
+              "latex": "V = \\frac{1}{2} \\times 8 \\times 5 \\times 9 = 20 \\times 9 = 180 \\text{ cm}^3"
             }
           ]
         },
@@ -137,11 +340,15 @@
           "content": [
             {
               "type": "text",
-              "text": "The curved surface unrolls into a rectangle 2πr long and h high:"
+              "text": "(b)"
             },
             {
               "type": "display_math",
-              "latex": "2\\pi rh=2\\pi(3)(8)=48\\pi\\text{ cm}^2"
+              "latex": "V = 6 \\times 4 \\times 3 = 72 \\text{ cm}^3"
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{surface area} = 2(6 \\times 4) + 2(6 \\times 3) + 2(4 \\times 3) = 48 + 36 + 24 = 108 \\text{ cm}^2"
             }
           ]
         },
@@ -149,31 +356,505 @@
           "position": 3,
           "content": [
             {
-              "type": "display_math",
-              "latex": "\\text{Total surface area}=18\\pi+48\\pi=66\\pi\\text{ cm}^2"
+              "type": "text",
+              "text": "(c) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "V = 24 \\times 15 = 360"
+            },
+            {
+              "type": "text",
+              "text": " cm³. One litre is 1000 cm³, so it holds "
+            },
+            {
+              "type": "inline_math",
+              "latex": "360 \\div 1000 = 0.36"
+            },
+            {
+              "type": "text",
+              "text": " litres."
             }
           ]
         }
       ],
-      "verification_note": "A closed cylinder includes both ends, and every term is in square units."
+      "verification_note": "Check (a): the triangle is half of an 8 cm by 5 cm rectangle, so the prism is half of an 8 by 5 by 9 cuboid, 360 ÷ 2 = 180. Check (b) with the prism shortcut: 2 × 24 + (6 + 4 + 6 + 4) × 3 = 48 + 60 = 108."
     },
     {
-      "stable_key": "g5-lesson-03-example-3",
+      "stable_key": "g5-53-recall",
       "position": 6,
-      "type": "worked_example",
-      "title": "Worked example: an open cylinder with π = 22/7",
+      "type": "active_recall",
+      "title": "Quick check: the volume of a prism",
       "prompt": [
         {
           "type": "text",
-          "text": "The open cylindrical tin in the diagram has radius 7 cm and height 12 cm. Using "
+          "text": "A prism has cross-sectional area 15 cm² and length 8 cm. Find its volume in cm³. Type the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "120",
+        "canonical_latex": "120\\text{ cm}^{3}",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "cm³",
+          "accepted": [
+            "cm³",
+            "cm3",
+            "cm^3",
+            "cubic cm",
+            "ml"
+          ],
+          "required": false
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Volume = cross-sectional area × length "
         },
         {
           "type": "inline_math",
-          "latex": "\\pi=\\frac{22}{7}"
+          "latex": "= 15 \\times 8 = 120"
         },
         {
           "type": "text",
-          "text": ", find (a) its volume and (b) the area of metal needed to make it."
+          "text": " cm³. A common wrong answer is 60, which halves as if the cross-section were a triangle: the area 15 cm² is already the area. Another is 23, from adding."
+        }
+      ]
+    },
+    {
+      "stable_key": "g5-03-example-2",
+      "position": 7,
+      "type": "worked_example",
+      "title": "Example 2: the surface area of a triangular prism",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The prism in the diagram has a right-angled triangle as its cross-section, with sides 6 cm, 8 cm and 10 cm. It is 12 cm long. Use the diagram to answer each part.\n(a) Find its volume.\n(b) Find its total surface area.\n"
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "g5-lesson-03-triangle"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The two perpendicular sides are 6 cm and 8 cm. The 10 cm side is the longest, opposite the right angle."
+            },
+            {
+              "type": "display_math",
+              "latex": "A = \\frac{1}{2} \\times 6 \\times 8 = 24 \\text{ cm}^2, \\qquad V = 24 \\times 12 = 288 \\text{ cm}^3"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Two triangular ends and three rectangles. The perimeter of the triangle is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6 + 8 + 10 = 24"
+            },
+            {
+              "type": "text",
+              "text": " cm."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{surface area} = 2 \\times 24 + 24 \\times 12 = 48 + 288 = 336 \\text{ cm}^2"
+            },
+            {
+              "type": "text",
+              "text": "Why we do not use 10 cm for the height of the triangle: the area needs the two sides at 90°, and those are 6 cm and 8 cm."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check (b) face by face: the three rectangles are 6 × 12 = 72, 8 × 12 = 96 and 10 × 12 = 120, which make 288, and the two ends add 48. Total 336."
+    },
+    {
+      "stable_key": "g5-03-check-cuboid",
+      "position": 8,
+      "type": "active_recall",
+      "title": "Quick check: the surface area of a cuboid",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the total surface area of a cuboid 5 cm by 4 cm by 3 cm, in cm². Type the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "94",
+        "canonical_latex": "94\\text{ cm}^{2}",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "cm²",
+          "accepted": [
+            "cm²",
+            "cm2",
+            "cm^2",
+            "square cm",
+            "sq cm"
+          ],
+          "required": false
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The faces come in three pairs: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2(5 \\times 4) + 2(5 \\times 3) + 2(4 \\times 3) = 40 + 30 + 24 = 94"
+        },
+        {
+          "type": "text",
+          "text": " cm². A common wrong answer is 60, which is the volume. Another is 47, which counts each pair of faces only once."
+        }
+      ]
+    },
+    {
+      "stable_key": "g5-03-example-3",
+      "position": 9,
+      "type": "worked_example",
+      "title": "Example 3: a trapezoidal prism",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The prism in the diagram has a trapezium as its cross-section. The parallel sides are 6 cm and 10 cm, and the perpendicular height is 5 cm. The prism is 12 cm long. Use the diagram to answer each part.\n(a) Find the area of the cross-section.\n(b) Find the volume of the prism.\n(c) The prism is a water trough. How many litres of water does it hold when full?\n"
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "g5-lesson-03-trapezoidal"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Use the trapezium formula from G5 Lesson 1."
+            },
+            {
+              "type": "display_math",
+              "latex": "A = \\frac{1}{2}(6 + 10) \\times 5 = 8 \\times 5 = 40 \\text{ cm}^2"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b)"
+            },
+            {
+              "type": "display_math",
+              "latex": "V = 40 \\times 12 = 480 \\text{ cm}^3"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "480 \\div 1000 = 0.48"
+            },
+            {
+              "type": "text",
+              "text": " litres.\nWhy we cannot find the surface area here: the slanting sides of the trapezium are not given, and finding them needs Pythagoras (Sec 2)."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check (b): the trough fits inside a 10 by 5 by 12 cuboid of 600 cm³, and is more than a 6 by 5 by 12 cuboid of 360 cm³. 480 lies between them."
+    },
+    {
+      "stable_key": "g5-03-check-trapezoidal",
+      "position": 10,
+      "type": "active_recall",
+      "title": "Quick check: a trapezoidal prism",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A prism has a trapezium cross-section with parallel sides 4 cm and 8 cm and perpendicular height 3 cm. The prism is 10 cm long. Find its volume in cm³. Type the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "180",
+        "canonical_latex": "180\\text{ cm}^{3}",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "cm³",
+          "accepted": [
+            "cm³",
+            "cm3",
+            "cm^3",
+            "cubic cm",
+            "ml"
+          ],
+          "required": false
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The cross-section is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2}(4 + 8) \\times 3 = 18"
+        },
+        {
+          "type": "text",
+          "text": " cm², so the volume is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "18 \\times 10 = 180"
+        },
+        {
+          "type": "text",
+          "text": " cm³. A common wrong answer is 360, which forgets the half. Another is 150, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(4 + 8 + 3) \\times 10"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "g5-03-example-4",
+      "position": 11,
+      "type": "worked_example",
+      "title": "Example 4: a cylinder in terms of π",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A closed cylinder has radius 3 cm and height 8 cm. Give each answer in terms of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi"
+        },
+        {
+          "type": "text",
+          "text": ". Answer each part.\n(a) Find its volume.\n(b) Find its total surface area."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a)"
+            },
+            {
+              "type": "display_math",
+              "latex": "V = \\pi r^2 h = \\pi \\times 3^2 \\times 8 = 72\\pi \\text{ cm}^3"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The two circular ends:"
+            },
+            {
+              "type": "display_math",
+              "latex": "2\\pi r^2 = 2 \\times \\pi \\times 9 = 18\\pi \\text{ cm}^2"
+            },
+            {
+              "type": "text",
+              "text": "The curved surface unrolls into a rectangle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2\\pi r"
+            },
+            {
+              "type": "text",
+              "text": " long and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "h"
+            },
+            {
+              "type": "text",
+              "text": " high:"
+            },
+            {
+              "type": "display_math",
+              "latex": "2\\pi r h = 2 \\times \\pi \\times 3 \\times 8 = 48\\pi \\text{ cm}^2"
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{total} = 18\\pi + 48\\pi = 66\\pi \\text{ cm}^2"
+            },
+            {
+              "type": "text",
+              "text": "Why we can add "
+            },
+            {
+              "type": "inline_math",
+              "latex": "18\\pi"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "48\\pi"
+            },
+            {
+              "type": "text",
+              "text": ": they are like terms, as "
+            },
+            {
+              "type": "inline_math",
+              "latex": "18x + 48x = 66x"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check (a) by estimating with π a little more than 3: 72 × 3 = 216, so the volume is a little more than 216 cm³. A 6 cm by 6 cm by 8 cm box round the cylinder holds 288 cm³, which is more, as it must be."
+    },
+    {
+      "stable_key": "g5-03-check-pi",
+      "position": 12,
+      "type": "active_recall",
+      "title": "Quick check: in terms of π",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A cylinder has radius 5 cm and height 4 cm. Find its volume in cm³, in terms of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi"
+        },
+        {
+          "type": "text",
+          "text": ". Type the value only, with π or pi and no unit, for example 12π or 12pi."
+        }
+      ],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "exact_surd",
+        "canonical_expression": "100*pi",
+        "canonical_latex": "100\\pi",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {}
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "V = \\pi r^2 h = \\pi \\times 25 \\times 4 = 100\\pi"
+        },
+        {
+          "type": "text",
+          "text": " cm³. A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "40\\pi"
+        },
+        {
+          "type": "text",
+          "text": ", from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi \\times 5 \\times 2 \\times 4"
+        },
+        {
+          "type": "text",
+          "text": ", which uses "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2r"
+        },
+        {
+          "type": "text",
+          "text": " instead of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "r^2"
+        },
+        {
+          "type": "text",
+          "text": ". Another is 314, a decimal: the question asks for the answer in terms of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "g5-03-example-5",
+      "position": 13,
+      "type": "worked_example",
+      "title": "Example 5: an open tin with π = 22/7",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The open tin in the diagram is a cylinder with radius 7 cm and height 12 cm. It has a base but no lid. Use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi = \\frac{22}{7}"
+        },
+        {
+          "type": "text",
+          "text": ", and answer each part.\n(a) Find its volume.\n(b) Find the area of metal needed to make it.\n"
         },
         {
           "type": "asset_ref",
@@ -186,19 +867,15 @@
           "content": [
             {
               "type": "text",
-              "text": "With r = 7, the value "
-            },
-            {
-              "type": "inline_math",
-              "latex": "\\pi=\\frac{22}{7}"
-            },
-            {
-              "type": "text",
-              "text": " cancels neatly. The base area is"
+              "text": "(a) The base area is"
             },
             {
               "type": "display_math",
-              "latex": "\\pi r^2=\\frac{22}{7}\\times7\\times7=154\\text{ cm}^2"
+              "latex": "\\pi r^2 = \\frac{22}{7} \\times 7 \\times 7 = 154 \\text{ cm}^2"
+            },
+            {
+              "type": "display_math",
+              "latex": "V = 154 \\times 12 = 1848 \\text{ cm}^3"
             }
           ]
         },
@@ -207,11 +884,104 @@
           "content": [
             {
               "type": "text",
-              "text": "(a) Volume = base area × height."
+              "text": "(b) The tin has one circular end (the base) and a curved surface."
             },
             {
               "type": "display_math",
-              "latex": "V=154\\times12=1848\\text{ cm}^3"
+              "latex": "2\\pi r h = 2 \\times \\frac{22}{7} \\times 7 \\times 12 = 44 \\times 12 = 528 \\text{ cm}^2"
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{metal} = 154 + 528 = 682 \\text{ cm}^2"
+            },
+            {
+              "type": "text",
+              "text": "Why only one end: the tin is open at the top."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check (a): 1848 cm³ is 1.848 litres. A 14 by 14 by 12 box round it holds 2352 cm³, which is more. Check (b): the circumference is 44 cm, so the curved part unrolls into a 44 cm by 12 cm rectangle."
+    },
+    {
+      "stable_key": "g5-03-example-6",
+      "position": 14,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): pouring water and working backwards",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A cuboid tank 22 cm long and 14 cm wide holds water 10 cm deep. All the water is poured into an empty cylinder of radius 7 cm and height 25 cm. There is no diagram. Use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi = \\frac{22}{7}"
+        },
+        {
+          "type": "text",
+          "text": ", and answer each part.\n(a) Find the volume of water.\n(b) Find the depth of the water in the cylinder.\n(c) What fraction of the cylinder is full?\n(d) Find the area of the inside of the cylinder that the water touches."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a)"
+            },
+            {
+              "type": "display_math",
+              "latex": "22 \\times 14 \\times 10 = 3080 \\text{ cm}^3"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The base of the cylinder is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{22}{7} \\times 7 \\times 7 = 154"
+            },
+            {
+              "type": "text",
+              "text": " cm². Let the depth be "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d"
+            },
+            {
+              "type": "text",
+              "text": " cm. The volume of water does not change."
+            },
+            {
+              "type": "display_math",
+              "latex": "154d = 3080, \\qquad d = 3080 \\div 154 = 20 \\text{ cm}"
+            },
+            {
+              "type": "text",
+              "text": "By hand: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3080 \\div 154 = 20"
+            },
+            {
+              "type": "text",
+              "text": ", because "
+            },
+            {
+              "type": "inline_math",
+              "latex": "154 \\times 2 = 308"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -220,82 +990,447 @@
           "content": [
             {
               "type": "text",
-              "text": "(b) The tin is open, so it has one circular end (the base) and a curved surface."
+              "text": "(c) The depth is 20 cm out of 25 cm, so it is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{20}{25} = \\frac{4}{5}"
+            },
+            {
+              "type": "text",
+              "text": " full.\nWhy we can use heights: the cylinder has the same cross-section all the way up, so volume is in proportion to height."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(d) The water touches the base and the curved wall up to 20 cm."
             },
             {
               "type": "display_math",
-              "latex": "2\\pi rh=2\\times\\frac{22}{7}\\times7\\times12=528\\text{ cm}^2"
-            },
-            {
-              "type": "display_math",
-              "latex": "\\text{Metal}=154+528=682\\text{ cm}^2"
+              "latex": "154 + 2 \\times \\frac{22}{7} \\times 7 \\times 20 = 154 + 44 \\times 20 = 154 + 880 = 1034 \\text{ cm}^2"
             }
           ]
         }
       ],
-      "verification_note": "Only one end is included because the top is open. Using the calculator's π instead of 22/7 changes only the later digits: 1847.3 cm³ instead of 1848 cm³."
+      "verification_note": "Check (b): 154 × 20 = 3080. Check (c): the full cylinder holds 154 × 25 = 3850 cm³, and 3080 ÷ 3850 = 4/5."
     },
     {
-      "stable_key": "g5-lesson-03-pitfalls",
-      "position": 7,
+      "stable_key": "g5-03-mistakes",
+      "position": 15,
       "type": "explanation",
-      "title": "Common errors and checks",
+      "title": "Common mistakes",
       "blocks": [
         {
           "type": "text",
-          "text": "Do not confuse diameter with radius. Volume uses cubic units; surface area uses square units. For prisms, the cross-sectional area is multiplied by the prism length, which may not be the vertical dimension in the sketch."
+          "text": "Mistake 1: using the wrong face as the cross-section.\nWrong working: \"The triangular prism is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "8 \\times 9 \\times 5 = 360"
+        },
+        {
+          "type": "text",
+          "text": " cm³.\"\nWhy it is wrong: the cross-section is the triangle, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2} \\times 8 \\times 5 = 20"
+        },
+        {
+          "type": "text",
+          "text": " cm².\nHow to spot it: the cross-section is the face that is the same all along the solid.\n\nMistake 2: forgetting the two ends in the surface area.\nWrong working: \"Surface area "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 24 \\times 12 = 288"
+        },
+        {
+          "type": "text",
+          "text": " cm².\"\nWhy it is wrong: that is only the side faces. Add the two triangles.\nHow to spot it: count the faces of the net. A triangular prism has 5.\n\nMistake 3: using the longest side as the height of a triangle.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "A = \\frac{1}{2} \\times 10 \\times 8 = 40"
+        },
+        {
+          "type": "text",
+          "text": " cm².\"\nWhy it is wrong: the height must be at 90° to the base. In a 6, 8, 10 triangle those are 6 and 8.\nHow to spot it: the right angle is between the two sides you multiply.\n\nMistake 4: using the diameter in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi r^2"
+        },
+        {
+          "type": "text",
+          "text": ".\nWrong working: \"The diameter is 14 cm, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "V = \\pi \\times 14^2 \\times 12"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "r"
+        },
+        {
+          "type": "text",
+          "text": " is the radius, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "14 \\div 2 = 7"
+        },
+        {
+          "type": "text",
+          "text": " cm.\nHow to spot it: read \"radius\" or \"diameter\" in the question, and halve a diameter first.\n\nMistake 5: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2\\pi r"
+        },
+        {
+          "type": "text",
+          "text": " instead of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi r^2"
+        },
+        {
+          "type": "text",
+          "text": ".\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "V = 2 \\times \\pi \\times 5 \\times 4 = 40\\pi"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: volume uses the area of the circle, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi r^2"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2\\pi r"
+        },
+        {
+          "type": "text",
+          "text": " is its circumference.\nHow to spot it: volume is cm³, so it needs three lengths: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "r \\times r \\times h"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nMistake 6: counting both ends of an open cylinder.\nWrong working: \"Metal for the open tin "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 2 \\times 154 + 528"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: an open tin has no lid.\nHow to spot it: read \"open\", \"no lid\" or \"tube\" in the question.\n\nMistake 7: mixing cm² and cm³.\nWrong working: \"Volume = 180 cm².\"\nWhy it is wrong: volume is in cubic units, cm³.\nHow to spot it: two lengths multiplied make cm², three make cm³.\n\nMistake 8: wrong litre conversion.\nWrong working: \"480 cm³ = 4.8 litres.\"\nWhy it is wrong: 1 litre is 1000 cm³, so 480 cm³ is 0.48 litres.\nHow to spot it: a litre bottle holds 1000 cm³. A 480 cm³ trough holds less than one litre."
         }
       ]
     },
     {
-      "stable_key": "g5-53-recall",
-      "position": 8,
+      "stable_key": "g5-03-exam-tips",
+      "position": 16,
+      "type": "explanation",
+      "title": "Exam tips: wording, typing and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"Cross-section\" means the shape you see when you cut straight across the prism.\n• \"Total surface area\" means every face. \"Curved surface area\" means only the curved part of a cylinder.\n• \"Open\" means one end is missing. \"A pipe\" or \"a tube\" has both ends open.\n• \"In terms of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi"
+        },
+        {
+          "type": "text",
+          "text": "\" means keep "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi"
+        },
+        {
+          "type": "text",
+          "text": ", for example "
+        },
+        {
+          "type": "inline_math",
+          "latex": "72\\pi"
+        },
+        {
+          "type": "text",
+          "text": ". \"Use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi = \\frac{22}{7}"
+        },
+        {
+          "type": "text",
+          "text": "\" means work it out as a number.\n• \"Capacity\" means how much it holds, often in litres.\n\nCheck your answer by hand:\n1. A prism fits inside a cuboid. Its volume must be less than the cuboid's.\n2. A surface area adds up the faces of the net. Count the faces.\n3. With "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi = \\frac{22}{7}"
+        },
+        {
+          "type": "text",
+          "text": ", cancel the 7 first: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{22}{7} \\times 7 = 22"
+        },
+        {
+          "type": "text",
+          "text": ".\n4. When you work backwards, put your answer back into the formula.\n\nTyping answers. Type the number only, for example 120. You may add the unit, such as cm³ (or cm3) or cm². For an answer in terms of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi"
+        },
+        {
+          "type": "text",
+          "text": ", type the number and π with no unit, for example 100π or 100pi. Do not change "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi"
+        },
+        {
+          "type": "text",
+          "text": " into a decimal."
+        }
+      ]
+    },
+    {
+      "stable_key": "g5-03-check-challenge",
+      "position": 17,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Challenge check: the height of a cylinder",
       "prompt": [
         {
           "type": "text",
-          "text": "A prism has cross-sectional area 15 cm² and length 8 cm. Find its volume in cm³."
+          "text": "A closed cylinder has radius 7 cm and total surface area 748 cm². Use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi = \\frac{22}{7}"
+        },
+        {
+          "type": "text",
+          "text": " to find its height in cm. Type the number only."
         }
       ],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "120",
-        "canonical_latex": "120",
+        "canonical_answer": "10",
+        "canonical_latex": "10\\text{ cm}",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "cm",
+          "accepted": [
+            "cm",
+            "centimetres",
+            "centimeters"
+          ],
+          "required": false
+        }
       },
       "feedback": [
         {
           "type": "text",
-          "text": "Multiply cross-sectional area by length: 15 × 8 = 120."
+          "text": "The two ends are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 \\times \\frac{22}{7} \\times 7 \\times 7 = 308"
+        },
+        {
+          "type": "text",
+          "text": " cm². The curved surface is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 \\times \\frac{22}{7} \\times 7 \\times h = 44h"
+        },
+        {
+          "type": "text",
+          "text": ". So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "308 + 44h = 748"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "44h = 440"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h = 10"
+        },
+        {
+          "type": "text",
+          "text": " cm. Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "308 + 440 = 748"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 13.5, which forgets one of the ends: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "154 + 44h = 748"
+        },
+        {
+          "type": "text",
+          "text": " gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h = 13.5"
+        },
+        {
+          "type": "text",
+          "text": ". Another is 17, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "748 \\div 44"
+        },
+        {
+          "type": "text",
+          "text": ", which forgets both ends."
         }
       ]
     },
     {
-      "stable_key": "g5-lesson-03-summary",
-      "position": 9,
+      "stable_key": "g5-03-summary",
+      "position": 18,
       "type": "summary",
-      "title": "Method checklist",
+      "title": "Summary: prisms and cylinders on one screen",
       "blocks": [
         {
           "type": "text",
-          "text": "Prism: volume = cross-sectional area × length. Cylinder: volume = πr²h and curved surface area = 2πrh."
-        },
-        {
-          "type": "text",
-          "text": "For surface area, list every exposed face first: a closed cylinder has two circular ends, an open one has one. Halve a diameter before using r, and use "
+          "text": "Prism: volume = area of cross-section × length. Surface area = 2 × cross-section + perimeter of cross-section × length.\n\nCuboid: "
         },
         {
           "type": "inline_math",
-          "latex": "\\pi=\\frac{22}{7}"
+          "latex": "V = lwh"
         },
         {
           "type": "text",
-          "text": " or the calculator value as the question says."
+          "text": "; surface area "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 2lw + 2lh + 2wh"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nCylinder: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "V = \\pi r^2 h"
+        },
+        {
+          "type": "text",
+          "text": "; curved surface "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 2\\pi r h"
+        },
+        {
+          "type": "text",
+          "text": "; closed total "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 2\\pi r^2 + 2\\pi r h"
+        },
+        {
+          "type": "text",
+          "text": "; open at one end "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= \\pi r^2 + 2\\pi r h"
+        },
+        {
+          "type": "text",
+          "text": ".\n\n"
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi"
+        },
+        {
+          "type": "text",
+          "text": " by hand: keep it as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi"
+        },
+        {
+          "type": "text",
+          "text": " when asked \"in terms of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi"
+        },
+        {
+          "type": "text",
+          "text": "\", or use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{22}{7}"
+        },
+        {
+          "type": "text",
+          "text": " with a radius that is a multiple of 7.\n\nUnits: cm³ for volume, cm² for area. 1 litre = 1000 cm³.\n\nWorking backwards: put what you know into the formula and solve. The same volume of water in a new container keeps its volume."
         }
       ]
     }
@@ -305,7 +1440,7 @@
       "asset_key": "g5-lesson-03-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g5-lesson-03-solids-r4.svg",
+      "path": "assets/g5-lesson-03-solids-r6.svg",
       "alt_text": "A triangular prism. Its front face is a right triangle with perpendicular sides 8 cm and 5 cm, and the right angle is marked. The prism is 9 cm long, and hidden edges are dashed. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-sec1-mensuration-svg-v1",
@@ -540,7 +1675,7 @@
       "asset_key": "g5-lesson-03-cylinder",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g5-lesson-03-cylinder-r4.svg",
+      "path": "assets/g5-lesson-03-cylinder-r6.svg",
       "alt_text": "A cylinder that is open at the top, with radius 7 cm and height 12 cm. The inside of the rim is shaded, and the far half of the base is dashed. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-sec1-mensuration-svg-v1",
@@ -751,14 +1886,618 @@
       "sha256": "7ea550b7caae3347a7890e06b2717254cef0548357423144adccd58e48f2648c",
       "width": 600,
       "height": 443
+    },
+    {
+      "asset_key": "g5-lesson-03-trapezoidal",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g5-lesson-03-trapezoidal-r6.svg",
+      "alt_text": "A prism whose front face is a trapezium with parallel sides 6 cm and 10 cm and dashed perpendicular height 5 cm, with a right angle marked at its foot. The prism is 12 cm long, and hidden edges are dashed. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-sec1-mensuration-svg-v1",
+        "diagram_kind": "prism",
+        "lesson_key": "g5-lesson-03",
+        "template": "trapezoidal_prism",
+        "inputs": {
+          "parallel_short": {
+            "value": 6,
+            "unit": "cm"
+          },
+          "parallel_long": {
+            "value": 10,
+            "unit": "cm"
+          },
+          "height": {
+            "value": 5,
+            "unit": "cm"
+          },
+          "length": {
+            "value": 12,
+            "unit": "cm"
+          }
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "parallel_short": {
+            "value": 6,
+            "unit": "cm"
+          },
+          "parallel_long": {
+            "value": 10,
+            "unit": "cm"
+          },
+          "height": {
+            "value": 5,
+            "unit": "cm"
+          },
+          "length": {
+            "value": 12,
+            "unit": "cm"
+          }
+        },
+        "forbidden_visible_labels": [
+          "40",
+          "480"
+        ],
+        "unknowns": [],
+        "drawn_scale": 28.1597,
+        "depth_factor": 0.5,
+        "figures": [
+          {
+            "type": "prism",
+            "front": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "back": [
+              "Ab",
+              "Bb",
+              "Cb",
+              "Db"
+            ],
+            "hidden_vertex": "Ab",
+            "cross_section": {
+              "type": "trapezium",
+              "points": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "heights": [
+                {
+                  "segment": "CF",
+                  "foot": "F",
+                  "top": "C",
+                  "base": [
+                    "A",
+                    "B"
+                  ]
+                }
+              ]
+            },
+            "segments": [
+              "AbBb",
+              "DbAb",
+              "AAb",
+              "BbCb",
+              "CbDb",
+              "BBb",
+              "CCb",
+              "DDb",
+              "AB",
+              "BC",
+              "CD",
+              "DA",
+              "CF"
+            ]
+          }
+        ],
+        "measures": [
+          {
+            "segment": "AB",
+            "label": "10 cm",
+            "factor": 1.0,
+            "value": 10.0
+          },
+          {
+            "segment": "CD",
+            "label": "6 cm",
+            "factor": 1.0,
+            "value": 6.0
+          },
+          {
+            "segment": "CF",
+            "label": "5 cm",
+            "factor": 1.0,
+            "value": 5.0
+          },
+          {
+            "segment": "BBb",
+            "label": "12 cm",
+            "factor": 0.5,
+            "value": 12.0
+          }
+        ],
+        "captions": [],
+        "shades": [
+          "rear-face",
+          "side-BC",
+          "side-CD",
+          "cross-section"
+        ],
+        "viewbox": [
+          600.0,
+          356.0
+        ],
+        "points": {
+          "A": [
+            90.0,
+            267.71
+          ],
+          "B": [
+            371.6,
+            267.71
+          ],
+          "C": [
+            315.28,
+            126.91
+          ],
+          "D": [
+            146.32,
+            126.91
+          ],
+          "Ab": [
+            228.4,
+            170.8
+          ],
+          "Bb": [
+            510.0,
+            170.8
+          ],
+          "Cb": [
+            453.68,
+            30.0
+          ],
+          "Db": [
+            284.72,
+            30.0
+          ],
+          "F": [
+            315.28,
+            267.71
+          ]
+        },
+        "segments": [
+          {
+            "key": "AbBb",
+            "from": "Ab",
+            "to": "Bb",
+            "hidden": true,
+            "role": "edge"
+          },
+          {
+            "key": "DbAb",
+            "from": "Db",
+            "to": "Ab",
+            "hidden": true,
+            "role": "edge"
+          },
+          {
+            "key": "AAb",
+            "from": "A",
+            "to": "Ab",
+            "hidden": true,
+            "role": "edge"
+          },
+          {
+            "key": "BbCb",
+            "from": "Bb",
+            "to": "Cb",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "CbDb",
+            "from": "Cb",
+            "to": "Db",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "BBb",
+            "from": "B",
+            "to": "Bb",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "CCb",
+            "from": "C",
+            "to": "Cb",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "DDb",
+            "from": "D",
+            "to": "Db",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "AB",
+            "from": "A",
+            "to": "B",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "BC",
+            "from": "B",
+            "to": "C",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "CD",
+            "from": "C",
+            "to": "D",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "DA",
+            "from": "D",
+            "to": "A",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "CF",
+            "from": "C",
+            "to": "F",
+            "hidden": true,
+            "role": "edge"
+          }
+        ],
+        "right_angles": [
+          {
+            "vertex": "F",
+            "arms": [
+              "A",
+              "C"
+            ],
+            "marker_size": 18
+          }
+        ],
+        "leaders": [
+          {
+            "target": "segment:CD",
+            "from": [
+              230.8,
+              126.91
+            ],
+            "to": [
+              180.83,
+              76.94
+            ]
+          }
+        ],
+        "labels": [
+          {
+            "text": "10 cm",
+            "target": "segment:AB"
+          },
+          {
+            "text": "6 cm",
+            "target": "segment:CD"
+          },
+          {
+            "text": "5 cm",
+            "target": "segment:CF"
+          },
+          {
+            "text": "12 cm",
+            "target": "segment:BBb"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "collinear",
+            "points": [
+              "A",
+              "F",
+              "B"
+            ]
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "d69ad09be57899399e7eaf5bca992df9b44a247e58886189bf695d58343038de",
+      "width": 600,
+      "height": 356
+    },
+    {
+      "asset_key": "g5-lesson-03-triangle",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g5-lesson-03-triangle-r6.svg",
+      "alt_text": "A triangular prism. Its front face is a right triangle with perpendicular sides 8 cm and 6 cm and longest side 10 cm, and the right angle is marked. The prism is 12 cm long, and hidden edges are dashed. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-sec1-mensuration-svg-v1",
+        "diagram_kind": "prism",
+        "lesson_key": "g5-lesson-03",
+        "template": "prism_right_triangle_sides",
+        "inputs": {
+          "sides": [
+            {
+              "value": 6,
+              "unit": "cm"
+            },
+            {
+              "value": 8,
+              "unit": "cm"
+            },
+            {
+              "value": 10,
+              "unit": "cm"
+            }
+          ],
+          "length": {
+            "value": 12,
+            "unit": "cm"
+          }
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "sides": [
+            {
+              "value": 6,
+              "unit": "cm"
+            },
+            {
+              "value": 8,
+              "unit": "cm"
+            },
+            {
+              "value": 10,
+              "unit": "cm"
+            }
+          ],
+          "length": {
+            "value": 12,
+            "unit": "cm"
+          }
+        },
+        "forbidden_visible_labels": [
+          "24",
+          "336",
+          "288"
+        ],
+        "unknowns": [],
+        "drawn_scale": 28.5973,
+        "depth_factor": 0.5,
+        "figures": [
+          {
+            "type": "prism",
+            "front": [
+              "A",
+              "B",
+              "C"
+            ],
+            "back": [
+              "Ab",
+              "Bb",
+              "Cb"
+            ],
+            "hidden_vertex": "Ab",
+            "cross_section": {
+              "type": "right_triangle",
+              "points": [
+                "A",
+                "B",
+                "C"
+              ],
+              "right_at": "A"
+            },
+            "segments": [
+              "AbBb",
+              "CbAb",
+              "AAb",
+              "BbCb",
+              "BBb",
+              "CCb",
+              "AB",
+              "BC",
+              "CA"
+            ]
+          }
+        ],
+        "measures": [
+          {
+            "segment": "AB",
+            "label": "8 cm",
+            "factor": 1.0,
+            "value": 8.0
+          },
+          {
+            "segment": "CA",
+            "label": "6 cm",
+            "factor": 1.0,
+            "value": 6.0
+          },
+          {
+            "segment": "BBb",
+            "label": "12 cm",
+            "factor": 0.5,
+            "value": 12.0
+          },
+          {
+            "segment": "BC",
+            "label": "10 cm",
+            "factor": 1.0,
+            "value": 10.0
+          }
+        ],
+        "captions": [],
+        "shades": [
+          "rear-face",
+          "side-BC",
+          "cross-section"
+        ],
+        "viewbox": [
+          600.0,
+          388.0
+        ],
+        "points": {
+          "A": [
+            115.33,
+            300.0
+          ],
+          "B": [
+            344.11,
+            300.0
+          ],
+          "C": [
+            115.33,
+            128.42
+          ],
+          "Ab": [
+            255.89,
+            201.58
+          ],
+          "Bb": [
+            484.67,
+            201.58
+          ],
+          "Cb": [
+            255.89,
+            30.0
+          ]
+        },
+        "segments": [
+          {
+            "key": "AbBb",
+            "from": "Ab",
+            "to": "Bb",
+            "hidden": true,
+            "role": "edge"
+          },
+          {
+            "key": "CbAb",
+            "from": "Cb",
+            "to": "Ab",
+            "hidden": true,
+            "role": "edge"
+          },
+          {
+            "key": "AAb",
+            "from": "A",
+            "to": "Ab",
+            "hidden": true,
+            "role": "edge"
+          },
+          {
+            "key": "BbCb",
+            "from": "Bb",
+            "to": "Cb",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "BBb",
+            "from": "B",
+            "to": "Bb",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "CCb",
+            "from": "C",
+            "to": "Cb",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "AB",
+            "from": "A",
+            "to": "B",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "BC",
+            "from": "B",
+            "to": "C",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "CA",
+            "from": "C",
+            "to": "A",
+            "hidden": false,
+            "role": "edge"
+          }
+        ],
+        "right_angles": [
+          {
+            "vertex": "A",
+            "arms": [
+              "B",
+              "C"
+            ],
+            "marker_size": 20
+          }
+        ],
+        "leaders": [
+          {
+            "target": "segment:BC",
+            "from": [
+              248.02,
+              227.94
+            ],
+            "to": [
+              303.02,
+              227.94
+            ]
+          }
+        ],
+        "labels": [
+          {
+            "text": "8 cm",
+            "target": "segment:AB"
+          },
+          {
+            "text": "6 cm",
+            "target": "segment:CA"
+          },
+          {
+            "text": "12 cm",
+            "target": "segment:BBb"
+          },
+          {
+            "text": "10 cm",
+            "target": "segment:BC"
+          }
+        ],
+        "relationships": [],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "fec534109574ce491acdb354be36f9c5f69273a355462f8cf8e2aa550ce87876",
+      "width": 600,
+      "height": 388
     }
   ],
   "provenance": {
     "authoring_method": "original_authored",
-    "created_at": "2026-10-13T11:30:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "created_at": "2026-10-13T10:30:00+08:00",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Diagram regenerated from the content data with nextscholar-sec1-mensuration-svg-v1; awaiting Mathematics and editorial review."
+    "review_notes": "Revision 6: full lesson notes rewritten to the pilot standard (December 2026). Uses G5 Lessons 1 and 2 (areas of trapeziums and composite figures, circles with π = 22/7), primary-school volume of a cuboid and 1 litre = 1000 cm³, and N7 (linear equations). No Pythagoras (Sec 2): every triangular prism whose surface area is asked has all three sides given. Answers are whole numbers by hand, or in terms of π. One check uses the exact_surd answer mode for an answer in terms of π. Four checked mensuration diagrams: a triangular prism with legs 8 cm and 5 cm and length 9 cm (kept, drawn again), an open cylinder with radius 7 cm and height 12 cm (kept, drawn again), a 6, 8, 10 cm triangular prism of length 12 cm (prism_right_triangle_sides, new) and a trapezoidal prism (trapezoidal_prism, new). The check g5-53-recall keeps its stable key and question. Awaiting founder approval and Mathematics and editorial review."
   }
 }

@@ -73,6 +73,7 @@ const current: NextQuestionResponse = {
         marks: 2,
         response_type: "algebraic_expression",
         input_placeholder: "Enter a product of prime factors",
+        exact_form: false,
       },
     ],
     assets: [],

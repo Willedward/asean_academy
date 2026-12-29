@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 5,
   "stable_key": "g5-l3-520",
   "bank_key": "g3-sec2-g5-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -9,7 +9,7 @@
   "primary_outcome": "5.6",
   "title": "Total surface area of a cone",
   "difficulty": 3,
-  "calculator_allowed": true,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
@@ -29,21 +29,21 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A wide plastic container lid is shaped as a cone with a flat base. The closed cone has radius 16 cm and perpendicular height 12 cm. Find its total surface area in cm², correct to 1 decimal place."
+          "text": "A wide plastic container lid is shaped as a cone with a flat base. The closed cone has radius 16 cm and perpendicular height 12 cm. Find its total surface area in cm². Leave your answer in terms of π."
         }
       ],
       "marks": 3,
       "primary_outcome": "5.6",
       "secondary_outcomes": [],
       "response": {
-        "type": "numeric",
-        "comparison_mode": "rounded_dp",
-        "canonical_answer": "1809.6",
-        "canonical_latex": "1809.6",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": 1,
-        "unit": null
+        "type": "algebraic_expression",
+        "comparison_mode": "exact_surd",
+        "canonical_expression": "576\\pi",
+        "canonical_latex": "576\\pi",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {}
       },
       "hints": [
         {
@@ -125,7 +125,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "S=1809.557\\ldots=1809.6\\text{ cm}^2"
+              "latex": "S=576\\pi\\text{ cm}^2"
             }
           ],
           "mark_type": "A",
@@ -140,7 +140,7 @@
       "asset_key": "g5-l3-520-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g5-l3-520-diagram-r4.svg",
+      "path": "assets/g5-l3-520-diagram-r5.svg",
       "alt_text": "Closed cone with base radius r = 16 cm and perpendicular height h = 12 cm from the vertex to the centre of the base, right angle marked. The slant edge is drawn but not labelled. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-mensuration-svg-v2",

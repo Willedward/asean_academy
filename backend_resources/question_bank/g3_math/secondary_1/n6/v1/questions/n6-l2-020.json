@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 2,
+  "revision": 3,
   "stable_key": "n6-l2-020",
   "bank_key": "g3-sec1-n6-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -16,7 +16,7 @@
   "parts": [
     {
       "position": 1,
-      "label": null,
+      "label": "a",
       "prompt": [
         {
           "type": "text",
@@ -154,9 +154,88 @@
           "mark_value": 1
         }
       ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Using the rule from part (a), find the signed change in output when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " increases from 2 to 4."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "6.3",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "-6",
+        "canonical_latex": "-6",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Find the output at each input separately."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Subtract the earlier output from the later one and keep the sign."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Find the output at each input separately."
+            },
+            {
+              "type": "inline_math",
+              "latex": "f(2)=-3\\times (2)+8=2"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "f(4)-f(2)=-4-(2)=-6"
+            }
+          ]
+        }
+      ]
     }
   ],
-  "total_marks": 2,
+  "total_marks": 4,
   "assets": [],
   "provenance": {
     "authoring_method": "original_generated",

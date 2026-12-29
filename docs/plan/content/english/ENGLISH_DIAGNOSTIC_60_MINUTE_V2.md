@@ -24,7 +24,7 @@ Every baseline, endline and reserve form contains 43 scored parts:
 | **Total** | **43** | **60 minutes** |
 
 Vocabulary items are designed for roughly one minute each. Each form uses one narrative
-and one informational reading passage. Reading passages target 300–450 words; cloze
+and one informational reading passage. Reading passages target 550–750 words, following the 8 December handover; cloze
 passages target 150–250 words. Baseline, endline and reserve content remain mutually
 disjoint and also remain separate from full-mock, lesson, practice and checkpoint pools.
 

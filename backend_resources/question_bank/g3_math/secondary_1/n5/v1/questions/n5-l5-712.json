@@ -1,0 +1,414 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 3,
+  "stable_key": "n5-l5-712",
+  "bank_key": "g3-sec1-n5-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_1",
+  "topic_code": "N5",
+  "primary_outcome": "5.4",
+  "title": "The loser pays double",
+  "difficulty": 4,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "Ali, Ben and Chen play a game in three rounds. In each round one player loses, and the loser gives each of the other two players as much money as that player already has (so each of the others doubles their money). Ali loses round 1, Ben loses round 2 and Chen loses round 3. Ali starts with "
+    },
+    {
+      "type": "inline_math",
+      "latex": "a"
+    },
+    {
+      "type": "text",
+      "text": " dollars, Ben with "
+    },
+    {
+      "type": "inline_math",
+      "latex": "b"
+    },
+    {
+      "type": "text",
+      "text": " dollars and Chen with "
+    },
+    {
+      "type": "inline_math",
+      "latex": "c"
+    },
+    {
+      "type": "text",
+      "text": " dollars."
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": "a",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find an expression, in terms of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": ", for the amount Ali has after round 1, in dollars."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "5.4",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "a-b-c",
+        "canonical_latex": "a-b-c",
+        "variables": [
+          "a",
+          "b",
+          "c"
+        ],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "any"
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Ali gives Ben "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
+            },
+            {
+              "type": "text",
+              "text": " dollars. What does he give Chen?"
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Subtract both gifts from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Ali gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
+            },
+            {
+              "type": "text",
+              "text": " dollars to Ben and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c"
+            },
+            {
+              "type": "text",
+              "text": " dollars to Chen."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "a-b-c"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "At the end of the game each player has $32. How much did Ali start with, in dollars?"
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "5.4",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "52",
+        "canonical_latex": "52",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "$",
+          "accepted": [
+            "$"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Work backwards from the end, one round at a time."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Before round 3, Ali and Ben each had half of what they ended with; Chen had paid them both."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Before round 3: Ali 16, Ben 16, Chen "
+            },
+            {
+              "type": "inline_math",
+              "latex": "32+16+16=64"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Before round 2: Ali 8, Chen 32, Ben "
+            },
+            {
+              "type": "inline_math",
+              "latex": "16+8+32=56"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Before round 1: Ben 28, Chen 16, Ali "
+            },
+            {
+              "type": "inline_math",
+              "latex": "8+28+16=52"
+            },
+            {
+              "type": "text",
+              "text": ". Ali started with $52."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "label": "c",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "In another game with the same rules and the same order of losers, all three players again end with equal amounts of money. This time Ben starts with $35. How much does each player end with, in dollars?"
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "5.4",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "40",
+        "canonical_latex": "40",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "$",
+          "accepted": [
+            "$"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "In part (b), compare Ben's starting amount with the final amount."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Halving and adding are both fair to scaling: if every final amount is multiplied by the same number, so is every starting amount."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Working backwards uses only halving and adding, so the starting amounts are always in the ratio "
+            },
+            {
+              "type": "inline_math",
+              "latex": "52:28:16=13:7:4"
+            },
+            {
+              "type": "text",
+              "text": " of the final amounts "
+            },
+            {
+              "type": "inline_math",
+              "latex": "32:32:32"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Ben's start is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{28}{32}=\\frac{7}{8}"
+            },
+            {
+              "type": "text",
+              "text": " of the final amount."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Final amount "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=35\\times\\frac{8}{7}=40"
+            },
+            {
+              "type": "text",
+              "text": " dollars each."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_marks": 8,
+  "assets": [],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "Approved December maths pilot",
+      "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+    ],
+    "created_at": "2026-12-15T00:00:00Z",
+    "authored_by": "Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Changed on 25 Dec 2026 after the second maths audit: units the prompt asks for are now declared, so a typed unit is accepted. Needs re-approval before publishing again."
+  }
+}

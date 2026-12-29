@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "revision": 3,
+  "revision": 4,
   "stable_key": "g1-lesson-04",
   "course_key": "g3-sec1-math",
   "unit_key": "g3-sec1-g1",
   "position": 4,
   "status": "draft",
   "title": "Properties of triangles, quadrilaterals and regular polygons",
-  "summary": "Use angle, side, diagonal and symmetry properties of common shapes.",
+  "summary": "Prove that the angles of a triangle add up to 180° and that an exterior angle equals the two interior opposite angles, use the properties of isosceles and equilateral triangles, special quadrilaterals and regular polygons, and count lines of symmetry and the order of rotational symmetry.",
   "outcomes": [
     "1.4"
   ],
@@ -16,106 +16,273 @@
   ],
   "estimated_minutes": 55,
   "objectives": [
-    "Use angle and side properties of triangles and special quadrilaterals.",
-    "Determine line and rotational symmetry of regular polygons and quadrilaterals.",
-    "Combine shape properties to solve multi-step angle problems."
+    "Explain why the angles of a triangle add up to 180°, why an exterior angle equals the sum of the two interior opposite angles, and why the base angles of an isosceles triangle are equal, and use these facts with reasons.",
+    "State and use the side, angle, diagonal and symmetry properties of the parallelogram, rectangle, rhombus, square, trapezium and kite, and the angle sum 360° of a quadrilateral.",
+    "Describe a regular polygon, count its lines of symmetry and its order of rotational symmetry, and solve multi-step problems that combine triangles, quadrilaterals and regular polygons."
   ],
   "mastery_policy_key": "g1-default-v1",
   "sections": [
     {
-      "stable_key": "g1-14-method",
+      "stable_key": "g1-04-key-ideas",
       "position": 1,
       "type": "explanation",
-      "title": "Properties describe structure",
+      "title": "Key ideas: the angles of a triangle",
       "blocks": [
         {
           "type": "text",
-          "text": "Triangles have interior-angle sum 180°. Special quadrilaterals are distinguished by parallel sides, equal sides, right angles and diagonal properties. A regular polygon has equal sides and equal angles, with rotational order and number of symmetry lines equal to its number of sides."
+          "text": "Fact 1. The three angles of a triangle add up to 180°."
         },
         {
           "type": "display_math",
-          "latex": "\\text{regular }n\\text{-gon: symmetry order}=n"
-        }
-      ]
-    },
-    {
-      "stable_key": "g1-lesson-04-visual",
-      "position": 2,
-      "type": "explanation",
-      "title": "Read the diagram",
-      "blocks": [
+          "latex": "a + b + c = 180^\\circ \\quad \\text{(}\\angle\\text{ sum of } \\triangle\\text{)}"
+        },
         {
           "type": "text",
-          "text": "Shape properties come from definitions and markings. The diagram shows an isosceles triangle: the tick marks show that two sides are equal, so the two base angles, both marked x, are equal. One equal side is extended beyond the apex to make an exterior angle of 116°. A triangle's angles total 180°, a quadrilateral's total 360°, and a regular polygon has all sides and all interior angles equal."
+          "text": "Why. Take any triangle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ABC"
+        },
+        {
+          "type": "text",
+          "text": ". Through "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C"
+        },
+        {
+          "type": "text",
+          "text": ", draw the straight line "
+        },
+        {
+          "type": "inline_math",
+          "latex": "DE"
+        },
+        {
+          "type": "text",
+          "text": " parallel to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB"
+        },
+        {
+          "type": "text",
+          "text": ".\n"
         },
         {
           "type": "asset_ref",
-          "asset_key": "g1-lesson-04-diagram"
+          "asset_key": "g1-lesson-04-sum"
+        },
+        {
+          "type": "text",
+          "text": "• "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle DCA = a"
+        },
+        {
+          "type": "text",
+          "text": ", because they are alternate angles: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "DE \\parallel AB"
+        },
+        {
+          "type": "text",
+          "text": ", with transversal "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AC"
+        },
+        {
+          "type": "text",
+          "text": ".\n• "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle BCE = b"
+        },
+        {
+          "type": "text",
+          "text": ", alternate angles again, with transversal "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BC"
+        },
+        {
+          "type": "text",
+          "text": ".\n• The three angles at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C"
+        },
+        {
+          "type": "text",
+          "text": " along the line "
+        },
+        {
+          "type": "inline_math",
+          "latex": "DE"
+        },
+        {
+          "type": "text",
+          "text": " are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": ". They lie on a straight line, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a + c + b = 180^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ".\nThis works for every triangle, so it is a proof, not just a check with one example.\n\nFact 2. An exterior angle of a triangle equals the sum of the two interior opposite angles.\nAn exterior angle is made by extending one side of the triangle. The interior opposite angles are the two angles of the triangle that are not next to it."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\text{exterior angle at } C = a + b \\quad \\text{(ext. } \\angle\\text{ of } \\triangle\\text{)}"
+        },
+        {
+          "type": "text",
+          "text": "Why. The exterior angle and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "c"
+        },
+        {
+          "type": "text",
+          "text": " lie on a straight line, so the exterior angle is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "180^\\circ - c"
+        },
+        {
+          "type": "text",
+          "text": ". And "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a + b = 180^\\circ - c"
+        },
+        {
+          "type": "text",
+          "text": " by Fact 1. Both are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "180^\\circ - c"
+        },
+        {
+          "type": "text",
+          "text": ", so they are equal.\n\nTwo quick results:\n• A triangle has at most one angle of 90° or more. Two such angles would already make 180° or more, leaving nothing for the third angle.\n• In a right-angled triangle, the two other angles add up to 90°, so they are complementary (G1 Lesson 1)."
         }
       ]
     },
     {
-      "stable_key": "g1-lesson-04-reasoning",
-      "position": 3,
+      "stable_key": "g1-04-types",
+      "position": 2,
       "type": "explanation",
-      "title": "Reasoning method",
+      "title": "Types of triangle, and isosceles and equilateral triangles",
       "blocks": [
         {
           "type": "text",
-          "text": "For a multi-step problem, record every justified property beside the diagram: equal sides, equal angles, parallel sides and symmetry. Then use triangle or quadrilateral angle sums. A diagonal can split a quadrilateral into triangles, but properties of the diagonal depend on the quadrilateral type."
+          "text": "By sides:\n• scalene: all three sides different;\n• isosceles: at least two sides equal;\n• equilateral: all three sides equal.\nBy angles:\n• acute-angled: all three angles acute;\n• right-angled: one angle is 90°;\n• obtuse-angled: one angle is obtuse.\n\nFact 3. In an isosceles triangle, the angles opposite the equal sides are equal. They are the base angles. The angle between the two equal sides is the apex angle."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\text{base angles equal} \\quad \\text{(base } \\angle\\text{s of isos. } \\triangle\\text{)}"
+        },
+        {
+          "type": "text",
+          "text": "Why. An isosceles triangle has a line of symmetry from the apex to the middle of the base. Folding along it puts one equal side exactly on the other, so the two base angles fit exactly on each other.\nThe fact works backwards too: if two angles of a triangle are equal, the sides opposite them are equal, and the triangle is isosceles.\n\nFact 4. In an equilateral triangle, all three angles are 60°.\nWhy. Each pair of sides is equal, so all three angles are equal. They add up to 180°, so each is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "180^\\circ \\div 3 = 60^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nIn a diagram, equal sides are shown with the same number of small tick marks."
         }
       ]
     },
     {
-      "stable_key": "g1-14-example",
-      "position": 4,
-      "type": "worked_example",
-      "title": "Worked example: an isosceles triangle with an exterior angle",
-      "prompt": [
+      "stable_key": "g1-04-method",
+      "position": 3,
+      "type": "explanation",
+      "title": "A method that works every time",
+      "blocks": [
         {
           "type": "text",
-          "text": "In the diagram, the exterior angle at the apex of the isosceles triangle is 116°. Find the base angle x."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "The exterior angle and the apex angle lie on a straight line, so the apex angle is"
-            },
-            {
-              "type": "display_math",
-              "latex": "180^\\circ-116^\\circ=64^\\circ"
-            }
-          ]
+          "text": "Step 1. Mark everything you know on a sketch: given angles, equal sides (tick marks) and parallel lines (arrows).\nStep 2. Look for an isosceles triangle. Two equal sides give two equal base angles.\nStep 3. Use the triangle facts, each with its reason: the angle sum is 180°, and an exterior angle is the sum of the two interior opposite angles. Use the facts from G1 Lessons 2 and 3 where lines cross or are parallel.\nStep 4. If the angles are written in "
         },
         {
-          "position": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "The two base angles are equal, and the three angles total 180°."
-            },
-            {
-              "type": "display_math",
-              "latex": "2x+64^\\circ=180^\\circ\\quad\\Rightarrow\\quad x=58^\\circ"
-            }
-          ]
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ", write one equation and solve it (N7). Then work out each angle.\nStep 5. Check: the three angles of each triangle add up to 180°, and a triangle has at most one angle of 90° or more.\n\nExample: an isosceles triangle has apex angle 40°. The base angles are equal and the three angles add up to 180°, so each base angle is"
+        },
+        {
+          "type": "display_math",
+          "latex": "(180^\\circ - 40^\\circ) \\div 2 = 70^\\circ"
+        },
+        {
+          "type": "text",
+          "text": "Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "40 + 70 + 70 = 180"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
-      ],
-      "verification_note": "58° + 58° + 64° = 180°. Also, the exterior angle equals the sum of the two opposite interior angles: 58° + 58° = 116°."
+      ]
     },
     {
-      "stable_key": "g1-lesson-04-example-2",
-      "position": 5,
+      "stable_key": "g1-04-example-1",
+      "position": 4,
       "type": "worked_example",
-      "title": "Worked example: an isosceles trapezium",
+      "title": "Example 1 (basic): find the missing angles",
       "prompt": [
         {
           "type": "text",
-          "text": "An isosceles trapezium has two equal angles of 68° on one of its parallel sides. Find the two angles on the other parallel side."
+          "text": "(a) A triangle has angles of 47° and 68°. Find the third angle.\n(b) An isosceles triangle has an apex angle of 38°. Find each base angle.\n(c) A right-angled triangle has an angle of 34°. Find the third angle.\n(d) Find each angle of an equilateral triangle."
         }
       ],
       "steps": [
@@ -124,7 +291,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Each pair of angles between the parallel sides, along one slanting side, is co-interior, so they total 180°."
+              "text": "(a) The angles add up to 180°."
+            },
+            {
+              "type": "display_math",
+              "latex": "180^\\circ - 47^\\circ - 68^\\circ = 65^\\circ \\quad \\text{(}\\angle\\text{ sum of } \\triangle\\text{)}"
             }
           ]
         },
@@ -132,8 +303,12 @@
           "position": 2,
           "content": [
             {
+              "type": "text",
+              "text": "(b) The two base angles are equal and share what is left after the apex angle."
+            },
+            {
               "type": "display_math",
-              "latex": "180^\\circ-68^\\circ=112^\\circ"
+              "latex": "(180^\\circ - 38^\\circ) \\div 2 = 142^\\circ \\div 2 = 71^\\circ \\quad \\text{(base } \\angle\\text{s of isos. } \\triangle\\text{)}"
             }
           ]
         },
@@ -142,34 +317,1074 @@
           "content": [
             {
               "type": "text",
-              "text": "The four angles are 68°, 68°, 112° and 112°."
+              "text": "(c) The two angles that are not 90° add up to 90°."
+            },
+            {
+              "type": "display_math",
+              "latex": "90^\\circ - 34^\\circ = 56^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "(d) All three angles are equal: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "180^\\circ \\div 3 = 60^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         }
       ],
-      "verification_note": "The four angles total 360°, and the angles on each parallel side are equal."
+      "verification_note": "Add the three angles each time: 47 + 68 + 65 = 180, 38 + 71 + 71 = 180, 90 + 34 + 56 = 180 and 60 + 60 + 60 = 180."
     },
     {
-      "stable_key": "g1-lesson-04-pitfalls",
+      "stable_key": "g1-04-check-isosceles",
+      "position": 5,
+      "type": "active_recall",
+      "title": "Quick check: base angles",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "An isosceles triangle has an apex angle of 48°. Find one of its base angles. Type the number of degrees only, for example 66."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "66",
+        "canonical_latex": "66^\\circ",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "°",
+          "accepted": [
+            "°",
+            "degrees",
+            "degree",
+            "deg"
+          ],
+          "required": false
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The base angles are equal, so each is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(180^\\circ - 48^\\circ) \\div 2 = 132^\\circ \\div 2 = 66^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "48 + 66 + 66 = 180"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 132, which forgets to share between the two base angles. Another is 48, which makes a base angle equal to the apex angle."
+        }
+      ]
+    },
+    {
+      "stable_key": "g1-04-example-2",
       "position": 6,
+      "type": "worked_example",
+      "title": "Example 2: angles written with x, and an exterior angle",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) In the diagram, the angles of triangle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ABC"
+        },
+        {
+          "type": "text",
+          "text": " are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle A = (x + 10)^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle B = x^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle C = (x + 20)^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Find the three angles. What type of triangle is it?\n"
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "g1-lesson-04-expressions"
+        },
+        {
+          "type": "text",
+          "text": "(b) There is no diagram for this part. In triangle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "PQR"
+        },
+        {
+          "type": "text",
+          "text": ", the side "
+        },
+        {
+          "type": "inline_math",
+          "latex": "QR"
+        },
+        {
+          "type": "text",
+          "text": " is extended to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "S"
+        },
+        {
+          "type": "text",
+          "text": ". The exterior angle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle PRS = 127^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle P = 2y^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle Q = (y + 31)^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle P"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle Q"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The three angles add up to 180°."
+            },
+            {
+              "type": "display_math",
+              "latex": "(x + 10) + x + (x + 20) = 180 \\quad \\text{(}\\angle\\text{ sum of } \\triangle\\text{)}"
+            },
+            {
+              "type": "display_math",
+              "latex": "3x + 30 = 180, \\qquad 3x = 150, \\qquad x = 50"
+            },
+            {
+              "type": "text",
+              "text": "So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle A = 60^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle B = 50^\\circ"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle C = 70^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ". All three are acute, so it is an acute-angled triangle."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The exterior angle at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "R"
+            },
+            {
+              "type": "text",
+              "text": " equals the sum of the two interior opposite angles, at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "Q"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "2y + (y + 31) = 127 \\quad \\text{(ext. } \\angle\\text{ of } \\triangle\\text{)}"
+            },
+            {
+              "type": "display_math",
+              "latex": "3y = 96, \\qquad y = 32"
+            },
+            {
+              "type": "text",
+              "text": "So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle P = 64^\\circ"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle Q = 63^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ".\nWhy we do not use "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle R"
+            },
+            {
+              "type": "text",
+              "text": ": the exterior angle rule skips the angle next to it, so we need only one equation."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check (a): 60 + 50 + 70 = 180. Check (b): 64 + 63 = 127. Also ∠PRQ = 180 − 127 = 53°, and 64 + 63 + 53 = 180."
+    },
+    {
+      "stable_key": "g1-04-example-3",
+      "position": 7,
+      "type": "worked_example",
+      "title": "Example 3: an isosceles triangle with an exterior angle",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "In the diagram, the triangle is isosceles, with its two equal sides marked. One equal side is extended beyond the apex. The exterior angle at the apex is 116°. Use the diagram to answer each part.\n(a) Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ", each base angle.\n(b) Find the apex angle.\n(c) Find the exterior angle at a base corner, made by extending the base.\n"
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "g1-lesson-04-diagram"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The exterior angle at the apex equals the sum of the two interior opposite angles, which are the two base angles."
+            },
+            {
+              "type": "display_math",
+              "latex": "x + x = 116 \\quad \\text{(ext. } \\angle\\text{ of } \\triangle\\text{)}"
+            },
+            {
+              "type": "display_math",
+              "latex": "2x = 116, \\qquad x = 58"
+            },
+            {
+              "type": "text",
+              "text": "The two base angles are equal (base ∠s of isos. △), which is why both are marked "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The apex angle and the exterior angle lie on a straight line."
+            },
+            {
+              "type": "display_math",
+              "latex": "180^\\circ - 116^\\circ = 64^\\circ \\quad \\text{(adj. } \\angle\\text{s on a str. line)}"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) The exterior angle at a base corner is next to a base angle on a straight line."
+            },
+            {
+              "type": "display_math",
+              "latex": "180^\\circ - 58^\\circ = 122^\\circ \\quad \\text{(adj. } \\angle\\text{s on a str. line)}"
+            },
+            {
+              "type": "text",
+              "text": "It also equals the other two angles of the triangle: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "64^\\circ + 58^\\circ = 122^\\circ"
+            },
+            {
+              "type": "text",
+              "text": " (ext. ∠ of △). The two ways agree."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check: 58 + 58 + 64 = 180. The answer to (c) comes out the same by two different reasons."
+    },
+    {
+      "stable_key": "g1-04-check-exterior",
+      "position": 8,
+      "type": "active_recall",
+      "title": "Quick check: an exterior angle",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "An exterior angle of a triangle is 131°. One of the two interior opposite angles is 57°. Find the other interior opposite angle. Type the number of degrees only, for example 66."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "74",
+        "canonical_latex": "74^\\circ",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "°",
+          "accepted": [
+            "°",
+            "degrees",
+            "degree",
+            "deg"
+          ],
+          "required": false
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The exterior angle equals the sum of the two interior opposite angles, so the other one is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "131^\\circ - 57^\\circ = 74^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Check: the third angle of the triangle is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "180^\\circ - 131^\\circ = 49^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "57 + 74 + 49 = 180"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 49, which is the angle next to the exterior angle. Another is 188, from adding instead of taking away."
+        }
+      ]
+    },
+    {
+      "stable_key": "g1-04-quadrilaterals",
+      "position": 9,
       "type": "explanation",
-      "title": "Common errors and checks",
+      "title": "Quadrilaterals: angle sum and special shapes",
       "blocks": [
         {
           "type": "text",
-          "text": "Do not assume a property merely because a drawing looks symmetric. Use stated markings and definitions. A regular polygon requires both equal sides and equal angles. When a diagonal is drawn, identify which new triangles and angle sums it creates."
+          "text": "Fact 5. The four angles of a quadrilateral add up to 360°.\nWhy. A diagonal splits the quadrilateral into two triangles. The angles of the two triangles together make the four angles of the quadrilateral, so they add up to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 \\times 180^\\circ = 360^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nThe special quadrilaterals have these properties:"
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{l|l|l} \\text{shape} & \\text{sides and angles} & \\text{diagonals} \\\\ \\hline \\text{parallelogram} & \\text{opposite sides parallel and equal; opposite angles equal} & \\text{bisect each other} \\\\ \\text{rectangle} & \\text{a parallelogram with four right angles} & \\text{equal, and bisect each other} \\\\ \\text{rhombus} & \\text{a parallelogram with four equal sides} & \\text{bisect each other at } 90^\\circ \\text{; bisect the angles} \\\\ \\text{square} & \\text{four equal sides and four right angles} & \\text{equal, bisect each other at } 90^\\circ \\\\ \\text{trapezium} & \\text{exactly one pair of parallel sides} & \\text{no special property} \\\\ \\text{kite} & \\text{two pairs of equal sides next to each other} & \\text{meet at } 90^\\circ \\text{; one bisects the other} \\end{array}"
+        },
+        {
+          "type": "text",
+          "text": "Why the angles next to each other in a parallelogram add up to 180°: in parallelogram "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ABCD"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AD \\parallel BC"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB"
+        },
+        {
+          "type": "text",
+          "text": " is a transversal, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle A + \\angle B = 180^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " (int. ∠s, G1 Lesson 3).\nWhy opposite angles of a parallelogram are equal: each of them makes 180° with the same angle between them.\nWhy a kite has one pair of equal angles: it has a line of symmetry through the corners where the equal sides meet. Folding along it puts the other two corners on each other. These are the angles between a short side and a long side.\nIn a trapezium, the two angles along each of the two sides that are not parallel are co-interior, so they add up to 180°."
+        }
+      ]
+    },
+    {
+      "stable_key": "g1-04-example-4",
+      "position": 10,
+      "type": "worked_example",
+      "title": "Example 4: angles in quadrilaterals",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) The angles of a quadrilateral are 80°, 95°, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + 20)^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " and the two unknown angles.\n(b) In parallelogram "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ABCD"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle A = (3x + 10)^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle B = (5x - 30)^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Find all four angles.\n(c) In kite "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ABCD"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB = AD"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "CB = CD"
+        },
+        {
+          "type": "text",
+          "text": ", as in the diagram. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle A = 76^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle C = 120^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ", the size of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle B"
+        },
+        {
+          "type": "text",
+          "text": ".\n"
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "g1-lesson-04-kite"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The four angles add up to 360°."
+            },
+            {
+              "type": "display_math",
+              "latex": "80 + 95 + 2x + x + 20 = 360 \\quad \\text{(}\\angle\\text{ sum of quad.)}"
+            },
+            {
+              "type": "display_math",
+              "latex": "3x + 195 = 360, \\qquad 3x = 165, \\qquad x = 55"
+            },
+            {
+              "type": "text",
+              "text": "The unknown angles are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2 \\times 55^\\circ = 110^\\circ"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "55^\\circ + 20^\\circ = 75^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle A"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle B"
+            },
+            {
+              "type": "text",
+              "text": " are next to each other, so they add up to 180° (int. ∠s, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AD \\parallel BC"
+            },
+            {
+              "type": "text",
+              "text": ")."
+            },
+            {
+              "type": "display_math",
+              "latex": "3x + 10 + 5x - 30 = 180, \\qquad 8x - 20 = 180, \\qquad 8x = 200, \\qquad x = 25"
+            },
+            {
+              "type": "text",
+              "text": "So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle A = 85^\\circ"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle B = 95^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ". Opposite angles are equal, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle C = 85^\\circ"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle D = 95^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) The symmetry line "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AC"
+            },
+            {
+              "type": "text",
+              "text": " puts "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": " on "
+            },
+            {
+              "type": "inline_math",
+              "latex": "D"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle B = \\angle D = x"
+            },
+            {
+              "type": "text",
+              "text": ". The four angles add up to 360°."
+            },
+            {
+              "type": "display_math",
+              "latex": "76 + 120 + 2x = 360, \\qquad 2x = 164, \\qquad x = 82"
+            },
+            {
+              "type": "text",
+              "text": "So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle B = 82^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ".\nWhy "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle A"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle C"
+            },
+            {
+              "type": "text",
+              "text": " are not equal: they are on the line of symmetry, and each is folded onto itself, not onto another angle."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Add the four angles each time: 80 + 95 + 110 + 75 = 360; 85 + 95 + 85 + 95 = 360; 76 + 82 + 120 + 82 = 360."
+    },
+    {
+      "stable_key": "g1-04-check-rhombus",
+      "position": 11,
+      "type": "active_recall",
+      "title": "Quick check: a rhombus",
+      "prompt": [
+        {
+          "type": "inline_math",
+          "latex": "ABCD"
+        },
+        {
+          "type": "text",
+          "text": " is a rhombus with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle ABC = 72^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". The diagonal "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AC"
+        },
+        {
+          "type": "text",
+          "text": " is drawn. Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle BAC"
+        },
+        {
+          "type": "text",
+          "text": ". Type the number of degrees only, for example 66."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "54",
+        "canonical_latex": "54^\\circ",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "°",
+          "accepted": [
+            "°",
+            "degrees",
+            "degree",
+            "deg"
+          ],
+          "required": false
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "In a rhombus all four sides are equal, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB = BC"
+        },
+        {
+          "type": "text",
+          "text": " and triangle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ABC"
+        },
+        {
+          "type": "text",
+          "text": " is isosceles. Its base angles are at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "C"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle BAC = (180^\\circ - 72^\\circ) \\div 2 = 54^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "72 + 54 + 54 = 180"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 108, the angle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle DAB"
+        },
+        {
+          "type": "text",
+          "text": " of the rhombus, not half of it. Another is 36, half of 72."
+        }
+      ]
+    },
+    {
+      "stable_key": "g1-04-symmetry",
+      "position": 12,
+      "type": "explanation",
+      "title": "Regular polygons and symmetry",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A polygon is a closed shape with straight sides. A regular polygon has all its sides equal and all its angles equal. The equilateral triangle and the square are regular. A rhombus is not regular (its angles can differ), and a rectangle is not regular (its sides can differ).\n\nLine symmetry. A line of symmetry folds a shape onto itself exactly.\nRotational symmetry. A shape has rotational symmetry of order "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " if it fits onto itself "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " times in one complete turn. Order 1 means it fits only once, after the full 360°.\n\nA regular polygon with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " sides has "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " lines of symmetry and rotational symmetry of order "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": ".\nWhy: it fits onto itself after each turn of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "360^\\circ \\div n"
+        },
+        {
+          "type": "text",
+          "text": ", which happens "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " times in a full turn. Each line of symmetry passes through the centre and a corner or the middle of a side, and there are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " of them."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{l|c|c} \\text{shape} & \\text{lines of symmetry} & \\text{order of rotation} \\\\ \\hline \\text{isosceles triangle (not equilateral)} & 1 & 1 \\\\ \\text{equilateral triangle} & 3 & 3 \\\\ \\text{parallelogram (not a rectangle or rhombus)} & 0 & 2 \\\\ \\text{rectangle (not a square)} & 2 & 2 \\\\ \\text{rhombus (not a square)} & 2 & 2 \\\\ \\text{square} & 4 & 4 \\\\ \\text{kite (not a rhombus)} & 1 & 1 \\\\ \\text{isosceles trapezium} & 1 & 1 \\\\ \\text{regular pentagon} & 5 & 5 \\\\ \\text{regular hexagon} & 6 & 6 \\end{array}"
+        },
+        {
+          "type": "text",
+          "text": "Angles of a regular polygon from its centre. Join the centre of a regular polygon with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " sides to every corner. This makes "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " equal isosceles triangles, each with an angle of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "360^\\circ \\div n"
+        },
+        {
+          "type": "text",
+          "text": " at the centre (∠s at a pt). Two base angles of these triangles make one angle of the polygon."
         }
       ]
     },
     {
       "stable_key": "g1-14-recall",
-      "position": 7,
+      "position": 13,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: rotational symmetry",
       "prompt": [
         {
           "type": "text",
-          "text": "What is the rotational order of a regular hexagon?"
+          "text": "What is the order of rotational symmetry of a regular hexagon? Type the number only."
         }
       ],
       "response": {
@@ -185,23 +1400,869 @@
       "feedback": [
         {
           "type": "text",
-          "text": "A regular hexagon matches itself six times in one complete turn."
+          "text": "A regular hexagon fits onto itself after each turn of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "360^\\circ \\div 6 = 60^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ": at 60°, 120°, 180°, 240°, 300° and 360°. That is 6 times in a full turn, so the order is 6. A common wrong answer is 3, which counts only the turns up to 180°. Another is 60, which is the angle of each turn, not the order."
         }
       ]
     },
     {
-      "stable_key": "g1-lesson-04-summary",
-      "position": 8,
-      "type": "summary",
-      "title": "Method checklist",
-      "blocks": [
+      "stable_key": "g1-04-example-5",
+      "position": 14,
+      "type": "worked_example",
+      "title": "Example 5: symmetry and regular polygons",
+      "prompt": [
         {
           "type": "text",
-          "text": "A triangle's angles total 180° and a quadrilateral's total 360°. Equal sides give equal opposite angles in an isosceles triangle, and a regular polygon with n sides has n lines of symmetry and rotational symmetry of order n."
+          "text": "(a) Give the number of lines of symmetry and the order of rotational symmetry of an equilateral triangle, a parallelogram that is not a rectangle or a rhombus, and a kite that is not a rhombus.\n(b) Use triangles at the centre to find one angle of a regular hexagon.\n(c) Use triangles at the centre to find one angle of a regular octagon (8 sides)."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Equilateral triangle: 3 lines and order 3. Parallelogram: no lines of symmetry, but it fits onto itself after a half turn, so order 2. Kite: 1 line (through the corners where the equal sides meet) and order 1.\nWhy the parallelogram has no line of symmetry: folding along a diagonal or along a line through the middles of two sides does not put the shape on itself, unless it is a rhombus or a rectangle."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Join the centre to the 6 corners. Each angle at the centre is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "360^\\circ \\div 6 = 60^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ". Each triangle is isosceles (the centre is the same distance from every corner), so its base angles are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(180^\\circ - 60^\\circ) \\div 2 = 60^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ". The six triangles are equilateral.\nOne angle of the hexagon is made of two base angles:"
+            },
+            {
+              "type": "display_math",
+              "latex": "60^\\circ + 60^\\circ = 120^\\circ"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Each angle at the centre is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "360^\\circ \\div 8 = 45^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ". Each base angle is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(180^\\circ - 45^\\circ) \\div 2 = 135^\\circ \\div 2 = 67.5^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ".\nOne angle of the octagon is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2 \\times 67.5^\\circ = 135^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check (b): six equilateral triangles fit round the centre, 6 × 60 = 360. Check (c): 45 + 67.5 + 67.5 = 180, and the angle of the octagon, 135°, is bigger than the hexagon angle, 120°, as it should be: more sides make a rounder shape with wider corners."
+    },
+    {
+      "stable_key": "g1-04-example-6",
+      "position": 15,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): a square and an equilateral triangle",
+      "prompt": [
+        {
+          "type": "inline_math",
+          "latex": "ABCD"
         },
         {
           "type": "text",
-          "text": "Use only the properties that are stated or marked, record them on the diagram, then apply the angle sums."
+          "text": " is a square. An equilateral triangle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "DCE"
+        },
+        {
+          "type": "text",
+          "text": " is drawn on the side "
+        },
+        {
+          "type": "inline_math",
+          "latex": "DC"
+        },
+        {
+          "type": "text",
+          "text": ", outside the square, as in the diagram. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "E"
+        },
+        {
+          "type": "text",
+          "text": " is joined to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": " and to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": ".\n(a) Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle ADE"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) Explain why triangle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ADE"
+        },
+        {
+          "type": "text",
+          "text": " is isosceles, and find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle DAE"
+        },
+        {
+          "type": "text",
+          "text": ".\n(c) Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": ", the size of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle AEB"
+        },
+        {
+          "type": "text",
+          "text": ".\n(d) Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle EAB"
+        },
+        {
+          "type": "text",
+          "text": ", and say what type of triangle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ABE"
+        },
+        {
+          "type": "text",
+          "text": " is.\n"
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "g1-lesson-04-square"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) At "
+            },
+            {
+              "type": "inline_math",
+              "latex": "D"
+            },
+            {
+              "type": "text",
+              "text": ", the angle of the square and the angle of the equilateral triangle sit side by side."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\angle ADE = \\angle ADC + \\angle CDE = 90^\\circ + 60^\\circ = 150^\\circ \\quad \\text{(}\\angle\\text{ of square, } \\angle\\text{ of equilateral } \\triangle\\text{)}"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AD = DC"
+            },
+            {
+              "type": "text",
+              "text": " (sides of the square) and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "DC = DE"
+            },
+            {
+              "type": "text",
+              "text": " (sides of the equilateral triangle). So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AD = DE"
+            },
+            {
+              "type": "text",
+              "text": ", and triangle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ADE"
+            },
+            {
+              "type": "text",
+              "text": " is isosceles with apex "
+            },
+            {
+              "type": "inline_math",
+              "latex": "D"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\angle DAE = \\angle DEA = (180^\\circ - 150^\\circ) \\div 2 = 15^\\circ \\quad \\text{(base } \\angle\\text{s of isos. } \\triangle\\text{)}"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) In the same way, triangle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "BCE"
+            },
+            {
+              "type": "text",
+              "text": " is isosceles with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle BCE = 150^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle CEB = 15^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ".\nAt "
+            },
+            {
+              "type": "inline_math",
+              "latex": "E"
+            },
+            {
+              "type": "text",
+              "text": ", the angle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle DEC = 60^\\circ"
+            },
+            {
+              "type": "text",
+              "text": " is made of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle DEA"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle AEB"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle BEC"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "y = 60^\\circ - 15^\\circ - 15^\\circ = 30^\\circ \\quad \\text{(}\\angle DEC = 60^\\circ\\text{, } \\angle\\text{ of equilateral } \\triangle\\text{)}"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(d) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle EAB = \\angle DAB - \\angle DAE = 90^\\circ - 15^\\circ = 75^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ". In the same way "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle EBA = 75^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ".\nTriangle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "ABE"
+            },
+            {
+              "type": "text",
+              "text": " has two equal angles, 75° and 75°, so it is isosceles with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "EA = EB"
+            },
+            {
+              "type": "text",
+              "text": ". Its angles are 75°, 75° and 30°.\nWhy we can say "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle CEB = 15^\\circ"
+            },
+            {
+              "type": "text",
+              "text": " without working again: the whole figure is symmetrical about the line through "
+            },
+            {
+              "type": "inline_math",
+              "latex": "E"
+            },
+            {
+              "type": "text",
+              "text": " and the middle of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check triangle ABE: 75 + 75 + 30 = 180. Check triangle ADE: 150 + 15 + 15 = 180. The diagram is drawn to scale, and the angle at E between EA and EB measures 30°."
+    },
+    {
+      "stable_key": "g1-04-mistakes",
+      "position": 16,
+      "type": "explanation",
+      "title": "Common mistakes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: using the wrong angles for an exterior angle.\nWrong working: \"The exterior angle at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "R"
+        },
+        {
+          "type": "text",
+          "text": " is 127°, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle R + \\angle P = 127^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: the exterior angle equals the two interior opposite angles, the ones not next to it: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle P + \\angle Q"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: the angle next to the exterior angle makes 180° with it.\n\nMistake 2: forgetting to share between two base angles.\nWrong working: \"Apex 48°, so each base angle is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "180^\\circ - 48^\\circ = 132^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: 132° is shared by the two base angles: 66° each.\nHow to spot it: a base angle of an isosceles triangle is always acute.\n\nMistake 3: putting the equal angles in the wrong place.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "PQ = PR"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle P = \\angle Q"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: the equal angles are opposite the equal sides: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle Q = \\angle R"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: the apex is where the two equal sides meet. The base angles are the other two.\n\nMistake 4: using 180° for a quadrilateral.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "80 + 95 + 2x + x + 20 = 180"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: the angles of a quadrilateral add up to 360°.\nHow to spot it: 80 + 95 is already 175, which leaves almost nothing for two more angles.\n\nMistake 5: making the wrong angles of a kite equal.\nWrong working: \"In kite "
+        },
+        {
+          "type": "inline_math",
+          "latex": "ABCD"
+        },
+        {
+          "type": "text",
+          "text": " with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB = AD"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle A = \\angle C"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: the equal angles are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle B"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle D"
+        },
+        {
+          "type": "text",
+          "text": ", between a short side and a long side.\nHow to spot it: the equal angles are the two that the line of symmetry folds onto each other.\n\nMistake 6: thinking all four sides are equal means a regular polygon.\nWrong working: \"A rhombus has four equal sides, so it is regular.\"\nWhy it is wrong: a regular polygon needs equal sides and equal angles. A rhombus with angles 72° and 108° is not regular.\nHow to spot it: check the angles too.\n\nMistake 7: mixing up the order of rotation and the angle of turn.\nWrong working: \"The order of rotational symmetry of a regular hexagon is 60.\"\nWhy it is wrong: 60° is the angle of each turn. The order is how many times it fits in one full turn: 6.\nHow to spot it: the order of a regular polygon is its number of sides.\n\nMistake 8: using a fact for the wrong triangle.\nWrong working: \"Triangle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "DCE"
+        },
+        {
+          "type": "text",
+          "text": " is equilateral, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle AEB = 60^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: the 60° angle at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "E"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle DEC"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle AEB"
+        },
+        {
+          "type": "text",
+          "text": " is only the part of it between "
+        },
+        {
+          "type": "inline_math",
+          "latex": "EA"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "EB"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "60^\\circ - 15^\\circ - 15^\\circ = 30^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: name each angle by its three letters, and check which triangle it belongs to. Use only marked equal sides and given angles, not how the sketch looks."
+        }
+      ]
+    },
+    {
+      "stable_key": "g1-04-exam-tips",
+      "position": 17,
+      "type": "explanation",
+      "title": "Exam tips: wording, typing and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"Isosceles\" means two equal sides, so two equal base angles. Find the apex first: it is where the equal sides meet.\n• \"Exterior angle\" means the angle outside, between one side and the extension of the next side.\n• \"Interior opposite angles\" means the two angles of the triangle not next to the exterior angle.\n• \"Regular\" means all sides equal and all angles equal.\n• \"Order of rotational symmetry\" means how many times the shape fits onto itself in one full turn.\n\nReasons in short form:"
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{l|l} \\text{fact} & \\text{reason to write} \\\\ \\hline a + b + c = 180^\\circ & \\angle\\text{ sum of } \\triangle \\\\ \\text{exterior angle} = a + b & \\text{ext. } \\angle\\text{ of } \\triangle \\\\ \\text{two equal angles} & \\text{base } \\angle\\text{s of isos. } \\triangle \\\\ \\text{four angles} = 360^\\circ & \\angle\\text{ sum of quad.} \\end{array}"
+        },
+        {
+          "type": "text",
+          "text": "Check your answer by hand:\n1. Add the angles of every triangle you used: 180°. For a quadrilateral: 360°.\n2. A triangle has at most one angle of 90° or more.\n3. In an isosceles triangle, the base angles are equal and acute.\n4. If you can find an angle in two ways (for example a straight line and an exterior angle), do both: they must agree.\n\nTyping answers. Type the number only, for example 66. For an angle you may add the ° sign. For an order or a number of lines of symmetry, type a whole number such as 6. Do not type "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x ="
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "g1-04-check-challenge",
+      "position": 18,
+      "type": "active_recall",
+      "title": "Challenge check: an isosceles triangle",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "In triangle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "PQR"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "PQ = PR"
+        },
+        {
+          "type": "text",
+          "text": ". The side "
+        },
+        {
+          "type": "inline_math",
+          "latex": "RQ"
+        },
+        {
+          "type": "text",
+          "text": " is extended beyond "
+        },
+        {
+          "type": "inline_math",
+          "latex": "Q"
+        },
+        {
+          "type": "text",
+          "text": ", and the exterior angle at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "Q"
+        },
+        {
+          "type": "text",
+          "text": " is 3 times "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle P"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle P"
+        },
+        {
+          "type": "text",
+          "text": ". Type the number of degrees only, for example 66."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "36",
+        "canonical_latex": "36^\\circ",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "°",
+          "accepted": [
+            "°",
+            "degrees",
+            "degree",
+            "deg"
+          ],
+          "required": false
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Let "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle P = p^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". The base angles are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle Q = \\angle R = (180 - p) \\div 2"
+        },
+        {
+          "type": "text",
+          "text": ". The exterior angle at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "Q"
+        },
+        {
+          "type": "text",
+          "text": " equals "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle P + \\angle R"
+        },
+        {
+          "type": "text",
+          "text": " (ext. ∠ of △), so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "p + \\frac{180 - p}{2} = 3p"
+        },
+        {
+          "type": "text",
+          "text": ". Multiply by 2: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2p + 180 - p = 6p"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "180 = 5p"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "p = 36"
+        },
+        {
+          "type": "text",
+          "text": ". Check: the base angles are 72°, the exterior angle is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "180 - 72 = 108^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 \\times 36 = 108"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 72, a base angle. Another is 108, the exterior angle."
+        }
+      ]
+    },
+    {
+      "stable_key": "g1-04-summary",
+      "position": 19,
+      "type": "summary",
+      "title": "Summary: triangles, quadrilaterals and polygons on one screen",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Triangle facts, each with its reason:\n• the angles add up to 180° (∠ sum of △), proved with a line through one corner parallel to the opposite side;\n• an exterior angle equals the two interior opposite angles (ext. ∠ of △);\n• an isosceles triangle has equal base angles, opposite the equal sides (base ∠s of isos. △);\n• an equilateral triangle has three angles of 60°.\n\nQuadrilaterals: the angles add up to 360°. Parallelogram: opposite angles equal, neighbours add up to 180°, diagonals bisect each other. Rectangle: right angles, equal diagonals. Rhombus: equal sides, diagonals meet at 90°. Kite: one line of symmetry, one pair of equal angles between unequal sides.\n\nRegular polygon with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " sides: all sides and angles equal, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " lines of symmetry, order of rotational symmetry "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": ". From the centre: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " isosceles triangles with angle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "360^\\circ \\div n"
+        },
+        {
+          "type": "text",
+          "text": "; two base angles make one angle of the polygon (120° for a hexagon).\n\nMethod: mark what you know, look for isosceles triangles, use one fact per step with its reason, then check 180° and 360°."
         }
       ]
     }
@@ -211,7 +2272,7 @@
       "asset_key": "g1-lesson-04-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g1-lesson-04-polygons-r3.svg",
+      "path": "assets/g1-lesson-04-polygons-r4.svg",
       "alt_text": "An isosceles triangle with its two equal sides shown by tick marks. One equal side is extended beyond the apex, and the exterior angle between this extension and the other equal side is marked 116°. Each base angle is marked x. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-plane-geometry-svg-v1",
@@ -416,14 +2477,1387 @@
       "sha256": "8667c1fc43d6fe6dbe0e9ec3b723df025ddb93fc28321234d11dffea52f125f3",
       "width": 600,
       "height": 422
+    },
+    {
+      "asset_key": "g1-lesson-04-sum",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g1-lesson-04-sum-r4.svg",
+      "alt_text": "Triangle ABC with base AB. A straight line DE passes through C, parallel to AB; the two parallel lines are shown with arrow marks. The angles of the triangle at A, B and C are marked a, b and c. At C, angle DCA is marked a and angle BCE is marked b.",
+      "generation_spec": {
+        "renderer": "nextscholar-plane-geometry-svg-v1",
+        "diagram_kind": "triangle",
+        "lesson_key": "g1-lesson-04",
+        "template": "lesson_figure",
+        "inputs": {
+          "kind": "triangle",
+          "title": "Why the angles of a triangle add up to 180°",
+          "alt_text": "Triangle ABC with base AB. A straight line DE passes through C, parallel to AB; the two parallel lines are shown with arrow marks. The angles of the triangle at A, B and C are marked a, b and c. At C, angle DCA is marked a and angle BCE is marked b.",
+          "points": {
+            "A": [
+              0.0,
+              0.0
+            ],
+            "B": [
+              1.0,
+              0.0
+            ],
+            "C": [
+              0.6003,
+              0.8573
+            ],
+            "D": [
+              0.0003,
+              0.8573
+            ],
+            "E": [
+              1.2003,
+              0.8573
+            ]
+          },
+          "polygon": [
+            "A",
+            "B",
+            "C"
+          ],
+          "polygon_role": "triangle",
+          "segments": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "B",
+              "C"
+            ],
+            [
+              "C",
+              "A"
+            ],
+            [
+              "D",
+              "E"
+            ]
+          ],
+          "parallel": [
+            {
+              "segments": [
+                "AB",
+                "DE"
+              ],
+              "position": 0.78
+            }
+          ],
+          "angles": [
+            {
+              "key": "angle-a",
+              "vertex": "A",
+              "from": "B",
+              "to": "C",
+              "label": "a",
+              "degrees": 55,
+              "radius": 40
+            },
+            {
+              "key": "angle-b",
+              "vertex": "B",
+              "from": "C",
+              "to": "A",
+              "label": "b",
+              "degrees": 65,
+              "radius": 40
+            },
+            {
+              "key": "angle-c",
+              "vertex": "C",
+              "from": "A",
+              "to": "B",
+              "label": "c",
+              "degrees": 60,
+              "radius": 36
+            },
+            {
+              "key": "angle-a2",
+              "vertex": "C",
+              "from": "D",
+              "to": "A",
+              "label": "a",
+              "degrees": 55,
+              "radius": 40
+            },
+            {
+              "key": "angle-b2",
+              "vertex": "C",
+              "from": "B",
+              "to": "E",
+              "label": "b",
+              "degrees": 65,
+              "radius": 40
+            }
+          ],
+          "relationships": [
+            {
+              "type": "collinear",
+              "points": [
+                "D",
+                "C",
+                "E"
+              ]
+            },
+            {
+              "type": "angle_sum",
+              "angles": [
+                "angle-a2",
+                "angle-c",
+                "angle-b2"
+              ],
+              "value": 180
+            },
+            {
+              "type": "angle_sum",
+              "angles": [
+                "angle-a",
+                "angle-b",
+                "angle-c"
+              ],
+              "value": 180
+            }
+          ],
+          "vertex_labels": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "label_away": {
+            "C": "A"
+          },
+          "max_width": 420,
+          "max_height": 280
+        },
+        "not_to_scale": false,
+        "dimensions": {
+          "points": {
+            "A": [
+              0.0,
+              0.0
+            ],
+            "B": [
+              1.0,
+              0.0
+            ],
+            "C": [
+              0.6003,
+              0.8573
+            ],
+            "D": [
+              0.0003,
+              0.8573
+            ],
+            "E": [
+              1.2003,
+              0.8573
+            ]
+          }
+        },
+        "forbidden_visible_labels": [],
+        "unknowns": [],
+        "task": "teaching",
+        "drawn_to_scale": true,
+        "parallel_marks": [
+          {
+            "segments": [
+              "AB",
+              "DE"
+            ]
+          }
+        ],
+        "viewbox": [
+          600.0,
+          368.0
+        ],
+        "points": {
+          "A": [
+            103.99,
+            328.0
+          ],
+          "B": [
+            430.59,
+            328.0
+          ],
+          "C": [
+            300.05,
+            48.0
+          ],
+          "D": [
+            104.08,
+            48.0
+          ],
+          "E": [
+            496.01,
+            48.0
+          ]
+        },
+        "segments": [
+          {
+            "key": "AB",
+            "from": "A",
+            "to": "B",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "BC",
+            "from": "B",
+            "to": "C",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "CA",
+            "from": "C",
+            "to": "A",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "DE",
+            "from": "D",
+            "to": "E",
+            "hidden": false,
+            "role": "edge"
+          }
+        ],
+        "right_angles": [],
+        "angles": [
+          {
+            "vertex": "A",
+            "arms": [
+              "B",
+              "C"
+            ],
+            "marker_key": "angle-a",
+            "drawn_degrees": 55.0,
+            "degrees": 55
+          },
+          {
+            "vertex": "B",
+            "arms": [
+              "C",
+              "A"
+            ],
+            "marker_key": "angle-b",
+            "drawn_degrees": 65.0,
+            "degrees": 65
+          },
+          {
+            "vertex": "C",
+            "arms": [
+              "A",
+              "B"
+            ],
+            "marker_key": "angle-c",
+            "drawn_degrees": 60.0,
+            "degrees": 60
+          },
+          {
+            "vertex": "C",
+            "arms": [
+              "D",
+              "A"
+            ],
+            "marker_key": "angle-a2",
+            "drawn_degrees": 55.0,
+            "degrees": 55
+          },
+          {
+            "vertex": "C",
+            "arms": [
+              "B",
+              "E"
+            ],
+            "marker_key": "angle-b2",
+            "drawn_degrees": 65.0,
+            "degrees": 65
+          }
+        ],
+        "angle_markers": [
+          {
+            "marker_key": "angle-a",
+            "center": [
+              103.99,
+              328.0
+            ],
+            "radius": 40.0,
+            "start_ray_point": [
+              430.59,
+              328.0
+            ],
+            "end_ray_point": [
+              300.05,
+              48.0
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          },
+          {
+            "marker_key": "angle-b",
+            "center": [
+              430.59,
+              328.0
+            ],
+            "radius": 40.0,
+            "start_ray_point": [
+              300.05,
+              48.0
+            ],
+            "end_ray_point": [
+              103.99,
+              328.0
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          },
+          {
+            "marker_key": "angle-c",
+            "center": [
+              300.05,
+              48.0
+            ],
+            "radius": 36.0,
+            "start_ray_point": [
+              103.99,
+              328.0
+            ],
+            "end_ray_point": [
+              430.59,
+              328.0
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          },
+          {
+            "marker_key": "angle-a2",
+            "center": [
+              300.05,
+              48.0
+            ],
+            "radius": 40.0,
+            "start_ray_point": [
+              104.08,
+              48.0
+            ],
+            "end_ray_point": [
+              103.99,
+              328.0
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          },
+          {
+            "marker_key": "angle-b2",
+            "center": [
+              300.05,
+              48.0
+            ],
+            "radius": 40.0,
+            "start_ray_point": [
+              430.59,
+              328.0
+            ],
+            "end_ray_point": [
+              496.01,
+              48.0
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          }
+        ],
+        "labels": [
+          {
+            "text": "a",
+            "target": "angle:angle-a"
+          },
+          {
+            "text": "b",
+            "target": "angle:angle-b"
+          },
+          {
+            "text": "c",
+            "target": "angle:angle-c"
+          },
+          {
+            "text": "a",
+            "target": "angle:angle-a2"
+          },
+          {
+            "text": "b",
+            "target": "angle:angle-b2"
+          },
+          {
+            "text": "A",
+            "target": "point:A"
+          },
+          {
+            "text": "B",
+            "target": "point:B"
+          },
+          {
+            "text": "C",
+            "target": "point:C"
+          },
+          {
+            "text": "D",
+            "target": "point:D"
+          },
+          {
+            "text": "E",
+            "target": "point:E"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "parallel",
+            "segments": [
+              "AB",
+              "DE"
+            ]
+          },
+          {
+            "type": "collinear",
+            "points": [
+              "D",
+              "C",
+              "E"
+            ]
+          },
+          {
+            "type": "angle_sum",
+            "angles": [
+              "angle-a2",
+              "angle-c",
+              "angle-b2"
+            ],
+            "value": 180
+          },
+          {
+            "type": "angle_sum",
+            "angles": [
+              "angle-a",
+              "angle-b",
+              "angle-c"
+            ],
+            "value": 180
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "3668c4207c2b70585823ca4176081cf4291608e9e1c8102dadfed4cf58eee0a0",
+      "width": 600,
+      "height": 368
+    },
+    {
+      "asset_key": "g1-lesson-04-expressions",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g1-lesson-04-expressions-r4.svg",
+      "alt_text": "Triangle ABC with base AB. The angle at A is marked (x + 10)°, the angle at B is marked x° and the angle at C, at the top, is marked (x + 20)°.",
+      "generation_spec": {
+        "renderer": "nextscholar-plane-geometry-svg-v1",
+        "diagram_kind": "triangle",
+        "lesson_key": "g1-lesson-04",
+        "template": "lesson_figure",
+        "inputs": {
+          "kind": "triangle",
+          "title": "A triangle with angles written in x",
+          "alt_text": "Triangle ABC with base AB. The angle at A is marked (x + 10)°, the angle at B is marked x° and the angle at C, at the top, is marked (x + 20)°.",
+          "points": {
+            "A": [
+              0.0,
+              0.0
+            ],
+            "B": [
+              1.0,
+              0.0
+            ],
+            "C": [
+              0.4076,
+              0.706
+            ]
+          },
+          "polygon": [
+            "A",
+            "B",
+            "C"
+          ],
+          "polygon_role": "triangle",
+          "segments": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "B",
+              "C"
+            ],
+            [
+              "C",
+              "A"
+            ]
+          ],
+          "angles": [
+            {
+              "key": "angle-a",
+              "vertex": "A",
+              "from": "B",
+              "to": "C",
+              "label": "(x + 10)°",
+              "degrees": 60,
+              "radius": 100
+            },
+            {
+              "key": "angle-b",
+              "vertex": "B",
+              "from": "C",
+              "to": "A",
+              "label": "x°",
+              "degrees": 50,
+              "radius": 60
+            },
+            {
+              "key": "angle-c",
+              "vertex": "C",
+              "from": "A",
+              "to": "B",
+              "label": "(x + 20)°",
+              "degrees": 70,
+              "radius": 90
+            }
+          ],
+          "relationships": [
+            {
+              "type": "angle_sum",
+              "angles": [
+                "angle-a",
+                "angle-b",
+                "angle-c"
+              ],
+              "value": 180
+            }
+          ],
+          "vertex_labels": [
+            "A",
+            "B",
+            "C"
+          ],
+          "max_width": 420,
+          "max_height": 320
+        },
+        "not_to_scale": false,
+        "dimensions": {
+          "points": {
+            "A": [
+              0.0,
+              0.0
+            ],
+            "B": [
+              1.0,
+              0.0
+            ],
+            "C": [
+              0.4076,
+              0.706
+            ]
+          }
+        },
+        "forbidden_visible_labels": [],
+        "unknowns": [],
+        "task": "teaching",
+        "drawn_to_scale": true,
+        "viewbox": [
+          600.0,
+          385.0
+        ],
+        "points": {
+          "A": [
+            90.0,
+            344.52
+          ],
+          "B": [
+            510.0,
+            344.52
+          ],
+          "C": [
+            261.19,
+            48.0
+          ]
+        },
+        "segments": [
+          {
+            "key": "AB",
+            "from": "A",
+            "to": "B",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "BC",
+            "from": "B",
+            "to": "C",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "CA",
+            "from": "C",
+            "to": "A",
+            "hidden": false,
+            "role": "edge"
+          }
+        ],
+        "right_angles": [],
+        "angles": [
+          {
+            "vertex": "A",
+            "arms": [
+              "B",
+              "C"
+            ],
+            "marker_key": "angle-a",
+            "drawn_degrees": 60.0,
+            "degrees": 60
+          },
+          {
+            "vertex": "B",
+            "arms": [
+              "C",
+              "A"
+            ],
+            "marker_key": "angle-b",
+            "drawn_degrees": 50.0,
+            "degrees": 50
+          },
+          {
+            "vertex": "C",
+            "arms": [
+              "A",
+              "B"
+            ],
+            "marker_key": "angle-c",
+            "drawn_degrees": 70.0,
+            "degrees": 70
+          }
+        ],
+        "angle_markers": [
+          {
+            "marker_key": "angle-a",
+            "center": [
+              90.0,
+              344.52
+            ],
+            "radius": 100.0,
+            "start_ray_point": [
+              510.0,
+              344.52
+            ],
+            "end_ray_point": [
+              261.19,
+              48.0
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          },
+          {
+            "marker_key": "angle-b",
+            "center": [
+              510.0,
+              344.52
+            ],
+            "radius": 60.0,
+            "start_ray_point": [
+              261.19,
+              48.0
+            ],
+            "end_ray_point": [
+              90.0,
+              344.52
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          },
+          {
+            "marker_key": "angle-c",
+            "center": [
+              261.19,
+              48.0
+            ],
+            "radius": 90.0,
+            "start_ray_point": [
+              90.0,
+              344.52
+            ],
+            "end_ray_point": [
+              510.0,
+              344.52
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          }
+        ],
+        "labels": [
+          {
+            "text": "(x + 10)°",
+            "target": "angle:angle-a"
+          },
+          {
+            "text": "x°",
+            "target": "angle:angle-b"
+          },
+          {
+            "text": "(x + 20)°",
+            "target": "angle:angle-c"
+          },
+          {
+            "text": "A",
+            "target": "point:A"
+          },
+          {
+            "text": "B",
+            "target": "point:B"
+          },
+          {
+            "text": "C",
+            "target": "point:C"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "angle_sum",
+            "angles": [
+              "angle-a",
+              "angle-b",
+              "angle-c"
+            ],
+            "value": 180
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "56411dc1ad5d2f673000539c6a245edf3ed554a78ca20117bb94f3c7fffa0cf1",
+      "width": 600,
+      "height": 385
+    },
+    {
+      "asset_key": "g1-lesson-04-kite",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g1-lesson-04-kite-r4.svg",
+      "alt_text": "Kite ABCD with A at the top, C at the bottom and the symmetry diagonal shown dashed. AB and AD have a single tick; CB and CD have double ticks. Angle A is marked 76°, angle C is marked 120° and angle B is marked x. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-plane-geometry-svg-v1",
+        "diagram_kind": "kite",
+        "lesson_key": "g1-lesson-04",
+        "template": "kite_angles",
+        "inputs": {
+          "angle_a": 76,
+          "angle_c": 120
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "angles": {
+            "A": 76,
+            "C": 120
+          }
+        },
+        "forbidden_visible_labels": [
+          "82"
+        ],
+        "unknowns": [
+          {
+            "target": "angle:angle-x",
+            "label": "x"
+          }
+        ],
+        "forbid_right_angle_marker": true,
+        "equal_marks": [
+          {
+            "segments": [
+              "AB",
+              "AD"
+            ],
+            "ticks": 1
+          },
+          {
+            "segments": [
+              "CB",
+              "CD"
+            ],
+            "ticks": 2
+          }
+        ],
+        "viewbox": [
+          600.0,
+          419.0
+        ],
+        "points": {
+          "A": [
+            300.0,
+            48.0
+          ],
+          "B": [
+            140.0,
+            252.79
+          ],
+          "C": [
+            300.0,
+            345.17
+          ],
+          "D": [
+            460.0,
+            252.79
+          ],
+          "E": [
+            300.0,
+            131.21
+          ],
+          "F": [
+            300.0,
+            261.96
+          ]
+        },
+        "segments": [
+          {
+            "key": "AB",
+            "from": "A",
+            "to": "B",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "AD",
+            "from": "A",
+            "to": "D",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "CB",
+            "from": "C",
+            "to": "B",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "CD",
+            "from": "C",
+            "to": "D",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "EF",
+            "from": "E",
+            "to": "F",
+            "hidden": true,
+            "role": "edge"
+          }
+        ],
+        "right_angles": [],
+        "angles": [
+          {
+            "vertex": "A",
+            "arms": [
+              "B",
+              "D"
+            ],
+            "marker_key": "angle-a",
+            "drawn_degrees": 76.0,
+            "degrees": 76.0
+          },
+          {
+            "vertex": "C",
+            "arms": [
+              "D",
+              "B"
+            ],
+            "marker_key": "angle-c",
+            "drawn_degrees": 120.0,
+            "degrees": 120.0
+          },
+          {
+            "vertex": "B",
+            "arms": [
+              "C",
+              "A"
+            ],
+            "marker_key": "angle-x",
+            "drawn_degrees": 82.0,
+            "degrees": 82.0
+          }
+        ],
+        "angle_markers": [
+          {
+            "marker_key": "angle-a",
+            "center": [
+              300.0,
+              48.0
+            ],
+            "radius": 44.0,
+            "start_ray_point": [
+              140.0,
+              252.79
+            ],
+            "end_ray_point": [
+              460.0,
+              252.79
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          },
+          {
+            "marker_key": "angle-c",
+            "center": [
+              300.0,
+              345.17
+            ],
+            "radius": 36.0,
+            "start_ray_point": [
+              460.0,
+              252.79
+            ],
+            "end_ray_point": [
+              140.0,
+              252.79
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          },
+          {
+            "marker_key": "angle-x",
+            "center": [
+              140.0,
+              252.79
+            ],
+            "radius": 34.0,
+            "start_ray_point": [
+              300.0,
+              345.17
+            ],
+            "end_ray_point": [
+              300.0,
+              48.0
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          }
+        ],
+        "labels": [
+          {
+            "text": "76°",
+            "target": "angle:angle-a"
+          },
+          {
+            "text": "120°",
+            "target": "angle:angle-c"
+          },
+          {
+            "text": "x",
+            "target": "angle:angle-x"
+          },
+          {
+            "text": "A",
+            "target": "point:A"
+          },
+          {
+            "text": "B",
+            "target": "point:B"
+          },
+          {
+            "text": "C",
+            "target": "point:C"
+          },
+          {
+            "text": "D",
+            "target": "point:D"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "unequal_segments",
+            "segments": [
+              "AB",
+              "CB"
+            ]
+          },
+          {
+            "type": "collinear",
+            "points": [
+              "A",
+              "E",
+              "F",
+              "C"
+            ]
+          },
+          {
+            "type": "angle_sum",
+            "angles": [
+              "angle-a",
+              "angle-c",
+              "angle-x",
+              "angle-x"
+            ],
+            "value": 360
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "8e6745061d4e9e59e92abd43c5b0734f3fdd7c1c67b44581fe36ed3203e4fdc5",
+      "width": 600,
+      "height": 419
+    },
+    {
+      "asset_key": "g1-lesson-04-square",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g1-lesson-04-square-r4.svg",
+      "alt_text": "Square ABCD with AB at the bottom and DC at the top, with right angles marked at A and B. An equilateral triangle DCE is drawn on DC, outside the square, so E is above DC. All the sides of the square and of the triangle have the same tick mark. E is joined to A and to B, and angle AEB is marked y.",
+      "generation_spec": {
+        "renderer": "nextscholar-plane-geometry-svg-v1",
+        "diagram_kind": "triangle",
+        "lesson_key": "g1-lesson-04",
+        "template": "lesson_figure",
+        "inputs": {
+          "kind": "triangle",
+          "title": "A square with an equilateral triangle on one side",
+          "alt_text": "Square ABCD with AB at the bottom and DC at the top, with right angles marked at A and B. An equilateral triangle DCE is drawn on DC, outside the square, so E is above DC. All the sides of the square and of the triangle have the same tick mark. E is joined to A and to B, and angle AEB is marked y.",
+          "points": {
+            "A": [
+              0.0,
+              0.0
+            ],
+            "B": [
+              1.0,
+              0.0
+            ],
+            "C": [
+              1.0,
+              1.0
+            ],
+            "D": [
+              0.0,
+              1.0
+            ],
+            "E": [
+              0.5,
+              1.866
+            ]
+          },
+          "polygon": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "polygon_role": "polygon",
+          "segments": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "B",
+              "C"
+            ],
+            [
+              "C",
+              "D"
+            ],
+            [
+              "D",
+              "A"
+            ],
+            [
+              "D",
+              "E"
+            ],
+            [
+              "C",
+              "E"
+            ],
+            {
+              "from": "A",
+              "to": "E",
+              "thin": true
+            },
+            {
+              "from": "B",
+              "to": "E",
+              "thin": true
+            }
+          ],
+          "equal": [
+            {
+              "segments": [
+                "AB",
+                "BC",
+                "CD",
+                "DA",
+                "DE",
+                "CE"
+              ],
+              "ticks": 1
+            }
+          ],
+          "right_angles": [
+            [
+              "A",
+              "B",
+              "D"
+            ],
+            [
+              "B",
+              "C",
+              "A"
+            ]
+          ],
+          "angles": [
+            {
+              "key": "angle-y",
+              "vertex": "E",
+              "from": "A",
+              "to": "B",
+              "label": "y",
+              "degrees": 30,
+              "radius": 70
+            }
+          ],
+          "vertex_labels": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "max_width": 300,
+          "max_height": 330
+        },
+        "not_to_scale": false,
+        "dimensions": {
+          "points": {
+            "A": [
+              0.0,
+              0.0
+            ],
+            "B": [
+              1.0,
+              0.0
+            ],
+            "C": [
+              1.0,
+              1.0
+            ],
+            "D": [
+              0.0,
+              1.0
+            ],
+            "E": [
+              0.5,
+              1.866
+            ]
+          }
+        },
+        "forbidden_visible_labels": [],
+        "unknowns": [],
+        "task": "teaching",
+        "drawn_to_scale": true,
+        "equal_marks": [
+          {
+            "segments": [
+              "AB",
+              "BC",
+              "CD",
+              "DA",
+              "DE",
+              "CE"
+            ],
+            "ticks": 1
+          }
+        ],
+        "viewbox": [
+          600.0,
+          418.0
+        ],
+        "points": {
+          "A": [
+            211.58,
+            378.0
+          ],
+          "B": [
+            388.42,
+            378.0
+          ],
+          "C": [
+            388.42,
+            201.15
+          ],
+          "D": [
+            211.58,
+            201.15
+          ],
+          "E": [
+            300.0,
+            48.0
+          ]
+        },
+        "segments": [
+          {
+            "key": "AB",
+            "from": "A",
+            "to": "B",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "BC",
+            "from": "B",
+            "to": "C",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "CD",
+            "from": "C",
+            "to": "D",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "DA",
+            "from": "D",
+            "to": "A",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "DE",
+            "from": "D",
+            "to": "E",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "CE",
+            "from": "C",
+            "to": "E",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "AE",
+            "from": "A",
+            "to": "E",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "BE",
+            "from": "B",
+            "to": "E",
+            "hidden": false,
+            "role": "edge"
+          }
+        ],
+        "right_angles": [
+          {
+            "vertex": "A",
+            "arms": [
+              "B",
+              "D"
+            ],
+            "marker_size": 20
+          },
+          {
+            "vertex": "B",
+            "arms": [
+              "C",
+              "A"
+            ],
+            "marker_size": 20
+          }
+        ],
+        "angles": [
+          {
+            "vertex": "E",
+            "arms": [
+              "A",
+              "B"
+            ],
+            "marker_key": "angle-y",
+            "drawn_degrees": 30.0,
+            "degrees": 30
+          }
+        ],
+        "angle_markers": [
+          {
+            "marker_key": "angle-y",
+            "center": [
+              300.0,
+              48.0
+            ],
+            "radius": 70.0,
+            "start_ray_point": [
+              211.58,
+              378.0
+            ],
+            "end_ray_point": [
+              388.42,
+              378.0
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          }
+        ],
+        "labels": [
+          {
+            "text": "y",
+            "target": "angle:angle-y"
+          },
+          {
+            "text": "A",
+            "target": "point:A"
+          },
+          {
+            "text": "B",
+            "target": "point:B"
+          },
+          {
+            "text": "C",
+            "target": "point:C"
+          },
+          {
+            "text": "D",
+            "target": "point:D"
+          },
+          {
+            "text": "E",
+            "target": "point:E"
+          }
+        ],
+        "relationships": [],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "bac15edc8a032ac7f7bf9a91d49e77a905c13b5c3468ea68f76a2c19f32cac1a",
+      "width": 600,
+      "height": 418
     }
   ],
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-13T10:30:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Diagram regenerated from the content data with nextscholar-plane-geometry-svg-v1; awaiting Mathematics and editorial review."
+    "review_notes": "Revision 4: full lesson notes rewritten to the pilot standard (December 2026). Uses N7 (linear equations) and G1 Lessons 1 to 3 (angle facts and parallel lines). The angle sum of a triangle is proved with a line parallel to the base. Classifying quadrilaterals from their properties is left to G1 Lesson 5, and the angle sums of polygons with more than four sides to G1 Lesson 6: the angle of a regular hexagon and a regular octagon is found from triangles at the centre. Reasons are written in the short Singapore form (∠ sum of △, ext. ∠ of △, base ∠s of isos. △). Five checked plane-geometry diagrams: an isosceles triangle with an exterior angle of 116° (kept, drawn again), the angle sum proof (lesson_figure, new), a triangle with angles (x + 10)°, x° and (x + 20)° (lesson_figure, new), a kite with angles 76° and 120° (kite_angles, new) and a square with an equilateral triangle on one side (lesson_figure, new); the lesson_figure diagrams are drawn to scale. The check g1-14-recall keeps its stable key and question. Awaiting founder approval and Mathematics and editorial review."
   }
 }

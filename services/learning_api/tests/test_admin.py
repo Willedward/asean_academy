@@ -39,6 +39,9 @@ class FakeBetaOperationsRepository:
             "course_key": "g3-sec1-math",
             "course_revision": 1,
             "target_track": None,
+            "participant": "adult",
+            "parent_agreed_on": None,
+            "parent_notice_version": None,
             "courses": [{"course_key": "g3-sec1-math", "course_revision": 1}],
             "status": "active",
             "max_uses": 1,
@@ -103,8 +106,9 @@ class FakeBetaOperationsRepository:
             },
         }
 
-    def audit_events(self, *, limit):
+    def audit_events(self, *, limit, include_payments=False):
         assert limit <= 200
+        self.audit_included_payments = include_payments
         return {
             "events": [
                 {
@@ -186,6 +190,7 @@ def test_admin_can_create_and_revoke_invitation_with_raw_code_returned_once():
         "admin-token",
         json={
             "email": "  New.Student@Example.Test ",
+            "participant": "adult",
             "course_key": "g3-sec1-math",
             "expires_days": 10,
             "max_uses": 1,
@@ -226,8 +231,8 @@ def test_admin_audit_accepts_tutor_conversation_events():
     app, repository = application()
     original_audit_events = repository.audit_events
 
-    def audit_events(*, limit):
-        result = original_audit_events(limit=limit)
+    def audit_events(*, limit, include_payments=False):
+        result = original_audit_events(limit=limit, include_payments=include_payments)
         base = result["events"][0]
         return {
             "events": [
@@ -243,6 +248,38 @@ def test_admin_audit_accepts_tutor_conversation_events():
         "tutor_evaluation_conversation_created",
         "tutor_evaluation_conversation_turn_created",
     ]
+
+
+def test_audit_history_hides_payment_rows_from_content_admins():
+    app, repository = application()
+
+    content = request(app, "GET", "/api/v1/admin/audit-events", "admin-token")
+    assert content.status_code == 200
+    assert repository.audit_included_payments is False
+
+    repository.role_for = lambda learner_id: (
+        "academic_admin" if learner_id == ADMIN_ID else "student"
+    )
+    academic = request(app, "GET", "/api/v1/admin/audit-events", "admin-token")
+    assert academic.status_code == 200
+    assert repository.audit_included_payments is True
+
+
+def test_only_academic_admins_change_the_league_switch():
+    app, repository = application()
+    path = "/api/v1/admin/league-switch"
+    for method, body in (("PUT", {"enabled": True}), ("DELETE", None)):
+        denied = request(app, method, path, "admin-token", json=body)
+        assert denied.status_code == 403, (method, denied.text)
+        assert denied.json()["error"]["code"] == "academic_administrator_required"
+
+    repository.role_for = lambda learner_id: (
+        "academic_admin" if learner_id == ADMIN_ID else "student"
+    )
+    # Past the role check; this test app has no database, so the switch itself is unavailable.
+    for method, body in (("PUT", {"enabled": True}), ("DELETE", None)):
+        allowed = request(app, method, path, "admin-token", json=body)
+        assert allowed.status_code == 503, (method, allowed.text)
 
 
 def test_only_academic_admin_can_view_deployment_status():
@@ -271,7 +308,7 @@ def test_only_academic_admin_can_view_deployment_status():
     assert response.status_code == 200
     assert response.json()["request_id"] == "operations-test"
     assert response.json()["database"]["resources"]["current_questions"] == 40
-    assert response.json()["release"]["required_schema_revision"] == "202612040064"
+    assert response.json()["release"]["required_schema_revision"] == "202612140081"
 
 
 def test_academic_admin_can_record_safe_release_evidence_but_environment_stays_off():
@@ -399,6 +436,25 @@ def test_admin_invitation_contract_rejects_invalid_email():
     )
     assert response.status_code == 422
     assert response.json()["error"]["code"] == "validation_error"
+    # Staff see the real reason, not a generic contract message.
+    assert response.json()["error"]["message"] == "Enter a valid email address."
+
+
+def test_admin_invitation_refusal_names_the_age_rule():
+    app, _ = application()
+    response = request(
+        app,
+        "POST",
+        "/api/v1/admin/invitations",
+        "admin-token",
+        json={
+            "participant": "student",
+            "email": "young@example.com",
+            "parent_agreement": {"birth_month": "2020-01", "agreed_on": "2026-01-01"},
+        },
+    )
+    assert response.status_code == 422
+    assert response.json()["error"]["message"] == "Students must be at least 12 years old."
 
 
 def test_new_academic_operations_reject_content_admin_and_students():
@@ -708,11 +764,11 @@ def test_content_admin_cannot_request_publication():
 
 
 def test_invitation_chooses_one_course_or_a_whole_track():
-    assert CreateInvitationRequest(email="a@example.test").course_keys == ("g3-sec1-math",)
+    assert CreateInvitationRequest(participant="adult", email="a@example.test").course_keys == ("g3-sec1-math",)
     assert CreateInvitationRequest(
-        email="a@example.test", target_track="sec3-entry"
+        participant="adult", email="a@example.test", target_track="sec3-entry"
     ).course_keys == ("g3-sec1-math", "g3-sec2-math")
     with pytest.raises(ValueError, match="either one course or a track"):
         CreateInvitationRequest(
-            email="a@example.test", course_key="g3-sec2-math", target_track="sec3-entry"
+            participant="adult", email="a@example.test", course_key="g3-sec2-math", target_track="sec3-entry"
         )

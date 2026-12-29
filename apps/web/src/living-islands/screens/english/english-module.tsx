@@ -5,6 +5,7 @@ import { usePlan } from "../../billing/plan-store";
 import { LockBadge, LockedCard } from "../../components/plan-lock";
 import type { Stage } from "../../art/hornbill-art";
 import { HornbillPortrait } from "../../components/hornbills";
+import { SubjectHero } from "../../components/calm/subject-scene";
 import { checkpointForms, englishLesson, englishModule, MODULE_NICKNAME, modulePractice } from "../../lib/english-course";
 import { kb, useCompact } from "../learn-ui";
 import { E, EC, TITLE_FONT } from "./english-ui";
@@ -55,18 +56,21 @@ export function EnglishModulePage({ code, done, current, passed, stage, track = 
   const allDone = m.lessons.every((l) => done.includes(l.position) || !englishLesson(l.stable_key));
   const waiting = essays.length;
   return (
-    <div className={compact ? EC.harbour : E.harbour} role="dialog" aria-label={`${m.module_code} ${m.title}`} data-li-learn={compact || undefined}>
-      <div className={compact ? "mx-auto box-border flex w-full max-w-[760px] flex-col gap-4 px-3 pb-6 pt-3" : "absolute inset-0 box-border grid grid-cols-[1fr_380px] gap-6 px-8 pt-5 pb-6"}>
-        <div className="flex min-h-0 flex-col gap-3">
+    <div className={compact ? EC.harbour : E.harbour} role="dialog" aria-label={`${m.module_code} ${m.title}`} data-li-learn={compact || undefined} data-ui="study" data-calm data-subj="english" data-subj-page>
+      <div className={compact ? "mx-auto box-border flex w-full max-w-[760px] flex-col gap-4 px-3 pb-6 pt-3" : "absolute inset-0 box-border grid grid-cols-[1fr_380px] grid-rows-[auto_1fr] gap-x-6 gap-y-4 px-8 pt-5 pb-6"}>
+        {/* bolder subjects (28 Dec 2026): the harbour scene runs the full width at the top; the back button and title sit on its sky */}
+        <SubjectHero subject="english" compact={compact} className={compact ? "-mx-3 -mt-3" : "col-span-full -mx-8 -mt-5"} innerClassName={compact ? "flex flex-col gap-3 px-3 pt-3" : "flex flex-col gap-3 px-8 pt-5 pb-[44px] pr-[520px]"} artClassName="right-10">
           <div className="flex flex-wrap items-center gap-3">
             <button type="button" className={GAME_BACK} onClick={onClose}>‹ Back to harbour</button>
             <span className={E.pill()}>{m.module_code}</span>
             <span className={E.pill(false)}>{STAGE_NAME[m.stage] ?? m.stage}</span>
           </div>
-          <div className="flex flex-col gap-0.5">
+          <div className="flex min-w-0 flex-col gap-0.5">
             <h1 className={`m-0 li-display ${compact ? "text-[26px]" : "text-[34px]"} leading-tight`}>{englishModuleTitle(m.module_code, m.title)}</h1>
             {MODULE_NICKNAME[code] && <span className="text-[15px] font-extrabold italic text-[#8f3b23]" title="Draft nickname, to test with students">“{MODULE_NICKNAME[code]}”</span>}
           </div>
+        </SubjectHero>
+        <div className="flex min-h-0 flex-col gap-3">
           <p className="m-0 max-w-[70ch] text-[16px] leading-[1.5] text-[#2c4a48]">{m.purpose}</p>
           <ol className={compact ? "m-0 flex list-none flex-col gap-2 p-0" : "m-0 flex min-h-0 list-none flex-col gap-2 overflow-y-auto p-0 pr-1"}>
             {m.lessons.map((l) => {
@@ -93,7 +97,7 @@ export function EnglishModulePage({ code, done, current, passed, stage, track = 
           </ol>
         </div>
         <div className="flex min-h-0 flex-col gap-3">
-          <div className={`flex flex-col items-center gap-2 rounded-[20px] border-[3px] border-b-[6px] border-ns-dark bg-[#fffaf0] px-4 text-center ${m.stage === "composition" ? "py-2.5" : "py-4"}`}>
+          <div data-tint="" className={`flex flex-col items-center gap-2 rounded-[20px] border-[3px] border-b-[6px] border-ns-dark bg-[#fffaf0] px-4 text-center ${m.stage === "composition" ? "py-2.5" : "py-4"}`}>
             <HornbillPortrait stage={stage} size={m.stage === "composition" ? 50 : 84} mood={allDone ? "happy" : "calm"} />
             <b className={`${TITLE_FONT} text-[20px]`}>{done.length} of {m.lessons.length} lessons done</b>
             <span className={E.small}>{written} of {m.lessons.length} written so far. {passed ? "Checkpoint passed." : "Pass the checkpoint to finish this stop."}</span>

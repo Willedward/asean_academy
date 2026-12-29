@@ -5,6 +5,7 @@ from __future__ import annotations
 import logging
 from collections.abc import Callable
 from dataclasses import replace
+from datetime import UTC, datetime
 from typing import Annotated
 
 import psycopg
@@ -23,6 +24,7 @@ from .abuse import (
 from .account_deletion_repository import PostgresAccountDeletionRepository
 from .admin_analytics_repository import PostgresAdminAnalyticsRepository
 from .admin_repository import PostgresBetaOperationsRepository
+from .ai_spend_alerts import AiSpendAlerts
 from .conventions import current_request_id
 from .diagnostic_repository import PostgresDiagnosticRepository
 from .english_diagnostic_repository import (
@@ -50,16 +52,35 @@ from .english_learning_repository import (
     PostgresEnglishLearningRepository,
 )
 from .english_learning_service import EnglishLearningService
+from .english_words_repository import InMemoryWordProgressRepository, PostgresWordProgressRepository
+from .english_words_service import EnglishWordsService
+from .essay_calibration_marking import PostgresEssayCalibrationMarkingRepository
+from .essay_feedback_judging import PostgresEssayFeedbackJudgingRepository
+from .guardian_consent import parent_turned_off
 from .identity import AuthenticatedLearner, AuthenticationError
 from .identity_repository import IdentityError, PostgresIdentityRepository
 from .learner_clock import PostgresLearnerClock, SystemLearnerClock
 from .learner_preferences_repository import PostgresLearnerPreferencesRepository
+from .paid_access import (
+    FREE_WORKED_SOLUTIONS_PER_WEEK,
+    AccessView,
+    WorkedSolutionLimit,
+    learner_access,
+    plan_includes,
+    week_window,
+)
 from .practice_service import PracticeService
 from .progress_repository import PostgresProgressRepository, SQLiteProgressRepository
 from .progress_service import ProgressService
+from .question_bank_browse import (
+    LocalQuestionBankRepository,
+    PostgresQuestionBankRepository,
+    QuestionBankService,
+)
 from .question_report_repository import PostgresQuestionReportRepository
 from .review_queue import ReviewQueueService
 from .review_queue_repository import PostgresReviewQueueRepository
+from .tutor_moderation import moderator_for
 from .tutor_provider import provider_for
 from .tutor_repository import PostgresTutorRepository, TutorLimits, TutorRepository
 from .tutor_routing import (
@@ -288,6 +309,54 @@ def question_report_repository(request: Request) -> PostgresQuestionReportReposi
     return repository
 
 
+def essay_calibration_marking_repository(
+    request: Request,
+) -> PostgresEssayCalibrationMarkingRepository:
+    settings = request.app.state.settings
+    if not settings.database_url:
+        raise HTTPException(
+            status_code=503,
+            detail={
+                "code": "essay_marking_not_configured",
+                "message": "Essay marking requires the PostgreSQL database.",
+            },
+        )
+    repository = getattr(request.app.state, "essay_calibration_marking_repository", None)
+    if repository is None:
+        repository = PostgresEssayCalibrationMarkingRepository(settings.database_url)
+        request.app.state.essay_calibration_marking_repository = repository
+    return repository
+
+
+EssayCalibrationMarkingRepositoryDependency = Annotated[
+    PostgresEssayCalibrationMarkingRepository, Depends(essay_calibration_marking_repository)
+]
+
+
+def essay_feedback_judging_repository(
+    request: Request,
+) -> PostgresEssayFeedbackJudgingRepository:
+    settings = request.app.state.settings
+    if not settings.database_url:
+        raise HTTPException(
+            status_code=503,
+            detail={
+                "code": "feedback_judging_not_configured",
+                "message": "Feedback judging requires the PostgreSQL database.",
+            },
+        )
+    repository = getattr(request.app.state, "essay_feedback_judging_repository", None)
+    if repository is None:
+        repository = PostgresEssayFeedbackJudgingRepository(settings.database_url)
+        request.app.state.essay_feedback_judging_repository = repository
+    return repository
+
+
+EssayFeedbackJudgingRepositoryDependency = Annotated[
+    PostgresEssayFeedbackJudgingRepository, Depends(essay_feedback_judging_repository)
+]
+
+
 QuestionReportRepositoryDependency = Annotated[
     PostgresQuestionReportRepository, Depends(question_report_repository)
 ]
@@ -350,10 +419,105 @@ def enrolled_learner(
                 "message": "An active course enrolment is required.",
             },
         )
+    settings = request.app.state.settings
+    # The paywall. Off by default, and then nothing here changes.
+    if not settings.paid_access_enabled:
+        return learner
+    access = learner_access(
+        settings.database_url, learner.learner_id, current["profile"]["role"], settings.learner_timezone
+    )
+    # Kept for this request, so plan_allows below needs no second lookup.
+    request.state.learner_access = access
+    # A student with no grant is on the free plan: let in, limited by plan_allows (free_plan_rules below).
+    if not access.allowed:
+        raise HTTPException(
+            status_code=403,
+            detail={
+                "code": "subscription_required",
+                "message": "Ask your parent to subscribe to keep learning.",
+            },
+        )
     return learner
 
 
 EnrolledLearnerDependency = Annotated[AuthenticatedLearner, Depends(enrolled_learner)]
+
+
+def current_plan(request: Request, learner: AuthenticatedLearner) -> AccessView | None:
+    """The learner's access with the paywall on, or None when plans do not apply (paywall off, development
+    learners, no database). Call it after enrolled_learner has run for this request."""
+    settings = request.app.state.settings
+    if not settings.paid_access_enabled or learner.source == "development" or not settings.database_url:
+        return None
+    access = getattr(request.state, "learner_access", None)
+    if access is None:
+        # enrolled_learner did not run: look it up without the staff exception, which needs the role.
+        access = learner_access(settings.database_url, learner.learner_id, None, settings.learner_timezone)
+    return access
+
+
+def plan_allows(request: Request, learner: AuthenticatedLearner, feature: str) -> bool:
+    """Whether the learner's plan includes a feature: an AI feature (tutor, lesson_chat, essay_feedback) or a part
+    of the course beyond the free plan (paid_access.COURSE_FEATURES).
+
+    Always true while the paywall is off. Call it after enrolled_learner has run for this request.
+    """
+    access = current_plan(request, learner)
+    return access is None or plan_includes(access.plan, feature)
+
+
+def plan_upgrade_required(feature: str) -> HTTPException:
+    return HTTPException(
+        status_code=403,
+        detail={
+            "code": "plan_upgrade_required",
+            "message": "This is part of the full course. Ask your parent to choose a plan.",
+            "details": {"feature": feature},
+        },
+    )
+
+
+def require_plan(request: Request, learner: AuthenticatedLearner, feature: str) -> None:
+    if not plan_allows(request, learner, feature):
+        raise plan_upgrade_required(feature)
+
+
+def plan_feature(feature: str):
+    """A route dependency: 403 plan_upgrade_required unless the learner's plan includes `feature`."""
+
+    def check(request: Request, learner: EnrolledLearnerDependency) -> None:
+        require_plan(request, learner, feature)
+
+    return Depends(check)
+
+
+def lesson_allowed(request: Request, learner: AuthenticatedLearner, lesson_key: str) -> bool:
+    """Free plan: only the first lesson of each unit (and its practice). Unknown keys pass, so the catalogue
+    gives its own 404."""
+    if plan_allows(request, learner, "all_lessons"):
+        return True
+    return request.app.state.course_catalogue.lesson_is_free(lesson_key)
+
+
+def require_lesson(request: Request, learner: AuthenticatedLearner, lesson_key: str) -> None:
+    if not lesson_allowed(request, learner, lesson_key):
+        raise plan_upgrade_required("all_lessons")
+
+
+def plan_lesson(request: Request, lesson_key: str, learner: EnrolledLearnerDependency) -> None:
+    """A route dependency for /lessons/{lesson_key}/...: the free plan's first-lesson-of-each-unit rule."""
+    require_lesson(request, learner, lesson_key)
+
+
+PlanLesson = Depends(plan_lesson)
+
+
+def worked_solution_limit(request: Request, learner: AuthenticatedLearner) -> WorkedSolutionLimit | None:
+    """The free plan's weekly worked-solution limit for this learner, or None when unlimited."""
+    if plan_allows(request, learner, "unlimited_worked_solutions"):
+        return None
+    start, end = week_window(datetime.now(UTC), request.app.state.settings.learner_timezone)
+    return WorkedSolutionLimit(FREE_WORKED_SOLUTIONS_PER_WEEK, start, end)
 
 
 def progress_repository(request: Request):
@@ -444,6 +608,40 @@ def practice_service(
 PracticeServiceDependency = Annotated[PracticeService, Depends(practice_service)]
 
 
+def question_bank_repository(request: Request):
+    repository = getattr(request.app.state, "question_bank_repository", None)
+    if repository is None:
+        settings = request.app.state.settings
+        if settings.database_url:
+            repository = PostgresQuestionBankRepository(settings.database_url)
+        else:
+            repository = LocalQuestionBankRepository(
+                settings.practice_database
+                or settings.repository_root / ".local" / "practice.sqlite3"
+            )
+        request.app.state.question_bank_repository = repository
+    return repository
+
+
+def question_bank_service(
+    request: Request,
+    learner: EnrolledLearnerDependency,
+    practice: PracticeServiceDependency,
+) -> QuestionBankService:
+    return QuestionBankService(
+        request.app.state.course_catalogue,
+        question_bank_repository(request),
+        learner.learner_id,
+        servable_keys=set(practice.engine.questions),
+        active_course_keys=practice.progress.repository.active_course_keys(learner.learner_id),
+        all_lessons=plan_allows(request, learner, "all_lessons"),
+    )
+
+
+QuestionBankServiceDependency = Annotated[QuestionBankService, Depends(question_bank_service)]
+
+
+
 def english_learning_repository(request: Request):
     repository = getattr(request.app.state, "english_learning_repository", None)
     if repository is None:
@@ -472,6 +670,34 @@ def english_learning_service(
 EnglishLearningServiceDependency = Annotated[
     EnglishLearningService, Depends(english_learning_service)
 ]
+
+
+def english_words_repository(request: Request):
+    repository = getattr(request.app.state, "english_words_repository", None)
+    if repository is None:
+        settings = request.app.state.settings
+        repository = (
+            PostgresWordProgressRepository(settings.database_url, settings.learner_timezone)
+            if settings.database_url
+            else InMemoryWordProgressRepository(timezone=settings.learner_timezone)
+        )
+        request.app.state.english_words_repository = repository
+    return repository
+
+
+def english_words_service(
+    request: Request,
+    learner: EnrolledLearnerDependency,
+) -> EnglishWordsService:
+    return EnglishWordsService(
+        request.app.state.course_catalogue,
+        english_words_repository(request),
+        learner.learner_id,
+        allow_drafts=request.app.state.settings.allow_draft_content,
+    )
+
+
+EnglishWordsServiceDependency = Annotated[EnglishWordsService, Depends(english_words_service)]
 
 
 def english_essay_repository(request: Request):
@@ -529,7 +755,9 @@ def english_essay_feedback_allowance_repository(request: Request):
     if repository is None:
         settings = request.app.state.settings
         repository = (
-            PostgresEssayFeedbackAllowanceRepository(settings.database_url)
+            PostgresEssayFeedbackAllowanceRepository(
+                settings.database_url, spend_alerts=AiSpendAlerts.from_settings(settings)
+            )
             if settings.database_url
             else InMemoryEssayFeedbackAllowanceRepository(
                 english_essay_repository(request)
@@ -559,7 +787,9 @@ def english_essay_feedback_allowance_service(
         english_essay_feedback_allowance_repository(request),
         learner.learner_id,
         EssayFeedbackLimits(
-            enabled=release["live_provider_available"] and has_consent,
+            # Essay feedback comes only with the Practice + AI Tutor plan (always, while the paywall is off).
+            enabled=release["live_provider_available"] and has_consent
+            and plan_allows(request, learner, "essay_feedback"),
             monthly_feedback=settings.english_essay_monthly_feedback_limit,
             monthly_cost_micros_sgd=(
                 settings.english_essay_monthly_cost_limit_micros_sgd
@@ -622,6 +852,7 @@ def tutor_repository(request: Request):
             # Disposable browser tests exercise the real tutor path against the
             # reviewed draft fixtures without weakening hosted grounding rules.
             allow_draft_grounding=(settings.environment == "test" and settings.allow_draft_content),
+            spend_alerts=AiSpendAlerts.from_settings(settings),
         )
         request.app.state.tutor_repository = repository
     return repository
@@ -635,12 +866,39 @@ def tutor_service(
     learner: EnrolledLearnerDependency,
 ) -> TutorService:
     settings = request.app.state.settings
-    if not settings.tutor_enabled:
+    database_role = None
+    if settings.tutor_enabled and (
+        settings.tutor_audience == "staff" or settings.tutor_routing_cohort == "admins"
+    ):
+        role_repository = getattr(
+            request.app.state, "beta_operations_repository", None
+        ) or beta_operations_repository(request)
+        database_role = role_repository.role_for(learner.learner_id)
+    if not settings.tutor_enabled or (
+        settings.tutor_audience == "staff"
+        and database_role not in {"content_admin", "academic_admin"}
+    ):
         raise HTTPException(
             status_code=503,
             detail={
                 "code": "tutor_disabled",
                 "message": "The AI tutor is not enabled. Authored hints and solutions remain available.",
+            },
+        )
+    if not plan_allows(request, learner, "tutor"):
+        raise HTTPException(
+            status_code=403,
+            detail={
+                "code": "tutor_plan_required",
+                "message": "The AI tutor comes with the Practice + AI Tutor plan. Hints and solutions still work.",
+            },
+        )
+    if settings.database_url and parent_turned_off(settings.database_url, learner.learner_id, "aiTutor"):
+        raise HTTPException(
+            status_code=503,
+            detail={
+                "code": "tutor_disabled",
+                "message": "Your parent has turned the AI tutor off. Hints and solutions still work.",
             },
         )
     repository = tutor_repository(request)
@@ -675,9 +933,8 @@ def tutor_service(
         settings.tutor_hybrid_routing_enabled or settings.tutor_hybrid_routing_shadow_enabled
     )
     if routing_policy_enabled:
-        premium_input_price, premium_output_price = _tutor_prices(
-            settings, settings.tutor_premium_provider
-        )
+        premium_input_price, premium_output_price = _premium_prices(settings)
+        premium_model = _premium_model_name(settings)
         if settings.tutor_hybrid_routing_enabled:
             premium_provider = getattr(request.app.state, "tutor_premium_provider", None)
         if settings.tutor_hybrid_routing_enabled and premium_provider is None:
@@ -685,9 +942,9 @@ def tutor_service(
                 settings.tutor_premium_provider,
                 environment=settings.environment,
                 gemini_api_key=settings.tutor_gemini_api_key,
-                gemini_model=settings.tutor_gemini_model,
+                gemini_model=premium_model,
                 openai_api_key=settings.tutor_openai_api_key,
-                openai_model=settings.tutor_openai_model,
+                openai_model=premium_model,
                 timeout_seconds=settings.tutor_provider_timeout_seconds,
                 max_attempts=settings.tutor_provider_max_attempts,
                 input_cost_per_million_micros_sgd=premium_input_price,
@@ -697,7 +954,7 @@ def tutor_service(
         premium_target = TutorModelTarget(
             tier="premium",
             provider_name=settings.tutor_premium_provider,
-            model_name=_tutor_model_name(settings, settings.tutor_premium_provider),
+            model_name=premium_model,
             max_output_tokens=settings.tutor_premium_max_output_tokens,
             input_cost_per_million_micros_sgd=premium_input_price,
             output_cost_per_million_micros_sgd=premium_output_price,
@@ -706,12 +963,6 @@ def tutor_service(
         live_enabled=settings.tutor_hybrid_routing_enabled,
         shadow_enabled=settings.tutor_hybrid_routing_shadow_enabled,
     )
-    database_role = None
-    if settings.tutor_routing_cohort == "admins":
-        role_repository = getattr(
-            request.app.state, "beta_operations_repository", None
-        ) or beta_operations_repository(request)
-        database_role = role_repository.role_for(learner.learner_id)
     repository = _tutor_repository_for_request(repository, settings, database_role)
     routing_mode = resolve_routing_mode(
         configured_mode,
@@ -745,6 +996,8 @@ def tutor_service(
         ),
         model_policy_version=settings.tutor_model_policy_version,
         prompt_version=settings.tutor_prompt_version,
+        moderator=getattr(request.app.state, "tutor_moderator", None) or moderator_for(settings),
+        moderation_when_down=settings.tutor_moderation_when_down,
     )
 
 
@@ -760,6 +1013,7 @@ def _tutor_repository_for_request(repository, settings, database_role):
         return PostgresTutorRepository(
             settings.database_url,
             allow_draft_grounding=True,
+            spend_alerts=AiSpendAlerts.from_settings(settings),
         )
     return repository
 
@@ -772,6 +1026,22 @@ def _tutor_model_name(settings, provider_name: str) -> str:
     if provider_name == "synthetic":
         return "synthetic-tutor-v1"
     raise RuntimeError(f"Unsupported tutor provider: {provider_name}")
+
+
+def _premium_model_name(settings) -> str:
+    """The stronger model: its own setting, or the premium provider's usual model."""
+    return settings.tutor_premium_model or _tutor_model_name(
+        settings, settings.tutor_premium_provider
+    )
+
+
+def _premium_prices(settings) -> tuple[int, int]:
+    if settings.tutor_premium_model is not None:
+        return (
+            settings.tutor_premium_input_cost_per_million_micros_sgd,
+            settings.tutor_premium_output_cost_per_million_micros_sgd,
+        )
+    return _tutor_prices(settings, settings.tutor_premium_provider)
 
 
 def _tutor_prices(settings, provider_name: str) -> tuple[int, int]:
@@ -824,6 +1094,7 @@ def _rate_limit_dependency(*policy_keys: str) -> Callable:
                     request,
                     trust_proxy_headers=settings.trust_proxy_headers,
                     proxy_secret=settings.abuse_hash_secret,
+                    trusted_proxy_hops=settings.trusted_proxy_hops,
                 )
                 if policy.subject_kind == "ip"
                 else learner.learner_id
@@ -897,6 +1168,10 @@ PracticeAttemptRateLimitDependency = Annotated[
 PracticeSupportRateLimitDependency = Annotated[
     None,
     Depends(_rate_limit_dependency("practice_support")),
+]
+LearnerPageReadRateLimitDependency = Annotated[
+    None,
+    Depends(_rate_limit_dependency("learner_page_read")),
 ]
 LearnerProgressWriteRateLimitDependency = Annotated[
     None,

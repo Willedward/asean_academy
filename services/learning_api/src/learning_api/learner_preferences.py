@@ -137,6 +137,8 @@ PREFERENCE_FIELDS = (
     "test_month",
     "league_nickname_key",
     "avatar_key",
+    "study_days",
+    "study_mix",
 )
 
 
@@ -231,6 +233,19 @@ def validate_avatar_key(value: str) -> str:
     return value
 
 
+STUDY_MIXES = ("balanced", "maths", "english")
+MIN_STUDY_DAYS = 3
+
+
+def validate_study_days(value) -> str:
+    """Seven true/false values, Monday first, stored as "1111100". The plan needs 3 days or more."""
+    if not isinstance(value, list) or len(value) != 7 or any(type(day) is not bool for day in value):
+        raise PreferenceError("study_days_invalid", "Send seven true or false values, Monday first.")
+    if sum(value) < MIN_STUDY_DAYS:
+        raise PreferenceError("study_days_too_few", f"Choose at least {MIN_STUDY_DAYS} study days.")
+    return "".join("1" if day else "0" for day in value)
+
+
 def validate_changes(changes: dict, today: date) -> dict:
     """Validate a partial update. A value of None clears the field back to its default."""
 
@@ -255,6 +270,12 @@ def validate_changes(changes: dict, today: date) -> dict:
             cleaned[field] = validate_test_month(value, today)
         elif field == "league_nickname_key":
             cleaned[field] = validate_nickname_key(value)
+        elif field == "study_days":
+            cleaned[field] = validate_study_days(value)
+        elif field == "study_mix":
+            if value not in STUDY_MIXES:
+                raise PreferenceError("study_mix_invalid", "Choose balanced, maths or english.")
+            cleaned[field] = value
         else:
             cleaned[field] = validate_avatar_key(value)
     return cleaned
@@ -273,6 +294,8 @@ def preferences_payload(row: dict | None) -> dict:
         "league_nickname_key": nickname_key,
         "league_nickname": nickname_for_key(nickname_key),
         "avatar_key": row.get("avatar_key"),
+        "study_days": [day == "1" for day in row["study_days"]] if row.get("study_days") else None,
+        "study_mix": row.get("study_mix"),
         "updated_at": row.get("updated_at"),
     }
 

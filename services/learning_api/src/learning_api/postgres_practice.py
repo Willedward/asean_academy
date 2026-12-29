@@ -7,7 +7,6 @@ import json
 import random
 import uuid
 
-import psycopg
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 from question_bank.checking import check_answer
@@ -23,6 +22,8 @@ from question_bank.practice import (
     unlocked_hints_for,
 )
 
+from .db import connect
+from .paid_access import worked_solutions_used
 from .retry_policy import transition_retry
 
 
@@ -60,7 +61,7 @@ class PostgresPracticeEngine:
         self.rng = rng or random.SystemRandom()
 
     def _connect(self):
-        return psycopg.connect(
+        return connect(
             self.database_url,
             connect_timeout=10,
             prepare_threshold=None,
@@ -98,6 +99,33 @@ class PostgresPracticeEngine:
                 409,
             )
         return question
+
+    def _has_outdated_pending(self, connection, session_id) -> bool:
+        """True when a waiting question points at a revision that is no longer served."""
+        rows = connection.execute(
+            """
+            select questions.stable_key, versions.revision
+            from session_questions assigned
+            join math_question_versions versions on versions.id = assigned.question_version_id
+            join math_questions questions on questions.id = versions.question_id
+            where assigned.practice_session_id = %s and assigned.status = 'pending'
+            """,
+            (session_id,),
+        ).fetchall()
+        return any(
+            (current := self.questions.get(row["stable_key"])) is None
+            or current.revision != row["revision"]
+            for row in rows
+        )
+
+    def _abandon(self, connection, session_id) -> None:
+        connection.execute(
+            """
+            update practice_sessions set status = 'abandoned', abandoned_at = now()
+            where id = %s and status = 'active'
+            """,
+            (session_id,),
+        )
 
     def _bank_id(self, connection, bank_key: str):
         row = connection.execute(
@@ -281,6 +309,10 @@ class PostgresPracticeEngine:
                     """,
                     (self.learner_id, context_name, context_key),
                 ).fetchone()
+                if active is not None and self._has_outdated_pending(connection, active["id"]):
+                    # The questions were revised since this practice began; start a fresh one.
+                    self._abandon(connection, active["id"])
+                    active = None
                 if active is not None:
                     if idempotency_key is not None:
                         connection.execute(
@@ -344,7 +376,48 @@ class PostgresPracticeEngine:
     def session_summary(self, session_id: str) -> dict:
         with self._connect() as connection:
             self._set_identity(connection)
-            return self._summary(connection, self._session(connection, session_id))
+            session = self._session(connection, session_id)
+            summary = self._summary(connection, session)
+            summary["questions"] = self._question_results(connection, session)
+            return summary
+
+    def _question_results(self, connection, session) -> list[dict]:
+        """Every resolved question of the session, so a result screen opened after a reload lists them all."""
+        rows = connection.execute(
+            """
+            select assigned.position, assigned.status::text as status,
+                   assigned.incorrect_attempts, assigned.highest_hint_stage,
+                   extract(epoch from (assigned.resolved_at - assigned.assigned_at))::float as seconds,
+                   questions.stable_key, versions.title, versions.total_marks,
+                   outcomes.code as outcome_code,
+                   coalesce((
+                       select max(attempts.marks_awarded) from attempts
+                       where attempts.session_question_id = assigned.id
+                   ), 0)::integer as marks_awarded
+            from session_questions assigned
+            join math_question_versions versions on versions.id = assigned.question_version_id
+            join math_questions questions on questions.id = versions.question_id
+            join syllabus_outcomes outcomes on outcomes.id = questions.primary_outcome_id
+            where assigned.practice_session_id = %s and assigned.status <> 'pending'
+            order by assigned.position
+            """,
+            (session["id"],),
+        ).fetchall()
+        return [
+            {
+                "position": row["position"],
+                "stable_key": row["stable_key"],
+                "title": row["title"],
+                "outcome_code": row["outcome_code"],
+                "status": row["status"],
+                "marks_awarded": row["marks_awarded"],
+                "marks_available": row["total_marks"],
+                "incorrect_attempts": row["incorrect_attempts"],
+                "highest_hint_stage": row["highest_hint_stage"],
+                "seconds": max(0.0, row["seconds"] or 0.0),
+            }
+            for row in rows
+        ]
 
     def _select(self, connection, session):
         assigned_rows = connection.execute(
@@ -539,6 +612,15 @@ class PostgresPracticeEngine:
                                 question.revision,
                             ),
                         ).fetchone()
+            current = self.questions.get(pending["stable_key"]) if pending is not None else None
+            if pending is not None and (current is None or current.revision != pending["revision"]):
+                self._abandon(connection, session["id"])
+                connection.commit()  # keep the abandonment; the error below would roll it back
+                raise PracticeError(
+                    "practice_questions_updated",
+                    "These questions were just updated. Start the practice again for the new version.",
+                    409,
+                )
             session = self._session(connection, session_id)
             summary = self._summary(connection, session)
             if pending is None:
@@ -825,7 +907,7 @@ class PostgresPracticeEngine:
                 ],
             }
 
-    def give_up(self, session_id: str, stable_key: str) -> dict:
+    def give_up(self, session_id: str, stable_key: str, *, solution_limit=None) -> dict:
         with self._connect() as connection:
             self._set_identity(connection)
             session = self._session(connection, session_id, lock=True)
@@ -857,13 +939,23 @@ class PostgresPracticeEngine:
                 raise PracticeError(
                     "solution_locked", "The solution unlocks after two incorrect attempts.", 403
                 )
+            withheld_until = None
+            if solution_limit is not None:
+                # The free plan's weekly limit. _set_identity holds this learner's lock for the transaction, so
+                # two give-ups at once cannot both take the last one. At the limit the question is still skipped
+                # (it comes back in review), only the solution is withheld, and that skip does not count.
+                used = worked_solutions_used(
+                    connection, self.learner_id, solution_limit.since, solution_limit.until
+                )
+                if used >= solution_limit.limit:
+                    withheld_until = solution_limit.until
             question = self._question(stable_key, assignment["revision"])
             connection.execute(
                 """
-                update session_questions set status = 'gave_up', resolved_at = now()
+                update session_questions set status = 'gave_up', resolved_at = now(), solution_shown = %s
                 where id = %s
                 """,
-                (assignment["id"],),
+                (withheld_until is None, assignment["id"]),
             )
             transition = transition_retry(
                 mode=session["scope"].get("mode", "guided_practice"),
@@ -898,4 +990,6 @@ class PostgresPracticeEngine:
                     transition.resolution,
                 ),
             )
+            if withheld_until is not None:
+                return {"status": "gave_up", "solution": None, "solution_withheld_until": withheld_until}
             return {"status": "gave_up", "solution": solution_for(question)}

@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 2,
+  "stable_key": "s1-l4-020",
+  "bank_key": "g3-sec1-s1-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_1",
+  "topic_code": "S1",
+  "primary_outcome": "1.2",
+  "title": "A smudged survey total",
+  "difficulty": 4,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "A pie chart shows how between 70 and 90 pupils travel to school. Each chose one mode. The cycling sector is 135° and the walking sector is 72°. The rest go by bus or car. The bus count is one more than twice the car count."
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": null,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "How many pupils go by bus?"
+        }
+      ],
+      "marks": 5,
+      "primary_outcome": "1.2",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "23",
+        "canonical_latex": "23",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Use the fact that every sector counts whole pupils."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Which totals allow both "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{3}{8}"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{5}"
+            },
+            {
+              "type": "text",
+              "text": " of the pupils to be whole numbers?"
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "The total is a multiple of 8 and 5, hence 80. After 30 cyclists and 16 walkers, 34 remain. If c travel by car then 3c + 1 = 34, giving c = 11."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The bus count is 23."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_marks": 5,
+  "assets": [],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "Approved December maths pilot",
+      "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+    ],
+    "created_at": "2026-12-15T00:00:00Z",
+    "authored_by": "Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
+  }
+}

@@ -1,0 +1,272 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 2,
+  "stable_key": "n7-l4-760",
+  "bank_key": "g3-sec2-n7-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "N7",
+  "primary_outcome": "7.6",
+  "title": "A taxi fare",
+  "difficulty": 3,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "A taxi charges \\$3.00 for the first kilometre. After the first kilometre, it charges \\$0.25 for every 400 m, or part of 400 m, that it travels. For example, a journey of 1.5 km costs \\$3.50."
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": "a",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Ali's taxi fare is \\$11.25. Find the greatest possible length of his journey, in km."
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "7.6",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "14.2",
+        "canonical_latex": "14.2",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "km",
+          "accepted": [
+            "km"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "How many charges of \\$0.25 make up the fare after the first \\$3.00?"
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "There are 33 charges, so the distance after the first kilometre is more than "
+            },
+            {
+              "type": "inline_math",
+              "latex": "32\\times0.4"
+            },
+            {
+              "type": "text",
+              "text": " km but at most "
+            },
+            {
+              "type": "inline_math",
+              "latex": "33\\times0.4"
+            },
+            {
+              "type": "text",
+              "text": " km."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "11.25-3=8.25=33\\times0.25"
+            },
+            {
+              "type": "text",
+              "text": ", so there are 33 charges of \\$0.25."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "If the journey is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d"
+            },
+            {
+              "type": "text",
+              "text": " km, then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "32\\times0.4<d-1\\le33\\times0.4"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "13.8<d\\le14.2"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The greatest possible length is 14.2 km."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Ben's journey is exactly 2 km longer than Ali's. Find Ben's taxi fare, in dollars."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "7.6",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "12.5",
+        "canonical_latex": "12.5",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Use the range of Ali's journey from part (a) to find the range of Ben's journey."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "15.8<"
+            },
+            {
+              "type": "text",
+              "text": " Ben's distance "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\le16.2"
+            },
+            {
+              "type": "text",
+              "text": ". How many lots of 400 m is that after the first kilometre?"
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "15.8<"
+            },
+            {
+              "type": "text",
+              "text": " Ben's distance "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\le16.2"
+            },
+            {
+              "type": "text",
+              "text": ", so after the first kilometre he travels more than "
+            },
+            {
+              "type": "inline_math",
+              "latex": "14.8=37\\times0.4"
+            },
+            {
+              "type": "text",
+              "text": " km but at most "
+            },
+            {
+              "type": "inline_math",
+              "latex": "15.2=38\\times0.4"
+            },
+            {
+              "type": "text",
+              "text": " km: always 38 charges."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "3+38\\times0.25=\\$12.50"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_marks": 5,
+  "assets": [],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "Approved December maths pilot",
+      "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+    ],
+    "created_at": "2026-12-15T00:00:00Z",
+    "authored_by": "Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 3 follows the 21 Dec 2026 independent audit; needs re-approval before publishing again."
+  }
+}

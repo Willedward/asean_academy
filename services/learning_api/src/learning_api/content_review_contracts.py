@@ -12,6 +12,8 @@ from .contracts import ApiModel
 
 ContentKind = Literal[
     "course",
+    "mixed_island",
+    "maths_mock",
     "lesson",
     "question",
     "english_lesson",
@@ -84,9 +86,21 @@ class ContentReviewItemResponse(ApiModel):
     can_request_retirement: bool
 
 
+BatchProgress = Literal["none", "partial", "complete"]
+
+
+class BatchReviewProgress(ApiModel):
+    batch_id: str
+    total: int
+    accepted: int
+    reviewed: int
+    progress: BatchProgress
+
+
 class ContentReviewQueueResponse(ApiModel):
     items: list[ContentReviewItemResponse]
     batch_ids: list[str]
+    batch_progress: list[BatchReviewProgress] = []
     unit_keys: list[str]
     route_keys: list[str]
     total: int
@@ -182,6 +196,18 @@ class CreateLifecycleRequest(ApiModel):
     review_fingerprint: str = Field(pattern=r"^[0-9a-f]{64}$")
     action: LifecycleAction
     reason: str = Field(min_length=10, max_length=2000)
+
+
+class BulkPublicationRequest(ApiModel):
+    reason: str = Field(min_length=10, max_length=2000)
+    # Leave out to see the total first. Sending it records the requests.
+    expected_count: int | None = Field(default=None, ge=1)
+
+
+class BulkPublicationResponse(ApiModel):
+    recorded: bool
+    total: int = Field(ge=0)
+    counts: dict[str, int]
 
 
 class ContentLifecycleRequestResponse(ContentLifecycleSummary):

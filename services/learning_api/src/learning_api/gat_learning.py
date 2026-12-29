@@ -11,11 +11,11 @@ from contextlib import contextmanager
 from datetime import timedelta
 from uuid import UUID
 
-import psycopg
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 from question_bank.gat_models import digest
 
+from .db import connect
 from .gat_assessment import GatError
 
 PRACTICE_SESSION_SIZE = 10
@@ -63,7 +63,7 @@ class GatLearningRepository:
 
     @contextmanager
     def _connect(self):
-        with psycopg.connect(
+        with connect(
             self.database_url, connect_timeout=10, prepare_threshold=None, row_factory=dict_row
         ) as connection:
             yield connection

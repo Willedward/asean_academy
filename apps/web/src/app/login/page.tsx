@@ -15,7 +15,7 @@ import { betaLearningUiEnabled } from "@/lib/features/beta-learning-ui";
 
 import { signInWithGoogle } from "./actions";
 
-export const metadata: Metadata = { title: "Sign in" };
+export const metadata: Metadata = { title: "Sign in", robots: { index: false, follow: true } };
 
 const errorMessages: Record<string, string> = {
   auth_callback_failed:

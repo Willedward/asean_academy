@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 2,
+  "revision": 4,
   "stable_key": "n2-l3-031",
   "bank_key": "g3-sec1-n2-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -8,7 +8,7 @@
   "topic_code": "N2",
   "primary_outcome": "2.3",
   "title": "Recovering savings after two changes",
-  "difficulty": 3,
+  "difficulty": 4,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
@@ -20,7 +20,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "The savings of Ali and Ben are in the ratio 3:5. Ali spends S$40 and Ben adds S$20. Their new savings are in the ratio 1:2. Find their original total savings, in dollars."
+          "text": "The savings of Ali and Ben are in the ratio 3:5. Ali spends $40 and Ben adds $20. Their new savings are in the ratio 1:2. Find their original total savings, in dollars."
         }
       ],
       "marks": 3,
@@ -34,7 +34,13 @@
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "$",
+          "accepted": [
+            "$"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -106,6 +112,6 @@
     "authored_by": "OpenAI Codex",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Changed on 25 Dec 2026 after the second maths audit: units the prompt asks for are now declared, so a typed unit is accepted. Needs re-approval before publishing again."
   }
 }

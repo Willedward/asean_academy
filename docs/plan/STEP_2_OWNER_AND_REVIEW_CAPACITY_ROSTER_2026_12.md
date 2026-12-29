@@ -81,7 +81,8 @@ shows every item fully approved on its current revision.
    their reviewer packets are generated; insert them here once ready.
 3. **Sec 1 practice, in course order:** `n1` b001–b003, then `n3`, `n4`, `n5`,
    `n6`, `n7` b001–b004, then `g1` b003–b004, then `g5` and `s1` b001–b004.
-   Sec 1 `n2` b001–b004 is already complete.
+   Sec 1 `n2` b001–b004 is marked complete in the files, but the review site has **no approvals** for its 104
+   questions (4 December backup). They can't be published until both decisions are recorded there.
 4. **Sec 2 practice, in course order:** `g2`, `s2`, `n2`, `g4`, `g5`, `n5`, `n6`,
    `n7`, `s1`, each b001–b004.
 

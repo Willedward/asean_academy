@@ -1,0 +1,351 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 3,
+  "stable_key": "n4-l5-718",
+  "bank_key": "g3-sec1-n4-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_1",
+  "topic_code": "N4",
+  "primary_outcome": "4.1",
+  "title": "A pump that rests",
+  "difficulty": 4,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "An empty tank is 1 m deep. A pump runs for 3 minutes, then rests for 1 minute, then runs for 3 minutes, rests for 1 minute, and so on. While the pump runs, the water level rises at 5 cm per minute. While it rests, water leaks out and the level falls at 2 cm per minute."
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": "a",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the average rate at which the water level rises over one 4-minute cycle, in cm per minute."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "4.1",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "3.25",
+        "canonical_latex": "3.25",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "cm per minute",
+          "accepted": [
+            "cm per minute"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Find the change in level over one whole cycle."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Divide by the length of the cycle."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "One cycle: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "+15-2=13"
+            },
+            {
+              "type": "text",
+              "text": " cm."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "13\\div4=3.25"
+            },
+            {
+              "type": "text",
+              "text": " cm per minute"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "How many minutes after the start is the tank first full?"
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "4.1",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "29.8",
+        "canonical_latex": "29.8",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "minutes",
+          "accepted": [
+            "minutes"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "100\\div3.25"
+            },
+            {
+              "type": "text",
+              "text": " is not the answer. Where in a cycle is the level highest?"
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The tank fills during a running spell. Find the last complete cycle before the level can reach 100 cm."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "After "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": " complete cycles the level is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "13k"
+            },
+            {
+              "type": "text",
+              "text": " cm, and the next running spell lifts it to at most "
+            },
+            {
+              "type": "inline_math",
+              "latex": "13k+15"
+            },
+            {
+              "type": "text",
+              "text": " cm."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "13k+15\\ge100"
+            },
+            {
+              "type": "text",
+              "text": " first when "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k=7"
+            },
+            {
+              "type": "text",
+              "text": ": after 28 minutes the level is 91 cm (after 6 cycles it is 78 cm and only reaches 93 cm)."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "9 cm more takes "
+            },
+            {
+              "type": "inline_math",
+              "latex": "9\\div5=1.8"
+            },
+            {
+              "type": "text",
+              "text": " minutes: full after 29.8 minutes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "label": "c",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Suppose instead that the pump runs for 2 minutes and rests for 2 minutes in each cycle, with the same rates. How many minutes after the start is the tank first full?"
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "4.1",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "62",
+        "canonical_latex": "62",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "minutes",
+          "accepted": [
+            "minutes"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Find the change in level over one 4-minute cycle, and the highest level reached during a cycle."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Use the same method as in part (b)."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Each cycle gains "
+            },
+            {
+              "type": "inline_math",
+              "latex": "10-4=6"
+            },
+            {
+              "type": "text",
+              "text": " cm, and a running spell adds up to 10 cm: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6k+10\\ge100"
+            },
+            {
+              "type": "text",
+              "text": " first when "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k=15"
+            },
+            {
+              "type": "text",
+              "text": ", after 60 minutes, at 90 cm."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "10 cm more takes 2 minutes: full after 62 minutes."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_marks": 7,
+  "assets": [],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "Approved December maths pilot",
+      "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+    ],
+    "created_at": "2026-12-15T00:00:00Z",
+    "authored_by": "Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
+  }
+}

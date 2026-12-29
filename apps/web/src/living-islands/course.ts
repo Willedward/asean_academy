@@ -4,7 +4,7 @@ import { GAT_LESSONS } from "./lib/gat-curriculum-data";
 import type { EnglishModule, GatRule, MathsIsland } from "./types";
 
 export const ISLANDS: Omit<MathsIsland, "state" | "lessonsDone">[] = [
-  { key: "n1", n: 1, level: 1, code: "N1", title: "Numbers and their operations", lessons: ["Primes and prime factorisation", "HCF, LCM, squares, cubes and roots", "Number sets and operations", "Calculator calculations", "Number lines and ordering", "Inequalities", "Approximation and estimation"] },
+  { key: "n1", n: 1, level: 1, code: "N1", title: "Numbers and their operations", lessons: ["Primes and prime factorisation", "HCF, LCM, squares, cubes and roots", "Number sets and operations", "Calculations by hand", "Number lines and ordering", "Inequalities", "Approximation and estimation"] },
   { key: "n2", n: 2, level: 1, code: "N2", title: "Ratio and proportion", lessons: ["Ratios involving rational numbers", "Writing a ratio in its simplest form", "Problems involving ratio"] },
   { key: "n3", n: 3, level: 1, code: "N3", title: "Percentage", lessons: ["Expressing one quantity as a percentage of another", "Comparing two quantities by percentage", "Percentages greater than 100%", "Increasing or decreasing a quantity by a given percentage, including the concept of percentage point", "Reverse percentages", "Problems involving percentages"] },
   { key: "n4", n: 4, level: 1, code: "N4", title: "Rate and speed", lessons: ["Concepts of average rate, speed, constant speed and average speed", "Conversion of units such as kilometres per hour to metres per second", "Problems involving rate and speed"] },
@@ -32,11 +32,9 @@ export const MODULES: Omit<EnglishModule, "state" | "onLesson">[] = [
   { code: "E3", title: "Banked cloze", lessons: 4, stage: "B" },
   { code: "E4", title: "Open cloze", lessons: 5, stage: "B" },
   { code: "E5", title: "Reading", lessons: 7, stage: "B" },
-  { code: "E6", title: "Prompt to plan", lessons: 5, stage: "C" },
-  { code: "E7", title: "Paragraphs", lessons: 5, stage: "C" },
+  { code: "E6", title: "Essay Writing", lessons: 8, stage: "C" },
   { code: "E8", title: "Essay language", lessons: 5, stage: "C" },
-  { code: "E9", title: "Forms and performance", lessons: 5, stage: "C" },
-]; // lesson counts from William's English catalogue (51 lessons, checked 2 Nov 2026)
+]; // lesson counts from William's English catalogue (44 lessons; E7 and E9 folded into Essay Writing, 25 Dec 2026)
 
 /** Rule islets in sailing order: the 8 GAT lessons (3 toolkit + 5 rule groups, study plan of 2 Nov 2026). */
 export const RULES: Omit<GatRule, "practised">[] = GAT_LESSONS.map((l) => ({ id: l.id, name: l.name, tag: l.tag, short: l.short }));

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 3,
+  "revision": 6,
   "stable_key": "g5-l3-004",
   "bank_key": "g3-sec1-g5-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -9,18 +9,18 @@
   "primary_outcome": "5.2",
   "title": "Cost of a composite sign",
   "difficulty": 3,
-  "calculator_allowed": true,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [],
   "parts": [
     {
       "position": 1,
-      "label": null,
+      "label": "a",
       "prompt": [
         {
           "type": "text",
-          "text": "A sign consists of a 10 m by 6 m rectangle and a triangle of base 10 m and height 4 m. Painting costs S$7 per m². Find the total painting cost in S$. Enter the numerical value only."
+          "text": "A sign consists of a 10 m by 6 m rectangle and a triangle of base 10 m and height 4 m. Painting costs $7 per m². Find the total painting cost in $. Enter the numerical value only."
         }
       ],
       "marks": 3,
@@ -80,9 +80,76 @@
           "mark_value": 1
         }
       ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The painter gives a 15% discount on the painting bill. Find the discounted price in dollars."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "5.2",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "476",
+        "canonical_latex": "476",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Work out the discount on the whole bill."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Multiply the bill by the fraction that remains after the discount."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Work out the discount on the whole bill."
+            }
+          ],
+          "mark_type": "M",
+          "mark_value": 1
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "560-0.15(560)=476"
+            }
+          ],
+          "mark_type": "A",
+          "mark_value": 1
+        }
+      ]
     }
   ],
-  "total_marks": 3,
+  "total_marks": 5,
   "assets": [],
   "provenance": {
     "authoring_method": "original_generated",
@@ -97,6 +164,6 @@
     "authored_by": "OpenAI Codex",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Subject and editorial approvals are recorded in Content review."
   }
 }

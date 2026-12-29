@@ -1,0 +1,345 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 2,
+  "stable_key": "g1-l5-007",
+  "bank_key": "g3-sec1-g1-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_1",
+  "topic_code": "G1",
+  "primary_outcome": "1.6",
+  "title": "Whole-number angles",
+  "difficulty": 4,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "Some regular polygons have interior angles that are a whole number of degrees, such as the regular hexagon with "
+    },
+    {
+      "type": "inline_math",
+      "latex": "120^\\circ"
+    },
+    {
+      "type": "text",
+      "text": ". Others do not."
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": "a",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "How many different regular polygons have each interior angle a whole number of degrees?"
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "1.6",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "22",
+        "canonical_latex": "22",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Look at the exterior angle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{360^\\circ}{n}"
+            },
+            {
+              "type": "text",
+              "text": " instead."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The interior angle is a whole number exactly when "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " is a factor of 360. List the factors of 360 in pairs."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Interior angle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=180^\\circ-\\frac{360^\\circ}{n}"
+            },
+            {
+              "type": "text",
+              "text": " is a whole number exactly when "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " divides 360."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "360"
+            },
+            {
+              "type": "text",
+              "text": " has 24 factors: 1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 15, 18, 20, 24, 30, 36, 40, 45, 60, 72, 90, 120, 180, 360."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "A polygon needs "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n\\ge3"
+            },
+            {
+              "type": "text",
+              "text": ", so leave out 1 and 2: 22 polygons."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Of these polygons, find the largest interior angle, in degrees."
+        }
+      ],
+      "marks": 1,
+      "primary_outcome": "1.6",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "179",
+        "canonical_latex": "179",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "°",
+          "accepted": [
+            "°"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Which of these polygons has the smallest exterior angle?"
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Take "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n=360"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "n=360"
+            },
+            {
+              "type": "text",
+              "text": " gives exterior angle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ", interior angle "
+            },
+            {
+              "type": "inline_math",
+              "latex": "179^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "label": "c",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "How many of these polygons have an interior angle that is a multiple of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10^\\circ"
+        },
+        {
+          "type": "text",
+          "text": "?"
+        }
+      ],
+      "marks": 1,
+      "primary_outcome": "1.6",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "7",
+        "canonical_latex": "7",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The exterior angle must also be a multiple of 10."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "\\frac{360}{n}=10k"
+            },
+            {
+              "type": "text",
+              "text": " means "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " divides 36."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " must divide 36 with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n\\ge3"
+            },
+            {
+              "type": "text",
+              "text": ": 3, 4, 6, 9, 12, 18, 36, so 7 polygons."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_marks": 5,
+  "assets": [],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "Approved December maths pilot",
+      "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+    ],
+    "created_at": "2026-12-15T00:00:00Z",
+    "authored_by": "Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
+  }
+}

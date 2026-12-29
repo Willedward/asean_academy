@@ -1,6 +1,8 @@
 import { defineConfig, devices } from "@playwright/test";
 import { execFileSync } from "node:child_process";
 
+import { INTROS_OFF_KEY } from "./src/living-islands/lib/intro-seen";
+
 const databaseUrl = process.env.E2E_DATABASE_URL;
 if (!databaseUrl)
   throw new Error("Set E2E_DATABASE_URL to a prepared disposable database.");
@@ -29,6 +31,16 @@ export default defineConfig({
   reporter: process.env.CI ? [["github"], ["html", { open: "never" }]] : "list",
   use: {
     baseURL: "http://127.0.0.1:3100",
+    // The welcome and the tutor tip cover what the journeys press; living-islands-intro.spec.ts turns them on.
+    storageState: {
+      cookies: [],
+      origins: [
+        {
+          origin: "http://127.0.0.1:3100",
+          localStorage: [{ name: INTROS_OFF_KEY, value: "1" }],
+        },
+      ],
+    },
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
     video: "retain-on-failure",
@@ -57,6 +69,9 @@ export default defineConfig({
         ASEAN_ACADEMY_GAT_TEST_PREVIEW_ENABLED:
           process.env.E2E_GAT_PREVIEW === "true" ? "true" : "false",
         ASEAN_ACADEMY_REPOSITORY_ROOT: "../..",
+        ASEAN_ACADEMY_TUTOR_AUDIENCE: "everyone",
+        // The browser tests use up the allowance; keep it small so they stay quick.
+        ASEAN_ACADEMY_TUTOR_DAILY_MESSAGE_LIMIT: "10",
         ASEAN_ACADEMY_TUTOR_ENABLED: "true",
         ASEAN_ACADEMY_TUTOR_PROVIDER: "synthetic",
       },
@@ -68,7 +83,9 @@ export default defineConfig({
       timeout: 60_000,
       env: {
         ASEAN_ACADEMY_BETA_LEARNING_UI: "true",
-        ASEAN_ACADEMY_LIVING_ISLANDS_UI: "true",
+        // "default" also forwards the old pages; most journeys still test those directly.
+        ASEAN_ACADEMY_LIVING_ISLANDS_UI:
+          process.env.E2E_LIVING_ISLANDS_UI ?? "true",
         ASEAN_ACADEMY_E2E_AUTH_SECRET: e2eSecret,
         ASEAN_ACADEMY_ENV: "test",
         ASEAN_ACADEMY_ESSAY_JOB_TEST_PREVIEW_ENABLED:

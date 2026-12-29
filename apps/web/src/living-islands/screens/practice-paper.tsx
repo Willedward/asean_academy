@@ -8,7 +8,7 @@ import { Lock } from "lucide-react";
 import { type Stage } from "../art/hornbill-art";
 import { Blocks } from "../components/blocks";
 import { HornbillPortrait } from "../components/hornbills";
-import { MathsKeys, insertAtCaret } from "../components/maths-keys";
+import { MathsKeys, acceptsExact, insertAtCaret } from "../components/maths-keys";
 import type { Question, QuestionPart } from "../content/types";
 import { checkAnswer, readsAs } from "../lib/answer-check";
 import { playSfx } from "../lib/sfx";
@@ -85,15 +85,17 @@ export interface PracticePaperProps {
   /** Port slice 9: the real AI tutor for the current live question. It stays mounted while the question is shown, so
    *  closing the panel keeps the chat; it draws nothing while `open` is false. */
   tutor?: (o: { open: boolean; onClose: () => void }) => ReactNode;
+  /** The tip that points at the AI tutor button: shown after the first wrong try while `due()`, then `seen()` is called. */
+  tutorTip?: { due: () => boolean; seen: () => void };
 }
 
-export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, onFinish, onReport, from, live, reviewReturns, tutor }: PracticePaperProps) {
+export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, onFinish, onReport, from, live, reviewReturns, tutor, tutorTip }: PracticePaperProps) {
   /* phase 19: phone and tablet get the one-column paper (learn-ui PC) and a sticky Check bar */
   const P = usePaper(), compact = useCompact();
   /* phase 21: the free plan counts worked solutions (5 a week) and locks the AI tutor; the full plan changes nothing */
   const free = usePlan().kind === "free", solLeft = useSolutionsLeft();
   const [n, setN] = useState(0);
-  const [ps, setPs] = useState<PartState[]>(() => fresh((live ? live.question : questions[0]) ?? { parts: [] } as unknown as Question));
+  const [partStates, setPs] = useState<PartState[]>(() => fresh((live ? live.question : questions[0]) ?? { parts: [] } as unknown as Question));
   const [roll, setRoll] = useState(0);
   /* phone: the part whose answer box was last focused; the docked Check row and keypad act on it */
   const [active, setActive] = useState(0);
@@ -102,10 +104,11 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
   const party = useCelebrations();
   const focus = useFocusLook();
   const [say, setSay] = useState<{ text: string; happy: boolean; anim?: "hop" | "dance" }>({ text: "Read the question twice. What is it really asking for?", happy: false });
-  const [scores, setScores] = useState<Score[]>([]);
+  const [sitting, setScores] = useState<Score[]>([]);
   const [result, setResult] = useState(false);
   const [chat, setChat] = useState<{ open: boolean; log: number[] }>({ open: false, log: [] });
   const [shake, setShake] = useState<number | null>(null);
+  const [tip, setTip] = useState(false);
   const paperRef = useRef<HTMLDivElement>(null);
   /* pacing (W81): when this question appeared, and whether its first wrong answer was too quick to be a real try */
   const t0 = useRef(Date.now());
@@ -120,6 +123,9 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
     setPs(fresh(live.question)); setActive(0); t0.current = Date.now(); quick.current = false;
     paperRef.current?.scrollTo({ top: 0 });
   }, [liveKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  /* the reset above lands one render after a new question arrives, so until then use fresh parts of the right length
+     (a two-part question after a one-part one would otherwise read a part that does not exist yet) */
+  const ps = partStates.length === q.parts.length ? partStates : fresh(q);
   const doneQ = ps.length > 0 && ps.every((s) => s.st === "right" || s.st === "shown");
 
   useEffect(() => {
@@ -140,6 +146,8 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
     setScores((s) => [...s, { key: q.key, title: q.title, got, max: q.marks, gave: next.some((x) => x.st === "shown"), clean: next.every((x) => x.st === "right" && !x.wrong && !x.clues), secs: (Date.now() - t0.current) / 1000, pace, guess: quick.current }]);
   };
 
+  /* the tutor is for lesson practice and reviews; a checkpoint is a test */
+  const tutorPaper = live?.mode === "guided_practice" || live?.mode === "retry_review";
   /* live: one Check marks every part on the server; parts already right are sent again unchanged */
   const liveCheck = async () => {
     if (!live || live.busy) return;
@@ -160,6 +168,7 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
       return { ...s, wrong, st: "wrong", msg: ["no", `Not quite. ${live.attempts + 1 >= 2 ? "Try again or take a hint (hints never cost marks), or tap Show me how to see the working." : "Check your working and try again. Hints never cost marks."}`] };
     });
     setPs(next);
+    if (wrongNow && tutor && tutorPaper && tutorTip?.due()) { setTip(true); tutorTip.seen(); }
     if (wrongNow) { setRoll(0); playSfx("wrong"); setSay((v) => ({ ...v, happy: false, anim: undefined })); return; }
     playSfx("right"); setRoll((x) => x + 1);
     setSay({ text: next.every((x) => !x.wrong && !x.clues) ? "Yes! Right first try." : "Yes! You got there.", happy: true, anim: "hop" });
@@ -176,11 +185,14 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
   };
   const liveGiveUp = async () => {
     if (!live || !live.solutionAvailable) return;
-    if (!(await live.showSolution())) return;
-    const next = ps.map((s): PartState => (s.st === "right" ? s : { ...s, st: "shown", work: 1, msg: null }));
+    const outcome = await live.showSolution();
+    if (!outcome) return;
+    const skipped = outcome === "skipped";
+    if (!skipped) planStore.useSolution(); /* the free plan's count on screen; the server keeps the real one */
+    const next = ps.map((s): PartState => (s.st === "right" ? s : { ...s, st: "shown", work: skipped ? 0 : 1, noSol: skipped, msg: null }));
     setPs(next); setRoll(0);
     playSfx("showMe");
-    setSay({ text: "No problem. Let's walk through it one line at a time.", happy: false });
+    setSay({ text: skipped ? "Skipped. This week's 5 worked solutions are used up, so read the hints again. More on Monday." : "No problem. Let's walk through it one line at a time.", happy: false });
     finishQ(next);
   };
 
@@ -227,25 +239,36 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
     finishQ(next);
   };
   const nextQ = () => {
-    if (live) { void live.next(); setChat({ open: false, log: [] }); setSay({ text: "Read the question twice. What is it really asking for?", happy: false }); return; }
+    if (live) { void live.next(); setTip(false); setChat({ open: false, log: [] }); setSay({ text: "Read the question twice. What is it really asking for?", happy: false }); return; }
     if (n + 1 < questions.length) {
       setN(n + 1); setPs(fresh(questions[n + 1]!)); setActive(0); setChat({ open: chat.open, log: [] });
       setSay({ text: "Read the question twice. What is it really asking for?", happy: false });
       paperRef.current?.scrollTo({ top: 0 });
     } else {
       setResult(true);
-      const got = scores.reduce((a, s) => a + s.got, 0), max = scores.reduce((a, s) => a + s.max, 0);
+      const got = sitting.reduce((a, s) => a + s.got, 0), max = sitting.reduce((a, s) => a + s.max, 0);
       setSay({ text: got === max ? "Full marks on the whole paper!" : "Every mark here is one you earned yourself.", happy: true, anim: "dance" });
     }
   };
 
   const showResult = result || Boolean(live?.completed);
-  const total = scores.reduce((a, s) => a + s.got, 0), max = scores.reduce((a, s) => a + s.max, 0);
-  const first = scores.filter((s) => s.clean).length, gave = scores.filter((s) => s.gave).length;
   /* Calm islands: the week row on the result (today counts: they just practised) */
   const week = useWeek(true);
 
-  const tutorShown = Boolean(tutor && live && !showResult && (live.mode === "guided_practice" || live.mode === "retry_review") && (chat.open || (live.attempts > 0 && !live.attempt?.right)));
+  const tutorShown = Boolean(tutor && live && !showResult && tutorPaper && (chat.open || (live.attempts > 0 && !live.attempt?.right)));
+
+  /* the first wrong try: the hornbill points at the tutor button. Laptop: under the button, one
+     line high so it stays above the question. Phone and tablet, where the
+     button can sit anywhere in a wrapped bar: a strip under the bar. Never takes the focus from the answer box. */
+  const tipCard = tip && tutorShown && !chat.open && (
+    <div role="status" className={cx("flex items-center gap-3 border-2 border-[#f2a93b] bg-[#fdf0d5] p-3 text-left text-[15px] leading-[1.4] font-bold text-[#0f3d40]", ANIM.rise,
+      compact ? "mx-2 mt-2 flex-none rounded-[16px]" : "absolute top-full right-0 z-[50] mt-2.5 w-[500px] rounded-[16px] py-1! shadow-[0_12px_32px_rgb(15_61_64/0.16)]")}>
+      {!compact && <span aria-hidden className="absolute -top-[9px] right-8 size-4 rotate-45 border-t-2 border-l-2 border-[#f2a93b] bg-[#fdf0d5]" />}
+      <span aria-hidden className="flex-none"><HornbillPortrait stage={stage} size={48} mood="happy" /></span>
+      <span className="min-w-0 flex-1">Stuck? Ask the AI tutor. It helps you step by step.</span>
+      <button type="button" onClick={() => setTip(false)} className="min-h-11 flex-none cursor-pointer rounded-[8px] px-2 font-extrabold underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-[#0f3d40]">Got it</button>
+    </div>
+  );
 
   const top = (labelText: string) => (
     <div className={P.top}>
@@ -260,7 +283,10 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
       {!live && <span className={P.xp} title="XP"><span>{xp.toLocaleString("en-US")}</span> XP</span>}
       {!showResult && !live && <button className={P.ask} type="button" aria-pressed={chat.open} onClick={() => { if (planGate("tutor")) return; setChat((c) => ({ ...c, open: !c.open })); }}>{free ? <TutorLockLabel /> : "AI tutor"}</button>}
       {/* live: the tutor opens after a first wrong try, on lesson practice and reviews only (the server checks this too) */}
-      {tutorShown && <button className={P.ask} type="button" aria-pressed={chat.open} onClick={() => setChat((c) => ({ ...c, open: !c.open }))}>AI tutor</button>}
+      {tutorShown && <span className="relative flex-none">
+        <button className={P.ask} type="button" aria-pressed={chat.open} onClick={() => { setTip(false); setChat((c) => ({ ...c, open: !c.open })); }}>AI tutor</button>
+        {!compact && tipCard}
+      </span>}
     </div>
   );
   const buddy = (
@@ -271,9 +297,30 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
   );
 
   if (live && !live.question && !live.completed) {
-    return <p role="status" className="p-8 text-center">{live.error ?? "Loading"}</p>;
+    if (!live.error) return <p role="status" className="p-8 text-center">Loading</p>;
+    /* a paper that could not be opened (an old or someone else's link): say so and offer a way back (glitch maths #11) */
+    return (
+      <div className="flex flex-col items-center gap-3 p-8 text-center" role="alert">
+        <p className="m-0">{live.error}</p>
+        <button className={kb()} type="button" onClick={onClose}>Back to the map</button>
+      </div>
+    );
   }
   if (showResult) {
+    /* live: the server's record of every question in the session, so a reload or a later visit shows the whole paper
+       (glitch maths #3); this sitting's own rows are the fallback, and keep their "maybe a guess" flag */
+    const server = live?.summary?.questions ?? [];
+    const whole = live ? server.length > 0 : false;
+    const here = (key: string) => sitting.find((s) => s.key === key);
+    const scores: Score[] = whole ? server.map((r) => ({
+      key: r.stable_key, title: r.title, got: r.marks_awarded, max: r.marks_available, gave: r.status === "gave_up",
+      clean: r.status !== "incorrect" && r.status !== "gave_up" && r.incorrect_attempts === 0 && r.highest_hint_stage === 0,
+      /* the server's time runs from when the question was first shown, breaks included; this sitting's own is closer */
+      secs: here(r.stable_key)?.secs ?? r.seconds, pace: mathsPace(r.marks_available), guess: here(r.stable_key)?.guess ?? false,
+    })) : sitting;
+    const total = scores.reduce((a, s) => a + s.got, 0), max = scores.reduce((a, s) => a + s.max, 0);
+    const first = scores.filter((s) => s.clean).length, gave = scores.filter((s) => s.gave).length;
+    const inSitting = whole ? "" : " this sitting";
     const proficient = max > 0 && total / max >= 0.7 && gave === 0;
     const back = scores.filter((s) => s.gave || !s.clean).length, level = paperLevel(total, max);
     const items: PaperItem[] = scores.map((s) => ({ key: s.key, title: s.title, got: s.got, max: s.max, clean: s.clean, gaveUp: s.gave, guess: s.guess, secs: s.secs }));
@@ -292,14 +339,14 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
               <ResultTiles compact={compact} className="max-w-[560px]" tiles={[
                 { label: "Questions", value: String(count), note: live?.summary ? `${live.summary.correct_count} right, ${live.summary.gave_up_count} shown` : `${first} right first try` },
                 live?.summary
-                  ? { label: "Accuracy", value: pctOf(live.summary.correct_count, live.summary.question_count), note: `${total} of ${max} marks this sitting` }
+                  ? { label: "Accuracy", value: pctOf(live.summary.correct_count, live.summary.question_count), note: `${total} of ${max} marks${inSitting}` }
                   : { label: "Accuracy", value: pctOf(total, max), note: `${total} of ${max} marks` },
                 { label: "Time", ...clockOf(scores.reduce((a, s) => a + s.secs, 0)) },
               ]} />
               {/* live: the week row needs the practice-days API (slice 6); the sample week is not shown */}
               {!live && <WeekIslands days={week} compact={compact} />}
               {live
-                ? <p>{first} right first try in this sitting.{back ? ` ${back} come${back === 1 ? "s" : ""} back in Review${gave ? ` (${gave} with the answer shown)` : ""}.` : ""}</p>
+                ? <p>{first} right first try{inSitting}.{back ? ` ${back} come${back === 1 ? "s" : ""} back in Review${gave ? ` (${gave} with the answer shown)` : ""}.` : ""}</p>
                 : <p>{first} of {questions.length} right first try.{back ? ` ${back} come${back === 1 ? "s" : ""} back tomorrow in Review${gave ? ` (${gave} with the answer shown)` : ""}.` : ""}</p>}
               <ol className={P.rlist}>
                 {scores.map((s, k) => (
@@ -311,6 +358,9 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
                   <b>Pacing.</b> {pacing.tips.join(" ")}
                 </div>
               )}
+              {/* live: the server never counts a paper with Show me how towards Learned (progress_repository: gave_up_count == 0),
+                  so say so instead of a bare "the map shows what opens next" (glitch maths #9) */}
+              {live?.mode === "guided_practice" && gave > 0 && <p role="note"><b>Show me how was used on {gave} question{gave === 1 ? "" : "s"}, so this paper doesn&apos;t count towards Learned.</b> To reach Learned and open the next lesson, finish a paper without Show me how.</p>}
               <p>{live ? "Your progress is saved. The map shows what opens next." : mode === "again" ? null : <>Finishing the paper opens the next lesson. {level === "Solid" ? <>Your skill meter for this lesson is now at least <b>Learned</b>.</> : level === "Familiar" ? "Your skill meter moved up a step. Score 80% on a paper to reach Learned." : "Score 80% on a paper to reach Learned on the skill meter."} </>}{live ? null : "Practise again any time for fresh questions from the full bank."}</p>
               <div className={P.trow}><button className={kb()} type="button" onClick={() => {
                 /* phase 35: Focus marks "lesson done" with a quiet toast, not a show */
@@ -335,34 +385,37 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
     <CompactLayer><div className={P.root} data-ui="study">
       <div className={P.q3} role="dialog" aria-modal="true" aria-label="Practice question">
         {top(`${live?.mode === "retry_review" ? "Review" : "Practice"} · Q${at + 1} of ${count}`)}
+        {compact && tipCard}
         <div className={P.body(chat.open)}>
           {!chat.open && buddy}
           <div className={P.paper("", doneQ)} ref={paperRef}>
             <div className={P.meta}>
-              {/* audit F-080: a long syllabus line gets a 12px box instead of a pill that wraps to three lines */}
-              {(() => { const t = from?.[n] ? `Earlier lesson · ${from[n]}` : pill; return <span className={cx(P.pill(), t.length > 32 && "rounded-[0.75rem]! normal-case leading-[1.3]")}>{t}</span>; })()}
+              {/* audit F-080: a long syllabus line gets a 12px box instead of a pill that wraps to three lines.
+                  No topic or difficulty while answering (William, 7 Dec 2026): a mixed paper says only that it is mixed;
+                  a lesson's own paper keeps the lesson the student opened. The results list names each question's lesson. */}
+              {(() => { const t = from ? "Mixed practice" : pill; return <span className={cx(P.pill(), t.length > 32 && "rounded-[0.75rem]! normal-case leading-[1.3]")}>{t}</span>; })()}
               <span className={P.pill(q.calc)}>{q.calc ? "Calculator allowed" : "No calculator"}</span>
               <span className={P.pill()}>{q.marks} mark{q.marks === 1 ? "" : "s"}</span>
               <span className={P.pill()} title="Exam pace: about 1.5 minutes a mark. Take longer while you're learning.">Exam pace {paceLabel(pace)}</span>
-              <span className={P.diff} aria-label={`Difficulty ${q.difficulty} of 5`}>{[1, 2, 3, 4, 5].map((d) => <i key={d} className={P.diffDot(d <= q.difficulty)} />)}</span>
             </div>
             {q.stem.length > 0 && <div className={P.stem}><Blocks blocks={q.stem} /></div>}
             {q.parts.map((p, k) => {
               const st = ps[k]!, done = st.st === "right" || st.st === "shown", hs = p.hints ?? [], sol = p.solution ?? [], showN = st.full ? sol.length : st.work;
               const id = `qAns${k}`;
               const setVal = (val: string) => setPart(k, (s) => ({ ...s, val, st: s.st === "wrong" ? "open" : s.st }));
-              const keys = <MathsKeys onKey={(key) => { const el = document.getElementById(id) as HTMLInputElement | null; if (el) setVal(insertAtCaret(el, key)); }} />;
+              const keys = <MathsKeys exact={acceptsExact(p.response)} onKey={(key) => { const el = document.getElementById(id) as HTMLInputElement | null; if (el) setVal(insertAtCaret(el, key)); }} />;
               /* "reads as" only while typing and only when it differs from what was typed (not repeated after Check) */
               const shown = st.val && st.st !== "wrong" ? readsAs(st.val) : "";
               const reads = <div id={`${id}-reads`} className={P.reads} dangerouslySetInnerHTML={{ __html: shown && shown !== st.val ? shown : "" }} />;
               /* live: one Check, one hint ladder (2 stages) and one Show me how for the whole question, on its first open part */
-              const liveBtns = live && k === firstOpen ? (
+              const liveBtns = live && k === (compact ? dockK : firstOpen) ? (
                 <>
                   <button className={kb("", true)} type="button" disabled={live.busy} onClick={() => void liveCheck()}>{live.busy ? "Checking…" : q.parts.length > 1 ? "Check all parts" : "Check"}</button>
                   {live.mode !== "checkpoint" && <button className={P.clue} type="button" disabled={live.busy || live.hintStage >= 2} onClick={() => void liveHint()}>{live.hintStage >= 2 ? "No more hints" : `Hint (${live.hintStage + 1} of 2)`}</button>}
                   {live.mode !== "checkpoint" && <span className="inline-flex flex-col items-start">
                     <button className={P.ghost} type="button" disabled={live.busy || !live.solutionAvailable} aria-describedby={!live.solutionAvailable ? `qGive${k}` : undefined} onClick={() => void liveGiveUp()}>{!live.solutionAvailable && <Lock size={14} aria-hidden className="mr-1 inline-block align-[-2px]" />}Show me how</button>
-                    {!live.solutionAvailable && <span id={`qGive${k}`} className="px-1.5 text-[13px] font-bold text-[#5f716f]">Opens after 2 tries</span>}
+                    {!live.solutionAvailable && <span id={`qGive${k}`} className="px-1.5 text-[13px] font-bold text-[#5f716f]">{live.attempts >= 1 ? "Opens after 1 more wrong try" : "Opens after 2 wrong tries"}</span>}
+                    {free && <SolutionsNote left={solLeft} className="px-1.5" />}
                   </span>}
                 </>
               ) : null;
@@ -400,7 +453,7 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
                   {!done && reads}
                   {(live ? hs : hs.slice(0, st.clues)).map((h, c) => <div key={c} className={cx(P.clueCard, ANIM.rise)}><b>Hint {c + 1}</b><div><Blocks blocks={h.content} /></div></div>)}
                   <div id={`${id}-msg`} role="status" className="contents">{st.msg && <div className={P.msg(st.msg[0])}>{st.msg[1]}</div>}</div>
-                  {free && !done && st.wrong >= 2 && <SolutionsNote left={solLeft} />}
+                  {free && !live && !done && st.wrong >= 2 && <SolutionsNote left={solLeft} />}
                   {st.st === "shown" && st.noSol && <LockedCard reason="solutions" small />}
                   {showN > 0 ? (
                     <div className={P.work}>
@@ -432,8 +485,9 @@ export function PracticePaper({ questions, mode, pill, stage, xp: xp0, onClose, 
           )}
         </div>
         {doneQ && (
-          <div className={cx(P.total, ANIM.rise)}>
-            <div className={P.totalIn}>
+          /* the bar stops short of an open tutor panel on a computer, so the panel's own box stays usable */
+          <div className={cx(P.total, ANIM.rise, !compact && (live ? chat.open && tutorShown : chat.open) && "right-[520px]")}>
+            <div className={cx(P.totalIn, !compact && (live ? chat.open && tutorShown : chat.open) && "w-auto px-10")}>
               <div>
                 <h3 className={cx(P.totalH, "flex items-center gap-2 [&_svg]:h-5 [&_svg]:w-5", gaveQ && "text-[#9a3a24]")}>{gaveQ ? <CrossIcon /> : <CheckIcon />}{cleanQ ? "Right first try" : gaveQ ? "Shown" : "Got there"} · {thisGot} / {q.marks} mark{q.marks === 1 ? "" : "s"}</h3>
                 <p>{live ? (gaveQ ? "It comes back in Review on the server's schedule." : cleanQ ? "Right first try, so it doesn't need to come back for review." : "Full marks. It comes back in Review to check it stuck.") : gaveQ ? (ps.some((x) => x.noSol) ? "A new version comes back tomorrow in Review." : "The working is saved in your notes. A new version comes back tomorrow in Review.") : cleanQ ? "Right first try, so it doesn't need to come back for review." : "Full marks. A new version comes back tomorrow to check it stuck."}</p>

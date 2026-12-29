@@ -55,7 +55,7 @@ test("a learner works through a practice paper in the new UI: wrong, hint, right
   const pageErrors: string[] = [];
   page.on("pageerror", (error) => pageErrors.push(error.message));
 
-  await page.goto("/islands");
+  await page.goto("/home");
   /* let the redirect to sign-in finish before navigating again */
   await expect(page).toHaveURL(/\/login\?next=/);
   const signIn = await page.request.post("/auth/e2e-session", {
@@ -67,12 +67,12 @@ test("a learner works through a practice paper in the new UI: wrong, hint, right
   await page.getByLabel("Name shown in the academy").fill(learner.displayName);
   await page.getByLabel("Beta invitation code").fill(learner.code);
   await page.getByRole("button", { name: "Join the beta course" }).click();
-  await page.waitForURL("**/islands/readiness");
+  await page.waitForURL("**/home/readiness");
 
   /* Start practice on the lesson opens the paper in the new UI */
-  await page.goto("/islands/lessons/n1-lesson-01");
+  await page.goto("/home/lessons/n1-lesson-01");
   await page.getByRole("button", { name: "Start practice" }).click();
-  await page.waitForURL(/\/islands\/practice\/[0-9a-f-]{36}$/);
+  await page.waitForURL(/\/home\/practice\/[0-9a-f-]{36}$/);
   const sessionId = new URL(page.url()).pathname.split("/").pop()!;
   await expect(page.getByText("Loading", { exact: true })).toHaveCount(0);
   await expect(page.getByText(/\bXP\b/)).toHaveCount(0);
@@ -83,6 +83,9 @@ test("a learner works through a practice paper in the new UI: wrong, hint, right
     if (next.status === "completed" || !next.question) break;
     const key = next.question.stable_key;
     await onQuestion(page, sessionId);
+    /* no difficulty or topic while answering (William, 7 Dec 2026) */
+    await expect(page.getByLabel(/^Difficulty \d of 5$/)).toHaveCount(0);
+    await expect(page.getByText(/^Earlier lesson · /)).toHaveCount(0);
     const numeric = isAllNumeric(key);
 
     if (!wrongDone && numeric) {
@@ -98,17 +101,27 @@ test("a learner works through a practice paper in the new UI: wrong, hint, right
       wrongDone = true;
     } else if (!solutionDone && numeric) {
       /* two wrong tries unlock Show me how; a reload resumes the same question with it still unlocked */
-      for (let i = 0; i < 2; i += 1) {
-        await fill(page, wrongFor(key));
-        await checkButton(page).click();
-        await expect(page.getByText(/^Not quite\./).first()).toBeVisible();
-      }
+      /* with both hints open in between, as a learner might */
+      await fill(page, wrongFor(key));
+      await checkButton(page).click();
+      await expect(page.getByText(/^Not quite\. Check your working/).first()).toBeVisible();
+      await expect(page.getByText("Opens after 1 more wrong try")).toBeVisible();
+      await page.getByRole("button", { name: "Hint (1 of 2)" }).click();
+      await page.getByRole("button", { name: "Hint (2 of 2)" }).click();
+      await fill(page, wrongFor(key));
+      await checkButton(page).click();
+      await expect(page.getByText(/^Not quite\. Try again or take a hint/).first()).toBeVisible();
+      /* it opens straight away, without a reload, and a reload keeps it open */
+      await expect(page.getByRole("button", { name: "Show me how" })).toBeEnabled();
       await page.reload();
       const resumed = await onQuestion(page, sessionId);
       expect(resumed.question?.stable_key).toBe(key);
       resumeDone = true;
+      /* with the tutor open, the result bar after Show me how must not cover its message box */
+      await page.getByRole("button", { name: "AI tutor" }).click();
       await page.getByRole("button", { name: "Show me how" }).click();
       await expect(page.getByText("Worked solution").first()).toBeVisible();
+      await page.getByLabel("Message the tutor").click({ trial: true, timeout: 5_000 });
       solutionDone = true;
     } else {
       await answerRight(page, key);
@@ -118,10 +131,12 @@ test("a learner works through a practice paper in the new UI: wrong, hint, right
 
   expect({ wrongDone, hintDone, solutionDone, resumeDone }).toEqual({ wrongDone: true, hintDone: true, solutionDone: true, resumeDone: true });
   /* the paper score, then back to the map */
-  await expect(page.getByText(/\d+ \/ \d+ marks/).first()).toBeVisible();
+  /* the session's own summary: "9 of 10 right", with the marks in the Accuracy tile (#854) */
+  await expect(page.getByRole("heading", { name: /^\d+ of \d+ right$/ })).toBeVisible();
+  await expect(page.getByText(/\d+ of \d+ marks/).first()).toBeVisible();
   await expect(page.getByText(/Review · (Tomorrow|In \d+ days)/).first()).toBeVisible();
   await page.screenshot({ path: "test-results/living-islands-practice.png" });
   await page.getByRole("button", { name: "Back to the island" }).click();
-  await page.waitForURL(/\/islands$/);
+  await page.waitForURL(/\/home$/);
   expect(pageErrors).toEqual([]);
 });

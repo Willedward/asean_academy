@@ -43,6 +43,9 @@ const item: ContentItem = {
 const queue: ContentQueue = {
   items: [item],
   batch_ids: ["g3-sec1-n2-b001"],
+  batch_progress: [
+    { batch_id: "g3-sec1-n2-b001", total: 4, accepted: 3, reviewed: 3, progress: "partial" },
+  ],
   unit_keys: ["g3-sec1-n2"],
   route_keys: [],
   total: 1,
@@ -229,6 +232,29 @@ describe("ContentReviewPanel", () => {
       "Diagram n2-l1-001-diagram: ",
     );
     expect(screen.getByLabelText("Review notes for n2-l1-001")).toHaveFocus();
+  });
+
+  it("filters batches by review progress and shows accepted counts", async () => {
+    const fetcher = vi.fn(async () => new Response(JSON.stringify(queue)));
+    vi.stubGlobal("fetch", fetcher);
+
+    render(<ContentReviewPanel academic />);
+    await screen.findByText("Simplifying a ratio");
+
+    expect(
+      screen.getByRole("option", { name: "g3-sec1-n2-b001 (3/4 accepted)" }),
+    ).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText("Batch progress"), {
+      target: { value: "partial" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Apply filters" }));
+
+    await waitFor(() => {
+      expect(fetcher).toHaveBeenCalledWith(
+        expect.stringContaining("batch_progress=partial"),
+        expect.anything(),
+      );
+    });
   });
 
   it("filters the queue by authoring batch and shows batch approval progress", async () => {
@@ -547,6 +573,7 @@ describe("ContentReviewPanel", () => {
     const routeQueue: ContentQueue = {
       items: [checkpointItem],
       batch_ids: [],
+      batch_progress: [],
       unit_keys: ["english-e0"],
       route_keys: [routeKey],
       total: 1,

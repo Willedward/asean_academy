@@ -9,10 +9,11 @@ from __future__ import annotations
 from datetime import timedelta
 from uuid import UUID
 
-import psycopg
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 from question_bank.gat_models import GatForm, GatQuestion, digest
+
+from .db import connect
 
 
 class GatError(Exception):
@@ -51,7 +52,7 @@ class GatAssessmentRepository:
         self.allow_draft_preview = allow_draft_preview
 
     def _connect(self):
-        return psycopg.connect(
+        return connect(
             self.database_url, connect_timeout=10, prepare_threshold=None, row_factory=dict_row
         )
 

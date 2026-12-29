@@ -5,10 +5,10 @@ from __future__ import annotations
 from threading import Lock
 from uuid import uuid4
 
-import psycopg
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 
+from .db import connect
 from .english_essay_calibration import CalibrationGateReport
 
 
@@ -61,7 +61,7 @@ class PostgresEnglishEssayCalibrationRepository:
         self.database_url = database_url
 
     def _connect(self):
-        return psycopg.connect(self.database_url, row_factory=dict_row)
+        return connect(self.database_url, row_factory=dict_row)
 
     def record(self, report: CalibrationGateReport) -> dict:
         payload = report.model_dump(mode="json")

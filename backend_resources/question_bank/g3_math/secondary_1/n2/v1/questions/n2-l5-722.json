@@ -1,0 +1,385 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 2,
+  "stable_key": "n2-l5-722",
+  "bank_key": "g3-sec1-n2-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_1",
+  "topic_code": "N2",
+  "primary_outcome": "2.3",
+  "title": "A jar of coins",
+  "difficulty": 4,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "A jar holds only 10-cent, 20-cent and 50-cent coins. The numbers of 10-cent and 20-cent coins are in the ratio "
+    },
+    {
+      "type": "inline_math",
+      "latex": "3:2"
+    },
+    {
+      "type": "text",
+      "text": ". The 50-cent coins are worth exactly as much as all the 10-cent and 20-cent coins together. The coins are worth less than $20 altogether."
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": "a",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the greatest possible number of coins in the jar."
+        }
+      ],
+      "marks": 4,
+      "primary_outcome": "2.3",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "64",
+        "canonical_latex": "64",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Write the numbers of 10-cent and 20-cent coins as "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3k"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2k"
+            },
+            {
+              "type": "text",
+              "text": ". How many 50-cent coins are there?"
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The number of 50-cent coins must be a whole number."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "10-cent and 20-cent coins: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3k"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2k"
+            },
+            {
+              "type": "text",
+              "text": ", worth "
+            },
+            {
+              "type": "inline_math",
+              "latex": "30k+40k=70k"
+            },
+            {
+              "type": "text",
+              "text": " cents."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The 50-cent coins are also worth "
+            },
+            {
+              "type": "inline_math",
+              "latex": "70k"
+            },
+            {
+              "type": "text",
+              "text": " cents, so there are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{7k}{5}"
+            },
+            {
+              "type": "text",
+              "text": " of them: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": " is a multiple of 5."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Total value "
+            },
+            {
+              "type": "inline_math",
+              "latex": "140k"
+            },
+            {
+              "type": "text",
+              "text": " cents "
+            },
+            {
+              "type": "inline_math",
+              "latex": "<2000"
+            },
+            {
+              "type": "text",
+              "text": " cents, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k\\le14"
+            },
+            {
+              "type": "text",
+              "text": "; the largest multiple of 5 is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k=10"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "30+20+14=64"
+            },
+            {
+              "type": "text",
+              "text": " coins"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The jar has this greatest number of coins. Some of the 50-cent coins are exchanged for 20-cent coins of the same total value, so that there are now as many 20-cent coins as 10-cent coins. How many 50-cent coins are exchanged?"
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "2.3",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "4",
+        "canonical_latex": "4",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "How many more 20-cent coins are needed? What are they worth?"
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Two 50-cent coins are worth the same as five 20-cent coins."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "10 more 20-cent coins are needed (from 20 to 30), worth 200 cents."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "200\\div50=4"
+            },
+            {
+              "type": "text",
+              "text": " fifty-cent coins."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "label": "c",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the new ratio of the numbers of 10-cent, 20-cent and 50-cent coins, in its simplest form."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "2.2",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "exact_ratio",
+        "canonical_expression": "3:3:1",
+        "canonical_latex": "3:3:1",
+        "variables": [],
+        "domain_constraints": [
+          "positive ratio terms"
+        ],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "terms": 3,
+          "require_simplest_integer_terms": true
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Work out the new number of each coin."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "There are now "
+            },
+            {
+              "type": "inline_math",
+              "latex": "14-4"
+            },
+            {
+              "type": "text",
+              "text": " fifty-cent coins."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "30 ten-cent, 30 twenty-cent and 10 fifty-cent coins."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "30:30:10=3:3:1"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_marks": 8,
+  "assets": [],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "Approved December maths pilot",
+      "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+    ],
+    "created_at": "2026-12-15T00:00:00Z",
+    "authored_by": "Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3) and relabelled after an independent audit; needs re-approval before publishing."
+  }
+}

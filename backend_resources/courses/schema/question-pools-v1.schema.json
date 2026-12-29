@@ -20,7 +20,7 @@
         "lesson_key": {
           "anyOf": [
             {
-              "pattern": "^[ngs][0-9]+-lesson-[0-9]{2,3}$",
+              "pattern": "^(?:[ngs][0-9]+|mixed[12])-lesson-[0-9]{2,3}$",
               "type": "string"
             },
             {
@@ -57,6 +57,18 @@
     "QuestionPoolItem": {
       "additionalProperties": false,
       "properties": {
+        "source_bank": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Bank"
+        },
         "position": {
           "minimum": 1,
           "title": "Position",
@@ -114,7 +126,7 @@
       "type": "string"
     },
     "bank_key": {
-      "pattern": "^g3-sec[12]-[ngs][0-9]+-v[0-9]+$",
+      "pattern": "^g3-sec[12]-(?:[ngs][0-9]+|mixed)-v[0-9]+$",
       "title": "Bank Key",
       "type": "string"
     },

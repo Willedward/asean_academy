@@ -1,56 +1,52 @@
 {
   "stable_key": "gat-b001-1bea216d8f",
-  "revision": 1,
+  "revision": 2,
   "status": "draft",
   "pool": "test",
   "type_key": "gat-type-number",
-  "difficulty": 2,
-  "prompt": "Which number comes next? 74, 67, 60, 53, 46, ?",
+  "difficulty": 4,
+  "prompt": "Which number comes next? 3, 40, 6, 35, 12, 30, 24, ?",
   "picture": null,
   "choices": [
     {
       "key": "A",
-      "text": "29",
+      "text": "18",
       "picture": null
     },
     {
       "key": "B",
-      "text": "38",
+      "text": "20",
       "picture": null
     },
     {
       "key": "C",
-      "text": "37",
+      "text": "25",
       "picture": null
     },
     {
       "key": "D",
-      "text": "39",
+      "text": "36",
       "picture": null
     },
     {
       "key": "E",
-      "text": "42",
+      "text": "48",
       "picture": null
     }
   ],
-  "correct_choice": "D",
-  "explanation": "The gaps are all -7.\nSo after 46 comes 39.",
+  "correct_choice": "C",
+  "explanation": "Two series take turns. One doubles: 3, 6, 12, 24. The other goes down by 5: 40, 35, 30.\nThe next number belongs to the second series: 30 - 5 = 25.",
   "marks": 1,
   "provenance": {
-    "author": "gatgen v5 (2 Nov 2026)",
+    "author": "gat_series v1 (13 Dec 2026)",
     "rights": "original",
-    "source_reference": "apps/web/src/living-islands/lib/gatgen.ts",
+    "source_reference": "question_bank/src/question_bank/gat_series.py",
     "generator": {
-      "name": "gatgen",
-      "version": "v5 (2 Nov 2026)",
-      "kind": "number",
-      "seed": 196156900,
-      "settings": {
-        "colour": false,
-        "choices": 5,
-        "right_choice": "D"
-      }
+      "name": "gat_series",
+      "version": "v1 (13 Dec 2026)",
+      "kind": "two-series-mixed",
+      "seed": 0,
+      "settings": {}
     }
   }
 }

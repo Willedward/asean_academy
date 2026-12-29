@@ -90,10 +90,10 @@ jobs:
           PY
           fi
           exit "$status"
-      - run: uv run --project services/learning_api pytest scripts/test_smoke_deployment.py scripts/test_deploy_workflows.py scripts/test_backup_restore_drill.py scripts/test_restart_evidence.py
+      - run: uv run --project services/learning_api pytest scripts/test_smoke_deployment.py scripts/test_deploy_workflows.py scripts/test_backup_restore_drill.py scripts/test_restart_evidence.py scripts/test_check_published_unchanged.py
       - name: Check restart links and artifact structure (not current-evidence approval)
         run: |
-          uv run --project services/learning_api --locked ruff check scripts/check_restart_evidence.py scripts/test_restart_evidence.py
+          uv run --project services/learning_api --locked ruff check scripts/check_restart_evidence.py scripts/test_restart_evidence.py scripts/test_check_published_unchanged.py
           uv run --project services/learning_api --locked python scripts/check_restart_evidence.py \
             --fail-on structural --output-dir "$RUNNER_TEMP/restart-evidence"
       - name: Upload restart audit including current-evidence blockers
@@ -125,11 +125,46 @@ jobs:
       - run: uv run --project question_bank ruff check question_bank/src question_bank/tests
       - run: uv run --project question_bank pytest question_bank/tests
 
+  published-content-unchanged:
+    name: Published content unchanged
+    # A changed published item has no matching approval, so the deploy would fail.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.12.5"
+          enable-cache: true
+      - run: uv sync --project services/learning_api --locked
+      - env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: uv run --project services/learning_api --locked python scripts/check_published_unchanged.py "$BASE_SHA"
+
+  publication-pull-request:
+    name: Publication changes status only
+    # A publication spans every batch, so batch ownership cannot apply. Content must stay identical.
+    if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'release/publish-')
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: python3 scripts/check_publication_only.py "$BASE_SHA" "$HEAD_SHA"
+
   authoring-pull-request:
     name: Question batch ownership and reviewer evidence
     # Each authoring PR is validated before it enters this named integration branch.
     # The integration PR intentionally combines those already-validated batches.
-    if: github.event_name == 'pull_request' && github.head_ref != 'feature/bulk-question-authoring-pipeline' && github.head_ref != 'port/living-islands-integration'
+    # Cross-batch content audits (one fix applied to many batches) carry the
+    # "bulk-content-audit" label and skip the one-batch ownership rule; their
+    # content is still validated by the Learning API and question domain job.
+    if: github.event_name == 'pull_request' && github.head_ref != 'feature/bulk-question-authoring-pipeline' && github.head_ref != 'port/living-islands-integration' && !startsWith(github.head_ref, 'release/publish-') && !contains(github.event.pull_request.labels.*.name, 'bulk-content-audit')
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4

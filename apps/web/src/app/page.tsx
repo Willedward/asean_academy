@@ -1,3 +1,6 @@
+import "katex/dist/katex.min.css";
+import "@/living-islands/index.css";
+
 import Image from "next/image";
 import Link from "next/link";
 
@@ -6,6 +9,10 @@ import { HealthPanel } from "@/components/health-panel";
 import { Button } from "@/components/ui/button";
 import { betaLearningUiEnabled } from "@/lib/features/beta-learning-ui";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
+
+import { landingFontClasses } from "./join/fonts";
+import { JoinPage } from "./join/join-page";
+import { joinProps, landingPageEnabled } from "./join/landing";
 
 function EstablishedHome({
   signInHref,
@@ -54,7 +61,18 @@ function EstablishedHome({
   );
 }
 
-export default function Home() {
+/* When the public landing page is on, the home page shows it; otherwise the beta sign-in page as before. */
+export default async function Home({
+  searchParams,
+}: {
+  searchParams: Promise<{ lang?: string; source?: string }>;
+}) {
+  if (landingPageEnabled())
+    return (
+      <div className={landingFontClasses}>
+        <JoinPage {...joinProps(await searchParams)} />
+      </div>
+    );
   const hostedAuth = isSupabaseConfigured();
   const signInHref = hostedAuth ? "/login" : "/learn";
   if (betaLearningUiEnabled())

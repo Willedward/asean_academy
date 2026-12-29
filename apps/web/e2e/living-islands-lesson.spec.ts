@@ -18,7 +18,7 @@ test("a learner opens a lesson from the map, saves progress, checks an answer an
   const pageErrors: string[] = [];
   page.on("pageerror", (error) => pageErrors.push(error.message));
 
-  await page.goto("/islands");
+  await page.goto("/home");
   /* let the sign-in redirect settle, or it aborts the next page load */
   await expect(page).toHaveURL(/\/login\?next=/);
   const signIn = await page.request.post("/auth/e2e-session", {
@@ -30,14 +30,14 @@ test("a learner opens a lesson from the map, saves progress, checks an answer an
   await page.getByLabel("Name shown in the academy").fill(learner.displayName);
   await page.getByLabel("Beta invitation code").fill(learner.code);
   await page.getByRole("button", { name: "Join the beta course" }).click();
-  await page.waitForURL("**/islands/readiness");
+  await page.waitForURL("**/home/readiness");
 
   /* from the map: Continue flies into Island 1, the first stop's card starts the lesson in the new UI */
-  await page.goto("/islands");
+  await page.goto("/home");
   await page.getByRole("button", { name: /Continue/ }).first().click();
   await page.getByRole("button", { name: /^Lesson 1:/ }).click();
   await page.getByRole("button", { name: "Start lesson" }).click();
-  await page.waitForURL(/\/islands\/lessons\/n1-lesson-01$/);
+  await page.waitForURL(/\/home\/lessons\/n1-lesson-01$/);
   await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible();
   await expect(page.getByText("Loading", { exact: true })).toHaveCount(0);
 
@@ -48,13 +48,19 @@ test("a learner opens a lesson from the map, saves progress, checks an answer an
   await expect(page.getByRole("button", { name: "Mark as not done" }).first()).toBeVisible();
 
   /* Check yourself is marked on the server: a wrong answer, then the right one with the server's feedback */
+  /* the lesson has several checks: use the first one ("how many primes between 20 and 40?") */
+  const checks = page.getByRole("button", { name: "Check", exact: true });
+  const checksBefore = await checks.count();
   const answer = page.getByRole("textbox").first();
-  await answer.fill("2*42");
-  await page.getByRole("button", { name: "Check", exact: true }).click();
-  await expect(page.getByText(/Not quite|Not yet|prime/i).first()).toBeVisible();
-  await answer.fill("2^2*3*7");
-  await page.getByRole("button", { name: "Check", exact: true }).click();
-  await expect(page.getByRole("button", { name: "Check", exact: true })).toHaveCount(0);
+  await answer.fill("5");
+  await checks.first().click();
+  /* wait for the server's verdict in the answer's own status line */
+  await expect(page.getByRole("status").filter({ hasText: /Not quite|Not yet/i }).first()).toBeVisible();
+  await expect(checks.first()).toBeEnabled();
+  await answer.fill("4");
+  await checks.first().click();
+  /* a correct answer closes that check, so one Check button fewer */
+  await expect(checks).toHaveCount(checksBefore - 1);
 
   /* no preview-only controls on real data */
   await expect(page.getByRole("button", { name: "Pretend I finished it" })).toHaveCount(0);
@@ -63,7 +69,7 @@ test("a learner opens a lesson from the map, saves progress, checks an answer an
 
   /* Start practice creates a real session and opens the paper in the new UI (slice 3a) */
   await page.getByRole("button", { name: "Start practice" }).click();
-  await page.waitForURL(/\/islands\/practice\/[0-9a-f-]+$/);
+  await page.waitForURL(/\/home\/practice\/[0-9a-f-]+$/);
 
   expect(pageErrors).toEqual([]);
 });

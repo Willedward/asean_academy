@@ -248,7 +248,7 @@ def test_symbolic_equivalence_compares_algebraic_fractions_exactly():
         ("3y+6", "letter x"),
         ("x3+6", "number before a letter"),
         ("3,5x", "decimal point"),
-        ("sqrt(x)", "letter x"),
+        ("sqrt(x)", "expression"),
         ("3/2x", "brackets to show what is divided"),
         ("x^-1", "whole numbers"),
         ("x^2^3", "power of a power"),
@@ -259,6 +259,14 @@ def test_malformed_symbolic_answers_return_format_errors(answer, message):
     result = check_answer(symbolic("3*x+6", ["x"]), answer)
     assert result["correct"] is False
     assert message in result["error"].lower() or message in result["error"], result
+
+
+@pytest.mark.parametrize("answer", ["sqrt", "sqrt(2)", "sqrt2", "SQRT(2)"])
+def test_symbolic_equivalence_does_not_read_sqrt_as_four_variables(answer):
+    spec = symbolic("s*q*r*t", ["s", "q", "r", "t"])
+    assert passes(spec, "s*q*r*t")
+    result = check_answer(spec, answer)
+    assert result == {"correct": False, "error": checking.EXPRESSION_MESSAGE}
 
 
 # ---------------------------------------------------------------------------
@@ -340,32 +348,45 @@ def test_rounded_percentage_counts_decimal_places_without_the_sign():
 # ---------------------------------------------------------------------------
 
 
-@pytest.mark.parametrize(
-    "answer", ["48400", "48 400", "48,400", "48\u2009400", "48\u00a0400", "48\u202f400"]
-)
-def test_digit_separators_do_not_change_significant_figures(authored_responses, answer):
-    assert passes(authored_responses[("n1-l1-14", 1)], answer)
+def test_digit_separators_do_not_change_significant_figures(authored_responses):
+    assert passes(authored_responses[("n1-l1-14", 1)], "48400")
 
 
-def test_digit_separators_must_group_in_threes():
+def test_numbers_are_written_without_grouping():
+    # 400 thousand is written 400000 and no other way (William, 25 Dec 2026).
     spec = numeric("1250000")
-    for answer in ["1,250,000", "1 250 000", "1250000"]:
-        assert passes(spec, answer), answer
-    for answer in ["12,50,000", "1,250 000", "1.250.000", "1,2500,00"]:
+    assert passes(spec, "1250000")
+    for answer in ["1,250,000", "1 250 000", "1.250.000", "48\u2009400"]:
         result = check_answer(spec, answer)
         assert result["correct"] is False and result["error"], (answer, result)
-    assert not passes(spec, "125,000")
+    # A single comma is a decimal point, so "400,000" reads as 400.
+    assert passes(numeric("400"), "400,000")
+    # When 400 is not the answer, the comma was probably grouping: a format hint, not a mark.
+    result = check_answer(numeric("400000"), "400,000")
+    assert result == {"correct": False, "error": checking._grouping_message("400000")}
+
+
+@pytest.mark.parametrize(("answer", "value"), [("1,2", "1.2"), ("0,75", "0.75"), (",5", "0.5"), ("-2,5", "-2.5"), ("12,5%", "0.125")])
+def test_comma_and_point_are_both_decimal_points(answer, value):
+    assert passes(numeric(value), answer), answer
+    assert passes(numeric(value), answer.replace(",", ".")), answer
+
+
+def test_decimal_comma_keeps_units_and_rounding():
+    assert passes(with_unit("2.5", "cm"), "2,5 cm")
     rounded = numeric("4188.8", mode="rounded_dp", rounding_precision=1)
-    assert passes(rounded, "4,188.8")
-    decimal_comma = check_answer(numeric("1.2"), "1,2")
-    assert decimal_comma["correct"] is False and decimal_comma["error"]
+    assert passes(rounded, "4188,8")
 
 
 def test_lesson_feedback_number_format_is_accepted(authored_responses):
     spec = authored_responses[("n1-lesson-07", "approximation-recall")]
-    assert passes(spec, "78,600")
-    assert passes(spec, "78 600")
-    assert not passes(spec, "78,500")
+    assert passes(spec, "78600")
+    assert check_answer(spec, "78 600")["error"]
+    assert check_answer(spec, "78,500") == {
+        "correct": False,
+        "error": checking._grouping_message("78500"),
+    }
+    assert not passes(spec, "78500")
 
 
 def test_declared_units_may_follow_the_number(authored_responses):
@@ -374,6 +395,89 @@ def test_declared_units_may_follow_the_number(authored_responses):
         assert passes(spec, answer), answer
     assert not passes(spec, "6 km/h")
     assert check_answer(spec, "60 m/s")["error"]
+
+
+def with_unit(canonical, unit, *, accepted=None):
+    return numeric(
+        canonical,
+        unit=UnitSpec(canonical=unit, accepted=accepted or [unit], required=False),
+    )
+
+
+@pytest.mark.parametrize(
+    ("unit", "answers"),
+    [
+        ("cm", ["75", "75 cm", "75cm", "75 CM", "75 centimetres", "75 centimeters"]),
+        ("m", ["75 m", "75 metres", "75 meters"]),
+        ("km", ["75 km", "75 kilometres"]),
+        ("mm", ["75 mm", "75 millimetres"]),
+        ("cm²", ["75 cm²", "75 cm^2", "75 cm2", "75 sq cm", "75 square centimetres"]),
+        ("m²", ["75 m²", "75 m^2", "75 square metres"]),
+        ("cm³", ["75 cm³", "75 cm^3", "75 cubic centimetres"]),
+        ("kg", ["75 kg", "75 kilograms"]),
+        ("g", ["75 g", "75 grams"]),
+        ("min", ["75 min", "75 mins", "75 minute", "75 minutes"]),
+        ("minutes", ["75 min", "75 mins", "75 minutes"]),
+        ("h", ["75 h", "75 hr", "75 hrs", "75 hours"]),
+        ("hours", ["75 h", "75 hours"]),
+        ("s", ["75 s", "75 sec", "75 seconds"]),
+        ("°", ["75°", "75 °", "75 deg", "75 degree", "75 degrees", "75º"]),
+        ("$", ["75", "$75", "$ 75", "S$75", "s$75", "75 dollars", "75 dollar", "75$"]),
+        ("km/h", ["75 km/h", "75 kph", "75 km per hour"]),
+        ("%", ["75", "75%", "75 %"]),
+    ],
+)
+def test_declared_units_accept_common_spellings(unit, answers):
+    spec = with_unit("75", unit)
+    for answer in answers:
+        assert passes(spec, answer), answer
+    assert not passes(spec, "76")
+
+
+def test_leading_currency_sign_reads_signs_and_decimals():
+    spec = with_unit("14.5", "$")
+    for answer in ["$14.50", "S$14.5", "$14 1/2", "14.50 dollars"]:
+        assert passes(spec, answer), answer
+    assert not passes(spec, "$14")
+    assert passes(with_unit("-5", "$"), "-$5")
+
+
+@pytest.mark.parametrize(
+    ("unit", "answer"),
+    [
+        ("cm", "75 m"),
+        ("cm", "75 mm"),
+        ("cm", "75 cm²"),
+        ("cm", "75 km"),
+        ("m", "75 cm"),
+        ("m", "75 km"),
+        ("cm²", "75 cm"),
+        ("cm²", "75 m²"),
+        ("cm³", "75 cm²"),
+        ("min", "75 s"),
+        ("min", "75 hours"),
+        ("h", "75 min"),
+        ("s", "75 mins"),
+        ("kg", "75 g"),
+        ("g", "75 kg"),
+        ("°", "75 cm"),
+        ("$", "75 cents"),
+        ("$", "75 cm"),
+        ("km/h", "75 m/s"),
+    ],
+)
+def test_wrong_units_are_still_rejected(unit, answer):
+    result = check_answer(with_unit("75", unit), answer)
+    assert result["correct"] is False, (unit, answer, result)
+
+
+def test_a_typed_unit_is_read_where_none_is_declared():
+    # Many prompts say "in cm" or "in dollars" without declaring the unit; the number decides.
+    for answer in ["75 cm", "$75", "75 dollars", "75 minutes", "75°", "75 kg"]:
+        assert passes(numeric("75"), answer), answer
+    assert not passes(numeric("75"), "76 cm")
+    result = check_answer(numeric("75"), "75 apples")
+    assert result["correct"] is False and result["error"]
 
 
 def test_prime_factorisation_accepts_superscripts_and_latex(bank_root):
@@ -717,3 +821,133 @@ def test_prime_factorisation_can_require_index_notation():
     assert not result["correct"]
     assert "power" in result["error"]
 
+
+
+# ---------------------------------------------------------------------------
+# Checker improvements, 28 Dec 2026: "x = 6", units after exact answers, grouping hints,
+# and "2,4" in a list of values
+# ---------------------------------------------------------------------------
+
+
+def exact(canonical, latex=None, *, variables=()):
+    return AlgebraicResponse(
+        type="algebraic_expression",
+        comparison_mode="exact_surd",
+        canonical_expression=canonical,
+        canonical_latex=latex or canonical,
+        variables=list(variables),
+        domain_constraints=[],
+        accepted_equivalents=[],
+        checker_config={},
+    )
+
+
+def ordered(values):
+    return AlgebraicResponse(
+        type="algebraic_expression",
+        comparison_mode="ordered_numeric_list",
+        canonical_expression=json.dumps(values),
+        canonical_latex=", ".join(str(value) for value in values),
+        variables=[],
+        domain_constraints=[],
+        accepted_equivalents=[],
+        checker_config={"order": "ascending", "allow_equivalent_fractions": True},
+    )
+
+
+@pytest.mark.parametrize("answer", ["x=6", "x = 6", "X=6", "y =6", "a= 6", "x = 6.0", "x=12/2"])
+def test_a_single_value_may_be_written_as_a_letter_equals(answer):
+    assert passes(numeric("6"), answer)
+    assert not passes(numeric("7"), answer)
+
+
+def test_letter_equals_keeps_units_and_only_strips_one_letter():
+    assert passes(with_unit("6", "cm"), "x = 6 cm")
+    assert check_answer(with_unit("6", "cm"), "x = 6 kg")["error"]
+    for answer in ["xy = 6", "x = y = 6", "x == 6", "= 6", "6 = x"]:
+        result = check_answer(numeric("6"), answer)
+        assert result["correct"] is False and result["error"], (answer, result)
+
+
+def test_letter_equals_on_exact_answers():
+    assert passes(exact("12pi"), "r = 12\u03c0")
+    assert passes(exact("2sqrt(3)"), "x=2\u221a3")
+
+
+@pytest.mark.parametrize(
+    "answer",
+    ["12\u03c0 cm\u00b2", "12pi cm^2", "12\u03c0cm\u00b2", "12 pi cm2", "12\u03c0 square centimetres",
+     "12\u03c0 m", "12\u03c0 metres", "12\u03c0 cm\u00b3", "12\u03c0 mm"],
+)
+def test_exact_pi_answers_may_end_with_a_unit(answer):
+    assert passes(exact("12pi"), answer)
+    assert not passes(exact("13pi"), answer)
+
+
+@pytest.mark.parametrize("answer", ["12\u03c0 kg", "12\u03c0 s", "12\u03c0 dollars", "12\u03c0 cm cm", "12\u03c0 xyz"])
+def test_exact_answers_still_refuse_other_units(answer):
+    result = check_answer(exact("12pi"), answer)
+    assert result["correct"] is False and result["error"], (answer, result)
+
+
+@pytest.mark.parametrize(
+    ("answer", "suggestion"),
+    [
+        ("12 000", "12000"),
+        ("12,000", "12000"),
+        ("1,250,000", "1250000"),
+        ("1 250 000", "1250000"),
+        ("1.250.000", "1250000"),
+        ("-12 000", "-12000"),
+        ("12 000,5", "12000.5"),
+        ("$12,000", "12000"),
+        ("12 000 cm", "12000"),
+    ],
+)
+def test_grouped_numbers_get_a_did_you_mean_hint(answer, suggestion):
+    for spec in (numeric("12000"), numeric("5"), with_unit("12000", "cm")):
+        result = check_answer(spec, answer)
+        if (spec.unit is None and answer.endswith("cm")) or (spec.unit and "$" in answer):
+            continue
+        assert result == {
+            "correct": False,
+            "error": f"Did you mean {suggestion}? Type numbers without spaces or commas.",
+        }, (spec.canonical_answer, answer, result)
+
+
+def test_single_comma_still_reads_as_a_decimal_when_that_is_right():
+    assert passes(numeric("12"), "12,000")
+    assert passes(numeric("2.5"), "2,500")
+    assert passes(numeric("0.5"), "0,500")
+    # Not three digits after the comma, or a leading zero, so not a grouping: just wrong.
+    assert not passes(numeric("12000"), "12,00")
+    assert not passes(numeric("500"), "0,500")
+
+
+@pytest.mark.parametrize("answer", ["-1,0,5", "(-1,0,5)", "-1, 0,5"])
+def test_a_comma_that_may_be_a_decimal_point_in_a_list_gets_a_hint(answer):
+    result = check_answer(ordered([-1, 0.5]), answer)
+    assert result == {"correct": False, "error": checking.LIST_COMMA_MESSAGE}, (answer, result)
+
+
+def test_pairs_and_lists_written_with_commas_still_mark_as_before():
+    spec = ordered([2, 4])
+    for answer in ["2,4", "2, 4", "(2, 4)", "[2,4]", "2 < 4"]:
+        assert passes(spec, answer), answer
+    assert not passes(spec, "4, 2")
+    assert not passes(ordered([2, 4, 6]), "2, 4, 8")
+    assert passes(ordered([-1, 0.5]), "-1, 0.5")
+
+
+def test_no_authored_answer_changes_its_result(authored_responses):
+    """Every authored canonical answer still marks right, with and without a leading letter."""
+
+    for key, spec in authored_responses.items():
+        if isinstance(spec, NumericResponse):
+            canonical = spec.canonical_answer
+        elif spec.comparison_mode == "exact_surd":
+            canonical = spec.canonical_expression
+        else:
+            continue
+        assert check_answer(spec, canonical)["correct"], key
+        assert check_answer(spec, f"x = {canonical}")["correct"], key

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 3,
+  "revision": 4,
   "stable_key": "g5-l3-512",
   "bank_key": "g3-sec2-g5-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -9,7 +9,7 @@
   "primary_outcome": "5.6",
   "title": "Volume of a cone joined to a hemisphere",
   "difficulty": 3,
-  "calculator_allowed": true,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
@@ -29,21 +29,21 @@
       "prompt": [
         {
           "type": "text",
-          "text": "An ice-cream cone is filled and then topped with a scoop, modelled by joining a cone of radius 4 cm and height 9 cm to a hemisphere of the same radius. The height is the perpendicular height of the cone. Find the total volume of ice cream in cm³, correct to 1 decimal place."
+          "text": "An ice-cream cone is filled and then topped with a scoop, modelled by joining a cone of radius 4 cm and height 9 cm to a hemisphere of the same radius. The height is the perpendicular height of the cone. Find the total volume of ice cream in cm³. Leave your answer in terms of π."
         }
       ],
       "marks": 3,
       "primary_outcome": "5.6",
       "secondary_outcomes": [],
       "response": {
-        "type": "numeric",
-        "comparison_mode": "rounded_dp",
-        "canonical_answer": "284.8",
-        "canonical_latex": "284.8",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": 1,
-        "unit": null
+        "type": "algebraic_expression",
+        "comparison_mode": "exact_surd",
+        "canonical_expression": "\\frac{272}{3}\\pi",
+        "canonical_latex": "\\frac{272}{3}\\pi",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {}
       },
       "hints": [
         {
@@ -105,7 +105,7 @@
             },
             {
               "type": "display_math",
-              "latex": "V=\\frac{272}{3}\\pi=284.838\\ldots=284.8\\text{ cm}^3"
+              "latex": "V=\\frac{272}{3}\\pi\\text{ cm}^3"
             }
           ],
           "mark_type": "A",
@@ -120,7 +120,7 @@
       "asset_key": "g5-l3-512-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g5-l3-512-diagram-r3.svg",
+      "path": "assets/g5-l3-512-diagram-r4.svg",
       "alt_text": "Solid made of a cone joined to a hemisphere of the same radius r = 4 cm. The cone's perpendicular height is h = 9 cm. The joining circle's hidden half is dashed. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-mensuration-svg-v2",

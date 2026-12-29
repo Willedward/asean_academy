@@ -1,0 +1,220 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 2,
+  "stable_key": "n5-l4-021",
+  "bank_key": "g3-sec1-n5-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_1",
+  "topic_code": "N5",
+  "primary_outcome": "5.5",
+  "title": "Numbers in both sequences",
+  "difficulty": 3,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [],
+  "parts": [
+    {
+      "position": 1,
+      "label": null,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Sequence "
+        },
+        {
+          "type": "inline_math",
+          "latex": "P"
+        },
+        {
+          "type": "text",
+          "text": " is 4, 11, 18, 25, … and sequence "
+        },
+        {
+          "type": "inline_math",
+          "latex": "Q"
+        },
+        {
+          "type": "text",
+          "text": " is 6, 11, 16, 21, … Both sequences go on in the same way for ever. The numbers that appear in both sequences, written in increasing order, form a new sequence. Find the 20th number of the new sequence."
+        }
+      ],
+      "marks": 5,
+      "primary_outcome": "5.5",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "676",
+        "canonical_latex": "676",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Find the first number that is in both sequences. Then ask: how far must you go to reach the next one?"
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "From one common number, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": " moves in steps of 7 and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "Q"
+            },
+            {
+              "type": "text",
+              "text": " in steps of 5. When do both land on the same number again?"
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "P"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "7n-3"
+            },
+            {
+              "type": "text",
+              "text": ". "
+            },
+            {
+              "type": "inline_math",
+              "latex": "Q"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5n+1"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The first number in both is 11."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "From a common number, the next common number is the smallest step that is a multiple of both 7 and 5, which is 35."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "So the new sequence is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "11,46,81,\\ldots"
+            },
+            {
+              "type": "text",
+              "text": ", with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": "th term "
+            },
+            {
+              "type": "inline_math",
+              "latex": "35n-24"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 5,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "20th number "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=35\\times20-24=676"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_marks": 5,
+  "assets": [],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "Approved December maths pilot",
+      "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+    ],
+    "created_at": "2026-12-15T00:00:00Z",
+    "authored_by": "Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Rewritten on 21 Dec 2026 (stage 3, round 4) to be a genuine hard question; needs re-approval before publishing."
+  }
+}

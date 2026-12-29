@@ -127,6 +127,19 @@ def _planned_manifest_fixture(repository_root, tmp_path):
         (source_bank / "batches/g3-sec1-n1-b003.json").read_text()
     )
     payload["status"] = "planned"
+    # A planned batch names each key by its difficulty. The authored questions may have been
+    # re-rated since (December 2026), so rebuild the plan from the key level digits.
+    authored = [
+        json.loads((source_bank / f"questions/{key}.json").read_text())
+        for key in payload["question_keys"]
+    ]
+    cells = Counter(
+        (q["primary_outcome"], int(q["stable_key"].split("-")[1][1:])) for q in authored
+    )
+    payload["allocation"] = [
+        {"outcome_code": outcome, "difficulty": level, "count": count}
+        for (outcome, level), count in sorted(cells.items())
+    ]
     payload["generator"] = {
         "provider": "unassigned",
         "model": "unassigned",
@@ -140,7 +153,15 @@ def _planned_manifest_fixture(repository_root, tmp_path):
         / "backend_resources/question_bank/g3_math/secondary_1/n1/v1"
     )
     (isolated_bank / "batches").mkdir(parents=True)
-    shutil.copy(source_bank / "blueprint.json", isolated_bank / "blueprint.json")
+    blueprint = json.loads((source_bank / "blueprint.json").read_text())
+    rows = {row["code"]: row for row in blueprint["outcome_distribution"]}
+    for q in authored:
+        level = q["stable_key"].split("-")[1][1:]
+        for counts in (rows[q["primary_outcome"]]["difficulty_counts"],
+                       blueprint["difficulty_distribution"]):
+            counts[str(q["difficulty"])] -= 1
+            counts[level] += 1
+    (isolated_bank / "blueprint.json").write_text(json.dumps(blueprint, indent=2) + "\n")
     manifest = isolated_bank / "batches/g3-sec1-n1-b003.json"
     manifest.write_text(json.dumps(payload, indent=2) + "\n")
 
@@ -164,14 +185,26 @@ def test_repository_authoring_plan_covers_all_topic_groups(repository_root):
     assert report.blueprint_count == 38
     assert report.learning_blueprint_count == 19
     assert report.diagnostic_blueprint_count == 19
-    assert len(report.batch_reports) == 94
-    assert {batch.manifest.expected_question_count for batch in report.batch_reports} == {
-        4,
-        21,
-        22,
-        26,
-    }
-    assert sum(batch.manifest.expected_question_count for batch in report.batch_reports) == 2_012
+    # Mixed questions have dedicated review packets outside the planned topic batches.
+    planned = [
+        batch
+        for batch in report.batch_reports
+        if not batch.manifest.is_mixed and batch.manifest.extension_kind is None
+    ]
+    mixed = [batch for batch in report.batch_reports if batch.manifest.is_mixed]
+    # Hard extension batches (-mock-b and -challenge-b, 1-10 questions) are planned at
+    # difficulty 4-5 and keyed l4/l5; the December 2026 re-rating moved many lower.
+    extensions = [batch for batch in report.batch_reports if batch.manifest.extension_kind]
+    assert all(
+        1 <= batch.manifest.expected_question_count <= 10
+        and all(key.split("-")[1] in {"l4", "l5"} for key in batch.manifest.question_keys)
+        for batch in extensions
+    )
+    assert len(planned) == 94
+    assert {batch.manifest.expected_question_count for batch in planned} == {4, 21, 22, 26}
+    assert sum(batch.manifest.expected_question_count for batch in planned) == 2_012
+    assert len(mixed) == 39
+    assert sum(batch.manifest.expected_question_count for batch in mixed) == 200
     assert report.question_count >= 66
     authored_question_paths = (
         repository_root / "backend_resources/question_bank/g3_math"
@@ -348,6 +381,44 @@ def test_manifest_rejects_batches_outside_reviewable_size():
 
     with pytest.raises(ValidationError):
         QuestionBatchManifest.model_validate(payload)
+
+
+def test_mixed_topic_batches_may_be_small_but_not_large():
+    payload = {
+        "batch_id": "g3-sec1-n2-mixed-b001",
+        "bank_key": "g3-sec1-n2-v1",
+        "curriculum_version": "g3_math_v1_draft",
+        "school_level": "secondary_1",
+        "topic_code": "N2",
+        "status": "planned",
+        "created_at": "2026-12-07T00:00:00Z",
+        "generator": {
+            "provider": "unassigned",
+            "model": "unassigned",
+            "generator_version": "unassigned",
+            "prompt_version": "math-multipart-pilot-v1",
+        },
+        "source_references": [
+            {"path": "syllabus.json", "sha256": "0" * 64, "role": "syllabus"}
+        ],
+        "allocation": [{"outcome_code": "2.3", "difficulty": 3, "count": 2}],
+        "expected_question_count": 2,
+        "question_keys": ["n2-l3-801", "n2-l3-802"],
+    }
+    assert QuestionBatchManifest.model_validate(payload).is_mixed
+
+    large = dict(
+        payload,
+        allocation=[{"outcome_code": "2.3", "difficulty": 3, "count": 11}],
+        expected_question_count=11,
+        question_keys=[f"n2-l3-{number}" for number in range(801, 812)],
+    )
+    with pytest.raises(ValidationError):
+        QuestionBatchManifest.model_validate(large)
+
+    ordinary = dict(payload, batch_id="g3-sec1-n2-b009")
+    with pytest.raises(ValidationError):
+        QuestionBatchManifest.model_validate(ordinary)
 
 
 def test_number_variants_are_reported_as_near_duplicate_templates(bank_root):

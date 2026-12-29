@@ -15,7 +15,7 @@ import { useEffect, useState } from "react";
 import { type Stage } from "../art/hornbill-art";
 import { Blocks } from "../components/blocks";
 import { HornbillPortrait } from "../components/hornbills";
-import { MathsKeys, insertAtCaret } from "../components/maths-keys";
+import { MathsKeys, acceptsExact, insertAtCaret } from "../components/maths-keys";
 import { ResultTiles, pctOf } from "../components/calm-app/calm-ui";
 import { CheckIcon, CrossIcon } from "../components/icons";
 import type { Question, QuestionPart } from "../content/types";
@@ -50,7 +50,7 @@ export interface LiveCheckpointView {
     summary: { question_count: number; correct_count: number } | null;
   };
   rows: { position: number; key: string; title: string; outcome?: string; right: boolean }[];
-  outcome: { state: "locked" | "available" | "in_progress" | "passed"; lastPct: number | null; passingPct: number } | null;
+  outcome: { state: "locked" | "available" | "in_progress" | "passed"; lastPct: number | null; passingPct: number; sessionPassed: boolean } | null;
   outcomeError: string | null;
   message: string | null;
   lock: (values: string[]) => Promise<boolean>;
@@ -172,7 +172,7 @@ export function LiveCheckpointScreen({ island, live, stage, onClose, onPassed, o
                 <input className={P.ans()} id={`cpAns${k}`} aria-label={`Answer${p.label ? ` to part ${p.label}` : ""}`} placeholder={p.placeholder || "Your answer"} autoComplete="off" spellCheck={false}
                   value={values[k] ?? ""} disabled={practice.busy} onChange={(e) => setVal(k, e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); lock(); } }} />
               </div>
-              <MathsKeys onKey={(key) => { const el = document.getElementById(`cpAns${k}`) as HTMLInputElement | null; if (el) setVal(k, insertAtCaret(el, key)); }} />
+              <MathsKeys exact={acceptsExact(p.response)} onKey={(key) => { const el = document.getElementById(`cpAns${k}`) as HTMLInputElement | null; if (el) setVal(k, insertAtCaret(el, key)); }} />
               {values[k] && readsAs(values[k]!) !== values[k] && <div className={P.reads} dangerouslySetInnerHTML={{ __html: readsAs(values[k]!) }} />}
             </div>
           ))}
@@ -196,7 +196,8 @@ export function LiveCheckpointScreen({ island, live, stage, onClose, onPassed, o
 
   const total = practice.summary?.question_count ?? n;
   const got = practice.summary?.correct_count ?? live.rows.filter((r) => r.right).length;
-  const pass = live.outcome?.state === "passed";
+  /* this try's own result; the island may have been passed on a later try (glitch maths #6) */
+  const pass = Boolean(live.outcome?.sessionPassed), passedLater = !pass && live.outcome?.state === "passed";
   if (!live.outcome) {
     return shell(<>
       {top("Checkpoint result", -1, false)}
@@ -224,7 +225,9 @@ export function LiveCheckpointScreen({ island, live, stage, onClose, onPassed, o
             <h2 className={pass ? P.big : P.bigSoft}>{pass ? "Passed" : "Not passed yet"}</h2>
             <p>{pass
               ? `You needed ${need} of ${total}. Island passed: every lesson here is now at least Learned on the skill meter.${got < total ? " The ones you missed go into your Review list." : ""}`
-              : `You need ${need} of ${total}. Your skill meters stay where they are. The ones you missed go into your Review list.`}</p>
+              : passedLater
+                ? `You needed ${need} of ${total} on this try. You passed on a later try, so the island is passed.`
+                : `You need ${need} of ${total}. Your skill meters stay where they are. The ones you missed go into your Review list.`}</p>
           </div>
           <ResultTiles compact={compact} className="max-w-[560px]" tiles={[
             { label: "Right", value: `${got} / ${total}` },
@@ -236,10 +239,12 @@ export function LiveCheckpointScreen({ island, live, stage, onClose, onPassed, o
         <div className={P.trow}>
           {pass
             ? <button className={kb()} type="button" onClick={() => onPassed({ got, total })}>Celebrate and sail on</button>
-            : <>
+            : passedLater
+              ? <button className={kb()} type="button" onClick={onClose}>{island.code === "MIXED" ? "Back to Mixed problems" : `Back to Island ${island.n}`}</button>
+              : <>
                 {weak > -1 && <button className={kb()} type="button" onClick={() => onReviewLesson(weak)}>Practise lesson {weak + 1} first</button>}
                 <button className={kb(weak > -1 ? "g" : "")} type="button" onClick={onRetake}>Retake the checkpoint</button>
-                <button className={P.ghost} type="button" onClick={onClose}>Back to Island {island.n}</button>
+                <button className={P.ghost} type="button" onClick={onClose}>{island.code === "MIXED" ? "Back to Mixed problems" : `Back to Island ${island.n}`}</button>
               </>}
         </div>
         {live.rows.length > 0 && (

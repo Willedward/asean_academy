@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 import httpx
+import pytest
 
 from learning_api.config import Settings
 from learning_api.english_essay_marking import process_essay_marking_job
@@ -239,9 +240,7 @@ def test_owned_essay_draft_is_idempotent_refresh_safe_and_conflict_protected():
     assert saved.json()["word_count"] == 12
     assert saved.json()["edit_revision"] == 2
 
-    restored = request(
-        app, "GET", f"/api/v1/english/essay-drafts/{draft['draft_id']}"
-    )
+    restored = request(app, "GET", f"/api/v1/english/essay-drafts/{draft['draft_id']}")
     assert restored.status_code == 200, restored.text
     assert restored.json() == saved.json()
 
@@ -255,9 +254,7 @@ def test_owned_essay_draft_is_idempotent_refresh_safe_and_conflict_protected():
     assert stale.json()["error"]["code"] == "essay_draft_conflict"
     assert "body" not in json.dumps(stale.json())
 
-    after_conflict = request(
-        app, "GET", f"/api/v1/english/essay-drafts/{draft['draft_id']}"
-    )
+    after_conflict = request(app, "GET", f"/api/v1/english/essay-drafts/{draft['draft_id']}")
     assert after_conflict.json()["body"] == content
 
 
@@ -383,9 +380,7 @@ def test_essay_pre_submit_checks_and_immutable_submission_revisions():
         },
     )
     assert duplicate_revision.status_code == 409
-    assert duplicate_revision.json()["error"]["code"] == (
-        "essay_revision_already_submitted"
-    )
+    assert duplicate_revision.json()["error"]["code"] == ("essay_revision_already_submitted")
 
     revised_content = content + " The second revision adds a concrete example."
     revised = request(
@@ -409,9 +404,7 @@ def test_essay_pre_submit_checks_and_immutable_submission_revisions():
     assert second.status_code == 201, second.text
     assert second.json()["submission_revision"] == 2
     assert second.json()["body"] == revised_content
-    assert app.state.english_essay_repository.submissions[first["submission_id"]][
-        "body"
-    ] == content
+    assert app.state.english_essay_repository.submissions[first["submission_id"]]["body"] == content
 
 
 def test_essay_self_review_covers_the_pinned_rubric_without_creating_a_score():
@@ -459,9 +452,7 @@ def test_essay_self_review_covers_the_pinned_rubric_without_creating_a_score():
     assert submitted.status_code == 201, submitted.text
     submission_id = submitted.json()["submission_id"]
 
-    latest = request(
-        app, "GET", f"/api/v1/english/essay-drafts/{draft_id}/latest-submission"
-    )
+    latest = request(app, "GET", f"/api/v1/english/essay-drafts/{draft_id}/latest-submission")
     assert latest.status_code == 200, latest.text
     assert latest.json()["submission"]["submission_id"] == submission_id
 
@@ -475,9 +466,7 @@ def test_essay_self_review_covers_the_pinned_rubric_without_creating_a_score():
     assert review_workspace["rubric_revision"] == 2
     assert len(review_workspace["criteria"]) == 4
     assert review_workspace["self_review"] is None
-    assert "not an official ASEAN Scholarship score" in review_workspace[
-        "learner_disclaimer"
-    ]
+    assert "not an official ASEAN Scholarship score" in review_workspace["learner_disclaimer"]
 
     reflections = [
         {
@@ -562,9 +551,7 @@ def test_essay_self_review_covers_the_pinned_rubric_without_creating_a_score():
         },
     )
     assert duplicate.status_code == 409
-    assert duplicate.json()["error"]["code"] == (
-        "essay_self_review_already_completed"
-    )
+    assert duplicate.json()["error"]["code"] == ("essay_self_review_already_completed")
 
     restored = request(
         app,
@@ -572,9 +559,7 @@ def test_essay_self_review_covers_the_pinned_rubric_without_creating_a_score():
         f"/api/v1/english/essay-submissions/{submission_id}/self-review",
     )
     assert restored.status_code == 200
-    assert restored.json()["self_review"]["self_review_id"] == review[
-        "self_review_id"
-    ]
+    assert restored.json()["self_review"]["self_review_id"] == review["self_review_id"]
     assert restored.json()["self_review"]["overall_reflection"] == (
         "My next revision needs more precise support."
     )
@@ -648,14 +633,12 @@ def test_essay_fixture_marking_job_is_async_idempotent_and_score_free():
     app = application()
     submission_id = _completed_essay_self_review(app, "fixture-marking")
 
-    allowance_before = request(
-        app, "GET", "/api/v1/english/essay-feedback/allowance"
-    )
+    allowance_before = request(app, "GET", "/api/v1/english/essay-feedback/allowance")
     assert allowance_before.status_code == 200
     assert allowance_before.json() == {
         "live_feedback_available": False,
         "availability": "provider_not_released",
-        "monthly_feedback_limit": 4,
+        "monthly_feedback_limit": 15,
         "monthly_feedback_remaining": 0,
         "resets_at": allowance_before.json()["resets_at"],
         "fixture_feedback_consumes_allowance": False,
@@ -708,12 +691,8 @@ def test_essay_fixture_marking_job_is_async_idempotent_and_score_free():
     )
     assert repeated.status_code == 202
     assert repeated.json()["job"]["job_id"] == result["job"]["job_id"]
-    assert repeated.json()["feedback"]["feedback_id"] == result["feedback"][
-        "feedback_id"
-    ]
-    allowance_after = request(
-        app, "GET", "/api/v1/english/essay-feedback/allowance"
-    )
+    assert repeated.json()["feedback"]["feedback_id"] == result["feedback"]["feedback_id"]
+    allowance_after = request(app, "GET", "/api/v1/english/essay-feedback/allowance")
     assert allowance_after.json() == allowance_before.json()
 
 
@@ -726,9 +705,7 @@ def test_essay_fixture_marking_worker_retries_then_stops_permanently():
         "english-development-learner",
         allow_drafts=True,
     )
-    queued = service.enqueue_marking_job(
-        submission_id, idempotency_key="fixture-failure-job"
-    )
+    queued = service.enqueue_marking_job(submission_id, idempotency_key="fixture-failure-job")
     job_id = queued.job.job_id
 
     class FailingMarker:
@@ -776,9 +753,7 @@ def test_essay_history_feedback_report_and_usefulness_are_revision_pinned():
                 "criterion_key": criterion_key,
                 "criterion_title": criterion_title,
                 "preparation_level": 3,
-                "evidence_spans": [
-                    {"quote": quote, "start": 0, "end": len(quote)}
-                ],
+                "evidence_spans": [{"quote": quote, "start": 0, "end": len(quote)}],
                 "what_works": "The response uses a relevant personal example.",
                 "next_step": "Explain one consequence of the learning experience.",
             }
@@ -867,9 +842,7 @@ def test_essay_history_feedback_report_and_usefulness_are_revision_pinned():
         },
     )
     assert replacement.status_code == 409
-    assert replacement.json()["error"]["code"] == (
-        "essay_feedback_usefulness_already_recorded"
-    )
+    assert replacement.json()["error"]["code"] == ("essay_feedback_usefulness_already_recorded")
 
     history = request(
         app,
@@ -1041,7 +1014,9 @@ def test_e1_1_course_and_lesson_are_learner_safe_in_development_preview():
     lesson = request(app, "GET", "/api/v1/english/lessons/e1-lesson-01")
 
     assert course.status_code == 200, course.text
-    assert len(course.json()["modules"]) == 10
+    assert [module["module_code"] for module in course.json()["modules"]] == [
+        "E0", "E1", "E2", "E3", "E4", "E5", "E6", "E8"
+    ]
     assert course.json()["exam_profile"]["profile_key"] == ("asean-english-sec3-id-reported-v1")
     assert course.json()["exam_profile"]["excluded_task_types"] == [
         "editing_section",
@@ -1107,9 +1082,7 @@ def test_progress_exposes_checkpoint_readiness_attempts_and_latest_score():
         "E4",
         "E5",
         "E6",
-        "E7",
         "E8",
-        "E9",
     ]
     e0 = checkpoints[0]
     assert e0 == {
@@ -1568,247 +1541,91 @@ def test_failed_e5_checkpoint_retake_uses_a_disjoint_paired_passage():
     assert retry_question["passage"]["stable_key"] != question["passage"]["stable_key"]
 
 
-def test_e6_checkpoint_sequences_task_decoding_and_planning_without_answer_leak():
+def test_e6_checkpoint_sequences_three_essay_writing_groups_without_answer_leak():
     app = application()
-    seed_checkpoint_prerequisites(app, "e6-lesson-01", "e6-lesson-05")
+    seed_checkpoint_prerequisites(app, "e6-lesson-01", "e6-lesson-04", "e6-lesson-06")
 
     created = create_checkpoint(app, "e6-checkpoint-pass", module_code="E6")
     assert created.status_code == 201, created.text
     assert created.json()["form_key"] == "english-checkpoint-e6-planning-a-v1"
     assert created.json()["mastery_lesson_keys"] == [
         "e6-lesson-01",
-        "e6-lesson-05",
+        "e6-lesson-04",
+        "e6-lesson-06",
     ]
     session_id = created.json()["session_id"]
 
-    first = request(app, "GET", f"/api/v1/english/checkpoint-sessions/{session_id}/next").json()[
-        "question"
+    groups = [
+        ("ex-l1-010", 3, {"1": "D", "2": ["A", "C", "D"], "3": "C"}),
+        ("ex-l4-106", 1, {"1": "B"}),
+        ("ex-l5-606", 1, {"1": "B"}),
     ]
-    assert first["stable_key"] == "ex-l1-010"
-    assert len(first["parts"]) == 3
-    encoded = json.dumps(first)
-    assert "correct_key" not in encoded
-    assert "correct_keys" not in encoded
-    assert "choice_rationales" not in encoded
-    first_attempt = submit_checkpoint(
-        app,
-        session_id,
-        first,
-        {"1": "B", "2": ["A", "C", "D"], "3": "C"},
-        "e6-checkpoint-first-group",
-    )
-    assert first_attempt.status_code == 200, first_attempt.text
-    assert first_attempt.json()["checkpoint_completed"] is False
-    assert first_attempt.json()["session"]["score"] is None
-    assert "parts" not in first_attempt.json()
-
-    second = request(app, "GET", f"/api/v1/english/checkpoint-sessions/{session_id}/next").json()[
-        "question"
-    ]
-    assert second["stable_key"] == "ex-l5-007"
-    assert len(second["parts"]) == 2
-    completed = submit_checkpoint(
-        app,
-        session_id,
-        second,
-        {"1": "A", "2": "A"},
-        "e6-checkpoint-second-group",
-    )
-    assert completed.status_code == 200, completed.text
-    assert completed.json()["checkpoint_completed"] is True
-    assert completed.json()["session"]["score"] == 1
-    assert completed.json()["session"]["passed"] is True
+    for index, (key, part_count, answers) in enumerate(groups):
+        question = request(
+            app, "GET", f"/api/v1/english/checkpoint-sessions/{session_id}/next"
+        ).json()["question"]
+        assert question["stable_key"] == key
+        assert len(question["parts"]) == part_count
+        encoded = json.dumps(question)
+        assert "correct_key" not in encoded
+        assert "correct_keys" not in encoded
+        assert "choice_rationales" not in encoded
+        attempt = submit_checkpoint(app, session_id, question, answers, f"e6-checkpoint-{key}")
+        assert attempt.status_code == 200, attempt.text
+        last = index == len(groups) - 1
+        assert attempt.json()["checkpoint_completed"] is last
+        if not last:
+            assert attempt.json()["session"]["score"] is None
+            assert "parts" not in attempt.json()
+    assert attempt.json()["session"]["score"] == 1
+    assert attempt.json()["session"]["passed"] is True
 
     progress = request(app, "GET", "/api/v1/english/progress").json()["lessons"]
     by_key = {item["lesson_key"]: item for item in progress}
-    assert by_key["e6-lesson-01"]["state"] == "mastered"
-    assert by_key["e6-lesson-05"]["state"] == "mastered"
+    for lesson_key in ("e6-lesson-01", "e6-lesson-04", "e6-lesson-06"):
+        assert by_key[lesson_key]["state"] == "mastered"
 
 
-def test_failed_e6_checkpoint_retake_uses_two_disjoint_form_b_groups():
+def test_failed_e6_checkpoint_retake_uses_three_disjoint_form_b_groups():
     app = application()
-    seed_checkpoint_prerequisites(app, "e6-lesson-01", "e6-lesson-05")
+    seed_checkpoint_prerequisites(app, "e6-lesson-01", "e6-lesson-04", "e6-lesson-06")
 
     created = create_checkpoint(app, "e6-checkpoint-fail", module_code="E6")
     session_id = created.json()["session_id"]
-    first = request(app, "GET", f"/api/v1/english/checkpoint-sessions/{session_id}/next").json()[
-        "question"
+    wrong = [
+        {"1": "B", "2": ["B", "E"], "3": "B"},
+        {"1": "A"},
+        {"1": "A"},
     ]
-    first_attempt = submit_checkpoint(
-        app,
-        session_id,
-        first,
-        {"1": "D", "2": ["B", "E"], "3": "B"},
-        "e6-checkpoint-fail-first",
-    )
-    assert first_attempt.status_code == 200, first_attempt.text
-    assert first_attempt.json()["checkpoint_completed"] is False
-
-    second = request(app, "GET", f"/api/v1/english/checkpoint-sessions/{session_id}/next").json()[
-        "question"
-    ]
-    failed = submit_checkpoint(
-        app,
-        session_id,
-        second,
-        {"1": "D", "2": "D"},
-        "e6-checkpoint-fail-second",
-    )
-    assert failed.status_code == 200, failed.text
-    assert failed.json()["session"]["score"] == 0
-    assert failed.json()["session"]["passed"] is False
+    seen = set()
+    for index, answers in enumerate(wrong):
+        question = request(
+            app, "GET", f"/api/v1/english/checkpoint-sessions/{session_id}/next"
+        ).json()["question"]
+        seen.add(question["stable_key"])
+        attempt = submit_checkpoint(app, session_id, question, answers, f"e6-checkpoint-fail-{index}")
+        assert attempt.status_code == 200, attempt.text
+    assert attempt.json()["session"]["score"] == 0
+    assert attempt.json()["session"]["passed"] is False
 
     retake = create_checkpoint(app, "e6-checkpoint-retake", module_code="E6")
     assert retake.status_code == 201, retake.text
     assert retake.json()["form_key"] == "english-checkpoint-e6-planning-b-v1"
     retry_id = retake.json()["session_id"]
-    retry_first = request(
-        app, "GET", f"/api/v1/english/checkpoint-sessions/{retry_id}/next"
-    ).json()["question"]
-    assert retry_first["stable_key"] == "ex-l1-011"
-    assert retry_first["stable_key"] not in {first["stable_key"], second["stable_key"]}
-    retry_first_attempt = submit_checkpoint(
-        app,
-        retry_id,
-        retry_first,
-        {"1": "B", "2": "A", "3": "A"},
-        "e6-checkpoint-retry-first",
-    )
-    assert retry_first_attempt.status_code == 200, retry_first_attempt.text
-    assert retry_first_attempt.json()["checkpoint_completed"] is False
-
-    retry_second = request(
-        app, "GET", f"/api/v1/english/checkpoint-sessions/{retry_id}/next"
-    ).json()["question"]
-    assert retry_second["stable_key"] == "ex-l5-008"
-    assert retry_second["stable_key"] not in {first["stable_key"], second["stable_key"]}
-    retry_completed = submit_checkpoint(
-        app,
-        retry_id,
-        retry_second,
-        {"1": "C", "2": "B"},
-        "e6-checkpoint-retry-second",
-    )
-    assert retry_completed.status_code == 200, retry_completed.text
-    assert retry_completed.json()["session"]["passed"] is True
-
-
-def test_e7_checkpoint_sequences_evidence_and_relevance_without_answer_leak():
-    app = application()
-    seed_checkpoint_prerequisites(app, "e7-lesson-02")
-
-    created = create_checkpoint(app, "e7-checkpoint-pass", module_code="E7")
-    assert created.status_code == 201, created.text
-    assert created.json()["form_key"] == "english-checkpoint-e7-development-a-v1"
-    assert created.json()["mastery_lesson_keys"] == ["e7-lesson-02"]
-    session_id = created.json()["session_id"]
-
-    first = request(app, "GET", f"/api/v1/english/checkpoint-sessions/{session_id}/next").json()[
-        "question"
+    groups = [
+        ("ex-l1-011", {"1": "D", "2": "A", "3": "A"}),
+        ("ex-l4-107", {"1": "A"}),
+        ("ex-l5-607", {"1": "C"}),
     ]
-    assert first["stable_key"] == "ex-l2-009"
-    assert len(first["parts"]) == 3
-    encoded = json.dumps(first)
-    assert "correct_key" not in encoded
-    assert "correct_keys" not in encoded
-    assert "choice_rationales" not in encoded
-    first_attempt = submit_checkpoint(
-        app,
-        session_id,
-        first,
-        {"1": "B", "2": ["A", "B"], "3": "A"},
-        "e7-checkpoint-first-group",
-    )
-    assert first_attempt.status_code == 200, first_attempt.text
-    assert first_attempt.json()["checkpoint_completed"] is False
-    assert first_attempt.json()["session"]["score"] is None
-
-    second = request(app, "GET", f"/api/v1/english/checkpoint-sessions/{session_id}/next").json()[
-        "question"
-    ]
-    assert second["stable_key"] == "ex-l2-010"
-    completed = submit_checkpoint(
-        app,
-        session_id,
-        second,
-        {"1": "C", "2": "A"},
-        "e7-checkpoint-second-group",
-    )
-    assert completed.status_code == 200, completed.text
-    assert completed.json()["checkpoint_completed"] is True
-    assert completed.json()["session"]["score"] == 1
-    assert completed.json()["session"]["passed"] is True
-
-    progress = request(app, "GET", "/api/v1/english/progress").json()["lessons"]
-    by_key = {item["lesson_key"]: item for item in progress}
-    assert by_key["e7-lesson-02"]["state"] == "mastered"
-
-
-def test_failed_e7_checkpoint_retake_uses_two_disjoint_form_b_groups():
-    app = application()
-    seed_checkpoint_prerequisites(app, "e7-lesson-02")
-
-    created = create_checkpoint(app, "e7-checkpoint-fail", module_code="E7")
-    session_id = created.json()["session_id"]
-    first = request(app, "GET", f"/api/v1/english/checkpoint-sessions/{session_id}/next").json()[
-        "question"
-    ]
-    first_attempt = submit_checkpoint(
-        app,
-        session_id,
-        first,
-        {"1": "D", "2": ["C", "E"], "3": "D"},
-        "e7-checkpoint-fail-first",
-    )
-    assert first_attempt.status_code == 200, first_attempt.text
-    assert first_attempt.json()["checkpoint_completed"] is False
-    second = request(app, "GET", f"/api/v1/english/checkpoint-sessions/{session_id}/next").json()[
-        "question"
-    ]
-    failed = submit_checkpoint(
-        app,
-        session_id,
-        second,
-        {"1": "D", "2": "D"},
-        "e7-checkpoint-fail-second",
-    )
-    assert failed.status_code == 200, failed.text
-    assert failed.json()["session"]["score"] == 0
-    assert failed.json()["session"]["passed"] is False
-
-    retake = create_checkpoint(app, "e7-checkpoint-retake", module_code="E7")
-    assert retake.status_code == 201, retake.text
-    assert retake.json()["form_key"] == "english-checkpoint-e7-development-b-v1"
-    retry_id = retake.json()["session_id"]
-    retry_first = request(
-        app, "GET", f"/api/v1/english/checkpoint-sessions/{retry_id}/next"
-    ).json()["question"]
-    assert retry_first["stable_key"] == "ex-l2-011"
-    assert retry_first["stable_key"] not in {first["stable_key"], second["stable_key"]}
-    retry_first_attempt = submit_checkpoint(
-        app,
-        retry_id,
-        retry_first,
-        {"1": "A", "2": "B", "3": "A"},
-        "e7-checkpoint-retry-first",
-    )
-    assert retry_first_attempt.status_code == 200, retry_first_attempt.text
-    assert retry_first_attempt.json()["checkpoint_completed"] is False
-
-    retry_second = request(
-        app, "GET", f"/api/v1/english/checkpoint-sessions/{retry_id}/next"
-    ).json()["question"]
-    assert retry_second["stable_key"] == "ex-l2-012"
-    assert retry_second["stable_key"] not in {first["stable_key"], second["stable_key"]}
-    retry_completed = submit_checkpoint(
-        app,
-        retry_id,
-        retry_second,
-        {"1": ["A", "B"], "2": "A"},
-        "e7-checkpoint-retry-second",
-    )
-    assert retry_completed.status_code == 200, retry_completed.text
-    assert retry_completed.json()["session"]["passed"] is True
+    for key, answers in groups:
+        question = request(
+            app, "GET", f"/api/v1/english/checkpoint-sessions/{retry_id}/next"
+        ).json()["question"]
+        assert question["stable_key"] == key
+        assert key not in seen
+        attempt = submit_checkpoint(app, retry_id, question, answers, f"e6-checkpoint-retry-{key}")
+        assert attempt.status_code == 200, attempt.text
+    assert attempt.json()["session"]["passed"] is True
 
 
 def test_e8_checkpoint_is_learner_safe_and_records_revision_mastery():
@@ -1869,68 +1686,6 @@ def test_failed_e8_checkpoint_retake_uses_disjoint_form_b():
         f"/api/v1/english/checkpoint-sessions/{retake.json()['session_id']}/next",
     ).json()["question"]
     assert retry_question["stable_key"] == "ex-l4-006"
-    assert retry_question["stable_key"] != question["stable_key"]
-
-
-def test_e9_checkpoint_is_readiness_only_and_records_simulation_mastery():
-    app = application()
-    seed_checkpoint_prerequisites(app, "e9-lesson-05")
-    created = create_checkpoint(app, "e9-checkpoint-pass", module_code="E9")
-    assert created.status_code == 201, created.text
-    assert created.json()["form_key"] == "english-checkpoint-e9-simulation-a-v1"
-    assert created.json()["mastery_lesson_keys"] == ["e9-lesson-05"]
-    session_id = created.json()["session_id"]
-    question = request(app, "GET", f"/api/v1/english/checkpoint-sessions/{session_id}/next").json()[
-        "question"
-    ]
-    assert question["stable_key"] == "ex-l5-009"
-    assert question["question_type"] == "exam_strategy"
-    encoded = json.dumps(question)
-    assert "correct_key" not in encoded
-    assert "choice_rationales" not in encoded
-    completed = submit_checkpoint(
-        app,
-        session_id,
-        question,
-        {"1": "B", "2": "A", "3": "C", "4": "B", "5": "C"},
-        "e9-checkpoint-pass-attempt",
-    )
-    assert completed.status_code == 200, completed.text
-    assert completed.json()["checkpoint_completed"] is True
-    assert completed.json()["session"]["score"] == 1
-    assert completed.json()["session"]["passed"] is True
-    progress = request(app, "GET", "/api/v1/english/progress").json()["lessons"]
-    by_key = {item["lesson_key"]: item for item in progress}
-    assert by_key["e9-lesson-05"]["state"] == "mastered"
-
-
-def test_failed_e9_checkpoint_retake_uses_disjoint_form_b():
-    app = application()
-    seed_checkpoint_prerequisites(app, "e9-lesson-05")
-    created = create_checkpoint(app, "e9-checkpoint-fail", module_code="E9")
-    session_id = created.json()["session_id"]
-    question = request(app, "GET", f"/api/v1/english/checkpoint-sessions/{session_id}/next").json()[
-        "question"
-    ]
-    failed = submit_checkpoint(
-        app,
-        session_id,
-        question,
-        {"1": "D", "2": "D", "3": "D", "4": "D", "5": "D"},
-        "e9-checkpoint-fail-attempt",
-    )
-    assert failed.status_code == 200, failed.text
-    assert failed.json()["session"]["score"] == 0
-    assert failed.json()["session"]["passed"] is False
-    retake = create_checkpoint(app, "e9-checkpoint-retake", module_code="E9")
-    assert retake.status_code == 201, retake.text
-    assert retake.json()["form_key"] == "english-checkpoint-e9-simulation-b-v1"
-    retry_question = request(
-        app,
-        "GET",
-        f"/api/v1/english/checkpoint-sessions/{retake.json()['session_id']}/next",
-    ).json()["question"]
-    assert retry_question["stable_key"] == "ex-l5-010"
     assert retry_question["stable_key"] != question["stable_key"]
 
 
@@ -2079,7 +1834,7 @@ def test_full_e1_1_journey_marks_deterministically_and_retries_failed_exit_ticke
     assert created.json()["question_count"] == 6
     assert created.json()["development_drafts"] is True
     session_id = created.json()["session_id"]
-    correct_keys = ["B", "A", "A", "A", "A"]
+    correct_keys = ["D", "D", "D", "D", "D"]
 
     for number, answer in enumerate(correct_keys, 1):
         current = request(
@@ -2166,7 +1921,7 @@ def test_full_e1_2_word_family_journey_is_learner_safe_and_uses_fresh_retry():
     assert created.json()["question_count"] == 6
     session_id = created.json()["session_id"]
 
-    for number, answer in enumerate(["B", "B", "B", "C", "C"], 1):
+    for number, answer in enumerate(["D", "D", "D", "C", "C"], 1):
         current = request(
             app,
             "GET",
@@ -2463,7 +2218,7 @@ def test_hint_use_is_recorded_and_prevents_exit_ticket_proficiency():
     app = application()
     created = create_session(app, "e1-hint-guided")
     session_id = created.json()["session_id"]
-    for number, answer in enumerate(["B", "A", "A", "A", "A"], 1):
+    for number, answer in enumerate(["D", "D", "D", "D", "D"], 1):
         question = request(
             app,
             "GET",
@@ -2485,7 +2240,7 @@ def test_hint_use_is_recorded_and_prevents_exit_ticket_proficiency():
     assert hint.status_code == 200, hint.text
     assert hint.json()["hint_used"] is True
 
-    answered = submit(app, session_id, exit_ticket, "A", "e1-hinted-exit")
+    answered = submit(app, session_id, exit_ticket, "D", "e1-hinted-exit")
     assert answered.status_code == 200, answered.text
     assert answered.json()["correct"] is True
     assert answered.json()["hint_used"] is True
@@ -2514,7 +2269,7 @@ def test_e2_1_grammar_journey_marks_boundaries_and_agreement_deterministically()
     assert created.status_code == 201, created.text
     assert created.json()["question_count"] == 6
     session_id = created.json()["session_id"]
-    answers: list[str | list[str]] = ["B", "A", "B", "C", ["B", "A"], "A"]
+    answers: list[str | list[str]] = ["D", "A", "D", "C", ["B", "A"], "A"]
     expected_types = [
         "grammar_usage",
         "grammar_usage",
@@ -3064,7 +2819,7 @@ def test_e5_1_reading_group_is_learner_safe_and_marks_mixed_responses():
                 "2": "B",
                 "3": "Retain.",
                 "4": "B",
-                "5": "A",
+                "5": "C",
                 "6": ["D", "A"],
             },
         },
@@ -3126,10 +2881,10 @@ def test_e5_2_reference_chain_group_is_learner_safe_and_marks_exactly():
             "question_key": question["stable_key"],
             "question_revision": question["revision"],
             "answers": {
-                "1": "A",
+                "1": "D",
                 "2": "The coastal ecologist.",
-                "3": "A",
-                "4": "A",
+                "3": "C",
+                "4": "D",
                 "5": "C",
                 "6": ["D", "A"],
             },
@@ -3194,7 +2949,7 @@ def test_e5_3_context_synonym_group_is_learner_safe_and_marks_exactly():
             "answers": {
                 "1": "B",
                 "2": "Cryptic.",
-                "3": "A",
+                "3": "C",
                 "4": "C",
                 "5": "CORROBORATED",
                 "6": ["D", "A"],
@@ -3234,7 +2989,7 @@ def test_e5_4_stated_evidence_group_is_learner_safe_and_marks_exactly():
         "short_text",
         "single_choice",
         "multiple_response",
-        "short_text",
+        "single_choice",
         "single_choice",
     ]
     encoded = json.dumps(question)
@@ -3254,11 +3009,11 @@ def test_e5_4_stated_evidence_group_is_learner_safe_and_marks_exactly():
             "question_key": question["stable_key"],
             "question_revision": question["revision"],
             "answers": {
-                "1": "A",
+                "1": "D",
                 "2": "1 metre above ground.",
                 "3": "C",
                 "4": ["D", "A"],
-                "5": "Shade sails at the main gate.",
+                "5": "A",
                 "6": "A",
             },
         },
@@ -3448,614 +3203,77 @@ def test_e5_7_two_passage_group_is_learner_safe_and_marks_exactly():
     assert [part["correct"] for part in completed.json()["parts"]] == [True] * 8
 
 
-def test_e6_1_composition_task_analysis_is_learner_safe_and_marks_exactly():
+ESSAY_WRITING_LESSONS = [
+    ("e6-lesson-01", "E6.1", "What is the question asking?", 2, ["ex-l1-101", "ex-l1-102", "ex-l1-103", "ex-l1-104"], "CCCB"),
+    ("e6-lesson-02", "E6.2", "Where do ideas come from?", 2, ["ex-l2-101", "ex-l2-102", "ex-l2-103", "ex-l2-104"], "CBDC"),
+    ("e6-lesson-03", "E6.3", "Put your thoughts in order", 2, ["ex-l3-101", "ex-l3-102", "ex-l3-103", "ex-l3-104"], "BCDB"),
+    ("e6-lesson-04", "E6.4", "Explain your point", 2, ["ex-l4-101", "ex-l4-102", "ex-l4-103", "ex-l4-104"], "BBCB"),
+    ("e6-lesson-05", "E6.5", "Weigh two views", 2, ["ex-l5-101", "ex-l5-102", "ex-l5-103", "ex-l5-104"], "CBCB"),
+    ("e6-lesson-06", "E6.6", "Build the whole essay", 1, ["ex-l5-601", "ex-l5-602", "ex-l5-603", "ex-l5-604"], "CCCB"),
+    ("e6-lesson-07", "E6.7", "Make a moment come alive", 1, ["ex-l5-701", "ex-l5-702", "ex-l5-703", "ex-l5-704"], "CBCB"),
+    ("e6-lesson-08", "E6.8", "Revise and write independently", 1, ["ex-l5-801", "ex-l5-802", "ex-l5-803", "ex-l5-804"], "BCCB"),
+]
+
+
+@pytest.mark.parametrize(
+    ("lesson_key", "lesson_code", "title", "revision", "question_keys", "keys"),
+    ESSAY_WRITING_LESSONS,
+)
+def test_essay_writing_lessons_are_learner_safe_and_mark_exactly(
+    lesson_key, lesson_code, title, revision, question_keys, keys
+):
     app = application()
-    lesson = request(app, "GET", "/api/v1/english/lessons/e6-lesson-01")
+    lesson = request(app, "GET", f"/api/v1/english/lessons/{lesson_key}")
 
     assert lesson.status_code == 200, lesson.text
-    assert lesson.json()["lesson_code"] == "E6.1"
-    assert lesson.json()["outcome_code"] == "EW6.1"
+    assert lesson.json()["lesson_code"] == lesson_code
+    assert lesson.json()["outcome_code"] == "EW" + lesson_code[1:]
+    assert lesson.json()["title"] == title
+    assert lesson.json()["revision"] == revision
     assert len(lesson.json()["sections"]) == 7
-    assert lesson.json()["practice"]["question_count"] == 1
+    assert lesson.json()["practice"]["question_count"] == 4
 
-    created = create_session(app, "e6-1-guided", lesson_key="e6-lesson-01")
+    created = create_session(app, f"{lesson_key}-guided", lesson_key=lesson_key)
     assert created.status_code == 201, created.text
-    assert created.json()["question_count"] == 1
+    assert created.json()["question_count"] == 4
     session_id = created.json()["session_id"]
 
-    current = request(app, "GET", f"/api/v1/english/practice-sessions/{session_id}/next")
-    assert current.status_code == 200, current.text
-    question = current.json()["question"]
-    assert question["stable_key"] == "ex-l1-001"
-    assert question["question_type"] == "composition_planning"
-    assert question["passage"] is None
-    assert question["word_bank"] is None
-    assert [part["response_type"] for part in question["parts"]] == [
-        "single_choice",
-        "single_choice",
-        "single_choice",
-        "multiple_response",
-        "single_choice",
-        "single_choice",
-    ]
-    encoded = json.dumps(question)
-    assert "correct_key" not in encoded
-    assert "correct_keys" not in encoded
-    assert "choice_rationales" not in encoded
-    assert "correct_explanation" not in encoded
-
-    completed = request(
-        app,
-        "POST",
-        "/api/v1/english/attempts",
-        headers={"Idempotency-Key": "e6-1-complete"},
-        json={
-            "session_id": session_id,
-            "question_key": question["stable_key"],
-            "question_revision": question["revision"],
-            "answers": {
-                "1": "B",
-                "2": "C",
-                "3": "B",
-                "4": ["D", "A", "C"],
-                "5": "D",
-                "6": "B",
+    answers = dict(zip(question_keys, keys, strict=True))
+    seen = []
+    for _ in answers:
+        current = request(app, "GET", f"/api/v1/english/practice-sessions/{session_id}/next")
+        assert current.status_code == 200, current.text
+        question = current.json()["question"]
+        seen.append(question["stable_key"])
+        assert question["question_type"] in {"composition_planning", "exam_strategy"}
+        assert question["passage"] is None
+        assert [part["response_type"] for part in question["parts"]] == ["single_choice"]
+        encoded = json.dumps(question)
+        assert "correct_key" not in encoded
+        assert "choice_rationales" not in encoded
+        assert "correct_explanation" not in encoded
+        completed = request(
+            app,
+            "POST",
+            "/api/v1/english/attempts",
+            headers={"Idempotency-Key": f"{lesson_key}-{question['stable_key']}"},
+            json={
+                "session_id": session_id,
+                "question_key": question["stable_key"],
+                "question_revision": question["revision"],
+                "answers": {"1": answers[question["stable_key"]]},
             },
-        },
-    )
-    assert completed.status_code == 200, completed.text
-    assert completed.json()["correct"] is True
+        )
+        assert completed.status_code == 200, completed.text
+        assert completed.json()["correct"] is True
+    assert seen == list(answers)
     assert completed.json()["lesson_state"] == "proficient"
-    assert [part["correct"] for part in completed.json()["parts"]] == [True] * 6
 
 
-def test_e6_2_idea_generation_is_learner_safe_and_marks_exactly():
+def test_removed_e7_and_e9_lessons_are_not_served():
     app = application()
-    lesson = request(app, "GET", "/api/v1/english/lessons/e6-lesson-02")
-
-    assert lesson.status_code == 200, lesson.text
-    assert lesson.json()["lesson_code"] == "E6.2"
-    assert lesson.json()["outcome_code"] == "EW6.2"
-    assert len(lesson.json()["sections"]) == 7
-    assert lesson.json()["practice"]["question_count"] == 1
-
-    created = create_session(app, "e6-2-guided", lesson_key="e6-lesson-02")
-    assert created.status_code == 201, created.text
-    assert created.json()["question_count"] == 1
-    session_id = created.json()["session_id"]
-
-    current = request(app, "GET", f"/api/v1/english/practice-sessions/{session_id}/next")
-    assert current.status_code == 200, current.text
-    question = current.json()["question"]
-    assert question["stable_key"] == "ex-l2-001"
-    assert question["question_type"] == "composition_planning"
-    assert question["passage"] is None
-    assert question["word_bank"] is None
-    assert [part["response_type"] for part in question["parts"]] == [
-        "single_choice",
-        "single_choice",
-        "multiple_response",
-        "single_choice",
-        "single_choice",
-        "single_choice",
-    ]
-    encoded = json.dumps(question)
-    assert "correct_key" not in encoded
-    assert "correct_keys" not in encoded
-    assert "choice_rationales" not in encoded
-    assert "correct_explanation" not in encoded
-
-    completed = request(
-        app,
-        "POST",
-        "/api/v1/english/attempts",
-        headers={"Idempotency-Key": "e6-2-complete"},
-        json={
-            "session_id": session_id,
-            "question_key": question["stable_key"],
-            "question_revision": question["revision"],
-            "answers": {
-                "1": "B",
-                "2": "B",
-                "3": ["C", "A", "B"],
-                "4": "C",
-                "5": "C",
-                "6": "B",
-            },
-        },
-    )
-    assert completed.status_code == 200, completed.text
-    assert completed.json()["correct"] is True
-    assert completed.json()["lesson_state"] == "proficient"
-    assert [part["correct"] for part in completed.json()["parts"]] == [True] * 6
-
-
-def test_e6_3_choose_and_order_is_learner_safe_and_marks_exactly():
-    app = application()
-    lesson = request(app, "GET", "/api/v1/english/lessons/e6-lesson-03")
-
-    assert lesson.status_code == 200, lesson.text
-    assert lesson.json()["lesson_code"] == "E6.3"
-    assert lesson.json()["outcome_code"] == "EW6.3"
-    assert len(lesson.json()["sections"]) == 7
-    assert lesson.json()["practice"]["question_count"] == 1
-
-    created = create_session(app, "e6-3-guided", lesson_key="e6-lesson-03")
-    assert created.status_code == 201, created.text
-    assert created.json()["question_count"] == 1
-    session_id = created.json()["session_id"]
-
-    current = request(app, "GET", f"/api/v1/english/practice-sessions/{session_id}/next")
-    assert current.status_code == 200, current.text
-    question = current.json()["question"]
-    assert question["stable_key"] == "ex-l3-001"
-    assert question["question_type"] == "composition_planning"
-    assert question["passage"] is None
-    assert question["word_bank"] is None
-    assert [part["response_type"] for part in question["parts"]] == [
-        "multiple_response",
-        "single_choice",
-        "single_choice",
-        "single_choice",
-        "single_choice",
-        "single_choice",
-    ]
-    encoded = json.dumps(question)
-    assert "correct_key" not in encoded
-    assert "correct_keys" not in encoded
-    assert "choice_rationales" not in encoded
-    assert "correct_explanation" not in encoded
-
-    completed = request(
-        app,
-        "POST",
-        "/api/v1/english/attempts",
-        headers={"Idempotency-Key": "e6-3-complete"},
-        json={
-            "session_id": session_id,
-            "question_key": question["stable_key"],
-            "question_revision": question["revision"],
-            "answers": {
-                "1": ["C", "A"],
-                "2": "A",
-                "3": "C",
-                "4": "B",
-                "5": "B",
-                "6": "A",
-            },
-        },
-    )
-    assert completed.status_code == 200, completed.text
-    assert completed.json()["correct"] is True
-    assert completed.json()["lesson_state"] == "proficient"
-    assert [part["correct"] for part in completed.json()["parts"]] == [True] * 6
-
-
-def test_e6_4_controlling_focus_is_learner_safe_and_marks_exactly():
-    app = application()
-    lesson = request(app, "GET", "/api/v1/english/lessons/e6-lesson-04")
-
-    assert lesson.status_code == 200, lesson.text
-    assert lesson.json()["lesson_code"] == "E6.4"
-    assert lesson.json()["outcome_code"] == "EW6.4"
-    assert len(lesson.json()["sections"]) == 7
-    assert lesson.json()["practice"]["question_count"] == 1
-
-    created = create_session(app, "e6-4-guided", lesson_key="e6-lesson-04")
-    assert created.status_code == 201, created.text
-    assert created.json()["question_count"] == 1
-    session_id = created.json()["session_id"]
-
-    current = request(app, "GET", f"/api/v1/english/practice-sessions/{session_id}/next")
-    assert current.status_code == 200, current.text
-    question = current.json()["question"]
-    assert question["stable_key"] == "ex-l4-001"
-    assert question["question_type"] == "composition_planning"
-    assert question["passage"] is None
-    assert question["word_bank"] is None
-    assert [part["response_type"] for part in question["parts"]] == [
-        "single_choice",
-        "multiple_response",
-        "single_choice",
-        "single_choice",
-        "single_choice",
-        "single_choice",
-    ]
-    encoded = json.dumps(question)
-    assert "correct_key" not in encoded
-    assert "correct_keys" not in encoded
-    assert "choice_rationales" not in encoded
-    assert "correct_explanation" not in encoded
-
-    completed = request(
-        app,
-        "POST",
-        "/api/v1/english/attempts",
-        headers={"Idempotency-Key": "e6-4-complete"},
-        json={
-            "session_id": session_id,
-            "question_key": question["stable_key"],
-            "question_revision": question["revision"],
-            "answers": {
-                "1": "B",
-                "2": ["C", "A", "B"],
-                "3": "A",
-                "4": "A",
-                "5": "C",
-                "6": "A",
-            },
-        },
-    )
-    assert completed.status_code == 200, completed.text
-    assert completed.json()["correct"] is True
-    assert completed.json()["lesson_state"] == "proficient"
-    assert [part["correct"] for part in completed.json()["parts"]] == [True] * 6
-
-
-def test_e6_5_five_minute_plan_is_learner_safe_and_marks_exactly():
-    app = application()
-    lesson = request(app, "GET", "/api/v1/english/lessons/e6-lesson-05")
-
-    assert lesson.status_code == 200, lesson.text
-    assert lesson.json()["lesson_code"] == "E6.5"
-    assert lesson.json()["outcome_code"] == "EW6.5"
-    assert len(lesson.json()["sections"]) == 7
-    assert lesson.json()["practice"]["question_count"] == 1
-
-    created = create_session(app, "e6-5-guided", lesson_key="e6-lesson-05")
-    assert created.status_code == 201, created.text
-    assert created.json()["question_count"] == 1
-    session_id = created.json()["session_id"]
-
-    current = request(app, "GET", f"/api/v1/english/practice-sessions/{session_id}/next")
-    assert current.status_code == 200, current.text
-    question = current.json()["question"]
-    assert question["stable_key"] == "ex-l5-001"
-    assert question["question_type"] == "composition_planning"
-    assert question["passage"] is None
-    assert question["word_bank"] is None
-    assert [part["response_type"] for part in question["parts"]] == [
-        "single_choice",
-        "multiple_response",
-        "single_choice",
-        "single_choice",
-        "single_choice",
-        "single_choice",
-    ]
-    encoded = json.dumps(question)
-    assert "correct_key" not in encoded
-    assert "correct_keys" not in encoded
-    assert "choice_rationales" not in encoded
-    assert "correct_explanation" not in encoded
-
-    completed = request(
-        app,
-        "POST",
-        "/api/v1/english/attempts",
-        headers={"Idempotency-Key": "e6-5-complete"},
-        json={
-            "session_id": session_id,
-            "question_key": question["stable_key"],
-            "question_revision": question["revision"],
-            "answers": {
-                "1": "B",
-                "2": ["C", "A", "B"],
-                "3": "A",
-                "4": "C",
-                "5": "A",
-                "6": "A",
-            },
-        },
-    )
-    assert completed.status_code == 200, completed.text
-    assert completed.json()["correct"] is True
-    assert completed.json()["lesson_state"] == "proficient"
-    assert [part["correct"] for part in completed.json()["parts"]] == [True] * 6
-
-
-def test_e7_1_paragraph_purpose_is_learner_safe_and_marks_exactly():
-    app = application()
-    lesson = request(app, "GET", "/api/v1/english/lessons/e7-lesson-01")
-
-    assert lesson.status_code == 200, lesson.text
-    assert lesson.json()["lesson_code"] == "E7.1"
-    assert lesson.json()["outcome_code"] == "EW7.1"
-    assert len(lesson.json()["sections"]) == 7
-    assert lesson.json()["practice"]["question_count"] == 1
-
-    created = create_session(app, "e7-1-guided", lesson_key="e7-lesson-01")
-    assert created.status_code == 201, created.text
-    assert created.json()["question_count"] == 1
-    session_id = created.json()["session_id"]
-
-    current = request(app, "GET", f"/api/v1/english/practice-sessions/{session_id}/next")
-    assert current.status_code == 200, current.text
-    question = current.json()["question"]
-    assert question["stable_key"] == "ex-l1-002"
-    assert question["question_type"] == "composition_planning"
-    assert question["passage"] is None
-    assert question["word_bank"] is None
-    assert [part["response_type"] for part in question["parts"]] == [
-        "single_choice",
-        "multiple_response",
-        "single_choice",
-        "single_choice",
-        "single_choice",
-        "single_choice",
-    ]
-    encoded = json.dumps(question)
-    assert "correct_key" not in encoded
-    assert "correct_keys" not in encoded
-    assert "choice_rationales" not in encoded
-    assert "correct_explanation" not in encoded
-
-    completed = request(
-        app,
-        "POST",
-        "/api/v1/english/attempts",
-        headers={"Idempotency-Key": "e7-1-complete"},
-        json={
-            "session_id": session_id,
-            "question_key": question["stable_key"],
-            "question_revision": question["revision"],
-            "answers": {
-                "1": "B",
-                "2": ["C", "A", "B"],
-                "3": "C",
-                "4": "B",
-                "5": "C",
-                "6": "A",
-            },
-        },
-    )
-    assert completed.status_code == 200, completed.text
-    assert completed.json()["correct"] is True
-    assert completed.json()["lesson_state"] == "proficient"
-    assert [part["correct"] for part in completed.json()["parts"]] == [True] * 6
-
-
-def test_e7_2_develop_with_specifics_is_learner_safe_and_marks_exactly():
-    app = application()
-    lesson = request(app, "GET", "/api/v1/english/lessons/e7-lesson-02")
-
-    assert lesson.status_code == 200, lesson.text
-    assert lesson.json()["lesson_code"] == "E7.2"
-    assert lesson.json()["outcome_code"] == "EW7.2"
-    assert len(lesson.json()["sections"]) == 7
-    assert lesson.json()["practice"]["question_count"] == 1
-
-    created = create_session(app, "e7-2-guided", lesson_key="e7-lesson-02")
-    assert created.status_code == 201, created.text
-    assert created.json()["question_count"] == 1
-    session_id = created.json()["session_id"]
-
-    current = request(app, "GET", f"/api/v1/english/practice-sessions/{session_id}/next")
-    assert current.status_code == 200, current.text
-    question = current.json()["question"]
-    assert question["stable_key"] == "ex-l2-002"
-    assert question["question_type"] == "composition_planning"
-    assert question["passage"] is None
-    assert question["word_bank"] is None
-    assert [part["response_type"] for part in question["parts"]] == [
-        "single_choice",
-        "multiple_response",
-        "single_choice",
-        "single_choice",
-        "single_choice",
-        "single_choice",
-    ]
-    encoded = json.dumps(question)
-    assert "correct_key" not in encoded
-    assert "correct_keys" not in encoded
-    assert "choice_rationales" not in encoded
-    assert "correct_explanation" not in encoded
-
-    completed = request(
-        app,
-        "POST",
-        "/api/v1/english/attempts",
-        headers={"Idempotency-Key": "e7-2-complete"},
-        json={
-            "session_id": session_id,
-            "question_key": question["stable_key"],
-            "question_revision": question["revision"],
-            "answers": {
-                "1": "C",
-                "2": ["C", "A", "B"],
-                "3": "B",
-                "4": "A",
-                "5": "C",
-                "6": "A",
-            },
-        },
-    )
-    assert completed.status_code == 200, completed.text
-    assert completed.json()["correct"] is True
-    assert completed.json()["lesson_state"] == "proficient"
-    assert [part["correct"] for part in completed.json()["parts"]] == [True] * 6
-
-
-def test_e7_3_cohesion_without_formula_is_learner_safe_and_marks_exactly():
-    app = application()
-    lesson = request(app, "GET", "/api/v1/english/lessons/e7-lesson-03")
-
-    assert lesson.status_code == 200, lesson.text
-    assert lesson.json()["lesson_code"] == "E7.3"
-    assert lesson.json()["outcome_code"] == "EW7.3"
-    assert len(lesson.json()["sections"]) == 7
-    assert lesson.json()["practice"]["question_count"] == 1
-
-    created = create_session(app, "e7-3-guided", lesson_key="e7-lesson-03")
-    assert created.status_code == 201, created.text
-    assert created.json()["question_count"] == 1
-    session_id = created.json()["session_id"]
-
-    current = request(app, "GET", f"/api/v1/english/practice-sessions/{session_id}/next")
-    assert current.status_code == 200, current.text
-    question = current.json()["question"]
-    assert question["stable_key"] == "ex-l3-002"
-    assert question["question_type"] == "composition_planning"
-    assert question["passage"] is None
-    assert question["word_bank"] is None
-    assert [part["response_type"] for part in question["parts"]] == [
-        "single_choice",
-        "multiple_response",
-        "single_choice",
-        "single_choice",
-        "single_choice",
-        "single_choice",
-    ]
-    encoded = json.dumps(question)
-    assert "correct_key" not in encoded
-    assert "correct_keys" not in encoded
-    assert "choice_rationales" not in encoded
-    assert "correct_explanation" not in encoded
-
-    completed = request(
-        app,
-        "POST",
-        "/api/v1/english/attempts",
-        headers={"Idempotency-Key": "e7-3-complete"},
-        json={
-            "session_id": session_id,
-            "question_key": question["stable_key"],
-            "question_revision": question["revision"],
-            "answers": {
-                "1": "B",
-                "2": ["C", "A", "B"],
-                "3": "C",
-                "4": "B",
-                "5": "A",
-                "6": "A",
-            },
-        },
-    )
-    assert completed.status_code == 200, completed.text
-    assert completed.json()["correct"] is True
-    assert completed.json()["lesson_state"] == "proficient"
-    assert [part["correct"] for part in completed.json()["parts"]] == [True] * 6
-
-
-def test_e7_4_introductions_and_endings_is_learner_safe_and_marks_exactly():
-    app = application()
-    lesson = request(app, "GET", "/api/v1/english/lessons/e7-lesson-04")
-
-    assert lesson.status_code == 200, lesson.text
-    assert lesson.json()["lesson_code"] == "E7.4"
-    assert lesson.json()["outcome_code"] == "EW7.4"
-    assert len(lesson.json()["sections"]) == 7
-    assert lesson.json()["practice"]["question_count"] == 1
-
-    created = create_session(app, "e7-4-guided", lesson_key="e7-lesson-04")
-    assert created.status_code == 201, created.text
-    assert created.json()["question_count"] == 1
-    session_id = created.json()["session_id"]
-
-    current = request(app, "GET", f"/api/v1/english/practice-sessions/{session_id}/next")
-    assert current.status_code == 200, current.text
-    question = current.json()["question"]
-    assert question["stable_key"] == "ex-l4-002"
-    assert question["question_type"] == "composition_planning"
-    assert question["passage"] is None
-    assert question["word_bank"] is None
-    assert [part["response_type"] for part in question["parts"]] == [
-        "single_choice",
-        "multiple_response",
-        "single_choice",
-        "single_choice",
-        "single_choice",
-        "single_choice",
-    ]
-    encoded = json.dumps(question)
-    assert "correct_key" not in encoded
-    assert "correct_keys" not in encoded
-    assert "choice_rationales" not in encoded
-    assert "correct_explanation" not in encoded
-
-    completed = request(
-        app,
-        "POST",
-        "/api/v1/english/attempts",
-        headers={"Idempotency-Key": "e7-4-complete"},
-        json={
-            "session_id": session_id,
-            "question_key": question["stable_key"],
-            "question_revision": question["revision"],
-            "answers": {
-                "1": "C",
-                "2": ["C", "A", "B"],
-                "3": "D",
-                "4": "B",
-                "5": "D",
-                "6": "B",
-            },
-        },
-    )
-    assert completed.status_code == 200, completed.text
-    assert completed.json()["correct"] is True
-    assert completed.json()["lesson_state"] == "proficient"
-    assert [part["correct"] for part in completed.json()["parts"]] == [True] * 6
-
-
-def test_e7_5_read_like_a_writer_is_learner_safe_and_marks_exactly():
-    app = application()
-    lesson = request(app, "GET", "/api/v1/english/lessons/e7-lesson-05")
-
-    assert lesson.status_code == 200, lesson.text
-    assert lesson.json()["lesson_code"] == "E7.5"
-    assert lesson.json()["outcome_code"] == "EW7.5"
-    assert len(lesson.json()["sections"]) == 7
-    assert lesson.json()["practice"]["question_count"] == 1
-
-    created = create_session(app, "e7-5-guided", lesson_key="e7-lesson-05")
-    assert created.status_code == 201, created.text
-    assert created.json()["question_count"] == 1
-    session_id = created.json()["session_id"]
-
-    current = request(app, "GET", f"/api/v1/english/practice-sessions/{session_id}/next")
-    assert current.status_code == 200, current.text
-    question = current.json()["question"]
-    assert question["stable_key"] == "ex-l5-002"
-    assert question["question_type"] == "composition_planning"
-    assert question["passage"] is None
-    assert question["word_bank"] is None
-    assert [part["response_type"] for part in question["parts"]] == [
-        "single_choice",
-        "multiple_response",
-        "single_choice",
-        "single_choice",
-        "single_choice",
-        "single_choice",
-    ]
-    encoded = json.dumps(question)
-    assert "correct_key" not in encoded
-    assert "correct_keys" not in encoded
-    assert "choice_rationales" not in encoded
-    assert "correct_explanation" not in encoded
-
-    completed = request(
-        app,
-        "POST",
-        "/api/v1/english/attempts",
-        headers={"Idempotency-Key": "e7-5-complete"},
-        json={
-            "session_id": session_id,
-            "question_key": question["stable_key"],
-            "question_revision": question["revision"],
-            "answers": {
-                "1": "B",
-                "2": ["C", "A", "B"],
-                "3": "D",
-                "4": "B",
-                "5": "A",
-                "6": "C",
-            },
-        },
-    )
-    assert completed.status_code == 200, completed.text
-    assert completed.json()["correct"] is True
-    assert completed.json()["lesson_state"] == "proficient"
-    assert [part["correct"] for part in completed.json()["parts"]] == [True] * 6
+    for lesson_key in ("e7-lesson-01", "e9-lesson-05"):
+        assert request(app, "GET", f"/api/v1/english/lessons/{lesson_key}").status_code == 404
 
 
 def test_e8_1_precise_vocabulary_is_learner_safe_and_marks_exactly():
@@ -4105,10 +3323,10 @@ def test_e8_1_precise_vocabulary_is_learner_safe_and_marks_exactly():
             "question_revision": question["revision"],
             "answers": {
                 "1": ["E", "A", "C"],
-                "2": "B",
+                "2": "D",
                 "3": "C",
                 "4": "A",
-                "5": "B",
+                "5": "D",
                 "6": "C",
             },
         },
@@ -4166,9 +3384,9 @@ def test_e8_2_sentence_variety_is_learner_safe_and_marks_exactly():
             "question_revision": question["revision"],
             "answers": {
                 "1": "A",
-                "2": "B",
+                "2": "C",
                 "3": "C",
-                "4": "B",
+                "4": "D",
                 "5": ["F", "A", "D"],
                 "6": "B",
             },
@@ -4363,250 +3581,6 @@ def test_e8_5_personal_error_log_is_learner_safe_and_marks_exactly():
     assert [part["correct"] for part in completed.json()["parts"]] == [True] * 6
 
 
-def test_e9_1_reflective_writing_is_learner_safe_and_marks_exactly():
-    app = application()
-    lesson = request(app, "GET", "/api/v1/english/lessons/e9-lesson-01")
-
-    assert lesson.status_code == 200, lesson.text
-    assert lesson.json()["lesson_code"] == "E9.1"
-    assert lesson.json()["outcome_code"] == "EW9.1"
-    assert len(lesson.json()["sections"]) == 7
-    assert lesson.json()["practice"]["question_count"] == 1
-
-    created = create_session(app, "e9-1-guided", lesson_key="e9-lesson-01")
-    assert created.status_code == 201, created.text
-    assert created.json()["question_count"] == 1
-    session_id = created.json()["session_id"]
-
-    current = request(app, "GET", f"/api/v1/english/practice-sessions/{session_id}/next")
-    assert current.status_code == 200, current.text
-    question = current.json()["question"]
-    assert question["stable_key"] == "ex-l1-004"
-    assert question["question_type"] == "composition_planning"
-    assert question["passage"] is None
-    assert question["word_bank"] is None
-    assert [part["response_type"] for part in question["parts"]] == [
-        "single_choice",
-        "multiple_response",
-        "single_choice",
-        "single_choice",
-        "single_choice",
-        "single_choice",
-    ]
-    encoded = json.dumps(question)
-    assert "correct_key" not in encoded
-    assert "correct_keys" not in encoded
-    assert "choice_rationales" not in encoded
-    assert "correct_explanation" not in encoded
-
-    completed = request(
-        app,
-        "POST",
-        "/api/v1/english/attempts",
-        headers={"Idempotency-Key": "e9-1-complete"},
-        json={
-            "session_id": session_id,
-            "question_key": question["stable_key"],
-            "question_revision": question["revision"],
-            "answers": {
-                "1": "B",
-                "2": ["C", "A", "B"],
-                "3": "C",
-                "4": "B",
-                "5": "C",
-                "6": "B",
-            },
-        },
-    )
-    assert completed.status_code == 200, completed.text
-    assert completed.json()["correct"] is True
-    assert completed.json()["lesson_state"] == "proficient"
-    assert [part["correct"] for part in completed.json()["parts"]] == [True] * 6
-
-
-def test_e9_2_narrative_writing_is_learner_safe_and_marks_exactly():
-    app = application()
-    lesson = request(app, "GET", "/api/v1/english/lessons/e9-lesson-02")
-
-    assert lesson.status_code == 200, lesson.text
-    assert lesson.json()["lesson_code"] == "E9.2"
-    assert lesson.json()["outcome_code"] == "EW9.2"
-    assert len(lesson.json()["sections"]) == 7
-    assert lesson.json()["practice"]["question_count"] == 1
-
-    created = create_session(app, "e9-2-guided", lesson_key="e9-lesson-02")
-    assert created.status_code == 201, created.text
-    assert created.json()["question_count"] == 1
-    session_id = created.json()["session_id"]
-
-    current = request(app, "GET", f"/api/v1/english/practice-sessions/{session_id}/next")
-    assert current.status_code == 200, current.text
-    question = current.json()["question"]
-    assert question["stable_key"] == "ex-l2-013"
-    assert question["question_type"] == "composition_planning"
-    assert question["passage"] is None
-    assert question["word_bank"] is None
-    assert [part["response_type"] for part in question["parts"]] == [
-        "single_choice",
-        "multiple_response",
-        "single_choice",
-        "single_choice",
-        "single_choice",
-        "single_choice",
-    ]
-    encoded = json.dumps(question)
-    assert "correct_key" not in encoded
-    assert "correct_keys" not in encoded
-    assert "choice_rationales" not in encoded
-    assert "correct_explanation" not in encoded
-
-    completed = request(
-        app,
-        "POST",
-        "/api/v1/english/attempts",
-        headers={"Idempotency-Key": "e9-2-complete"},
-        json={
-            "session_id": session_id,
-            "question_key": question["stable_key"],
-            "question_revision": question["revision"],
-            "answers": {
-                "1": "B",
-                "2": ["C", "A", "B"],
-                "3": "B",
-                "4": "D",
-                "5": "B",
-                "6": "A",
-            },
-        },
-    )
-    assert completed.status_code == 200, completed.text
-    assert completed.json()["correct"] is True
-    assert completed.json()["lesson_state"] == "proficient"
-    assert [part["correct"] for part in completed.json()["parts"]] == [True] * 6
-
-
-def test_e9_3_opinion_writing_is_learner_safe_and_marks_exactly():
-    app = application()
-    lesson = request(app, "GET", "/api/v1/english/lessons/e9-lesson-03")
-
-    assert lesson.status_code == 200, lesson.text
-    assert lesson.json()["lesson_code"] == "E9.3"
-    assert lesson.json()["outcome_code"] == "EW9.3"
-    assert len(lesson.json()["sections"]) == 7
-    assert lesson.json()["practice"]["question_count"] == 1
-
-    created = create_session(app, "e9-3-guided", lesson_key="e9-lesson-03")
-    assert created.status_code == 201, created.text
-    assert created.json()["question_count"] == 1
-    session_id = created.json()["session_id"]
-
-    current = request(app, "GET", f"/api/v1/english/practice-sessions/{session_id}/next")
-    assert current.status_code == 200, current.text
-    question = current.json()["question"]
-    assert question["stable_key"] == "ex-l3-004"
-    assert question["question_type"] == "composition_planning"
-    assert question["passage"] is None
-    assert question["word_bank"] is None
-    assert [part["response_type"] for part in question["parts"]] == [
-        "single_choice",
-        "multiple_response",
-        "single_choice",
-        "single_choice",
-        "single_choice",
-        "single_choice",
-    ]
-    encoded = json.dumps(question)
-    assert "correct_key" not in encoded
-    assert "correct_keys" not in encoded
-    assert "choice_rationales" not in encoded
-    assert "correct_explanation" not in encoded
-
-    completed = request(
-        app,
-        "POST",
-        "/api/v1/english/attempts",
-        headers={"Idempotency-Key": "e9-3-complete"},
-        json={
-            "session_id": session_id,
-            "question_key": question["stable_key"],
-            "question_revision": question["revision"],
-            "answers": {
-                "1": "B",
-                "2": ["C", "A", "B"],
-                "3": "C",
-                "4": "B",
-                "5": "C",
-                "6": "B",
-            },
-        },
-    )
-    assert completed.status_code == 200, completed.text
-    assert completed.json()["correct"] is True
-    assert completed.json()["lesson_state"] == "proficient"
-    assert [part["correct"] for part in completed.json()["parts"]] == [True] * 6
-
-
-def test_e9_4_process_compression_is_learner_safe_and_marks_exactly():
-    app = application()
-    lesson = request(app, "GET", "/api/v1/english/lessons/e9-lesson-04")
-
-    assert lesson.status_code == 200, lesson.text
-    assert lesson.json()["lesson_code"] == "E9.4"
-    assert lesson.json()["outcome_code"] == "EW9.4"
-    assert len(lesson.json()["sections"]) == 7
-    assert lesson.json()["practice"]["question_count"] == 1
-
-    created = create_session(app, "e9-4-guided", lesson_key="e9-lesson-04")
-    assert created.status_code == 201, created.text
-    assert created.json()["question_count"] == 1
-    session_id = created.json()["session_id"]
-
-    current = request(app, "GET", f"/api/v1/english/practice-sessions/{session_id}/next")
-    assert current.status_code == 200, current.text
-    question = current.json()["question"]
-    assert question["stable_key"] == "ex-l4-007"
-    assert question["question_type"] == "composition_planning"
-    assert question["passage"] is None
-    assert question["word_bank"] is None
-    assert [part["response_type"] for part in question["parts"]] == [
-        "single_choice",
-        "multiple_response",
-        "single_choice",
-        "single_choice",
-        "single_choice",
-        "single_choice",
-    ]
-    encoded = json.dumps(question)
-    assert "correct_key" not in encoded
-    assert "correct_keys" not in encoded
-    assert "choice_rationales" not in encoded
-    assert "correct_explanation" not in encoded
-
-    completed = request(
-        app,
-        "POST",
-        "/api/v1/english/attempts",
-        headers={"Idempotency-Key": "e9-4-complete"},
-        json={
-            "session_id": session_id,
-            "question_key": question["stable_key"],
-            "question_revision": question["revision"],
-            "answers": {
-                "1": "B",
-                "2": ["C", "A", "B"],
-                "3": "C",
-                "4": "B",
-                "5": "C",
-                "6": "B",
-            },
-        },
-    )
-    assert completed.status_code == 200, completed.text
-    assert completed.json()["correct"] is True
-    assert completed.json()["lesson_state"] == "proficient"
-    assert [part["correct"] for part in completed.json()["parts"]] == [True] * 6
-
-
 def _current_question_and_source(app, session_id: str) -> tuple[dict, dict]:
     question = request(app, "GET", f"/api/v1/english/practice-sessions/{session_id}/next").json()[
         "question"
@@ -4714,7 +3688,16 @@ def test_full_mocks_unlock_in_order_and_hide_answers_until_the_end():
     app = application()
     mocks = request(app, "GET", "/api/v1/english/mocks")
     assert mocks.status_code == 200, mocks.text
-    assert [item["status"] for item in mocks.json()["mocks"]] == ["locked", "locked"]
+    # Mocks C and D now have their questions, so all four start locked.
+    pending = ["locked", "locked"]
+    assert [item["purpose"] for item in mocks.json()["mocks"]] == [
+        "mock_a",
+        "mock_b",
+        "mock_c",
+        "mock_d",
+    ]
+    assert [item["status"] for item in mocks.json()["mocks"]] == ["locked", "locked", *pending]
+    assert mocks.json()["mocks"][3]["title"] == "English full mock D"
     refused = request(
         app,
         "POST",
@@ -4734,7 +3717,8 @@ def test_full_mocks_unlock_in_order_and_hide_answers_until_the_end():
     ).json()
     complete_diagnostic(app, baseline["session_id"], "mock-baseline-answer")
     mocks = request(app, "GET", "/api/v1/english/mocks").json()["mocks"]
-    assert [item["status"] for item in mocks] == ["start", "locked"]
+    assert [item["status"] for item in mocks] == ["start", "locked", *pending]
+    assert mocks[1]["message"] == "Complete mock A first."
 
     created = request(
         app,
@@ -4746,7 +3730,7 @@ def test_full_mocks_unlock_in_order_and_hide_answers_until_the_end():
     assert created.status_code == 201, created.text
     session = created.json()
     assert session["form_key"] == "english-mock-sec3-a-v1"
-    assert session["expected_part_count"] == 38
+    assert session["expected_part_count"] == 60
 
     attempts = complete_diagnostic(app, session["session_id"], "mock-a-answer")
     assert [question["stable_key"] for question, _ in attempts] == [
@@ -4761,7 +3745,7 @@ def test_full_mocks_unlock_in_order_and_hide_answers_until_the_end():
         assert "correct_key" not in encoded
         assert "canonical_answer" not in encoded
         assert attempt["session"]["score"] is None
-    assert attempts[-1][1]["session"]["correct_parts"] == 38
+    assert attempts[-1][1]["session"]["correct_parts"] == 60
 
     resumed_after_finish = request(
         app,
@@ -4772,5 +3756,142 @@ def test_full_mocks_unlock_in_order_and_hide_answers_until_the_end():
     )
     assert resumed_after_finish.status_code == 409
     mocks = request(app, "GET", "/api/v1/english/mocks").json()["mocks"]
-    assert [item["status"] for item in mocks] == ["completed", "start"]
+    assert [item["status"] for item in mocks] == ["completed", "start", *pending]
     assert mocks[0]["result_session_id"] == session["session_id"]
+    refused = request(
+        app,
+        "POST",
+        "/api/v1/english/mock-sessions",
+        headers={"Idempotency-Key": "mock-c-pending"},
+        json={"purpose": "mock_c"},
+    )
+    assert refused.status_code == 409
+    assert refused.json()["error"]["code"] == "english_mock_not_available"
+
+
+def test_each_mock_has_its_own_mock_only_composition_topics():
+    from question_bank.english_validation import validate_english_foundation
+
+    from learning_api.english_diagnostic_service import COMPOSITION_TOPICS, MOCK_FORMS
+
+    prompts = {
+        prompt.stable_key: prompt
+        for prompt in validate_english_foundation(
+            REPOSITORY_ROOT / "backend_resources/english/v1"
+        ).essay_prompts
+    }
+    assert list(COMPOSITION_TOPICS) == list(MOCK_FORMS) == ["mock_a", "mock_b", "mock_c", "mock_d"]
+    slugs = [slug for pair in COMPOSITION_TOPICS.values() for slug in pair]
+    assert len(set(slugs)) == 8
+    for narrative, discursive in COMPOSITION_TOPICS.values():
+        for slug, family in ((narrative, "narrative"), (discursive, "opinion_discursive")):
+            prompt = prompts[f"english-essay-prompt-{slug}-v1"]
+            assert prompt.exposure_pool == "full_mock"
+            assert prompt.prompt_family == family
+            assert prompt.time_limit_minutes == 30 and prompt.word_count_guidance == 300
+        assert prompts[f"english-essay-prompt-{discursive}-v1"].prompt_text.startswith("‘")
+    practice = [p for p in prompts.values() if p.exposure_pool == "essay_practice"]
+    assert len(practice) == 35  # 25 earlier + 10 Essay Writing Chapter 8 timed compositions
+    assert not {p.stable_key for p in practice} & {f"english-essay-prompt-{s}-v1" for s in slugs}
+
+
+def test_mock_expiry_break_and_composition_are_server_timed(monkeypatch):
+    from datetime import UTC, datetime, timedelta
+
+    from learning_api import english_diagnostic_repository as repo
+
+    class Clock(datetime):
+        instant = datetime(2026, 12, 23, 8, tzinfo=UTC)
+
+        @classmethod
+        def now(cls, tz=None):
+            return cls.instant
+
+    monkeypatch.setattr(repo, "datetime", Clock)
+    app = application()
+    base = "/api/v1/english"
+    baseline = request(
+        app,
+        "POST",
+        base + "/diagnostic-sessions",
+        headers={"Idempotency-Key": "timed-baseline"},
+        json={"expected_purpose": "baseline"},
+    ).json()
+    assert not baseline.get("deadline_at")
+    Clock.instant += timedelta(hours=2)
+    complete_diagnostic(app, baseline["session_id"], "timed-base")
+    for purpose in ("mock_a", "mock_b"):
+        session = request(
+            app,
+            "POST",
+            base + "/mock-sessions",
+            headers={"Idempotency-Key": purpose},
+            json={"purpose": purpose},
+        ).json()
+        sid = session["session_id"]
+        path = f"{base}/diagnostic-sessions/{sid}/next"
+        start = Clock.instant
+        assert datetime.fromisoformat(session["deadline_at"]) == start + timedelta(minutes=90)
+        if purpose == "mock_a":
+            q = request(app, "GET", path).json()["question"]
+            response = request(
+                app,
+                "POST",
+                base + "/diagnostic-attempts",
+                headers={"Idempotency-Key": "timed-first"},
+                json={
+                    "session_id": sid,
+                    "question_key": q["stable_key"],
+                    "question_revision": q["revision"],
+                    "answers": diagnostic_answers(q["stable_key"]),
+                },
+            )
+            assert response.status_code == 200, response.text
+        Clock.instant += timedelta(seconds=5399)
+        turn = request(app, "GET", path).json()
+        assert turn["session"]["deadline_at"] == session["deadline_at"]
+        q = turn["question"]
+        Clock.instant += timedelta(seconds=1)
+        late = request(
+            app,
+            "POST",
+            base + "/diagnostic-attempts",
+            headers={"Idempotency-Key": f"late-{purpose}"},
+            json={
+                "session_id": sid,
+                "question_key": q["stable_key"],
+                "question_revision": q["revision"],
+                "answers": diagnostic_answers(q["stable_key"]),
+            },
+        )
+        assert late.status_code == 409, late.text
+        result = request(app, "GET", path).json()
+        assert result["status"] == "completed" and not result.get("question")
+        score = result["session"]
+        assert score["total_parts"] == 60
+        assert score["correct_parts"] == (20 if purpose == "mock_a" else 0)
+        assert sum(row["total_parts"] for row in score["task_scores"]) == 60
+        assert not score["composition"].get("narrative")
+        route = f"{base}/diagnostic-sessions/{sid}/composition"
+        data = dict(topic="discursive", text="A new idea", version=0)
+        assert request(app, "PUT", route, json=data).status_code == 409
+        Clock.instant += timedelta(minutes=10)
+        window = request(app, "GET", path).json()["session"]["composition"]
+        assert window["narrative"] and window["discursive"]
+        if purpose == "mock_a":
+            assert window["narrative"].startswith("Write a story about a character who makes a promise")
+            assert window["discursive"].startswith("‘It is more important to be kind")
+        response = request(app, "PUT", route, json=data)
+        assert response.status_code == 200, response.text
+        assert response.json()["composition"]["version"] == 1
+        assert request(app, "PUT", route, json=data).status_code == 409
+        data.update(version=1, submit=True)
+        if purpose == "mock_b":
+            assert request(app, "PUT", route, json=data).json()["composition"]["submitted_at"]
+            data.update(version=2)
+            assert request(app, "PUT", route, json=data).status_code == 409
+        Clock.instant += timedelta(minutes=30)
+        assert request(app, "PUT", route, json=data).status_code == 409
+        final = request(app, "GET", path).json()["session"]["composition"]
+        assert not final.get("discursive") and final["text"] == data["text"]
+        assert final["submitted_at"]

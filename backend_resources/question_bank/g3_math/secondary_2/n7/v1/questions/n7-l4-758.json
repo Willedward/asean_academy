@@ -1,0 +1,402 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 2,
+  "stable_key": "n7-l4-758",
+  "bank_key": "g3-sec2-n7-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "N7",
+  "primary_outcome": "7.10",
+  "title": "Scores in a quiz with penalties",
+  "difficulty": 4,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "A quiz has 25 questions. Each correct answer scores 4 marks, each wrong answer loses 1 mark, and a question left unanswered scores 0."
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": "a",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Ali's total score is 62. What is the greatest number of questions he could have left unanswered?"
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "7.10",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "7",
+        "canonical_latex": "7",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Let Ali have "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c"
+            },
+            {
+              "type": "text",
+              "text": " correct and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "w"
+            },
+            {
+              "type": "text",
+              "text": " wrong answers. Write one equation for the score and one inequality for the number of questions."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "w=4c-62"
+            },
+            {
+              "type": "text",
+              "text": " must be 0 or more, and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c+w\\le25"
+            },
+            {
+              "type": "text",
+              "text": ". Which values of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c"
+            },
+            {
+              "type": "text",
+              "text": " are possible?"
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "4c-w=62"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "w=4c-62\\ge0"
+            },
+            {
+              "type": "text",
+              "text": ", giving "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c\\ge16"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "c+w=5c-62\\le25"
+            },
+            {
+              "type": "text",
+              "text": " gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c\\le17"
+            },
+            {
+              "type": "text",
+              "text": ". "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c=16"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "w=2"
+            },
+            {
+              "type": "text",
+              "text": ", unanswered "
+            },
+            {
+              "type": "inline_math",
+              "latex": "7"
+            },
+            {
+              "type": "text",
+              "text": ". "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c=17"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "w=6"
+            },
+            {
+              "type": "text",
+              "text": ", unanswered "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The greatest number left unanswered is 7."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "How many of the whole-number scores from 80 to 100 (inclusive) are impossible to get?"
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "7.10",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "6",
+        "canonical_latex": "6",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "For a fixed number of correct answers "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c"
+            },
+            {
+              "type": "text",
+              "text": ", what is the highest and the lowest score possible?"
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "With "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c"
+            },
+            {
+              "type": "text",
+              "text": " correct, the score runs from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4c-(25-c)=5c-25"
+            },
+            {
+              "type": "text",
+              "text": " up to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4c"
+            },
+            {
+              "type": "text",
+              "text": ". List these ranges for "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c=21,22,23,24,25"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "With "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c"
+            },
+            {
+              "type": "text",
+              "text": " correct the score is from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5c-25"
+            },
+            {
+              "type": "text",
+              "text": " to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4c"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c=25"
+            },
+            {
+              "type": "text",
+              "text": ": 100; "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c=24"
+            },
+            {
+              "type": "text",
+              "text": ": 95 to 96; "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c=23"
+            },
+            {
+              "type": "text",
+              "text": ": 90 to 92; "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c=22"
+            },
+            {
+              "type": "text",
+              "text": ": 85 to 88; "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c=21"
+            },
+            {
+              "type": "text",
+              "text": ": 80 to 84. Fewer correct answers give at most 80."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Impossible: 89, 93, 94, 97, 98, 99, so 6 scores."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_marks": 5,
+  "assets": [],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "Approved December maths pilot",
+      "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+    ],
+    "created_at": "2026-12-15T00:00:00Z",
+    "authored_by": "Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 follows the 21 Dec 2026 independent audit; needs re-approval before publishing again."
+  }
+}

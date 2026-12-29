@@ -94,10 +94,16 @@ class _Figure:
         max_height: float = 270,
         top: float = 48,
         bottom: float = 74,
+        note: bool = True,
     ):
         self.canvas: Canvas
         self.canvas, transform = layout(
-            list(points.values()), max_width=max_width, max_height=max_height, top=top, bottom=bottom
+            list(points.values()),
+            max_width=max_width,
+            max_height=max_height,
+            top=top,
+            bottom=bottom,
+            note=note,
         )
         for name, point in points.items():
             self.canvas.point(name, transform(point))
@@ -116,18 +122,26 @@ class _Figure:
     def relate(self, kind: str, **fields: Any) -> None:
         self.relationships.append({"type": kind, **fields})
 
-    def parallel(self, first: str, second: str, position: float = 0.88) -> None:
-        """Mark two drawn segments as parallel with one chevron each."""
+    def parallel(
+        self, first: str, second: str, position: float = 0.88, chevrons: int = 1
+    ) -> None:
+        """Mark two drawn segments as parallel with the same number of chevrons on each."""
         for key in (first, second):
             p, r = self.canvas.segment_ends[key]
             direction = unit(sub(r, p))
             normal = (-direction[1], direction[0])
-            tip = add(p, scale(sub(r, p), position))
-            back = add(tip, scale(direction, -12))
-            a, b = add(back, scale(normal, 9)), add(back, scale(normal, -9))
+            parts, polylines = [], []
+            for index in range(chevrons):
+                tip = add(add(p, scale(sub(r, p), position)), scale(direction, -8 * index))
+                back = add(tip, scale(direction, -12))
+                a, b = add(back, scale(normal, 9)), add(back, scale(normal, -9))
+                parts.append(
+                    f"M{fmt(a[0])} {fmt(a[1])} L{fmt(tip[0])} {fmt(tip[1])} L{fmt(b[0])} {fmt(b[1])}"
+                )
+                polylines.append([a, tip, b])
             self.canvas.raw_path(
-                f"M{fmt(a[0])} {fmt(a[1])} L{fmt(tip[0])} {fmt(tip[1])} L{fmt(b[0])} {fmt(b[1])}",
-                [[a, tip, b]],
+                " ".join(parts),
+                polylines,
                 stroke=INK,
                 width=THIN,
                 attrs={"data-parallel-mark": key},
@@ -247,6 +261,7 @@ class _Figure:
         unknowns: Sequence[tuple[str, str]] = (),
         findings: Sequence[str] = (),
         extra: dict[str, Any] | None = None,
+        scale_note: bool = True,
     ) -> Diagram:
         canvas = self.canvas
         for place in self._labels:
@@ -281,7 +296,7 @@ class _Figure:
             canvas,
             renderer=self.renderer,
             title=title,
-            alt_text=f"{alt_text} {NOT_TO_SCALE}",
+            alt_text=f"{alt_text} {NOT_TO_SCALE}" if scale_note else alt_text,
             spec=spec,
             content_findings=list(findings),
         )
@@ -1361,6 +1376,120 @@ def lesson_angle_types(inputs: dict[str, Any] | None = None, answers: Sequence[s
     )
 
 
+def lesson_figure(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Diagram:
+    """A teaching figure drawn to scale from stated coordinates (lessons only).
+
+    The inputs give the points in model units (y upwards), the segments to draw, and the angle
+    arcs, right-angle marks, equal ticks, parallel arrows and vertex labels to show. Each stated
+    angle must match the angle drawn between its rays to within half a degree, each set of equal
+    ticks must sit on segments of equal length, and each pair of parallel arrows on parallel
+    segments, so the figure is refused rather than drawn out of scale. No "not to scale" note is
+    added. Templates that do not use this one are unchanged.
+    """
+    kind = str(inputs["kind"])
+    _require(kind in PLANE_KINDS, f"Unknown plane figure kind {kind!r}.")
+    points = {name: (float(xy[0]), float(xy[1])) for name, xy in inputs["points"].items()}
+    figure = _Figure(
+        points,
+        max_width=float(inputs.get("max_width", 440)),
+        max_height=float(inputs.get("max_height", 270)),
+        top=float(inputs.get("top", 48)),
+        bottom=float(inputs.get("bottom", 40)),
+        note=False,
+    )
+    polygon = inputs.get("polygon")
+    if polygon:
+        figure.canvas.polygon(tuple(polygon), role=str(inputs.get("polygon_role", "polygon")))
+    for item in inputs["segments"]:
+        if isinstance(item, dict):
+            figure.line(
+                item["from"], item["to"], hidden=bool(item.get("dashed")), thin=bool(item.get("thin"))
+            )
+        else:
+            figure.line(item[0], item[1])
+
+    def model_length(key: str) -> float:
+        p, r = figure.canvas.segment_ends[key]
+        return length(sub(r, p))
+
+    for group in inputs.get("parallel", []):
+        first, second = group["segments"]
+        (a, b), (c, d) = figure.canvas.segment_ends[first], figure.canvas.segment_ends[second]
+        u, v = unit(sub(b, a)), unit(sub(d, c))
+        _require(abs(u[0] * v[1] - u[1] * v[0]) < 1e-6, f"{first} and {second} are not parallel.")
+        figure.parallel(
+            first, second, float(group.get("position", 0.88)), int(group.get("chevrons", 1))
+        )
+        figure.relate("parallel", segments=[first, second])
+    for group in inputs.get("equal", []):
+        keys = list(group["segments"])
+        lengths = [model_length(key) for key in keys]
+        _require(max(lengths) - min(lengths) < 0.5, f"Segments {keys} are not equal.")
+        figure.equal(*keys, ticks=int(group.get("ticks", 1)))
+    for vertex, first, second in inputs.get("right_angles", []):
+        _require(
+            abs(_measure(figure.canvas, vertex, first, second) - 90) < 0.5,
+            f"The angle at {vertex} is not a right angle.",
+        )
+        figure.canvas.right_angle(vertex, first, second, size=20)
+    unknowns = []
+    for index, item in enumerate(inputs.get("angles", []), 1):
+        key = str(item.get("key", f"angle-{index}"))
+        vertex, first, second = item["vertex"], item["from"], item["to"]
+        measured = _measure(figure.canvas, vertex, first, second)
+        reflex = bool(item.get("reflex"))
+        if reflex:
+            measured = 360 - measured
+        stated = item.get("degrees")
+        if stated is not None:
+            _require(
+                abs(measured - float(stated)) < 0.5,
+                f"The angle at {vertex} is drawn at {measured:.1f}°, not {stated}°.",
+            )
+        size = float(item["radius"]) if item.get("radius") else arc_radius(measured)
+        label = str(item["label"])
+        if reflex:
+            figure.canvas.reflex_arc(key, vertex, first, second, size, stated)
+            figure.later(
+                lambda label=label, vertex=vertex, first=first, second=second, size=size, key=key: (
+                    figure.canvas.angle_label(
+                        label, vertex, first, second, size, target=f"angle:{key}", reflex=True
+                    )
+                )
+            )
+        else:
+            figure.angle(key, vertex, first, second, label, degrees=stated, radius=size)
+        if item.get("unknown"):
+            unknowns.append((f"angle:{key}", label))
+    for relation in inputs.get("relationships", []):
+        figure.relate(relation["type"], **{k: v for k, v in relation.items() if k != "type"})
+    names = inputs.get("vertex_labels", [])
+    centre = figure.centre(list(points))
+    for name in names:
+        away = inputs.get("label_away", {}).get(name)
+        figure.vertex_label(name, away_from=figure.canvas.points[away] if away else centre)
+    for name in inputs.get("dots", []):
+        figure.canvas.dot(name)
+    return figure.diagram(
+        template="lesson_figure",
+        inputs=inputs,
+        kind=kind,
+        dimensions={"points": inputs["points"]},
+        title=str(inputs["title"]),
+        alt_text=str(inputs["alt_text"]),
+        answers=answers,
+        unknowns=unknowns,
+        extra={"task": "teaching", "drawn_to_scale": True},
+        scale_note=False,
+    )
+
+
+PLANE_KINDS = frozenset(
+    {"angles_on_line", "right_angle_split", "intersecting_lines", "parallel_lines", "triangle",
+     "kite", "polygon"}
+)
+
+
 def _svg_polar(origin: Point, degrees: float, radius: float) -> Point:
     """A point at ``degrees`` anticlockwise from the positive x-direction, in SVG coordinates."""
     angle = math.radians(degrees)
@@ -1371,6 +1500,7 @@ TEMPLATES: dict[str, Callable[..., Diagram]] = {
     function.__name__: function
     for function in (
         lesson_angle_types,
+        lesson_figure,
         straight_line_given,
         straight_line_ratio,
         complement_split,

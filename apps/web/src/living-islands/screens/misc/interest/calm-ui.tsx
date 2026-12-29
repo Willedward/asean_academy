@@ -67,12 +67,13 @@ export function Label({ children, dark, center, onSea }: { children: ReactNode; 
 }
 
 /* ---------- buttons ---------- */
-const PRESS = "transition-[background-color,scale] duration-150 active:scale-[.98] motion-reduce:transition-none motion-reduce:active:scale-100";
-/** The one teal action, with an arrow in a round well. */
-export const CTA = `group inline-flex min-h-12 cursor-pointer items-center justify-center gap-3 rounded-full bg-[#1b7f88] py-1.5 pr-1.5 pl-6 font-[Figtree,sans-serif] text-[16px] font-semibold text-white hover:bg-[#176f77] disabled:cursor-default disabled:opacity-60 ${PRESS} ${FOCUS}`;
+/** The one teal action, with an arrow in a round well.
+ *  20 Dec 2026 (Alvaro: the join buttons looked different from the rest): now the same button as the sections below
+ *  the hero (.nx .btn in ./landing-css.ts): 52px tall, bold, a hard dark shadow under it that it presses into. */
+export const CTA = `group inline-flex h-[52px] cursor-pointer items-center justify-center gap-3 rounded-full bg-[#1b7f88] py-0 pr-2.5 pl-7 font-[Figtree,sans-serif] text-[16px] font-bold text-white shadow-[0_4px_0_#0a2a2c] transition-[translate,box-shadow] duration-[120ms] hover:translate-y-[2px] hover:shadow-[0_2px_0_#0a2a2c] active:translate-y-[4px] active:shadow-none disabled:cursor-default disabled:opacity-60 disabled:hover:translate-y-0 disabled:hover:shadow-[0_4px_0_#0a2a2c] motion-reduce:transition-none ${FOCUS}`;
 export function Arrow() {
   return (
-    <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none">
+    <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/[.22] transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none">
       <svg viewBox="0 0 16 16" width="16" height="16"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
     </span>
   );

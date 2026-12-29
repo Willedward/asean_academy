@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 2,
+  "revision": 5,
   "stable_key": "n2-l2-524",
   "bank_key": "g3-sec2-n2-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -9,14 +9,14 @@
   "primary_outcome": "2.4",
   "title": "Use a statement scale",
   "difficulty": 2,
-  "calculator_allowed": true,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [],
   "parts": [
     {
       "position": 1,
-      "label": null,
+      "label": "a",
       "prompt": [
         {
           "type": "text",
@@ -80,9 +80,80 @@
           "mark_value": 1
         }
       ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "marks": 2,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A boat travels the full length of the canal at 160 metres per minute. How many minutes does the journey take?"
+        }
+      ],
+      "primary_outcome": "2.4",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "25",
+        "canonical_latex": "25",
+        "unit": null,
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "accepted_answers": []
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Convert the canal length from part (a) into the unit used in the speed."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Divide the distance in metres by the number of metres travelled each minute."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Divide the distance in metres by the number of metres travelled each minute."
+            },
+            {
+              "type": "display_math",
+              "latex": "4\\times1000\\div160"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "25"
+            }
+          ]
+        }
+      ]
     }
   ],
-  "total_marks": 2,
+  "total_marks": 4,
   "assets": [],
   "provenance": {
     "authoring_method": "original_generated",
@@ -94,7 +165,7 @@
       "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
     ],
     "created_at": "2026-10-14T05:18:58.091862Z",
-    "authored_by": "OpenAI Codex",
+    "authored_by": "Codex",
     "reviewed_at": null,
     "reviewed_by": null,
     "review_notes": null

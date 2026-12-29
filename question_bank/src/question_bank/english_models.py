@@ -7,8 +7,9 @@ import json
 import re
 from datetime import date, datetime
 from typing import Annotated, Literal
+from urllib.parse import urlsplit
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, model_serializer, model_validator
 
 ENGLISH_SCHEMA_VERSION = "1.0.0"
 LESSON_CODE_PATTERN = r"^E[0-9]+\.[0-9]+$"
@@ -22,8 +23,13 @@ ESSAY_PROMPT_KEY_PATTERN = r"^english-essay-prompt-[a-z0-9-]+$"
 ESSAY_RUBRIC_KEY_PATTERN = r"^english-essay-rubric-[a-z0-9-]+$"
 ROUTE_TAG_ORDER = ("full", "core", "sprint")
 ROUTE_SIZE_BOUNDS = {"core": (28, 32), "sprint": (14, 16)}
-REQUIRED_ROUTE_MODULES = {f"E{index}" for index in range(10)}
-REQUIRED_ROUTE_ANCHORS = {"E0.1", "E0.2", "E9.5"}
+# E7 and E9 were folded into the eight-lesson Essay Writing island (E6) on 25 December 2026.
+# Their database rows keep positions 7 and 9, so E8 must stay at position 8 and no module may
+# reuse those positions.
+CATALOGUE_MODULES = ("E0", "E1", "E2", "E3", "E4", "E5", "E6", "E8")
+CATALOGUE_LESSON_COUNT = 44
+REQUIRED_ROUTE_MODULES = set(CATALOGUE_MODULES)
+REQUIRED_ROUTE_ANCHORS = {"E0.1", "E0.2", "E6.8"}
 
 
 class EnglishModel(BaseModel):
@@ -284,6 +290,16 @@ class EnglishEssayPrompt(EnglishModel):
     status: Literal["draft", "reviewed", "published", "retired"]
     content_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
     provenance: EnglishProvenance
+    # Full-mock topics are kept out of essay practice so a mock stays unseen.
+    exposure_pool: Literal["essay_practice", "full_mock"] = "essay_practice"
+
+    @model_serializer(mode="wrap")
+    def _omit_default_exposure_pool(self, handler):
+        # Practice prompts serialise, hash and fingerprint exactly as before the field existed.
+        data = handler(self)
+        if isinstance(data, dict) and data.get("exposure_pool") == "essay_practice":
+            data.pop("exposure_pool", None)
+        return data
 
     @model_validator(mode="after")
     def prompt_is_evidence_bounded(self):
@@ -324,6 +340,7 @@ def essay_prompt_content_hash(prompt: EnglishEssayPrompt | dict) -> str:
             key: value
             for key, value in prompt.items()
             if key not in {"status", "content_sha256", "provenance"}
+            and not (key == "exposure_pool" and value == "essay_practice")
         }
     )
     canonical = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
@@ -344,13 +361,18 @@ class EnglishCurriculumCatalogue(EnglishModel):
 
     @model_validator(mode="after")
     def catalogue_is_complete_and_unique(self):
-        if [module.position for module in self.modules] != list(range(10)):
-            raise ValueError("The v1 catalogue must contain ordered modules E0 through E9")
-        if [module.module_code for module in self.modules] != [f"E{index}" for index in range(10)]:
-            raise ValueError("The v1 catalogue must contain modules E0 through E9")
+        expected = ", ".join(CATALOGUE_MODULES)
+        if [module.module_code for module in self.modules] != list(CATALOGUE_MODULES):
+            raise ValueError(f"The v1 catalogue must contain modules {expected} in order")
+        if any(
+            module.position != int(module.module_code[1:]) for module in self.modules
+        ):
+            raise ValueError("Each v1 module position must match its module number")
         lessons = [lesson for module in self.modules for lesson in module.lessons]
-        if len(lessons) != 51:
-            raise ValueError("The v1 catalogue must contain exactly 51 curriculum lessons")
+        if len(lessons) != CATALOGUE_LESSON_COUNT:
+            raise ValueError(
+                f"The v1 catalogue must contain exactly {CATALOGUE_LESSON_COUNT} curriculum lessons"
+            )
         for attr in ("lesson_code", "stable_key", "outcome_code"):
             values = [getattr(lesson, attr) for lesson in lessons]
             if len(values) != len(set(values)):
@@ -361,7 +383,7 @@ class EnglishCurriculumCatalogue(EnglishModel):
             for route in ROUTE_TAG_ORDER
         }
         if len(route_codes["full"]) != len(lessons):
-            raise ValueError("The Full route must contain all 51 curriculum lessons")
+            raise ValueError("The Full route must contain every curriculum lesson")
         if not route_codes["sprint"] <= route_codes["core"]:
             raise ValueError("Every Sprint lesson must also belong to the Core route")
 
@@ -376,7 +398,7 @@ class EnglishCurriculumCatalogue(EnglishModel):
             if modules != REQUIRED_ROUTE_MODULES:
                 missing = sorted(REQUIRED_ROUTE_MODULES - modules)
                 raise ValueError(
-                    f"The {route.title()} route must cover modules E0 through E9; missing {missing}"
+                    f"The {route.title()} route must cover every catalogue module; missing {missing}"
                 )
             if not REQUIRED_ROUTE_ANCHORS <= route_codes[route]:
                 missing = sorted(REQUIRED_ROUTE_ANCHORS - route_codes[route])
@@ -478,6 +500,39 @@ class EnglishAssessmentForm(EnglishModel):
         return self
 
 
+# Further-reading links may only point at these long-lived, free-to-read sites.
+FURTHER_READING_HOSTS = frozenset(
+    {
+        "www.gutenberg.org",
+        "www.bbc.co.uk",
+        "www.newsinlevels.com",
+        "en.wikipedia.org",
+        "simple.wikipedia.org",
+    }
+)
+
+
+class FurtherReading(EnglishModel):
+    """An optional "Liked this? Read more" suggestion shown after a practice passage.
+
+    It is enrichment, not assessed text, so it is left out of the passage checksum: a link
+    can be corrected without a new passage revision or re-pinning the questions.
+    """
+
+    title: str = Field(min_length=1, max_length=160)
+    source: str = Field(min_length=1, max_length=80)
+    url: str | None = Field(default=None, pattern=r"^https://[^\s]+$")
+    note: str = Field(min_length=1, max_length=240)
+
+    @model_validator(mode="after")
+    def url_uses_a_known_free_source(self):
+        if self.url is not None and urlsplit(self.url).hostname not in FURTHER_READING_HOSTS:
+            raise ValueError(
+                "Further-reading links must use one of: " + ", ".join(sorted(FURTHER_READING_HOSTS))
+            )
+        return self
+
+
 class EnglishPassage(EnglishModel):
     schema_version: Literal["1.0.0"] = ENGLISH_SCHEMA_VERSION
     revision: int = Field(ge=1)
@@ -489,6 +544,7 @@ class EnglishPassage(EnglishModel):
     content_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
     status: Literal["draft", "reviewed", "published", "retired"]
     provenance: EnglishProvenance
+    further_reading: FurtherReading | None = None
 
     @model_validator(mode="after")
     def reviewed_content_has_provenance(self):
@@ -497,6 +553,14 @@ class EnglishPassage(EnglishModel):
         if any(not paragraph.strip() for paragraph in self.paragraphs):
             raise ValueError("Passage paragraphs cannot be blank")
         return self
+
+    @model_serializer(mode="wrap")
+    def _omit_missing_further_reading(self, handler):
+        # Passages without a suggestion serialise exactly as before the field existed.
+        data = handler(self)
+        if isinstance(data, dict) and data.get("further_reading") is None:
+            data.pop("further_reading", None)
+        return data
 
 
 def passage_content_hash(passage: EnglishPassage | dict) -> str:

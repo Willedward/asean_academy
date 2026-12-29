@@ -1,56 +1,52 @@
 {
   "stable_key": "gat-b001-3b72c38c17",
-  "revision": 1,
+  "revision": 2,
   "status": "draft",
   "pool": "test",
   "type_key": "gat-type-number",
-  "difficulty": 4,
-  "prompt": "Which number comes next? 9, 16, 25, 36, 49, ?",
+  "difficulty": 5,
+  "prompt": "Which number comes next? 30, 31, 29, 33, 25, 41, ?",
   "picture": null,
   "choices": [
     {
       "key": "A",
-      "text": "65",
+      "text": "9",
       "picture": null
     },
     {
       "key": "B",
-      "text": "64",
+      "text": "17",
       "picture": null
     },
     {
       "key": "C",
-      "text": "67",
+      "text": "25",
       "picture": null
     },
     {
       "key": "D",
-      "text": "54",
+      "text": "57",
       "picture": null
     },
     {
       "key": "E",
-      "text": "62",
+      "text": "73",
       "picture": null
     }
   ],
-  "correct_choice": "B",
-  "explanation": "These are square numbers: 3 x 3, 4 x 4, and so on.\nSo after 49 comes 64.",
+  "correct_choice": "A",
+  "explanation": "The gaps go up, then down, and double each time: +1, -2, +4, -8, +16.\nThe next gap is -32, so the next number is 41 - 32 = 9.",
   "marks": 1,
   "provenance": {
-    "author": "gatgen v5 (2 Nov 2026)",
+    "author": "gat_series v1 (13 Dec 2026)",
     "rights": "original",
-    "source_reference": "apps/web/src/living-islands/lib/gatgen.ts",
+    "source_reference": "question_bank/src/question_bank/gat_series.py",
     "generator": {
-      "name": "gatgen",
-      "version": "v5 (2 Nov 2026)",
-      "kind": "number",
-      "seed": 196307394,
-      "settings": {
-        "colour": false,
-        "choices": 5,
-        "right_choice": "B"
-      }
+      "name": "gat_series",
+      "version": "v1 (13 Dec 2026)",
+      "kind": "doubling-swings",
+      "seed": 0,
+      "settings": {}
     }
   }
 }

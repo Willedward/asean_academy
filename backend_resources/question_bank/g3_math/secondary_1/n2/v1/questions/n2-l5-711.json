@@ -1,0 +1,381 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 3,
+  "stable_key": "n2-l5-711",
+  "bank_key": "g3-sec1-n2-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_1",
+  "topic_code": "N2",
+  "primary_outcome": "2.3",
+  "title": "Juice into water and back",
+  "difficulty": 4,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "Jug A holds 10 litres of juice and jug B holds 10 litres of water. 2 litres are poured from A into B, and B is mixed well. Then 2 litres are poured from B back into A, and A is mixed well."
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": "a",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "How many litres of juice are now in jug B?"
+        }
+      ],
+      "marks": 4,
+      "primary_outcome": "2.3",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "5/3",
+        "canonical_latex": "\\frac{5}{3}",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "litres",
+          "accepted": [
+            "litres"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "What is in jug B just after the first pouring?"
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The 2 litres poured back are a fraction of jug B. That fraction of B's juice goes back to A."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "After the first pouring, B holds 2 litres of juice and 10 litres of water: 12 litres."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "2 litres is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{6}"
+            },
+            {
+              "type": "text",
+              "text": " of jug B."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{6}\\times2=\\frac{1}{3}"
+            },
+            {
+              "type": "text",
+              "text": " litre of juice goes back to A."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Juice left in B: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2-\\frac{1}{3}=\\frac{5}{3}"
+            },
+            {
+              "type": "text",
+              "text": " litres."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the ratio of juice to water in jug A now, in its simplest form."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "2.2",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "exact_ratio",
+        "canonical_expression": "5:1",
+        "canonical_latex": "5:1",
+        "variables": [],
+        "domain_constraints": [
+          "positive ratio terms"
+        ],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "terms": 2,
+          "require_simplest_integer_terms": true
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Each jug holds 10 litres again. Where did the juice missing from A go?"
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The water in A must equal the juice in B."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Both jugs hold 10 litres, so the water in A equals the juice in B: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{5}{3}"
+            },
+            {
+              "type": "text",
+              "text": " litres."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Juice in A "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=10-\\frac{5}{3}=\\frac{25}{3}"
+            },
+            {
+              "type": "text",
+              "text": "; "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{25}{3}:\\frac{5}{3}=5:1"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "label": "c",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The same two pourings (2 litres from A into B, then 2 litres from B back into A) are done once more. How many litres of water are now in jug A?"
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "2.3",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "25/9",
+        "canonical_latex": "\\frac{25}{9}",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "litres",
+          "accepted": [
+            "litres"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Each jug still ends with 10 litres, so the water in A equals the juice in B."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Find the juice in B after the second round."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "A is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5:1"
+            },
+            {
+              "type": "text",
+              "text": ", so 2 litres from A carry "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{5}{3}"
+            },
+            {
+              "type": "text",
+              "text": " litres of juice: B then has "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{10}{3}"
+            },
+            {
+              "type": "text",
+              "text": " litres of juice in 12 litres, and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{6}"
+            },
+            {
+              "type": "text",
+              "text": " of it, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{5}{9}"
+            },
+            {
+              "type": "text",
+              "text": " litre, goes back."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Juice in B "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=\\frac{10}{3}-\\frac{5}{9}=\\frac{25}{9}"
+            },
+            {
+              "type": "text",
+              "text": ", so the water in A is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{25}{9}"
+            },
+            {
+              "type": "text",
+              "text": " litres."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_marks": 8,
+  "assets": [],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "Approved December maths pilot",
+      "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+    ],
+    "created_at": "2026-12-15T00:00:00Z",
+    "authored_by": "Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Changed on 25 Dec 2026 after the second maths audit: parts (a) and (c) accept any equal number (5/3, 1 2/3), as the prompts do not ask for a fraction; unit litres declared. Needs re-approval before publishing again."
+  }
+}

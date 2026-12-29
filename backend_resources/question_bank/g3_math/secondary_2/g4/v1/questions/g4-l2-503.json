@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 6,
   "stable_key": "g4-l2-503",
   "bank_key": "g3-sec2-g4-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -9,7 +9,7 @@
   "primary_outcome": "4.1",
   "title": "Find a missing perpendicular side",
   "difficulty": 2,
-  "calculator_allowed": true,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
@@ -25,7 +25,7 @@
   "parts": [
     {
       "position": 1,
-      "label": null,
+      "label": "a",
       "prompt": [
         {
           "type": "text",
@@ -101,15 +101,86 @@
           "mark_value": 1
         }
       ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "marks": 2,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the area of the right triangle, in square metres."
+        }
+      ],
+      "primary_outcome": "4.1",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "630",
+        "canonical_latex": "630",
+        "unit": null,
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "accepted_answers": []
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Use its two perpendicular sides as base and height."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The hypotenuse is opposite the right angle."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Use its two perpendicular sides as base and height."
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\tfrac12(45)(28)"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "630"
+            }
+          ]
+        }
+      ]
     }
   ],
-  "total_marks": 2,
+  "total_marks": 4,
   "assets": [
     {
       "asset_key": "g4-l2-503-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g4-l2-503-diagram-r4.svg",
+      "path": "assets/g4-l2-503-diagram-r6.svg",
       "alt_text": "Right-angled triangle with hypotenuse 53 m and one perpendicular side 28 m, right angle marked; the other perpendicular side is labelled b. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-right-triangle-svg-v2",
@@ -139,7 +210,8 @@
           }
         },
         "forbidden_visible_labels": [
-          "45"
+          "45",
+          "630"
         ],
         "unknowns": [
           {
@@ -242,9 +314,9 @@
       "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
     ],
     "created_at": "2026-10-14T14:30:00+08:00",
-    "authored_by": "OpenAI Codex",
+    "authored_by": "Codex",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Diagram regenerated from the content data with nextscholar-right-triangle-svg-v2; awaiting Mathematics and editorial review."
+    "review_notes": null
   }
 }

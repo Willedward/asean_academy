@@ -19,6 +19,7 @@
  * ---------------------------------------------------------------------------------------------- */
 import { useEffect, useEffectEvent, useState, type ReactNode } from "react";
 
+import { planStore, type ServerAccess } from "../billing/plan-store";
 import { parseServerDay, setToday } from "./dates";
 import { resetStudentStores } from "./student-state";
 
@@ -30,7 +31,7 @@ export function startStudentState(today?: string): void {
   if (today) setToday(parseServerDay(today));
 }
 
-export function StudentSession({ studentId, today, fallback = null, onStart, children }: {
+export function StudentSession({ studentId, today, access = null, fallback = null, onStart, children }: {
   /** The signed-in student's id. A different id clears every store first. */
   studentId: string;
   /** The server's calendar date, YYYY-MM-DD. */
@@ -40,11 +41,14 @@ export function StudentSession({ studentId, today, fallback = null, onStart, chi
   /** Runs in the browser once the stores are clear and today is set, before any screen draws: fill the stores from
    *  the data the server passed down (for example studentStore.setProfile). */
   onStart?: () => void;
+  /** The plan from /me (`learner.access`), only while the paywall is on: the free plan's locks and worked solutions
+   *  left. Null or absent: the plan store keeps its start, so nothing is locked (as before the paywall). */
+  access?: ServerAccess | null;
   children: ReactNode;
 }) {
   const [readyFor, setReadyFor] = useState<string | null>(null);
   const ready = readyFor === studentId;
-  const start = useEffectEvent(() => { startStudentState(today); onStart?.(); });
+  const start = useEffectEvent(() => { startStudentState(today); if (access) planStore.fromServer(access); onStart?.(); });
   /* keyed by the student alone: a new day must never clear a learner's work or close the screen they are on */
   useEffect(() => {
     start();

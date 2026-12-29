@@ -1,0 +1,394 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 2,
+  "stable_key": "n6-l4-715",
+  "bank_key": "g3-sec1-n6-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_1",
+  "topic_code": "N6",
+  "primary_outcome": "6.1",
+  "title": "A robot on a grid",
+  "difficulty": 4,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "A robot starts at the origin "
+    },
+    {
+      "type": "inline_math",
+      "latex": "O(0,\\,0)"
+    },
+    {
+      "type": "text",
+      "text": ". Each move takes it either 2 units right and 1 unit up, or 1 unit right and 2 units up. It can make as many moves as it likes, of either kind, in any order."
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": "a",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The robot ends at the point "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(10,\\,11)"
+        },
+        {
+          "type": "text",
+          "text": ". How many of its moves were of the first kind (2 right and 1 up)?"
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "6.1",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "3",
+        "canonical_latex": "3",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "What does every move do to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x+y"
+            },
+            {
+              "type": "text",
+              "text": "? Use this to find the total number of moves."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Every move adds 3 to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x+y"
+            },
+            {
+              "type": "text",
+              "text": ", so there were 7 moves. Now compare how far right the robot went."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Each move adds 3 to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x+y"
+            },
+            {
+              "type": "text",
+              "text": ". "
+            },
+            {
+              "type": "inline_math",
+              "latex": "10+11=21"
+            },
+            {
+              "type": "text",
+              "text": ", so there were 7 moves."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "If "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a"
+            },
+            {
+              "type": "text",
+              "text": " moves are of the first kind, the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": "-coordinate is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2a+(7-a)=a+7"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "a+7=10"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a=3"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "How many points "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x,\\,y)"
+        },
+        {
+          "type": "text",
+          "text": " with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " both whole numbers from 1 to 10 can the robot reach?"
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "6.1",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "23",
+        "canonical_latex": "23",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "From part (a): which values of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x+y"
+            },
+            {
+              "type": "text",
+              "text": " are possible? Also, can the robot ever be more than twice as far up as across?"
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "A point can be reached exactly when "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x+y"
+            },
+            {
+              "type": "text",
+              "text": " is a multiple of 3, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y\\le2x"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x\\le2y"
+            },
+            {
+              "type": "text",
+              "text": ". Go through "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x+y=3,6,\\ldots,18"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "With "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " moves, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x+y=3n"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " can be anything from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2n"
+            },
+            {
+              "type": "text",
+              "text": ". For "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x+y=3,6,9,12,15,18"
+            },
+            {
+              "type": "text",
+              "text": " the points with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1\\le x,y\\le10"
+            },
+            {
+              "type": "text",
+              "text": " number "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2,3,4,5,6,3"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "2+3+4+5+6+3=23"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_marks": 5,
+  "assets": [],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "Approved December maths pilot",
+      "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+    ],
+    "created_at": "2026-12-15T00:00:00Z",
+    "authored_by": "Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Rewritten on 21 Dec 2026 (stage 3, round 4) to be a genuine hard question; needs re-approval before publishing."
+  }
+}

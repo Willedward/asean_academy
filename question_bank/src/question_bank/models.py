@@ -67,7 +67,13 @@ ExpressionMode = Literal[
     "ordered_numeric_list",
     "exact_relation",
     "exact_ratio",
+    "exact_surd",
 ]
+"""``exact_surd``: a number written exactly with square roots and/or pi, such as 5\\sqrt{2},
+3+2\\sqrt{3}, \\frac{\\sqrt{3}}{2} or 12\\pi. Any equal exact value is accepted, whatever its
+form (sqrt(50) and 10/sqrt(2) both equal 5\\sqrt{2}); a decimal approximation is incorrect. The
+response has no variables and an empty ``checker_config``.
+"""
 SYMBOLIC_FORMS = (
     "any",
     "expanded",
@@ -142,6 +148,11 @@ class AlgebraicResponse(Model):
                 raise ValueError(f"Symbolic equivalence form must be one of {list(SYMBOLIC_FORMS)}")
         elif "form" in self.checker_config:
             raise ValueError("Only symbolic_equivalence responses can declare a form")
+        if self.comparison_mode == "exact_surd":
+            if self.variables:
+                raise ValueError("An exact_surd answer is a number and cannot declare variables")
+            if self.checker_config:
+                raise ValueError("An exact_surd answer takes an empty checker_config")
         if self.comparison_mode == "prime_factorisation":
             if self.checker_config.get("require_prime_bases") is not True:
                 raise ValueError("Prime factorisation must require prime bases")
@@ -275,11 +286,11 @@ class Question(Model):
     @model_validator(mode="after")
     def question_is_consistent(self):
         key_match = re.fullmatch(QUESTION_KEY_PATTERN, self.stable_key)
-        key_topic, key_level, _ = key_match.group(0).split("-")
+        key_topic, _, _ = key_match.group(0).split("-")
         if key_topic.upper() != self.topic_code:
             raise ValueError("Stable-key topic must match topic_code")
-        if int(key_level[1:]) != self.difficulty:
-            raise ValueError("Stable-key level must match difficulty")
+        # The key's level digit records the difficulty the key was planned at and never changes.
+        # ``difficulty`` is authoritative and may be re-rated (William, December 2026).
         expected_bank_prefix = (
             f"g3-sec{self.school_level[-1]}-{self.topic_code.lower()}-v"
         )

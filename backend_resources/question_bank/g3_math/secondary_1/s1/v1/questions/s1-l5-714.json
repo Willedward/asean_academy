@@ -1,0 +1,314 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 2,
+  "stable_key": "s1-l5-714",
+  "bank_key": "g3-sec1-s1-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_1",
+  "topic_code": "S1",
+  "primary_outcome": "1.4",
+  "title": "A bar chart that starts above zero",
+  "difficulty": 4,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "A shop draws a bar chart of its sales in January, February and March. The vertical axis starts at a value above 0. On this chart the February bar is 3 times as tall as the January bar, and the March bar is 5 times as tall as the January bar. In fact, March sales were 1.5 times January sales."
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": "a",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "By what percentage did sales really increase from January to February?"
+        }
+      ],
+      "marks": 4,
+      "primary_outcome": "1.4",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "25",
+        "canonical_latex": "25",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "%",
+          "accepted": [
+            "%"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Call January's sales "
+            },
+            {
+              "type": "inline_math",
+              "latex": "J"
+            },
+            {
+              "type": "text",
+              "text": " and the value where the axis starts "
+            },
+            {
+              "type": "inline_math",
+              "latex": "s"
+            },
+            {
+              "type": "text",
+              "text": ". Each bar's height is its sales minus "
+            },
+            {
+              "type": "inline_math",
+              "latex": "s"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Use the March information to find "
+            },
+            {
+              "type": "inline_math",
+              "latex": "s"
+            },
+            {
+              "type": "text",
+              "text": " in terms of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "J"
+            },
+            {
+              "type": "text",
+              "text": " first."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "March: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1.5J-s=5(J-s)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "4s=3.5J,\\quad s=0.875J"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "February: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "F-s=3(J-s)"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "F=3J-2s=1.25J"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "An increase of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "25\\%"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "March sales were $1800. The shop wants a new chart on which the March bar is exactly twice as tall as the January bar. At what value should its vertical axis start?"
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "1.4",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "600",
+        "canonical_latex": "600",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "January sales were "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1800\\div1.5"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "With the axis starting at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1800-t=2(\\text{January}-t)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "January sales "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=1800\\div1.5=1200"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "1800-t=2(1200-t)"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "t=600"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_marks": 7,
+  "assets": [],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "Approved December maths pilot",
+      "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+    ],
+    "created_at": "2026-12-15T00:00:00Z",
+    "authored_by": "Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
+  }
+}

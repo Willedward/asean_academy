@@ -45,6 +45,7 @@ class PracticeService:
         if (
             self.progress.session(session_id) is None
             and self.progress.checkpoint_session(session_id) is None
+            and not self._owned_bank_session(session_id)
         ):
             raise PracticeError(
                 "session_not_found", "Practice session was not found.", 404
@@ -57,7 +58,21 @@ class PracticeService:
             f"{self.progress.learner_id}:{key}".encode()
         ).hexdigest()
 
+    def _owned_bank_session(self, session_id: str) -> bool:
+        """A question bank set belongs to no lesson, so the progress records do not hold it. In
+        PostgreSQL the engine reads only this learner's sessions; the SQLite engine is the
+        single local development learner's."""
+        try:
+            summary = self.engine.session_summary(session_id)
+        except PracticeError:
+            return False
+        return summary.get("mode") == "question_bank"
+
     def _sync(self, summary: dict) -> None:
+        # A question bank set changes no lesson or checkpoint record; its answers still feed
+        # question_progress and the spaced review queue like lesson practice.
+        if summary.get("mode") == "question_bank":
+            return
         self.progress.sync_session(summary)
 
     @staticmethod
@@ -156,7 +171,11 @@ class PracticeService:
         if mode not in {"guided_practice", "retry_review"}:
             raise PracticeError("invalid_practice_mode", "Unsupported lesson practice mode.")
         lesson = self.catalogue.lesson(lesson_key)
-        self.progress.assert_lesson_unlocked(lesson_key)
+        if mode == "retry_review" and lesson.unit_key.endswith("-mixed"):
+            # Questions practised before the island was locked must not hold up the review queue.
+            self.progress.assert_course_access(lesson.course_key)
+        else:
+            self.progress.assert_lesson_unlocked(lesson_key)
         active = self.progress.active_session(lesson_key)
         if active is not None:
             summary = self.engine.session_summary(active.session_id)
@@ -181,6 +200,8 @@ class PracticeService:
                 if candidate.type == "adaptive_reserve"
                 for item in candidate.items
             ]
+            if lesson.unit_key.endswith("-mixed"):
+                lesson_keys = [item.question_key for candidate in manifest.pools for item in candidate.items]
             if isinstance(self.engine, PostgresPracticeEngine):
                 assignments = self.engine.retry_assignments(lesson_keys, reserve_keys)
                 ordered_keys = [item["served_key"] for item in assignments]
@@ -233,6 +254,22 @@ class PracticeService:
             created["question_count"],
         )
         return created
+
+    def create_bank_session(self, *, question_keys: list[str], idempotency_key: str) -> dict:
+        """A "Practise these" set from the question bank: the chosen questions in order.
+
+        The caller (routers/question_bank_browse.py) has already checked that every key is in
+        the learner's bank and open on their plan."""
+        return self.engine.create_session(
+            question_count=len(question_keys),
+            ordered_question_keys=list(question_keys),
+            context={
+                "mode": "question_bank",
+                "stages": {key: "independent" for key in question_keys},
+                "selection_reason": "learner_selected",
+            },
+            idempotency_key=self._session_idempotency_key(idempotency_key),
+        )
 
     def create_checkpoint_session(
         self,
@@ -357,8 +394,13 @@ class PracticeService:
         self._owned_session(session_id)
         return self.engine.reveal_hint(session_id, question_key, stage)
 
-    def give_up(self, *, session_id: str, question_key: str) -> dict:
+    def give_up(self, *, session_id: str, question_key: str, solution_limit=None) -> dict:
+        """`solution_limit` (paid_access.WorkedSolutionLimit): the free plan's weekly limit, PostgreSQL only (the
+        paywall needs the database)."""
         self._owned_session(session_id)
-        response = self.engine.give_up(session_id, question_key)
+        if solution_limit is not None and isinstance(self.engine, PostgresPracticeEngine):
+            response = self.engine.give_up(session_id, question_key, solution_limit=solution_limit)
+        else:
+            response = self.engine.give_up(session_id, question_key)
         self._sync(self.engine.session_summary(session_id))
         return response

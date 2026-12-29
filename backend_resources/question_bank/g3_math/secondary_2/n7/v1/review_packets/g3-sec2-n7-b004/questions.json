@@ -124,7 +124,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "n7-l2-526",
     "bank_key": "g3-sec2-n7-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -144,7 +144,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Club T-shirts cost S$4 each and caps cost S$3 each. Ten items cost S$38 altogether. If "
+            "text": "Club T-shirts cost $4 each and caps cost $3 each. Ten items cost $38 altogether. If "
           },
           {
             "type": "inline_math",
@@ -294,7 +294,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 6,
     "stable_key": "n7-l3-523",
     "bank_key": "g3-sec2-n7-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -306,20 +306,27 @@
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
-    "stem": [],
+    "stem": [
+      {
+        "type": "text",
+        "text": "An orchid nursery sells adult tickets at $7 and student tickets at $4 for a flower show."
+      }
+    ],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
-            "text": "An orchid nursery sold 13 tickets to a flower show for S$73, at S$7 for an adult and S$4 for a student. Using two equations, determine how many adult tickets were sold."
+            "text": "On the first day it sells 13 tickets for $73. Find the number of adult tickets sold."
           }
         ],
         "marks": 3,
         "primary_outcome": "7.10",
-        "secondary_outcomes": [],
+        "secondary_outcomes": [
+          "7.8"
+        ],
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
@@ -336,7 +343,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Define one variable for each ticket type, then model both the headcount and revenue."
+                "text": "Use two letters for the numbers of adult and student tickets, and write two equations."
               }
             ]
           },
@@ -345,15 +352,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "One equation is "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x+y=13"
-              },
-              {
-                "type": "text",
-                "text": ". Write a second equation for the total cost, then solve the pair."
+                "text": "Make the coefficients of one letter equal, then subtract."
               }
             ]
           }
@@ -368,50 +367,202 @@
               },
               {
                 "type": "inline_math",
-                "latex": "x"
+                "latex": "a"
               },
               {
                 "type": "text",
-                "text": " be adult tickets and "
+                "text": " adult and "
               },
               {
                 "type": "inline_math",
-                "latex": "y"
+                "latex": "s"
               },
               {
                 "type": "text",
-                "text": " be student tickets. "
+                "text": " student tickets be sold: "
               },
               {
-                "type": "display_math",
-                "latex": "x+y=13,\\quad7x+4y=73\\Rightarrow7x+4(13-x)=73\\Rightarrow3x=21"
+                "type": "inline_math",
+                "latex": "a+s=13"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "7a+4s=73"
               }
             ],
             "mark_type": "M",
-            "mark_value": 2
+            "mark_value": 1
           },
           {
             "position": 2,
             "content": [
               {
-                "type": "text",
-                "text": "So "
-              },
+                "type": "display_math",
+                "latex": "4a+4s=52,\\quad 3a=21"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
               {
                 "type": "display_math",
-                "latex": "x=7"
+                "latex": "a=7"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the number of student tickets sold on the first day."
+          }
+        ],
+        "marks": 1,
+        "primary_outcome": "7.10",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "6",
+          "canonical_latex": "6",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use the total number of tickets."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Subtract the number of adult tickets from 13."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "s=13-7=6"
+              }
+            ],
+            "mark_type": "B",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "label": "c",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "On the second day it sells 20 tickets for $110. Find the number of student tickets sold on the second day."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "7.10",
+        "secondary_outcomes": [
+          "7.8"
+        ],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "10",
+          "canonical_latex": "10",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Form two new equations in the same way."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Eliminate one letter, then use the total number of tickets."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "a+s=20"
               },
               {
                 "type": "text",
-                "text": " Check: "
+                "text": " and "
               },
               {
                 "type": "inline_math",
-                "latex": "7(7)+4(6)=73"
+                "latex": "7a+4s=110"
               },
               {
                 "type": "text",
-                "text": "."
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "3a=110-80=30"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a=10"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "s=20-10=10"
               }
             ],
             "mark_type": "A",
@@ -420,7 +571,7 @@
         ]
       }
     ],
-    "total_marks": 3,
+    "total_marks": 6,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -431,11 +582,11 @@
         "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
-      "created_at": "2026-10-15T16:00:00+08:00",
-      "authored_by": "OpenAI Codex",
+      "created_at": "2026-12-07T12:00:00+08:00",
+      "authored_by": "Claude",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Awaiting Mathematics and editorial review."
+      "review_notes": null
     }
   },
   {
@@ -448,7 +599,7 @@
     "topic_code": "N7",
     "primary_outcome": "7.5",
     "title": "Clear fractions in a linear equation",
-    "difficulty": 4,
+    "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -863,7 +1014,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "n7-l3-524",
     "bank_key": "g3-sec2-n7-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -883,7 +1034,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "The angklung club charged S$9 per adult and S$6 per student for a concert. Eleven tickets brought in S$81. How many adult tickets were sold? Use a pair of simultaneous equations."
+            "text": "The angklung club charged $9 per adult and $6 per student for a concert. Eleven tickets brought in $81. How many adult tickets were sold? Use a pair of simultaneous equations."
           }
         ],
         "marks": 3,
@@ -1017,7 +1168,7 @@
     "topic_code": "N7",
     "primary_outcome": "7.5",
     "title": "Solving a longer bracketed equation",
-    "difficulty": 3,
+    "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -1147,15 +1298,15 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "n7-l5-504",
     "bank_key": "g3-sec2-n7-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_2",
     "topic_code": "N7",
     "primary_outcome": "7.10",
-    "title": "Two-digit code and its reverse",
-    "difficulty": 5,
+    "title": "Buses passing a walker",
+    "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -1167,23 +1318,23 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A two-digit code has tens digit "
+            "text": "A man walks along a straight road at a steady speed. Buses run along the road in both directions. All the buses travel at the same steady speed, and in each direction a bus sets off from the terminus at regular intervals of "
           },
           {
             "type": "inline_math",
-            "latex": "x"
+            "latex": "T"
           },
           {
             "type": "text",
-            "text": " and units digit "
+            "text": " minutes, so the buses are equally spaced. Every 12 minutes a bus overtakes the man from behind, and every 4 minutes he meets a bus coming towards him. Find "
           },
           {
             "type": "inline_math",
-            "latex": "y"
+            "latex": "T"
           },
           {
             "type": "text",
-            "text": ". Their sum is 7, and the code exceeds its reversed code by 27. Form a pair of linear equations and find the original code."
+            "text": "."
           }
         ],
         "marks": 5,
@@ -1192,12 +1343,18 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "52",
-          "canonical_latex": "52",
+          "canonical_answer": "6",
+          "canonical_latex": "6",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": null
+          "unit": {
+            "canonical": "minutes",
+            "accepted": [
+              "minutes"
+            ],
+            "required": false
+          }
         },
         "hints": [
           {
@@ -1205,19 +1362,27 @@
             "content": [
               {
                 "type": "text",
-                "text": "Represent the number as "
+                "text": "Let the man's speed be "
               },
               {
                 "type": "inline_math",
-                "latex": "10x+y"
+                "latex": "w"
               },
               {
                 "type": "text",
-                "text": " and the reversed number as "
+                "text": " and a bus's speed be "
               },
               {
                 "type": "inline_math",
-                "latex": "10y+x"
+                "latex": "b"
+              },
+              {
+                "type": "text",
+                "text": " (in metres per minute). The gap between two buses going the same way is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "bT"
               },
               {
                 "type": "text",
@@ -1230,15 +1395,31 @@
             "content": [
               {
                 "type": "text",
-                "text": "The digit sum gives "
+                "text": "A bus closes the gap "
               },
               {
                 "type": "inline_math",
-                "latex": "x+y=7"
+                "latex": "bT"
               },
               {
                 "type": "text",
-                "text": ". Write a second equation by subtracting the reversed number from the original and setting the result equal to 27, then solve the pair."
+                "text": " on the man at a speed of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b-w"
+              },
+              {
+                "type": "text",
+                "text": " from behind, and at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b+w"
+              },
+              {
+                "type": "text",
+                "text": " head-on."
               }
             ]
           }
@@ -1249,51 +1430,27 @@
             "content": [
               {
                 "type": "text",
-                "text": "Let the digits be "
+                "text": "The gap between buses is "
               },
               {
                 "type": "inline_math",
-                "latex": "x"
+                "latex": "bT"
               },
               {
                 "type": "text",
-                "text": " and "
+                "text": ". From behind, a bus gains on the man at "
               },
               {
                 "type": "inline_math",
-                "latex": "y"
+                "latex": "b-w"
               },
               {
                 "type": "text",
-                "text": ". "
-              },
-              {
-                "type": "display_math",
-                "latex": "x+y=7,\\quad(10x+y)-(10y+x)=27\\Rightarrow9(x-y)=27\\Rightarrow x-y=3"
-              },
-              {
-                "type": "text",
-                "text": " Add the equations: "
+                "text": ": "
               },
               {
                 "type": "inline_math",
-                "latex": "2x=10"
-              },
-              {
-                "type": "text",
-                "text": ", so "
-              },
-              {
-                "type": "inline_math",
-                "latex": "x=5"
-              },
-              {
-                "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "y=2"
+                "latex": "12(b-w)=bT"
               },
               {
                 "type": "text",
@@ -1301,18 +1458,63 @@
               }
             ],
             "mark_type": "M",
-            "mark_value": 4
+            "mark_value": 1
           },
           {
             "position": 2,
             "content": [
               {
                 "type": "text",
-                "text": "So the code is "
+                "text": "Head-on, the closing speed is "
               },
               {
+                "type": "inline_math",
+                "latex": "b+w"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "4(b+w)=bT"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
                 "type": "display_math",
-                "latex": "52"
+                "latex": "12b-12w=4b+4w\\;\\Rightarrow\\;b=2w"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 4,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "bT=4(b+w)=4\\times3w=12w=6b"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 5,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "T=6"
               }
             ],
             "mark_type": "A",
@@ -1336,7 +1538,7 @@
       "authored_by": "OpenAI Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Awaiting Mathematics and editorial review."
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 follows the 21 Dec 2026 independent audit; needs re-approval before publishing again."
     }
   },
   {
@@ -2106,7 +2308,7 @@
     "topic_code": "N7",
     "primary_outcome": "7.7",
     "title": "Area enclosed by a line and the axes",
-    "difficulty": 4,
+    "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -2815,7 +3017,7 @@
     "topic_code": "N7",
     "primary_outcome": "7.8",
     "title": "Find k when three lines meet",
-    "difficulty": 4,
+    "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -3290,7 +3492,7 @@
     "topic_code": "N7",
     "primary_outcome": "7.7",
     "title": "Triangle under a line graph",
-    "difficulty": 3,
+    "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -4312,22 +4514,54 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 4,
     "stable_key": "n7-l5-505",
     "bank_key": "g3-sec2-n7-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_2",
     "topic_code": "N7",
     "primary_outcome": "7.6",
-    "title": "Recovering a linear expression from a graph",
-    "difficulty": 5,
+    "title": "Which end is closed?",
+    "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
       {
         "type": "text",
-        "text": "Use the data display together with the information in the question."
+        "text": "The number line shows all the solutions of the inequality "
+      },
+      {
+        "type": "inline_math",
+        "latex": "-12<ax+b\\le21"
+      },
+      {
+        "type": "text",
+        "text": ", where "
+      },
+      {
+        "type": "inline_math",
+        "latex": "a"
+      },
+      {
+        "type": "text",
+        "text": " and "
+      },
+      {
+        "type": "inline_math",
+        "latex": "b"
+      },
+      {
+        "type": "text",
+        "text": " are constants and "
+      },
+      {
+        "type": "inline_math",
+        "latex": "a\\neq0"
+      },
+      {
+        "type": "text",
+        "text": "."
       },
       {
         "type": "asset_ref",
@@ -4341,23 +4575,15 @@
         "prompt": [
           {
             "type": "text",
-            "text": "The number line shows the solution of "
+            "text": "Find the value of "
           },
           {
             "type": "inline_math",
-            "latex": "-12\\le ax+b<21"
+            "latex": "ab"
           },
           {
             "type": "text",
-            "text": ", where a and b are constants and "
-          },
-          {
-            "type": "inline_math",
-            "latex": "a>0"
-          },
-          {
-            "type": "text",
-            "text": ". Find the value of ab."
+            "text": "."
           }
         ],
         "marks": 5,
@@ -4366,8 +4592,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "-9",
-          "canonical_latex": "-9",
+          "canonical_answer": "-36",
+          "canonical_latex": "-36",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -4379,23 +4605,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "The two ends of the graph give one equation each in "
+                "text": "Look carefully at which end of the solution is included (filled circle) and which is not. Which part of "
               },
               {
                 "type": "inline_math",
-                "latex": "a"
+                "latex": "-12<ax+b\\le21"
               },
               {
                 "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inline_math",
-                "latex": "b"
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": " can give an included end?"
               }
             ]
           },
@@ -4404,23 +4622,31 @@
             "content": [
               {
                 "type": "text",
-                "text": "Substitute each end of the graph for "
+                "text": "Only "
               },
               {
                 "type": "inline_math",
-                "latex": "x"
+                "latex": "ax+b\\le21"
               },
               {
                 "type": "text",
-                "text": " in "
+                "text": " can give an included end, and it gives the lower end "
               },
               {
                 "type": "inline_math",
-                "latex": "ax+b"
+                "latex": "-3"
               },
               {
                 "type": "text",
-                "text": " to write two simultaneous equations, then solve them."
+                "text": ". What does that tell you about the sign of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a"
+              },
+              {
+                "type": "text",
+                "text": "?"
               }
             ]
           }
@@ -4431,23 +4657,85 @@
             "content": [
               {
                 "type": "text",
-                "text": "The graph shows "
+                "text": "The filled circle at "
               },
               {
                 "type": "inline_math",
-                "latex": "-3\\le x<8"
+                "latex": "-3"
               },
               {
                 "type": "text",
-                "text": ", so "
+                "text": " must come from "
               },
               {
                 "type": "inline_math",
-                "latex": "ax+b"
+                "latex": "ax+b\\le21"
               },
               {
                 "type": "text",
-                "text": " equals -12 at "
+                "text": ", and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "-3"
+              },
+              {
+                "type": "text",
+                "text": " is the lower end."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Solving "
+              },
+              {
+                "type": "inline_math",
+                "latex": "ax+b\\le21"
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x\\ge"
+              },
+              {
+                "type": "text",
+                "text": " something only when "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a<0"
+              },
+              {
+                "type": "text",
+                "text": " (the inequality sign reverses), so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a<0"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "text",
+                "text": "Then "
               },
               {
                 "type": "inline_math",
@@ -4455,34 +4743,11 @@
               },
               {
                 "type": "text",
-                "text": " and equals 21 at "
+                "text": " gives "
               },
               {
                 "type": "inline_math",
-                "latex": "x=8"
-              },
-              {
-                "type": "text",
-                "text": "."
-              },
-              {
-                "type": "display_math",
-                "latex": "-3a+b=-12,\\quad 8a+b=21\\Rightarrow 11a=33\\Rightarrow a=3,\\ b=-3"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 4
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Multiply "
-              },
-              {
-                "type": "inline_math",
-                "latex": "a"
+                "latex": "ax+b=21"
               },
               {
                 "type": "text",
@@ -4490,15 +4755,81 @@
               },
               {
                 "type": "inline_math",
-                "latex": "b"
+                "latex": "x=8"
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inline_math",
+                "latex": "ax+b=-12"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "-3a+b=21"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "8a+b=-12"
               },
               {
                 "type": "text",
                 "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 4,
+            "content": [
+              {
+                "type": "text",
+                "text": "Subtracting: "
               },
               {
+                "type": "inline_math",
+                "latex": "11a=-33"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a=-3"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b=12"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 5,
+            "content": [
+              {
                 "type": "display_math",
-                "latex": "ab=3\\times(-3)=-9"
+                "latex": "ab=-36"
               }
             ],
             "mark_type": "A",
@@ -4513,7 +4844,7 @@
         "asset_key": "n7-l5-505-diagram",
         "kind": "chart",
         "format": "svg",
-        "path": "assets/n7-l5-505-diagram-r3.svg",
+        "path": "assets/n7-l5-505-diagram-r4.svg",
         "alt_text": "Number line showing values greater than or equal to -3 and less than 8.",
         "generation_spec": {
           "renderer": "nextscholar-data-chart-svg-v1",
@@ -4693,7 +5024,7 @@
       "authored_by": "OpenAI Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Diagram regenerated from the content data with nextscholar-data-chart-svg-v1; awaiting Mathematics and editorial review."
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 follows the 21 Dec 2026 independent audit; needs re-approval before publishing again."
     }
   }
 ]

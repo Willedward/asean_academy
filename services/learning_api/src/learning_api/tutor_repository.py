@@ -11,14 +11,24 @@ from datetime import UTC, date, datetime, timedelta
 from typing import Protocol
 from uuid import UUID, uuid4
 
-import psycopg
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 
 from .ai_call_receipts import InMemoryCallLedger, PostgresCallLedger
+from .ai_spend_alerts import AiSpendAlerts
+from .db import connect
 from .tutor_contracts import AnswerLockState, TutorMode
 from .tutor_routing import TutorRouteDecision, TutorRoutePlan
 
+
+def _asset_keys(value) -> set[str]:
+    """Asset keys referenced anywhere in nested content blocks."""
+    if isinstance(value, dict):
+        found = {value["asset_key"]} if value.get("type") == "asset_ref" and value.get("asset_key") else set()
+        return found.union(*(_asset_keys(item) for item in value.values()))
+    if isinstance(value, list | tuple):
+        return set().union(*(_asset_keys(item) for item in value)) if value else set()
+    return set()
 
 class TutorError(RuntimeError):
     def __init__(self, code: str, message: str, status: int, details: dict | None = None):
@@ -59,6 +69,8 @@ class TutorGrounding:
     premium_turns_this_session: int
     leakage_answers: tuple[str, ...]
     grounding_revision_ids: tuple[str, ...]
+    # Reviewed diagrams the learner can already see, which the tutor may point to.
+    diagrams: tuple[dict, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -292,13 +304,20 @@ def _message_record(row: dict) -> dict:
 
 
 class PostgresTutorRepository:
-    def __init__(self, database_url: str, *, allow_draft_grounding: bool = False):
+    def __init__(
+        self,
+        database_url: str,
+        *,
+        allow_draft_grounding: bool = False,
+        spend_alerts: AiSpendAlerts | None = None,
+    ):
         self.database_url = database_url
         self.ai_calls = PostgresCallLedger(database_url)
         self.allow_draft_grounding = allow_draft_grounding
+        self.spend_alerts = spend_alerts
 
     def _connect(self):
-        return psycopg.connect(
+        return connect(
             self.database_url,
             prepare_threshold=None,
             row_factory=dict_row,
@@ -436,12 +455,14 @@ class PostgresTutorRepository:
                        versions.id as question_version_id, versions.title,
                        versions.stem_blocks, questions.stable_key, questions.difficulty,
                        lesson_versions.status::text as lesson_status,
+                       lessons.lesson_key,
                        questions.status::text as content_status
                 from tutor_sessions tutor
                 join session_questions assigned on assigned.id=tutor.session_question_id
                 join math_question_versions versions on versions.id=assigned.question_version_id
                 join math_questions questions on questions.id=versions.question_id
                 join lesson_versions on lesson_versions.id=tutor.lesson_version_id
+                join course_lessons lessons on lessons.id=lesson_versions.lesson_id
                 where tutor.id=%s and tutor.student_id=%s
                 """,
                 (session_id, learner_id),
@@ -544,7 +565,29 @@ class PostgresTutorRepository:
                 leakage.append(answer["canonical_answer"])
                 if answer["canonical_latex"]:
                     leakage.append(answer["canonical_latex"])
+            visible = [row["stem_blocks"], *(part["prompt_blocks"] for part in parts),
+                       *(item["content_blocks"] for item in hints),
+                       *(item["content_blocks"] for item in solution_rows)]
+            shown = _asset_keys(visible)
+            diagrams = [
+                {"kind": "question", "owner": row["stable_key"], "asset_key": asset["asset_key"],
+                 "description": asset["alt_text"]}
+                for asset in connection.execute(
+                    "select asset_key, alt_text from math_question_assets where question_version_id=%s "
+                    "order by asset_key",
+                    (row["question_version_id"],),
+                ).fetchall()
+                if asset["asset_key"] in shown
+            ] + [
+                {"kind": "lesson", "owner": row["lesson_key"], "asset_key": asset["asset_key"],
+                 "description": asset["alt_text"]}
+                for asset in connection.execute(
+                    "select asset_key, alt_text from lesson_assets where lesson_version_id=%s order by asset_key",
+                    (row["lesson_version_id"],),
+                ).fetchall()
+            ]
             return TutorGrounding(
+                diagrams=tuple(diagrams),
                 session_id=session_id,
                 question_title=row["title"],
                 question_difficulty=row["difficulty"],
@@ -670,6 +713,7 @@ class PostgresTutorRepository:
                 503,
             )
         route_decision_id = str(uuid4()) if routing is not None else None
+        spend_alert = None
         with self._connect() as connection:
             session = connection.execute(
                 "select status::text from tutor_sessions where id=%s and student_id=%s for update",
@@ -747,6 +791,14 @@ class PostgresTutorRepository:
                 > limits.academy_monthly_cost_micros_sgd
             ):
                 self._quota_error(usage_date, "academy_circuit_breaker")
+            if self.spend_alerts is not None:
+                spend_alert = self.spend_alerts.record(
+                    connection,
+                    "tutor",
+                    usage_month,
+                    academy_cost + selected_quote.max_cost_micros_sgd,
+                    limits.academy_monthly_cost_micros_sgd,
+                )
             connection.execute(
                 """
                 insert into tutor_usage_reservations (
@@ -847,6 +899,9 @@ class PostgresTutorRepository:
                     ),
                 },
             )
+        if self.spend_alerts is not None:
+            # The transaction has committed, so the alert row is saved before any email goes out.
+            self.spend_alerts.send_later(spend_alert)
         return UsageReservation(
             reservation_id,
             session_id,

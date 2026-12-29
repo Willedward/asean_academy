@@ -27,6 +27,8 @@ GRID = "#cad5df"
 ACCENT = "#e36b45"
 FILL = "#dcecf6"
 SECONDARY = "#76a5c5"
+# A darker blue for a second line whose label is drawn in the line's own colour.
+SECONDARY_DARK = "#2f6f9f"
 FONT = 25
 TITLE_FONT = 28
 PHONE_WIDTH = 358
@@ -272,6 +274,7 @@ def _plot_axes(
     tick_step: float,
     categories: Sequence[str],
     y_label: str,
+    x_label: str | None = None,
 ) -> tuple[Callable[[float], float], list[float]]:
     left, right, top, bottom = 90.0, 680.0, 105.0, 385.0
     values = _ticks(y_min, y_max, tick_step)
@@ -294,6 +297,9 @@ def _plot_axes(
             x = left + (index + 0.5) * spacing
             builder.text(category, x, bottom + 38, size=25, weight=500)
             builder.tick("x", category, x, category)
+    # An optional x-axis title, centred under the category labels.
+    if x_label:
+        builder.text(x_label, (left + right) / 2, bottom + 78, size=25)
     return scale, values
 
 
@@ -331,6 +337,7 @@ def bar_chart(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Diagram:
         tick_step=tick_step,
         categories=categories,
         y_label=str(inputs.get("y_label", "Value")),
+        x_label=inputs.get("x_label"),
     )
     left, right, bottom = 90.0, 680.0, 385.0
     spacing = (right - left) / len(categories)
@@ -407,6 +414,7 @@ def line_chart(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Diagram:
         tick_step=tick_step,
         categories=categories,
         y_label=str(inputs.get("y_label", "Value")),
+        x_label=inputs.get("x_label"),
     )
     left, right = 90.0, 680.0
     spacing = (right - left) / len(categories)
@@ -513,7 +521,10 @@ def pictogram(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Diagram:
                 }
             )
     if inputs.get("show_key", True):
-        builder.text(f"Key: {symbol} represents {_fmt(key)}", WIDTH / 2, 435, size=25)
+        # Optional unit after the key value, such as "bicycles"; without it the key is unchanged.
+        unit = str(inputs.get("unit", "")).strip()
+        key_text = f"Key: {symbol} represents {_fmt(key)}" + (f" {unit}" if unit else "")
+        builder.text(key_text, WIDTH / 2, 435, size=25)
     return _finish(builder, template="pictogram", diagram_kind="pictogram", inputs=inputs)
 
 
@@ -642,11 +653,19 @@ def dot_plot(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Diagram:
     left, right, baseline = 80.0, 680.0, 385.0
     builder.line(left, baseline, right, baseline, width=3)
     counts: dict[float, int] = {}
+    # Optional: number only every label_step-th tick, so long scales stay readable.
+    label_step = int(inputs.get("label_step", 1))
+    if label_step < 1:
+        raise ValueError("label_step must be at least 1")
     for tick in range(low, high + 1):
         x = left + (tick - low) / max(1, high - low) * (right - left)
         builder.line(x, baseline - 8, x, baseline + 8, width=2)
-        builder.text(tick, x, baseline + 38, size=25)
+        if (tick - low) % label_step == 0:
+            builder.text(tick, x, baseline + 38, size=25)
         builder.tick("x", tick, x)
+    # An optional axis title, centred under the tick numbers as in the histogram.
+    if inputs.get("x_label"):
+        builder.text(str(inputs["x_label"]), (left + right) / 2, baseline + 78, size=25)
     for index, value in enumerate(values):
         stack = counts.get(value, 0)
         counts[value] = stack + 1
@@ -679,7 +698,8 @@ def stem_leaf(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Diagram:
     )
     builder = _Builder(title, description)
     builder.text(title, WIDTH / 2, 48, size=TITLE_FONT)
-    builder.line(310, 90, 310, 355, width=4)
+    # The divider ends just below the last row (it used to run to y=355 whatever the number of rows).
+    builder.line(310, 90, 310, 125 + (len(rows) - 1) * 58 + 24, width=4)
     for index, row in enumerate(rows):
         y = 125 + index * 58
         leaves = "  ".join(str(value) for value in row["leaves"])
@@ -763,9 +783,27 @@ def histogram(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Diagram:
         builder.tick("x", _fmt(value), x)
     builder.line(left, top, left, bottom, width=3)
     builder.line(left, bottom, right, bottom, width=3)
-    builder.text(y_label, right, top + 22, anchor="end", size=25)
+    # Axis titles sit on their axes: the y title runs up beside the y-axis (it used to sit inside the plot's
+    # top-right corner, where it could cover a bar), the optional x title is centred under the x tick labels.
+    middle = (top + bottom) / 2
+    builder.text(y_label, 30, middle, size=25, attrs={"transform": f"rotate(-90 30 {_fmt(middle)})"})
+    if inputs.get("x_label"):
+        builder.text(str(inputs["x_label"]), (left + right) / 2, bottom + 78, size=25)
     for index, (start, end, height) in enumerate(zip(starts, ends, heights, strict=True)):
         x, x2 = x_scale(start), x_scale(end)
+        if height is None and inputs.get("unknown_style") == "question_mark":
+            # Opt-in: no outline at all, so the empty class cannot be read as a height on the
+            # scale. The mark sits flat on the axis and only a "?" shows the missing bar.
+            builder.mark(
+                f"bin-{index}",
+                "missing-histogram-bin",
+                "unknown",
+                "rect",
+                {"x": x, "y": bottom, "width": x2 - x, "height": 0},
+                style={"fill": "none", "stroke": "none"},
+            )
+            builder.text("?", (x + x2) / 2, bottom - 24, size=36)
+            continue
         if height is None:
             builder.mark(
                 f"bin-{index}",
@@ -901,11 +939,15 @@ def pie_chart(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Diagram:
     )
     builder = _Builder(title, description)
     builder.text(title, WIDTH / 2, 48, size=TITLE_FONT)
-    cx, cy, radius = 360.0, 250.0, 160.0
+    cx, cy, radius = 360.0, 262.0, 150.0
     total = sum(values)
     angle = -math.pi / 2
     colors = [FILL, "#f7d9c9", "#e4ead7", "#eee1f4", "#f4e8c1"]
-    for index, (label, value) in enumerate(zip(labels, values, strict=True)):
+    # Optional: one fill per sector, so a spinner's colours can match their names.
+    if inputs.get("fills") is not None:
+        colors = [str(item) for item in inputs["fills"]]
+        _same_length(labels, colors, "labels and fills")
+    for index, value in enumerate(values):
         end = angle + value / total * 2 * math.pi
         x1, y1 = cx + radius * math.cos(angle), cy + radius * math.sin(angle)
         x2, y2 = cx + radius * math.cos(end), cy + radius * math.sin(end)
@@ -922,12 +964,28 @@ def pie_chart(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Diagram:
             {"d": d},
             style={"fill": colors[index % len(colors)], "stroke": INK, "stroke-width": 2},
         )
+        angle = end
+    # Labels sit outside the circle with a short leader line, so they never
+    # cross a sector edge however thin the sector is.
+    angle = -math.pi / 2
+    for label, value in zip(labels, values, strict=True):
+        end = angle + value / total * 2 * math.pi
         middle = (angle + end) / 2
+        cos, sin = math.cos(middle), math.sin(middle)
+        builder.line(
+            cx + radius * 0.92 * cos,
+            cy + radius * 0.92 * sin,
+            cx + (radius + 10) * cos,
+            cy + (radius + 10) * sin,
+            width=2,
+        )
+        anchor = "start" if cos > 0.2 else "end" if cos < -0.2 else "middle"
         builder.text(
             label,
-            cx + radius * 0.65 * math.cos(middle),
-            cy + radius * 0.65 * math.sin(middle) + 8,
+            cx + (radius + 26) * cos,
+            cy + (radius + 26) * sin + 8 + (10 * sin if anchor == "middle" else 0),
             size=25,
+            anchor=anchor,
         )
         angle = end
     return _finish(builder, template="pie_chart", diagram_kind="pie_chart", inputs=inputs)
@@ -1445,7 +1503,9 @@ def line_graph(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Diagram:
     """Straight lines ax + by = c on axes with equal unit scales, with optional labelled points.
 
     Line labels, point labels and axis numbers are placed clear of the plotted lines, the points
-    and one another: the author's position is tried first, then nearby positions.
+    and one another: the author's position is tried first, then nearby positions. With
+    ``fixed_axis_numbers``, every axis number, negatives included, stays in its usual place on a
+    plate, and the point and line labels move around the numbers instead.
     """
     lines = list(inputs["lines"])
     if not 1 <= len(lines) <= 2:
@@ -1494,7 +1554,10 @@ def line_graph(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Diagram:
         f"L{_fmt(sx(0) + 7)} {_fmt(top - 4)}",
         width=3,
     )
-    colours = (ACCENT, SECONDARY)
+    # With ``matched_label_colours`` each line label is drawn in its line's colour, and the
+    # second line uses a darker blue so that its label stays easy to read.
+    matched = bool(inputs.get("matched_label_colours"))
+    colours = (ACCENT, SECONDARY_DARK if matched else SECONDARY)
     ends_by_line = []
     for index, item in enumerate(lines):
         a, b, c = float(item["a"]), float(item["b"]), float(item["c"])
@@ -1514,6 +1577,45 @@ def line_graph(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Diagram:
         room.stroke([(sx(x1), sy(y1)), (sx(x2), sy(y2))], 2.0)
     for point in inputs.get("points", []):
         room.dot(sx(float(point["x"])), sy(float(point["y"])), 8)
+    fixed_numbers = bool(inputs.get("fixed_axis_numbers"))
+    if fixed_numbers:
+        # Every axis number, negatives included, sits in its usual place (below the x-axis, left
+        # of the y-axis) on a plate, and the other labels are placed clear of it.
+        from ..svg_metrics import text_box
+
+        spots = [
+            (_signed_tick(tick), sx(tick), sy(0) + 27, "middle")
+            for tick in range(math.ceil(x_min), math.floor(x_max) + 1)
+            if tick != 0 and tick % step == 0
+        ]
+        x_boxes = [text_box(x, y, text, FONT, anchor) for text, x, y, anchor in spots]
+        for tick in range(math.ceil(y_min), math.floor(y_max) + 1):
+            if tick == 0 or tick % step:
+                continue
+            # A y-axis number just below the origin may meet an x-axis number; then leave it out.
+            for drop in (9,):
+                box = text_box(sx(0) - 10, sy(tick) + drop, _signed_tick(tick), FONT, "end")
+                if not any(box.overlaps(other.expanded(4)) for other in x_boxes):
+                    spots.append((_signed_tick(tick), sx(0) - 10, sy(tick) + drop, "end"))
+                    break
+        for text, x, y, anchor in spots:
+            box = text_box(x, y, text, FONT, anchor)
+            builder.labels.append(
+                "<rect"
+                + _attrs(
+                    {
+                        "data-role": "label-plate",
+                        "x": _fmt(box.x0 - 2),
+                        "y": _fmt(box.y0 - 1),
+                        "width": _fmt(box.x1 - box.x0 + 4),
+                        "height": _fmt(box.y1 - box.y0 + 2),
+                        "fill": BACKGROUND,
+                    }
+                )
+                + "/>"
+            )
+            room.boxes.append(box)
+            builder.text(text, x, y, size=FONT, anchor=anchor, weight=500)
     for index, point in enumerate(inputs.get("points", [])):
         px, py = float(point["x"]), float(point["y"])
         builder.mark(
@@ -1542,16 +1644,20 @@ def line_graph(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Diagram:
             spots += [(lx + shift, ly, anchor), (lx - shift, ly, anchor),
                       (lx, ly - shift, anchor), (lx, ly + shift, anchor),
                       (lx + shift, ly - shift, anchor), (lx - shift, ly + shift, anchor)]
-        room.place(builder, str(label), spots, fill=colours[index] if index == 0 else INK)
+        fill = colours[index] if index == 0 or matched else INK
+        room.place(builder, str(label), spots, fill=fill)
     room.place(builder, "x", [(right + 30, sy(0) + 9, "start")])
     room.place(builder, "y", [(sx(0), top - 26, "middle"), (sx(0) + 16, top - 18, "start")])
-    room.place(builder, "O", [(sx(0) - 12, sy(0) + 30, "end"), (sx(0) + 12, sy(0) + 30, "start")])
+    if not fixed_numbers:
+        room.place(
+            builder, "O", [(sx(0) - 12, sy(0) + 30, "end"), (sx(0) + 12, sy(0) + 30, "start")]
+        )
     for tick in range(math.ceil(x_min), math.floor(x_max) + 1):
-        if tick > 0 and tick % step == 0:
+        if tick > 0 and tick % step == 0 and not fixed_numbers:
             x = sx(tick)
             room.place(builder, tick, _x_tick_spots(x, sy(0)), optional=True)
     for tick in range(math.ceil(y_min), math.floor(y_max) + 1):
-        if tick > 0 and tick % step == 0:
+        if tick > 0 and tick % step == 0 and not fixed_numbers:
             y = sy(tick)
             room.place(builder, tick, _y_tick_spots(sx(0), y), optional=True)
     return _finish(
@@ -1808,8 +1914,11 @@ def parabola_graph(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Diagr
     for tick in range(math.ceil(x_min), math.floor(x_max) + 1):
         if tick != 0 and tick % step == 0:
             room.place(builder, tick, _x_tick_spots(sx(tick), sy(0)), optional=True)
+    # ``skip_y_ticks`` leaves out y-axis numbers that would only fit on the wrong side of the
+    # axis (for example where the curve runs close to the axis); the grid lines still show them.
+    skip_y = {int(value) for value in inputs.get("skip_y_ticks", [])}
     for tick in range(math.ceil(y_min), math.floor(y_max) + 1):
-        if tick != 0 and tick % step == 0:
+        if tick != 0 and tick % step == 0 and tick not in skip_y:
             room.place(builder, tick, _y_tick_spots(sx(0), sy(tick)), optional=True)
     return _finish(
         builder,
@@ -1937,6 +2046,10 @@ def coordinate_points(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Di
     Every grid line is drawn across the whole window, both axes are numbered (every whole number,
     or every second one when the unit is small), negative numbers included, and a point may not
     sit on the edge of the window. Each point's label is placed by the author with ``dx``/``dy``.
+    Optional ``polygons`` (``points``, ``shaded``, ``dashed``) and ``segments`` (``from``, ``to``,
+    ``dashed``, ``accent``) draw shapes in grid units; their corners may lie on the edge of the
+    window. Optional ``notes`` (``x``, ``y``, ``text``, ``anchor``) write short labels, such as
+    "4 across", at a grid position.
     """
     from ..svg_metrics import text_box
 
@@ -1970,6 +2083,43 @@ def coordinate_points(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Di
     for tick in range(y_min, y_max + 1):
         builder.line(left, sy(tick), right, sy(tick), stroke=GRID, width=1)
         builder.tick("y", tick, sy(tick))
+
+    def corner(value: Any) -> tuple[float, float]:
+        cx, cy = float(value[0]), float(value[1])
+        if not (x_min <= cx <= x_max and y_min <= cy <= y_max):
+            raise ValueError("Each shape corner must lie inside the grid")
+        return cx, cy
+
+    # Optional shapes in grid units, drawn over the grid and under the axes, numbers and points:
+    # polygons (shaded or outlined, solid or dashed) and single segments.
+    for index, shape in enumerate(inputs.get("polygons", [])):
+        corners = [corner(value) for value in shape["points"]]
+        if len(corners) < 3:
+            raise ValueError("A polygon needs at least three corners")
+        d = "M " + " L ".join(f"{_fmt(sx(cx))} {_fmt(sy(cy))}" for cx, cy in corners) + " Z"
+        builder.path(
+            d,
+            stroke=INK if not shape.get("dashed") else MUTED,
+            width=3 if not shape.get("dashed") else 2.5,
+            fill=FILL if shape.get("shaded") else "none",
+            attrs={
+                "data-role": f"polygon-{index}",
+                "stroke-dasharray": "10 8" if shape.get("dashed") else None,
+                "fill-opacity": "0.75" if shape.get("shaded") else None,
+            },
+        )
+    for index, segment in enumerate(inputs.get("segments", [])):
+        (ax, ay), (bx, by) = corner(segment["from"]), corner(segment["to"])
+        builder.line(
+            sx(ax),
+            sy(ay),
+            sx(bx),
+            sy(by),
+            stroke=MUTED if segment.get("dashed") else ACCENT if segment.get("accent") else INK,
+            width=2.5 if segment.get("dashed") else 4 if segment.get("accent") else 3,
+            dash="10 8" if segment.get("dashed") else None,
+            attrs={"data-role": f"segment-{index}"},
+        )
     builder.line(left, sy(0), right, sy(0), width=3)
     builder.line(sx(0), top, sx(0), bottom, width=3)
     # Axis numbers sit just below the x-axis and just left of the y-axis, on a white plate so the
@@ -2020,6 +2170,15 @@ def coordinate_points(inputs: dict[str, Any], answers: Sequence[str] = ()) -> Di
                 size=FONT,
                 anchor=str(point.get("anchor", "start")),
             )
+    for note in inputs.get("notes", []):
+        nx, ny = corner((note["x"], note["y"]))
+        builder.text(
+            str(note["text"]),
+            sx(nx),
+            sy(ny),
+            size=FONT,
+            anchor=str(note.get("anchor", "middle")),
+        )
     return _finish(
         builder,
         template="coordinate_points",

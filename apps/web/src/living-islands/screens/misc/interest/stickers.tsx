@@ -8,7 +8,7 @@
  * screen readers, everything inside is hidden. `backface-visibility: hidden` keeps tiny text in tilted cards from
  * blurring on Windows Chrome (F-090).
  * ---------------------------------------------------------------------------------------------- */
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 import { HornbillPortrait } from "../../../components/hornbills";
 import { FLOAT } from "./calm-ui";
@@ -16,22 +16,32 @@ import { FLOAT } from "./calm-ui";
 const CANVAS_W = 360;
 
 /** A crop of a 360 x 780 app screen, scaled to `w` px wide, showing `h` px from `top` (canvas px). */
-export function ScreenCrop({ w, h, top = 0, children, className = "" }: { w: number; h: number; top?: number; children: ReactNode; className?: string }) {
+export function ScreenCrop({ w, h, top = 0, pan = false, children, className = "" }: { w: number; h: number; top?: number;
+  /** 20 Dec 2026: the screen inside slowly scrolls a little, as if someone were using it (hero only, see landing-motion.ts). */
+  pan?: boolean; children: ReactNode; className?: string }) {
   const k = w / CANVAS_W;
   return (
     <div aria-hidden="true" className={`relative overflow-hidden rounded-[12px] ${className}`} style={{ width: w, height: h }}>
-      <div className="absolute left-0 origin-top-left" style={{ width: CANVAS_W, height: 780, top: -top * k, transform: `scale(${k})` }}>{children}</div>
+      <div className={`absolute left-0 origin-top-left${pan ? " ns-pan" : ""}`} style={{ width: CANVAS_W, height: 780, top: -top * k, transform: `scale(${k})` }}>{children}</div>
     </div>
   );
 }
 
 const TONES = { sea: "bg-[#d5e9e6]", cream: "bg-[#fff3dc]", gold: "bg-[#fbe2a8]", coral: "bg-[#f7d3c4]", white: "bg-white", mint: "bg-[#cdeadf]" } as const;
 
-/** One tilted card. `tilt` in degrees. A still picture. */
-export function Sticker({ tone, tilt, className = "", children, caption }: { tone: keyof typeof TONES; tilt: number; className?: string; children: ReactNode; caption?: string }) {
+/* 20 Dec 2026: how each hero card drifts (seconds, px, px, degrees) and how far it follows the mouse on a laptop.
+   Different numbers per card so they never move in step. Only used when motion is allowed (landing-motion.ts). */
+const DRIFT: [number, number, number, number, number][] = [
+  [7.4, 6, 9, 1.4, 14], [8.6, -7, 7, -1.2, 9], [6.8, 5, 10, -1.6, 16], [9.2, -6, 8, 1.2, 11], [7.9, 4, 6, 1, 6], [8.2, -5, 9, -1.3, 12],
+];
+
+/** One tilted card. `tilt` in degrees. A still picture; in the hero it may drift (`drift` = its place in the group). */
+export function Sticker({ tone, tilt, className = "", children, caption, drift }: { tone: keyof typeof TONES; tilt: number; className?: string; children: ReactNode; caption?: string; drift?: number }) {
+  const d = drift === undefined ? undefined : DRIFT[drift % DRIFT.length]!;
+  const vars = d && ({ "--i": drift, "--dur": `${d[0]}s`, "--dx": `${d[1]}px`, "--dy": `${d[2]}px`, "--dr": `${d[3]}deg`, "--depth": d[4] } as CSSProperties);
   return (
-    <div aria-hidden="true" className={`absolute [backface-visibility:hidden] ${className}`} style={{ rotate: `${tilt}deg` }}>
-      <div className={`flex flex-col gap-2 rounded-[20px] p-2.5 ${TONES[tone]} ${FLOAT}`}>
+    <div aria-hidden="true" className={`ns-art absolute [backface-visibility:hidden] ${d ? "ns-card" : ""} ${className}`} style={{ rotate: `${tilt}deg`, ...vars }}>
+      <div className={`flex flex-col gap-2 rounded-[20px] p-2.5 ${TONES[tone]} ${FLOAT} ${d ? "ns-drift" : ""}`}>
         {children}
         {caption && <span className="px-1 pb-0.5 font-[Figtree,sans-serif] text-[12px] leading-none font-bold tracking-[.02em] text-[#0f3d40]/70">{caption}</span>}
       </div>
@@ -39,28 +49,29 @@ export function Sticker({ tone, tilt, className = "", children, caption }: { ton
   );
 }
 
-/** A GAT-style pattern puzzle: three shapes and a question mark, with three answer options. Our own drawing. */
+/** One little picture of the puzzle below: a half-black circle with a triangle beside it (angles in degrees, 0 = up). */
+function GatMini({ half, at }: { half: number; at: number }) {
+  return (
+    <svg viewBox="0 0 32 32" width="100%" className="block">
+      <g transform={`rotate(${half} 16 16)`}><circle cx="16" cy="16" r="7.5" fill="#fff" stroke="#0f3d40" strokeWidth="1.6" /><path d="M16 8.5 A7.5 7.5 0 0 1 16 23.5 Z" fill="#0f3d40" /></g>
+      <path d="M16 1.6 L19 6.4 H13 Z" fill="#0f3d40" transform={`rotate(${at} 16 16)`} />
+    </svg>
+  );
+}
+/** A GAT-style 3x3 picture grid with 4 choices (4 Dec 2026, the format a recent winner describes). Our own puzzle: the triangle
+ *  moves a quarter turn each step, and each row has the same three circles in a new order. The answer is B. */
 export function GatPuzzle({ w = 150 }: { w?: number }) {
+  const grid: [number, number][] = [[0, 0], [90, 90], [180, 180], [90, 90], [180, 180], [0, 270], [180, 180], [0, 270]];
+  const choices: [number, number][] = [[90, 270], [90, 0], [0, 0], [0, 270]];
   return (
     <div aria-hidden="true" className="flex flex-col gap-2 rounded-[12px] bg-white p-3 font-[Figtree,sans-serif] text-[#0f3d40]" style={{ width: w }}>
       <span className="text-[11px] font-bold tracking-[.04em] text-[#4e6667]">GAT · 12 / 100</span>
-      <svg viewBox="0 0 132 34" width="100%">
-        <rect x="2" y="5" width="24" height="24" rx="4" fill="none" stroke="#0f3d40" strokeWidth="2.4" />
-        <path d="M46 29 L58 5 L70 29 Z" fill="none" stroke="#0f3d40" strokeWidth="2.4" strokeLinejoin="round" />
-        <rect x="80" y="5" width="24" height="24" rx="4" fill="#0f3d40" />
-        <rect x="108" y="5" width="22" height="24" rx="5" fill="#e6f0ef" stroke="#1b7f88" strokeWidth="2" strokeDasharray="3 3" />
-        <text x="119" y="23" textAnchor="middle" fontSize="15" fontWeight="800" fill="#1b7f88" style={{ fontFamily: "Figtree, sans-serif" }}>?</text>
-      </svg>
-      <div className="grid grid-cols-3 gap-1.5">
-        {[0, 1, 2].map((i) => (
-          <span key={i} className={`flex h-8 items-center justify-center rounded-[8px] ${i === 1 ? "bg-[#cdeadf] ring-2 ring-[#17796f]" : "bg-[#f4f1ea]"}`}>
-            <svg viewBox="0 0 20 20" width="16" height="16">
-              {i === 0 && <circle cx="10" cy="10" r="7" fill="none" stroke="#0f3d40" strokeWidth="2" />}
-              {i === 1 && <path d="M3 17 L10 3 L17 17 Z" fill="#0f3d40" />}
-              {i === 2 && <rect x="3" y="3" width="14" height="14" rx="2" fill="none" stroke="#0f3d40" strokeWidth="2" />}
-            </svg>
-          </span>
-        ))}
+      <div className="mx-auto grid w-[82%] grid-cols-3 gap-px border border-[#b9c4c2] bg-[#b9c4c2]">
+        {grid.map(([h, p], i) => <span key={i} className="bg-white p-0.5"><GatMini half={h} at={p} /></span>)}
+        <span className="flex items-center justify-center bg-[#e6f0ef] text-[15px] font-extrabold text-[#1b7f88]">?</span>
+      </div>
+      <div className="grid grid-cols-4 gap-1">
+        {choices.map(([h, p], i) => <span key={i} className={`rounded-[7px] p-0.5 ${i === 1 ? "bg-[#cdeadf] ring-2 ring-[#17796f]" : "bg-[#f4f1ea]"}`}><GatMini half={h} at={p} /></span>)}
       </div>
     </div>
   );

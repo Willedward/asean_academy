@@ -12,8 +12,9 @@ from datetime import UTC, datetime
 from threading import Lock
 from uuid import uuid4
 
-import psycopg
 from psycopg.rows import dict_row
+
+from .db import connect
 
 _LIMIT = 2**63 - 1
 
@@ -131,7 +132,7 @@ class PostgresCallLedger:
         self.database_url = database_url
 
     def _connect(self):
-        return psycopg.connect(
+        return connect(
             self.database_url, connect_timeout=10, prepare_threshold=None, row_factory=dict_row
         )
 

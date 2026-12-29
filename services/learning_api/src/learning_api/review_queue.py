@@ -157,6 +157,15 @@ def _placements(reports: Iterable) -> dict[str, _Placement]:
                         ).add(reserve.stable_key)
             reserves[bank_key] = skills
         for question in report.questions:
+            mixed_lesson = getattr(report, "mixed_placements", {}).get(question.stable_key)
+            if mixed_lesson:
+                lesson = next(item for item in report.lessons if item.stable_key == mixed_lesson)
+                placements[question.stable_key] = _Placement(
+                    course_key=report.course.stable_key, unit_key=lesson.unit_key,
+                    unit_title="Mixed problems", lesson_key=mixed_lesson,
+                    lesson_title=lesson.title, question_title=question.title, has_variant=False,
+                )
+                continue
             manifest = manifests.get(question.bank_key)
             unit = units.get(manifest.unit_key) if manifest is not None else None
             if unit is None:

@@ -376,7 +376,7 @@
     "topic_code": "N6",
     "primary_outcome": "6.1",
     "title": "Length after a translation",
-    "difficulty": 3,
+    "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -529,7 +529,7 @@
     "topic_code": "N6",
     "primary_outcome": "6.1",
     "title": "Dividing a horizontal segment",
-    "difficulty": 4,
+    "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -773,7 +773,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 4,
     "stable_key": "n6-l2-018",
     "bank_key": "g3-sec1-n6-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -793,7 +793,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A taxi fare is S$y, where "
+            "text": "A taxi fare is $y, where "
           },
           {
             "type": "inline_math",
@@ -1186,7 +1186,7 @@
     "topic_code": "N6",
     "primary_outcome": "6.2",
     "title": "Pair that fits two relationships",
-    "difficulty": 4,
+    "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -1494,7 +1494,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 3,
     "stable_key": "n6-l2-020",
     "bank_key": "g3-sec1-n6-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1510,7 +1510,7 @@
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -1648,9 +1648,88 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Using the rule from part (a), find the signed change in output when "
+          },
+          {
+            "type": "inline_math",
+            "latex": "x"
+          },
+          {
+            "type": "text",
+            "text": " increases from 2 to 4."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "6.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "-6",
+          "canonical_latex": "-6",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Find the output at each input separately."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Subtract the earlier output from the later one and keep the sign."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Find the output at each input separately."
+              },
+              {
+                "type": "inline_math",
+                "latex": "f(2)=-3\\times (2)+8=2"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "f(4)-f(2)=-4-(2)=-6"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 2,
+    "total_marks": 4,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -1812,7 +1891,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 3,
     "stable_key": "n6-l3-019",
     "bank_key": "g3-sec1-n6-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1820,7 +1899,7 @@
     "topic_code": "N6",
     "primary_outcome": "6.3",
     "title": "Battery level rule",
-    "difficulty": 3,
+    "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -1828,7 +1907,7 @@
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -1905,9 +1984,88 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Using the rule from part (a), find the signed change in output when "
+          },
+          {
+            "type": "inline_math",
+            "latex": "x"
+          },
+          {
+            "type": "text",
+            "text": " increases from 6 to 8."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "6.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "-12",
+          "canonical_latex": "-12",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Find the output at each input separately."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Subtract the earlier output from the later one and keep the sign."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Find the output at each input separately."
+              },
+              {
+                "type": "inline_math",
+                "latex": "f(6)=84-6\\times (6)=48"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "f(8)-f(6)=36-(48)=-12"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 3,
+    "total_marks": 5,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -2104,7 +2262,7 @@
     "topic_code": "N6",
     "primary_outcome": "6.3",
     "title": "Smallest whole input for a rule",
-    "difficulty": 5,
+    "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -2683,7 +2841,7 @@
     "topic_code": "N6",
     "primary_outcome": "6.4",
     "title": "Graph from a real situation",
-    "difficulty": 3,
+    "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -2836,7 +2994,7 @@
     "topic_code": "N6",
     "primary_outcome": "6.4",
     "title": "Triangle formed by two lines",
-    "difficulty": 4,
+    "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -3202,7 +3360,7 @@
     "topic_code": "N6",
     "primary_outcome": "6.5",
     "title": "Gradient of a journey graph",
-    "difficulty": 3,
+    "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -3323,7 +3481,7 @@
     "topic_code": "N6",
     "primary_outcome": "6.5",
     "title": "Rate of cooling from a graph",
-    "difficulty": 3,
+    "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -3468,7 +3626,7 @@
     "topic_code": "N6",
     "primary_outcome": "6.5",
     "title": "Two-stage gradient condition",
-    "difficulty": 4,
+    "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",

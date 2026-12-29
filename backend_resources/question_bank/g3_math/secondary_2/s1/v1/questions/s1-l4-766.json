@@ -1,0 +1,345 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 3,
+  "stable_key": "s1-l4-766",
+  "bank_key": "g3-sec2-s1-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "S1",
+  "primary_outcome": "1.10",
+  "title": "Grouping the data twice",
+  "difficulty": 4,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "There are 40 values, all greater than 0 and at most 40. Lina groups them into the four classes "
+    },
+    {
+      "type": "inline_math",
+      "latex": "0<v\\le10"
+    },
+    {
+      "type": "text",
+      "text": ", "
+    },
+    {
+      "type": "inline_math",
+      "latex": "10<v\\le20"
+    },
+    {
+      "type": "text",
+      "text": ", "
+    },
+    {
+      "type": "inline_math",
+      "latex": "20<v\\le30"
+    },
+    {
+      "type": "text",
+      "text": " and "
+    },
+    {
+      "type": "inline_math",
+      "latex": "30<v\\le40"
+    },
+    {
+      "type": "text",
+      "text": ", and her estimated mean (using midpoints) is 22.5. Tom groups the same 40 values into the two classes "
+    },
+    {
+      "type": "inline_math",
+      "latex": "0<v\\le20"
+    },
+    {
+      "type": "text",
+      "text": " and "
+    },
+    {
+      "type": "inline_math",
+      "latex": "20<v\\le40"
+    },
+    {
+      "type": "text",
+      "text": ", and his estimated mean (using midpoints) is 24."
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": "a",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "How many of the values are greater than 20?"
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "1.10",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "28",
+        "canonical_latex": "28",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Tom's estimate uses only two midpoints, 10 and 30."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "If "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " values are greater than 20, Tom's estimate is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{10(40-n)+30n}{40}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Let "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " values be greater than 20: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{10(40-n)+30n}{40}=24"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "400+20n=960"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "n=28"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "How many of the values are in the class "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0<v\\le10"
+        },
+        {
+          "type": "text",
+          "text": " or in the class "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20<v\\le30"
+        },
+        {
+          "type": "text",
+          "text": "?"
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "1.10",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "26",
+        "canonical_latex": "26",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Compare the midpoint each estimate gives to a value in each of the four classes."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "For values in "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0<v\\le10"
+            },
+            {
+              "type": "text",
+              "text": " or "
+            },
+            {
+              "type": "inline_math",
+              "latex": "20<v\\le30"
+            },
+            {
+              "type": "text",
+              "text": ", Lina's midpoint is 5 less than Tom's; for the other two classes it is 5 more."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Lina's midpoint is 5 less than Tom's for the classes "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0<v\\le10"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "20<v\\le30"
+            },
+            {
+              "type": "text",
+              "text": ", and 5 more for the other two classes."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Lina's total is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "40\\times(24-22.5)=60"
+            },
+            {
+              "type": "text",
+              "text": " less than Tom's. If "
+            },
+            {
+              "type": "inline_math",
+              "latex": "m"
+            },
+            {
+              "type": "text",
+              "text": " values are in those two classes: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5(40-m)-5m=-60"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "200-10m=-60\\;\\Rightarrow\\;m=26"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_marks": 6,
+  "assets": [],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "Approved December maths pilot",
+      "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+    ],
+    "created_at": "2026-12-15T00:00:00Z",
+    "authored_by": "Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 follows the 21 Dec 2026 independent audit; needs re-approval before publishing again."
+  }
+}

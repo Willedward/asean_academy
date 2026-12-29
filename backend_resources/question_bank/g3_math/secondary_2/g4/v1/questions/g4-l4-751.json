@@ -1,0 +1,500 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 3,
+  "stable_key": "g4-l4-751",
+  "bank_key": "g3-sec2-g4-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "G4",
+  "primary_outcome": "4.1",
+  "title": "Right-angled triangles with a side of 12",
+  "difficulty": 4,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "Some right-angled triangles have three sides that are whole numbers of centimetres, and one of the two shorter sides equal to 12 cm. Let the other shorter side be "
+    },
+    {
+      "type": "inline_math",
+      "latex": "b"
+    },
+    {
+      "type": "text",
+      "text": " cm and the longest side "
+    },
+    {
+      "type": "inline_math",
+      "latex": "c"
+    },
+    {
+      "type": "text",
+      "text": " cm."
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": "a",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "One of these triangles has "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " odd and greater than 20. Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "4.1",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "35",
+        "canonical_latex": "35",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Write Pythagoras' theorem and move "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b^2"
+            },
+            {
+              "type": "text",
+              "text": " to the other side."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "c^2-b^2=(c-b)(c+b)=144"
+            },
+            {
+              "type": "text",
+              "text": ". Look at factor pairs of 144."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "(c-b)(c+b)=144"
+            },
+            {
+              "type": "text",
+              "text": ". The two factors differ by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2b"
+            },
+            {
+              "type": "text",
+              "text": " and their product is even, so both are even: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2\\times72"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4\\times36"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6\\times24"
+            },
+            {
+              "type": "text",
+              "text": " or "
+            },
+            {
+              "type": "inline_math",
+              "latex": "8\\times18"
+            },
+            {
+              "type": "text",
+              "text": ", giving "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b=35, 16, 9, 5"
+            },
+            {
+              "type": "text",
+              "text": ". The only odd "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
+            },
+            {
+              "type": "text",
+              "text": " greater than 20 comes from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c-b=2"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c+b=72"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "c=37"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b=35"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the smallest possible perimeter of such a triangle, in cm."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "4.1",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "30",
+        "canonical_latex": "30",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "cm",
+          "accepted": [
+            "cm"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Use the factor pairs of 144 again."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "c-b"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c+b"
+            },
+            {
+              "type": "text",
+              "text": " must both be even. Which pair makes "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b+c"
+            },
+            {
+              "type": "text",
+              "text": " smallest?"
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "c+b"
+            },
+            {
+              "type": "text",
+              "text": " is smallest for the pair "
+            },
+            {
+              "type": "inline_math",
+              "latex": "8\\times18"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c=13"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b=5"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "12+5+13=30"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "label": "c",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "How many different triangles of this kind are there?"
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "4.1",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "4",
+        "canonical_latex": "4",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "c-b"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c+b"
+            },
+            {
+              "type": "text",
+              "text": " multiply to 144 and have the same parity. Why must both be even?"
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "List the pairs "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c-b<c+b"
+            },
+            {
+              "type": "text",
+              "text": " of even numbers with product 144."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "c-b"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c+b"
+            },
+            {
+              "type": "text",
+              "text": " differ by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2b"
+            },
+            {
+              "type": "text",
+              "text": ", so they are both odd or both even; their product is even, so both are even: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2\\times72"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4\\times36"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6\\times24"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "8\\times18"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "These give "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b=35, 16, 9, 5"
+            },
+            {
+              "type": "text",
+              "text": ": 4 triangles."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_marks": 6,
+  "assets": [],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "Approved December maths pilot",
+      "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+    ],
+    "created_at": "2026-12-15T00:00:00Z",
+    "authored_by": "Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Changed on 25 Dec 2026 after the second maths audit: part (a) solution now uses the parity argument correctly (both factors even); units the prompt asks for are now declared, so a typed unit is accepted. Needs re-approval before publishing again."
+  }
+}

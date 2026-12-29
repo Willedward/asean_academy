@@ -1,0 +1,634 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 2,
+  "stable_key": "s1-l5-768",
+  "bank_key": "g3-sec2-s1-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "S1",
+  "primary_outcome": "1.5",
+  "title": "A smudged dot diagram",
+  "difficulty": 4,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "Some students were asked how many brothers and sisters they have. The dot diagram shows the answers of 18 of them. The dots for the "
+    },
+    {
+      "type": "inline_math",
+      "latex": "k"
+    },
+    {
+      "type": "text",
+      "text": " students who have 4 brothers and sisters have been rubbed out. For all the students, the mean is a whole number and the median is 2."
+    },
+    {
+      "type": "asset_ref",
+      "asset_key": "s1-l5-768-diagram"
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": "a",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "1.5",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "4",
+        "canonical_latex": "4",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Write the mean in terms of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": ". Which whole numbers can it be?"
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The mean "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{28+4k}{18+k}"
+            },
+            {
+              "type": "text",
+              "text": " is between 1 and 4. Try a mean of 2 and of 3, then check the median."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The 18 dots show a total of 28, so the mean is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{28+4k}{18+k}"
+            },
+            {
+              "type": "text",
+              "text": ", which is more than 1 and less than 4."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Mean 2: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "28+4k=36+2k"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k=4"
+            },
+            {
+              "type": "text",
+              "text": ". A mean of 3 would need 26 rubbed-out dots, since "
+            },
+            {
+              "type": "inline_math",
+              "latex": "28+4\\times26=132=3\\times44"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "With "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k=26"
+            },
+            {
+              "type": "text",
+              "text": " there are 44 students and only 18 answers of 3 or less, so the median is 4. So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k=4"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the mean for all the students."
+        }
+      ],
+      "marks": 1,
+      "primary_outcome": "1.8",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "2",
+        "canonical_latex": "2",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Use "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": " from part (a)."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "\\frac{28+16}{22}"
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "\\frac{44}{22}=2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "label": "c",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "More students are then asked, and each of them has 4 brothers and sisters. Just enough of them are asked to make 4 the only mode. Find the mean for all the students then. Give your answer as a decimal."
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "1.8",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "2.24",
+        "canonical_latex": "2.24",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Which value is the mode at the moment, and how many dots does it have?"
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "1 has 6 dots. 4 needs at least 7 dots."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The mode is now 1, with 6 dots, and 4 has 4 dots. 4 needs 7 dots, so 3 more students are asked."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "There are now 25 students with a total of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "44+12=56"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "\\frac{56}{25}=2.24"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_marks": 7,
+  "assets": [
+    {
+      "asset_key": "s1-l5-768-diagram",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/s1-l5-768-diagram-r2.svg",
+      "alt_text": "Dot diagram of 0, 0, 0, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "dot_plot",
+        "question_key": "s1-l5-768",
+        "outcome": "1.5",
+        "template": "dot_plot",
+        "inputs": {
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0
+          ],
+          "x_min": 0,
+          "x_max": 4
+        },
+        "viewbox": [
+          720,
+          480
+        ],
+        "chart_marks": [
+          {
+            "key": "dot-0",
+            "kind": "dot",
+            "value": "0",
+            "tag": "circle",
+            "geometry": {
+              "cx": "80",
+              "cy": "357",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-1",
+            "kind": "dot",
+            "value": "0",
+            "tag": "circle",
+            "geometry": {
+              "cx": "80",
+              "cy": "323",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-2",
+            "kind": "dot",
+            "value": "0",
+            "tag": "circle",
+            "geometry": {
+              "cx": "80",
+              "cy": "289",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-3",
+            "kind": "dot",
+            "value": "1",
+            "tag": "circle",
+            "geometry": {
+              "cx": "230",
+              "cy": "357",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-4",
+            "kind": "dot",
+            "value": "1",
+            "tag": "circle",
+            "geometry": {
+              "cx": "230",
+              "cy": "323",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-5",
+            "kind": "dot",
+            "value": "1",
+            "tag": "circle",
+            "geometry": {
+              "cx": "230",
+              "cy": "289",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-6",
+            "kind": "dot",
+            "value": "1",
+            "tag": "circle",
+            "geometry": {
+              "cx": "230",
+              "cy": "255",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-7",
+            "kind": "dot",
+            "value": "1",
+            "tag": "circle",
+            "geometry": {
+              "cx": "230",
+              "cy": "221",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-8",
+            "kind": "dot",
+            "value": "1",
+            "tag": "circle",
+            "geometry": {
+              "cx": "230",
+              "cy": "187",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-9",
+            "kind": "dot",
+            "value": "2",
+            "tag": "circle",
+            "geometry": {
+              "cx": "380",
+              "cy": "357",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-10",
+            "kind": "dot",
+            "value": "2",
+            "tag": "circle",
+            "geometry": {
+              "cx": "380",
+              "cy": "323",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-11",
+            "kind": "dot",
+            "value": "2",
+            "tag": "circle",
+            "geometry": {
+              "cx": "380",
+              "cy": "289",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-12",
+            "kind": "dot",
+            "value": "2",
+            "tag": "circle",
+            "geometry": {
+              "cx": "380",
+              "cy": "255",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-13",
+            "kind": "dot",
+            "value": "2",
+            "tag": "circle",
+            "geometry": {
+              "cx": "380",
+              "cy": "221",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-14",
+            "kind": "dot",
+            "value": "3",
+            "tag": "circle",
+            "geometry": {
+              "cx": "530",
+              "cy": "357",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-15",
+            "kind": "dot",
+            "value": "3",
+            "tag": "circle",
+            "geometry": {
+              "cx": "530",
+              "cy": "323",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-16",
+            "kind": "dot",
+            "value": "3",
+            "tag": "circle",
+            "geometry": {
+              "cx": "530",
+              "cy": "289",
+              "r": "9"
+            }
+          },
+          {
+            "key": "dot-17",
+            "kind": "dot",
+            "value": "3",
+            "tag": "circle",
+            "geometry": {
+              "cx": "530",
+              "cy": "255",
+              "r": "9"
+            }
+          }
+        ],
+        "chart_ticks": [
+          {
+            "key": "x:0",
+            "axis": "x",
+            "value": "0",
+            "position": "80",
+            "label": "0"
+          },
+          {
+            "key": "x:1",
+            "axis": "x",
+            "value": "1",
+            "position": "230",
+            "label": "1"
+          },
+          {
+            "key": "x:2",
+            "axis": "x",
+            "value": "2",
+            "position": "380",
+            "label": "2"
+          },
+          {
+            "key": "x:3",
+            "axis": "x",
+            "value": "3",
+            "position": "530",
+            "label": "3"
+          },
+          {
+            "key": "x:4",
+            "axis": "x",
+            "value": "4",
+            "position": "680",
+            "label": "4"
+          }
+        ],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43
+      },
+      "sha256": "ddf77d49201676d722adb2a978f3c4315d2ccaf0b2dd24596894a35f535b86f2",
+      "width": 720,
+      "height": 480
+    }
+  ],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "Approved December maths pilot",
+      "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+    ],
+    "created_at": "2026-12-15T00:00:00Z",
+    "authored_by": "Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 follows the 21 Dec 2026 independent audit; needs re-approval before publishing again."
+  }
+}

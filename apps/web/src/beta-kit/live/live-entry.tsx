@@ -9,6 +9,7 @@ import {
   ShieldCheck,
   TicketCheck,
 } from "lucide-react";
+import Link from "next/link";
 import type { FormEventHandler, ReactNode } from "react";
 
 import { Hornbill } from "../components/hornbill";
@@ -16,7 +17,6 @@ import {
   Avatar,
   Button,
   Callout,
-  Divider,
   Eyebrow,
   Field,
   H1,
@@ -53,12 +53,14 @@ export function LiveSignInScreen({
   next: string;
   configured: boolean;
 }) {
+  // Parents sign in with their own account and never get an invitation, so the invitation words would stop them.
+  const parent = next === "/parent" || next.startsWith("/parent?");
   return (
     <BareShell className="lg:flex lg:items-center lg:justify-center lg:bg-ns-sunken lg:p-16">
       <div className="lg:hidden">
         <TopBar backHref="/" />
       </div>
-      <main className="flex flex-col gap-5 px-6 pt-6 pb-10 lg:w-[520px] lg:rounded-2xl lg:border lg:border-ns-line lg:bg-ns-raised lg:p-10 lg:shadow-ns-md">
+      <main className="flex flex-col gap-5 px-6 pt-6 pb-10 lg:w-[520px] lg:rounded-[24px] lg:border lg:border-ns-line lg:bg-ns-raised lg:p-10">
         <div className="animate-ns-float self-start">
           <Hornbill
             size={96}
@@ -70,12 +72,14 @@ export function LiveSignInScreen({
           />
         </div>
         <div className="flex flex-col gap-2">
-          <Eyebrow>INVITATION-ONLY BETA</Eyebrow>
-          <H1 className="text-[28px] leading-9 lg:text-[28px] lg:leading-9">
+          <Eyebrow>{parent ? "For parents" : "Invitation-only beta"}</Eyebrow>
+          <H1 className="[font-family:var(--font-display,Fraunces),Georgia,serif] text-[30px] leading-[1.1] font-semibold tracking-[-0.02em] lg:text-[34px] lg:leading-[1.1]">
             Sign in to NextScholar
           </H1>
           <Muted className="text-base leading-6">
-            Use the Google account that received your invitation.
+            {parent
+              ? "Sign in with your own Google account to see your child's progress. You don't need an invitation."
+              : "Use the Google account that received your invitation."}
           </Muted>
         </div>
 
@@ -104,22 +108,20 @@ export function LiveSignInScreen({
           </Callout>
         )}
 
-        <Callout tone="brand" icon={ShieldCheck}>
-          <strong>Invitation-bound access</strong>
-          <span>
-            Your Google identity and invitation email are verified before a
-            learner profile or course enrolment is created.
-          </span>
-        </Callout>
+        {!parent && (
+          <Callout tone="brand" icon={ShieldCheck}>
+            <strong>Invitation-bound access</strong>
+            <span>
+              Your Google identity and invitation email are verified before a
+              learner profile or course enrolment is created.
+            </span>
+          </Callout>
+        )}
         <Muted>
           Google handles your password. NextScholar receives only the account
-          information needed to identify your learner profile.
+          information needed to identify your {parent ? "account" : "learner profile"}.
         </Muted>
-        <Divider />
-        <Muted>
-          No invitation yet? Access is currently limited to invited beta
-          students.
-        </Muted>
+        <NoCodeHelp parentHref="/login?next=/parent" />
       </main>
     </BareShell>
   );
@@ -134,7 +136,7 @@ export function LiveEntryUnavailable({
 }) {
   return (
     <BareShell className="flex items-center justify-center px-5 py-12">
-      <main className="flex w-full max-w-lg flex-col gap-5 rounded-2xl border border-ns-line bg-ns-raised p-6 shadow-ns-md lg:p-8">
+      <main className="flex w-full max-w-lg flex-col gap-5 rounded-[24px] border border-ns-line bg-ns-raised p-6 lg:p-8">
         <Logo height={28} />
         <Callout tone="amber" icon={AlertCircle}>
           <strong>{title}</strong>
@@ -166,7 +168,7 @@ export function LiveOnboardingShell({ children }: { children: ReactNode }) {
             </div>
             {/* The form's "Activate student access" is the page h1, so this
                 hidden-on-mobile welcome is styled text, not a second h1. */}
-            <p className="m-0 text-[40px] leading-[46px] font-bold tracking-[-0.015em]">
+            <p className="m-0 [font-family:var(--font-display,Fraunces),Georgia,serif] text-[40px] leading-[46px] font-semibold tracking-[-0.02em]">
               Welcome to the beta.
             </p>
             <p className="m-0 text-lg leading-7 text-ns-on-brand/85">
@@ -236,8 +238,8 @@ export function LiveOnboardingFormView({
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-2">
-        <Eyebrow>ONE FINAL STEP</Eyebrow>
-        <H1 className="text-[28px] leading-9 lg:text-[32px] lg:leading-10">
+        <Eyebrow>One final step</Eyebrow>
+        <H1 className="[font-family:var(--font-display,Fraunces),Georgia,serif] text-[30px] leading-[1.1] font-semibold tracking-[-0.02em] lg:text-[34px] lg:leading-[1.1]">
           Activate student access
         </H1>
         <Muted className="text-base leading-6">
@@ -319,6 +321,26 @@ export function LiveOnboardingFormView({
           {submitting ? "Checking invitation…" : "Join the beta course"}
         </Button>
       </form>
+      <NoCodeHelp parentHref="/parent" />
+    </div>
+  );
+}
+
+const HELP_LINK = "font-semibold text-ns-ink underline underline-offset-2";
+
+/** Ways out for someone with no invitation code: a child without one, or a parent who signed in here. */
+export function NoCodeHelp({ parentHref }: { parentHref: string }) {
+  return (
+    <div className="flex flex-col gap-2" data-testid="no-code-help">
+      <Muted>
+        No code yet? Ask your parent to{" "}
+        <Link className={HELP_LINK} href="/plans">choose a plan</Link>, or{" "}
+        <Link className={HELP_LINK} href="/join">join the waiting list</Link>.
+      </Muted>
+      <Muted>
+        Are you a parent?{" "}
+        <Link className={HELP_LINK} href={parentHref}>Go to your parent page</Link>.
+      </Muted>
     </div>
   );
 }

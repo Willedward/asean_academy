@@ -29,6 +29,10 @@ class PublicActiveRecallSection(ApiModel):
     title: str = Field(min_length=1, max_length=160)
     prompt: list[ContentBlock]
     response_type: Literal["numeric", "algebraic_expression"]
+    exact_form: bool = Field(
+        default=False,
+        description="The answer is an exact value that may use square roots and pi; show the root and pi keys.",
+    )
 
 
 PublicLessonSection = Annotated[

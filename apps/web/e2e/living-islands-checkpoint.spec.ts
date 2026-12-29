@@ -54,7 +54,7 @@ test("a learner takes an island checkpoint from the map, passes it on the server
   const pageErrors: string[] = [];
   page.on("pageerror", (error) => pageErrors.push(error.message));
 
-  await page.goto("/islands");
+  await page.goto("/home");
   await expect(page).toHaveURL(/\/login\?next=/);
   const signIn = await page.request.post("/auth/e2e-session", {
     data: { learner_id: learner.learner_id, email: learner.email },
@@ -65,18 +65,18 @@ test("a learner takes an island checkpoint from the map, passes it on the server
   await page.getByLabel("Name shown in the academy").fill(learner.displayName);
   await page.getByLabel("Beta invitation code").fill(learner.code);
   await page.getByRole("button", { name: "Join the beta course" }).click();
-  await page.waitForURL("**/islands/readiness");
+  await page.waitForURL("**/home/readiness");
 
   /* every N1 lesson to Learned (proficient) through the API */
   for (const lessonKey of n1Lessons) await makeProficient(page, lessonKey);
 
   /* from the map: the Up next card offers the checkpoint, the island's flag opens it */
-  await page.goto("/islands");
+  await page.goto("/home");
   await expect(page.getByText("Checkpoint · Island 1").first()).toBeVisible();
   await page.getByRole("button", { name: "Take the checkpoint" }).first().click();
   await page.getByRole("button", { name: "Checkpoint", exact: true }).click();
   await page.getByRole("dialog", { name: "Checkpoint" }).getByRole("button", { name: "Start checkpoint" }).click();
-  await page.waitForURL(/\/islands\/checkpoints\/[0-9a-f-]{36}$/);
+  await page.waitForURL(/\/home\/checkpoints\/[0-9a-f-]{36}$/);
   const sessionId = new URL(page.url()).pathname.split("/").pop()!;
 
   await expect(page.getByRole("heading", { name: "Ready for the checkpoint?" })).toBeVisible();
@@ -115,7 +115,7 @@ test("a learner takes an island checkpoint from the map, passes it on the server
   await page.getByRole("button", { name: "Sail on", exact: true }).click();
 
   /* back on the refreshed map, Island 1 is done */
-  await page.waitForURL(/\/islands$/);
+  await page.waitForURL(/\/home$/);
   await expect(page.getByText("1 of 19 islands done", { exact: false }).first()).toBeVisible();
   const progress = (await (await page.request.get("/api/v1/progress")).json()) as { checkpoints: { unit_key: string; state: string }[] };
   expect(progress.checkpoints.find((c) => c.unit_key === "g3-sec1-n1")?.state).toBe("passed");

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 3,
+  "revision": 5,
   "course_key": "g3-sec2-math",
   "unit_key": "g3-sec2-g5",
   "status": "draft",
@@ -8,39 +8,139 @@
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-14T18:30:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Diagram regenerated from the content data with nextscholar-mensuration-svg-v2; awaiting Mathematics and editorial review."
+    "review_notes": "Revision 5: full lesson notes rewritten to the pilot standard (December 2026); six diagrams drawn with nextscholar-mensuration-svg-v2. Awaiting founder approval and Mathematics and editorial review."
   },
   "stable_key": "g5-lesson-06",
   "position": 1,
   "title": "Volume and surface area of pyramid, cone and sphere",
-  "summary": "Distinguish perpendicular height, slant height and radius, then calculate volumes and exposed surface areas of pyramids, cones, spheres and composite solids.",
+  "summary": "Use the radius, perpendicular height and slant height to find the volume and surface area of pyramids, cones, spheres and hemispheres by hand, explain where each formula comes from, and solve working-backwards, composite, recasting and similar-solid problems, checking every answer by hand.",
   "outcomes": [
     "5.6"
   ],
   "prerequisite_lessons": [],
-  "estimated_minutes": 85,
+  "estimated_minutes": 90,
   "objectives": [
-    "Choose the correct dimensions and formula for a pyramid, cone or sphere.",
-    "Calculate volume, curved surface area and total exposed surface area.",
-    "Solve reverse and composite-solid problems with consistent units and suitable rounding."
+    "Choose the radius, perpendicular height or slant height that each formula needs, and find a missing length with Pythagoras' theorem.",
+    "Find the volume and surface area of pyramids, cones, spheres and hemispheres in terms of π, and explain where the one third, πrl and the sphere formulas come from.",
+    "Solve working-backwards, composite-solid, melting-and-recasting and similar-solid problems, using k² for areas and k³ for volumes, and check answers by hand."
   ],
   "sections": [
     {
       "stable_key": "g5-56-dimensions",
       "position": 1,
       "type": "explanation",
-      "title": "Read the solid before choosing a formula",
+      "title": "Key ideas: the lengths you need",
       "blocks": [
         {
           "type": "text",
-          "text": "Mensuration questions often provide several lengths, but each formula uses particular dimensions. The radius runs from the centre of a circular base to its edge, so it is half the diameter. A perpendicular height meets the base at 90° and is used in every volume formula. A slant height lies on a triangular or curved face and is used for surface area."
+          "text": "In Sec 1 you found the volume and surface area of prisms and cylinders. Now we add three new solids: the pyramid, the cone and the sphere. Before you use any formula, find the right lengths."
         },
         {
           "type": "text",
-          "text": "Volume measures space inside a solid and uses cubic units. Surface area measures the exposed covering and uses square units. Sketch the solid, label r, h and l, and decide whether the question asks for inside space, curved covering, or every exposed face before substituting."
+          "text": "\n\n• The radius "
+        },
+        {
+          "type": "inline_math",
+          "latex": "r"
+        },
+        {
+          "type": "text",
+          "text": " goes from the centre of a circle (or a sphere) to its edge. It is half the diameter.\n• The perpendicular height "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h"
+        },
+        {
+          "type": "text",
+          "text": " goes straight up from the base to the top, at 90° to the base. Every volume formula uses "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h"
+        },
+        {
+          "type": "text",
+          "text": ".\n• The slant height "
+        },
+        {
+          "type": "inline_math",
+          "latex": "l"
+        },
+        {
+          "type": "text",
+          "text": " goes along a sloping face, from the top down to the edge of the base. Surface area formulas use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "l"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nVolume is the space inside a solid. It is measured in cubic units, such as cm³. Surface area is the total area of all the outside faces. It is measured in square units, such as cm²."
+        },
+        {
+          "type": "text",
+          "text": "\n\n\"Leave your answer in terms of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi"
+        },
+        {
+          "type": "text",
+          "text": "\" means keep "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi"
+        },
+        {
+          "type": "text",
+          "text": " as a letter, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "40\\pi"
+        },
+        {
+          "type": "text",
+          "text": " cm³. This is exact, and you do not need a calculator."
+        },
+        {
+          "type": "text",
+          "text": "\n\nUnits. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 \\text{ m} = 100 \\text{ cm}"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 \\text{ m}^2 = 100 \\times 100 = 10000 \\text{ cm}^2"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 \\text{ m}^3 = 100 \\times 100 \\times 100 = 1000000 \\text{ cm}^3"
+        },
+        {
+          "type": "text",
+          "text": ". Change every length to the same unit before you start."
         }
       ]
     },
@@ -48,133 +148,479 @@
       "stable_key": "g5-56-pyramid",
       "position": 2,
       "type": "explanation",
-      "title": "Pyramids: one third of the matching prism",
+      "title": "Key ideas: pyramids",
       "blocks": [
         {
           "type": "text",
-          "text": "A pyramid has a polygon base and triangular faces meeting at an apex. Its volume is one third of the volume of a prism with the same base area and perpendicular height. For surface area, calculate the base and each triangular face separately. A triangular face area uses the perpendicular height within that face, which is usually a slant height rather than the pyramid’s vertical height."
+          "text": "A pyramid has a flat base (a square, a rectangle, a triangle or another polygon) and triangular faces that meet at one point, the apex."
         },
         {
           "type": "display_math",
-          "latex": "V=\\frac13 A_{\\text{base}}h"
+          "latex": "V = \\frac{1}{3} \\times \\text{base area} \\times h"
         },
         {
           "type": "asset_ref",
           "asset_key": "g5-lesson-06-pyramid"
+        },
+        {
+          "type": "text",
+          "text": "Why one third. Take a cube of side "
+        },
+        {
+          "type": "inline_math",
+          "latex": "s"
+        },
+        {
+          "type": "text",
+          "text": ". Join its centre to all eight corners. This cuts the cube into 6 identical pyramids. Each one has a face of the cube as its base, area "
+        },
+        {
+          "type": "inline_math",
+          "latex": "s^2"
+        },
+        {
+          "type": "text",
+          "text": ", and its apex at the centre, so its height is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{s}{2}"
+        },
+        {
+          "type": "text",
+          "text": ". Six of them make the cube, so one pyramid is"
+        },
+        {
+          "type": "display_math",
+          "latex": "\\frac{s^3}{6} = \\frac{1}{3} \\times s^2 \\times \\frac{s}{2} = \\frac{1}{3} \\times \\text{base area} \\times h"
+        },
+        {
+          "type": "text",
+          "text": "The same one third works for every pyramid. A pyramid is one third of the prism with the same base and the same height."
+        },
+        {
+          "type": "text",
+          "text": "\n\nSurface area. Add the area of the base and the area of every triangular face. Each triangle has area "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2} \\times \\text{base edge} \\times \\text{slant height}"
+        },
+        {
+          "type": "text",
+          "text": ". The slant height is the height of the triangle, up the middle of the face. It is longer than "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h"
+        },
+        {
+          "type": "text",
+          "text": ". For a square base of side "
+        },
+        {
+          "type": "inline_math",
+          "latex": "s"
+        },
+        {
+          "type": "text",
+          "text": ", the slant height "
+        },
+        {
+          "type": "inline_math",
+          "latex": "l"
+        },
+        {
+          "type": "text",
+          "text": ", the height "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h"
+        },
+        {
+          "type": "text",
+          "text": " and half the side "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{s}{2}"
+        },
+        {
+          "type": "text",
+          "text": " make a right-angled triangle, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "l^2 = h^2 + \\left(\\frac{s}{2}\\right)^2"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "g5-56-cone",
+      "position": 3,
+      "type": "explanation",
+      "title": "Key ideas: cones",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A cone has a circular base and one curved surface that rises to a point, the vertex."
+        },
+        {
+          "type": "display_math",
+          "latex": "V = \\frac{1}{3}\\pi r^2 h, \\qquad \\text{curved surface area} = \\pi r l, \\qquad l^2 = r^2 + h^2"
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "g5-lesson-06-cone"
+        },
+        {
+          "type": "text",
+          "text": "Why one third. A cone is like a pyramid whose base is a circle. So it is one third of the cylinder with the same base and height, and the cylinder's volume is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi r^2 h"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi r l"
+        },
+        {
+          "type": "text",
+          "text": ". Cut the curved surface along a slant line and lay it flat. It becomes a piece of a circle of radius "
+        },
+        {
+          "type": "inline_math",
+          "latex": "l"
+        },
+        {
+          "type": "text",
+          "text": ". The curved edge of the piece went round the base, so its length is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2\\pi r"
+        },
+        {
+          "type": "text",
+          "text": ". The whole circle of radius "
+        },
+        {
+          "type": "inline_math",
+          "latex": "l"
+        },
+        {
+          "type": "text",
+          "text": " has edge "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2\\pi l"
+        },
+        {
+          "type": "text",
+          "text": " and area "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi l^2"
+        },
+        {
+          "type": "text",
+          "text": ". So the piece is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2\\pi r}{2\\pi l} = \\frac{r}{l}"
+        },
+        {
+          "type": "text",
+          "text": " of the whole circle, and its area is"
+        },
+        {
+          "type": "display_math",
+          "latex": "\\frac{r}{l} \\times \\pi l^2 = \\pi r l"
+        },
+        {
+          "type": "text",
+          "text": "Why "
+        },
+        {
+          "type": "inline_math",
+          "latex": "l^2 = r^2 + h^2"
+        },
+        {
+          "type": "text",
+          "text": ". The height, a radius and the slant height make a right-angled triangle, with the right angle at the centre of the base. The slant height is the hypotenuse (Pythagoras' theorem)."
+        },
+        {
+          "type": "text",
+          "text": "\n\nA closed cone also has its circular base, area "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi r^2"
+        },
+        {
+          "type": "text",
+          "text": ". A party hat or an ice-cream cone is open: it has no base."
+        }
+      ]
+    },
+    {
+      "stable_key": "g5-56-sphere",
+      "position": 4,
+      "type": "explanation",
+      "title": "Key ideas: spheres and hemispheres",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Every point on a sphere is the same distance "
+        },
+        {
+          "type": "inline_math",
+          "latex": "r"
+        },
+        {
+          "type": "text",
+          "text": " from its centre. A hemisphere is half a sphere."
+        },
+        {
+          "type": "display_math",
+          "latex": "V = \\frac{4}{3}\\pi r^3, \\qquad \\text{surface area} = 4\\pi r^2"
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "g5-lesson-06-sphere"
+        },
+        {
+          "type": "text",
+          "text": "Where the formulas come from. Archimedes put a sphere inside a cylinder that just fits it: radius "
+        },
+        {
+          "type": "inline_math",
+          "latex": "r"
+        },
+        {
+          "type": "text",
+          "text": " and height "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2r"
+        },
+        {
+          "type": "text",
+          "text": ". He showed two facts. The sphere's volume is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2}{3}"
+        },
+        {
+          "type": "text",
+          "text": " of the cylinder's: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2}{3} \\times \\pi r^2 \\times 2r = \\frac{4}{3}\\pi r^3"
+        },
+        {
+          "type": "text",
+          "text": ". The sphere's surface area equals the cylinder's curved area: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2\\pi r \\times 2r = 4\\pi r^2"
+        },
+        {
+          "type": "text",
+          "text": ". You can see the second fact with an orange: its peel covers about 4 circles of the same radius."
+        },
+        {
+          "type": "text",
+          "text": "\n\nHemisphere, radius "
+        },
+        {
+          "type": "inline_math",
+          "latex": "r"
+        },
+        {
+          "type": "text",
+          "text": ":\n• Volume: half of the sphere, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2}{3}\\pi r^3"
+        },
+        {
+          "type": "text",
+          "text": ".\n• Curved surface: half of the sphere, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2\\pi r^2"
+        },
+        {
+          "type": "text",
+          "text": ".\n• Solid hemisphere: it also has a flat circle, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi r^2"
+        },
+        {
+          "type": "text",
+          "text": ". Total "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2\\pi r^2 + \\pi r^2 = 3\\pi r^2"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy the radius matters so much: the volume uses "
+        },
+        {
+          "type": "inline_math",
+          "latex": "r^3"
+        },
+        {
+          "type": "text",
+          "text": ". If you use the diameter by mistake, the answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2^3 = 8"
+        },
+        {
+          "type": "text",
+          "text": " times too big."
+        }
+      ]
+    },
+    {
+      "stable_key": "g5-56-method-steps",
+      "position": 5,
+      "type": "explanation",
+      "title": "A method that works every time",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Step 1. Sketch the solid. Mark "
+        },
+        {
+          "type": "inline_math",
+          "latex": "r"
+        },
+        {
+          "type": "text",
+          "text": " (not the diameter), "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "l"
+        },
+        {
+          "type": "text",
+          "text": ".\nStep 2. Read the question: does it want the volume (space inside) or the surface area (outside)? Is the solid open or closed?\nStep 3. If a length is missing, find it with Pythagoras' theorem: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "l^2 = r^2 + h^2"
+        },
+        {
+          "type": "text",
+          "text": " for a cone.\nStep 4. Write the formula, then put in the numbers. Keep "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi"
+        },
+        {
+          "type": "text",
+          "text": " as a letter.\nStep 5. Work out the number by hand. Cancel the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{3}"
+        },
+        {
+          "type": "text",
+          "text": " or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{4}{3}"
+        },
+        {
+          "type": "text",
+          "text": " early if you can.\nStep 6. Write the unit: cm³ for volume, cm² for area. Check the size of the answer."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy cancel early: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{3} \\times 100 \\times 12"
+        },
+        {
+          "type": "text",
+          "text": " is easier as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100 \\times 4 = 400"
+        },
+        {
+          "type": "text",
+          "text": " than as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1200 \\div 3"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ]
     },
     {
       "stable_key": "g5-56-pyramid-example",
-      "position": 3,
-      "type": "worked_example",
-      "title": "Worked example: square-based pyramid",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "A square-based pyramid has base side 10 cm, perpendicular height 12 cm and slant height 13 cm on every triangular face. Find its volume and total surface area."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "The base area is 10² = 100 cm². Use the perpendicular height for volume."
-            },
-            {
-              "type": "display_math",
-              "latex": "V=\\frac13(100)(12)=400\\text{ cm}^3"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Each triangular face has area ½ × 10 × 13 = 65 cm². There are four equal faces."
-            },
-            {
-              "type": "display_math",
-              "latex": "S=100+4(65)=360\\text{ cm}^2"
-            }
-          ]
-        }
-      ],
-      "verification_note": "The volume is one third of the 1,200 cm³ matching prism, and the surface area includes exactly one base plus four triangular faces."
-    },
-    {
-      "stable_key": "g5-56-pyramid-reverse-example",
-      "position": 4,
-      "type": "worked_example",
-      "title": "Worked example: find a height from the volume",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "A pyramid has a rectangular base 8 cm by 6 cm and volume 224 cm³. Find its perpendicular height."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "The base area is 8 × 6 = 48 cm². Substitute into the volume formula."
-            },
-            {
-              "type": "display_math",
-              "latex": "224=\\frac13(48)h"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Simplify, then divide by 16."
-            },
-            {
-              "type": "display_math",
-              "latex": "224=16h\\quad\\Rightarrow\\quad h=14\\text{ cm}"
-            }
-          ]
-        }
-      ],
-      "verification_note": "Substitution gives ⅓ × 48 × 14 = 224 cm³. Without the one-third, the height would come out three times too small."
-    },
-    {
-      "stable_key": "g5-56-cone",
-      "position": 5,
-      "type": "explanation",
-      "title": "Cones: keep vertical and slant height separate",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "A cone is one third of the matching cylinder, so its volume uses the vertical height h. Its curved surface unwraps to a sector and has area πrl, where l is the slant height. Add the circular base πr² only when the base is exposed. In a right cone, r, h and l form a right triangle, so l² = r² + h²."
-        },
-        {
-          "type": "display_math",
-          "latex": "V=\\frac13\\pi r^2h,\\qquad A_{\\text{curved}}=\\pi rl"
-        },
-        {
-          "type": "asset_ref",
-          "asset_key": "g5-lesson-06-cone"
-        }
-      ]
-    },
-    {
-      "stable_key": "g5-56-cone-example",
       "position": 6,
       "type": "worked_example",
-      "title": "Worked example: find a cone’s slant height first",
+      "title": "Example 1 (basic): a square-based pyramid",
       "prompt": [
         {
           "type": "text",
-          "text": "A closed cone has radius 4 cm and perpendicular height 7.5 cm. Find its volume and total surface area, giving answers to 1 decimal place."
+          "text": "A pyramid has a square base of side 10 cm. Its apex is 12 cm vertically above the centre of the base. Answer each part.\n(a) Find its volume.\n(b) Show that the slant height of each triangular face is 13 cm.\n(c) Find its total surface area."
         }
       ],
       "steps": [
@@ -183,11 +629,19 @@
           "content": [
             {
               "type": "text",
-              "text": "Use the right triangle through the centre to find the slant height."
+              "text": "(a) The base area is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "10 \\times 10 = 100"
+            },
+            {
+              "type": "text",
+              "text": " cm². Use the perpendicular height, 12 cm."
             },
             {
               "type": "display_math",
-              "latex": "l=\\sqrt{4^2+7.5^2}=\\sqrt{72.25}=8.5\\text{ cm}"
+              "latex": "V = \\frac{1}{3} \\times 100 \\times 12 = 100 \\times 4 = 400 \\text{ cm}^3"
             }
           ]
         },
@@ -195,8 +649,12 @@
           "position": 2,
           "content": [
             {
+              "type": "text",
+              "text": "(b) From the centre of the base to the middle of an edge is half the side, 5 cm. The height, this 5 cm and the slant height make a right-angled triangle."
+            },
+            {
               "type": "display_math",
-              "latex": "V=\\frac13\\pi(4)^2(7.5)=40\\pi\\approx125.7\\text{ cm}^3"
+              "latex": "l^2 = 12^2 + 5^2 = 144 + 25 = 169, \\qquad l = 13 \\text{ cm}"
             }
           ]
         },
@@ -205,228 +663,41 @@
           "content": [
             {
               "type": "text",
-              "text": "The cone is closed, so include the curved area and its base."
+              "text": "(c) Each triangular face has base 10 cm and height 13 cm."
             },
             {
               "type": "display_math",
-              "latex": "S=\\pi(4)(8.5)+\\pi(4)^2=34\\pi+16\\pi=50\\pi\\approx157.1\\text{ cm}^2"
+              "latex": "\\text{one face} = \\frac{1}{2} \\times 10 \\times 13 = 65 \\text{ cm}^2"
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{total} = 100 + 4 \\times 65 = 100 + 260 = 360 \\text{ cm}^2"
+            },
+            {
+              "type": "text",
+              "text": "Why one base: the pyramid has only one square face. The other four faces are triangles."
             }
           ]
         }
       ],
-      "verification_note": "The slant height 8.5 cm is longer than both perpendicular sides, and the total area exceeds the curved area 34π cm²."
+      "verification_note": "(a) The prism with the same base and height has volume 100 × 12 = 1200 cm³, and 400 is one third of it. (b) 5, 12, 13 is a known triple, and 13 cm is longer than the 12 cm height, as a slant height must be. (c) 1 base + 4 triangles = 5 faces, as a square-based pyramid has."
     },
     {
-      "stable_key": "g5-56-sphere",
+      "stable_key": "g5-56-recall-pyramid",
       "position": 7,
-      "type": "explanation",
-      "title": "Spheres and hemispheres",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "Every point on a sphere is the same distance r from its centre. The volume formula contains r³, while surface area contains r², so confusing radius with diameter causes a large error. A hemisphere has half the sphere’s volume and half its curved area. Its total surface area also includes the flat circular base."
-        },
-        {
-          "type": "display_math",
-          "latex": "V_{\\text{sphere}}=\\frac43\\pi r^3,\\qquad S_{\\text{sphere}}=4\\pi r^2"
-        },
-        {
-          "type": "asset_ref",
-          "asset_key": "g5-lesson-06-sphere"
-        }
-      ]
-    },
-    {
-      "stable_key": "g5-56-sphere-example",
-      "position": 8,
-      "type": "worked_example",
-      "title": "Worked example: hemisphere container",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "An open hemispherical bowl has internal diameter 18 cm. Find its capacity and the curved internal area, giving answers to 1 decimal place."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "The radius is 9 cm. Capacity is the hemisphere’s internal volume."
-            },
-            {
-              "type": "display_math",
-              "latex": "V=\\frac12\\left(\\frac43\\pi(9)^3\\right)=486\\pi\\approx1526.8\\text{ cm}^3"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "The bowl is open, so no flat circular base is included."
-            },
-            {
-              "type": "display_math",
-              "latex": "A=2\\pi(9)^2=162\\pi\\approx508.9\\text{ cm}^2"
-            }
-          ]
-        }
-      ],
-      "verification_note": "The hemisphere’s results are half the corresponding sphere results, and the radius used is half the stated diameter."
-    },
-    {
-      "stable_key": "g5-56-composite",
-      "position": 9,
-      "type": "explanation",
-      "title": "Composite solids and exposed surfaces",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "For a composite solid, add volumes of joined pieces and subtract volumes of holes or removed pieces. For surface area, count only surfaces exposed to air, liquid, paint or wrapping. A circular join between a cone and hemisphere is internal, so it is excluded from the outside area. Write a short surface inventory before calculating."
-        },
-        {
-          "type": "text",
-          "text": "Convert all lengths to one unit before using formulas. Since 1 m = 100 cm, 1 m² = 10,000 cm² and 1 m³ = 1,000,000 cm³. Keep π and unrounded intermediate values on the calculator, then round once at the end and attach the correct square or cubic unit."
-        }
-      ]
-    },
-    {
-      "stable_key": "g5-56-composite-example",
-      "position": 10,
-      "type": "worked_example",
-      "title": "Worked example: cone on a hemisphere",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "A solid is made by joining a cone of radius 4 cm and perpendicular height 3 cm to a hemisphere of radius 4 cm, flat face to flat face. Find its volume and its exposed surface area in terms of π."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Volume: add the two parts."
-            },
-            {
-              "type": "display_math",
-              "latex": "V=\\frac13\\pi(4)^2(3)+\\frac23\\pi(4)^3=16\\pi+\\frac{128}{3}\\pi=\\frac{176}{3}\\pi\\text{ cm}^3"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Surface: the circular join is inside the solid, so only the two curved surfaces are exposed. The cone’s slant height is √(4² + 3²) = 5 cm."
-            },
-            {
-              "type": "display_math",
-              "latex": "S=\\pi(4)(5)+2\\pi(4)^2=20\\pi+32\\pi=52\\pi\\text{ cm}^2"
-            }
-          ]
-        }
-      ],
-      "verification_note": "As decimals, V ≈ 184.3 cm³ and S ≈ 163.4 cm². Neither flat circle is counted, because both lie on the join."
-    },
-    {
-      "stable_key": "g5-56-similar-solids",
-      "position": 11,
-      "type": "explanation",
-      "title": "Similar solids: area and volume scale factors",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "Two solids are similar when one is an enlargement of the other: every length is multiplied by the same scale factor k. An area is found by multiplying two lengths, so every area, including surface area, is multiplied by k². A volume is found by multiplying three lengths, so the volume is multiplied by k³."
-        },
-        {
-          "type": "display_math",
-          "latex": "\\text{length}\\times k,\\qquad\\text{area}\\times k^2,\\qquad\\text{volume}\\times k^3"
-        },
-        {
-          "type": "text",
-          "text": "Liquid in a cone held vertex down forms a smaller cone that is similar to the container, because its sloping sides lie along the container’s sides. If you know what fraction of the volume is filled, take the cube root to find the length scale factor. In the same way, if the radius of a sphere increases by 10%, then k = 1.1 and the volume is multiplied by 1.1³ = 1.331, an increase of 33.1%."
-        }
-      ]
-    },
-    {
-      "stable_key": "g5-56-similar-example",
-      "position": 12,
-      "type": "worked_example",
-      "title": "Worked example: depth of liquid in a cone",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "A cone-shaped container of height 24 cm is held vertex down. Water fills "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\frac{27}{64}"
-        },
-        {
-          "type": "text",
-          "text": " of its volume and forms a smaller cone at the tip. Find the depth of the water."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "The water cone is similar to the container, so its volume is k³ times the full volume, where k is the ratio of the depths."
-            },
-            {
-              "type": "display_math",
-              "latex": "k^3=\\frac{27}{64}\\quad\\Rightarrow\\quad k=\\sqrt[3]{\\frac{27}{64}}=\\frac34"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "\\text{depth}=\\frac34\\times24=18\\text{ cm}"
-            }
-          ]
-        }
-      ],
-      "verification_note": "Check: (18 ÷ 24)³ = (3/4)³ = 27/64. The water is three quarters of the way up, although less than half the volume is filled, because the cone is narrow at the tip."
-    },
-    {
-      "stable_key": "g5-56-errors",
-      "position": 13,
-      "type": "explanation",
-      "title": "Common errors to check",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "Before giving an answer, check for these errors: using the diameter as r; using the slant height l in a volume formula, or the vertical height h in πrl; adding a circular base to an open cone or bowl; forgetting the one-third in a pyramid or cone volume; and multiplying a volume by k instead of k³."
-        }
-      ]
-    },
-    {
-      "stable_key": "g5-56-recall",
-      "position": 14,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: the volume of a pyramid",
       "prompt": [
         {
           "type": "text",
-          "text": "A sphere has diameter 12 cm. Enter its surface area as a multiple of π; for example, enter 20 for 20π."
+          "text": "A pyramid has a rectangular base 9 cm by 4 cm and a perpendicular height of 10 cm. Find its volume, in cm³. Enter the number only."
         }
       ],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "144",
-        "canonical_latex": "144\\pi\\text{ cm}^2",
+        "canonical_answer": "120",
+        "canonical_latex": "120",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -435,27 +706,1605 @@
       "feedback": [
         {
           "type": "text",
-          "text": "The radius is 6 cm, so 4πr² = 4π(6²) = 144π cm²."
+          "text": "The base area is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "9 \\times 4 = 36"
+        },
+        {
+          "type": "text",
+          "text": " cm². "
+        },
+        {
+          "type": "inline_math",
+          "latex": "V = \\frac{1}{3} \\times 36 \\times 10 = 12 \\times 10 = 120"
+        },
+        {
+          "type": "text",
+          "text": " cm³. A common wrong answer is 360, which forgets the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{3}"
+        },
+        {
+          "type": "text",
+          "text": ": that is the volume of the cuboid with the same base and height."
+        }
+      ]
+    },
+    {
+      "stable_key": "g5-56-pyramid-reverse-example",
+      "position": 8,
+      "type": "worked_example",
+      "title": "Example 2: work backwards from the volume",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A pyramid has a rectangular base 8 cm by 6 cm. Its volume is 224 cm³.\n(a) Find its perpendicular height.\n(b) The pyramid is made of clay. It is reshaped into a cuboid with a base 8 cm by 7 cm. No clay is lost. Find the height of the cuboid."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The base area is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "8 \\times 6 = 48"
+            },
+            {
+              "type": "text",
+              "text": " cm². Put the numbers into the formula."
+            },
+            {
+              "type": "display_math",
+              "latex": "224 = \\frac{1}{3} \\times 48 \\times h = 16h \\quad\\Rightarrow\\quad h = 224 \\div 16 = 14 \\text{ cm}"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) No clay is lost, so the cuboid's volume is also 224 cm³. Its base area is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "8 \\times 7 = 56"
+            },
+            {
+              "type": "text",
+              "text": " cm²."
+            },
+            {
+              "type": "display_math",
+              "latex": "56 \\times \\text{height} = 224 \\quad\\Rightarrow\\quad \\text{height} = 224 \\div 56 = 4 \\text{ cm}"
+            },
+            {
+              "type": "text",
+              "text": "Why \"no clay is lost\" matters: it tells you the volume stays the same, even though the shape changes."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) Put it back: ⅓ × 48 × 14 = 16 × 14 = 224 ✓. Without the ⅓ you would get 224 ÷ 48, which is not even a whole number. (b) 8 × 7 × 4 = 224 ✓."
+    },
+    {
+      "stable_key": "g5-56-cone-example",
+      "position": 9,
+      "type": "worked_example",
+      "title": "Example 3: a cone, with the slant height first",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A closed cone has base radius 4 cm and perpendicular height 7.5 cm. Leave your answers in terms of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "g5-lesson-06-closed-cone"
+        },
+        {
+          "type": "text",
+          "text": "(a) Find its slant height.\n(b) Find its volume.\n(c) Find its total surface area.\n(d) Use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi \\approx \\frac{22}{7}"
+        },
+        {
+          "type": "text",
+          "text": " to give the total surface area as a number, correct to 1 decimal place."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The radius, the height and the slant height make a right-angled triangle."
+            },
+            {
+              "type": "display_math",
+              "latex": "l^2 = 4^2 + 7.5^2 = 16 + 56.25 = 72.25, \\qquad l = 8.5 \\text{ cm}"
+            },
+            {
+              "type": "text",
+              "text": "By hand: 4, 7.5, 8.5 is half of 8, 15, 17, a known triple. Check: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "8.5^2 = 72.25"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Use the perpendicular height, not the slant height."
+            },
+            {
+              "type": "display_math",
+              "latex": "V = \\frac{1}{3} \\times \\pi \\times 4^2 \\times 7.5 = \\frac{1}{3} \\times 16 \\times 7.5 \\times \\pi = 16 \\times 2.5 \\times \\pi = 40\\pi \\text{ cm}^3"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Closed cone: the curved surface plus the circular base."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\pi r l + \\pi r^2 = \\pi \\times 4 \\times 8.5 + \\pi \\times 4^2 = 34\\pi + 16\\pi = 50\\pi \\text{ cm}^2"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(d) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "50 \\times \\frac{22}{7} = \\frac{1100}{7} = 157\\tfrac{1}{7} \\approx 157.1"
+            },
+            {
+              "type": "text",
+              "text": " cm²."
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) 8.5 cm is longer than both 4 cm and 7.5 cm, as a hypotenuse must be. (b) The cylinder with the same base and height has volume 16 × 7.5 × π = 120π, and 40π is one third of it. (c) The base (16π) is less than the curved surface (34π), which makes sense for a tall cone."
+    },
+    {
+      "stable_key": "g5-56-recall-cone",
+      "position": 10,
+      "type": "active_recall",
+      "title": "Quick check: the curved surface of a cone",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A cone has base radius 5 cm and perpendicular height 12 cm. Its curved surface area is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k\\pi"
+        },
+        {
+          "type": "text",
+          "text": " cm². Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ". Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "65",
+        "canonical_latex": "65",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "First the slant height: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "l^2 = 5^2 + 12^2 = 169"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "l = 13"
+        },
+        {
+          "type": "text",
+          "text": " cm. Curved surface "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= \\pi r l = \\pi \\times 5 \\times 13 = 65\\pi"
+        },
+        {
+          "type": "text",
+          "text": " cm², so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = 65"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 60, from using the height 12 instead of the slant height. Another is 90, which adds the base "
+        },
+        {
+          "type": "inline_math",
+          "latex": "25\\pi"
+        },
+        {
+          "type": "text",
+          "text": ": the question asks for the curved surface only."
+        }
+      ]
+    },
+    {
+      "stable_key": "g5-56-errors",
+      "position": 11,
+      "type": "explanation",
+      "title": "Common mistakes (1): choosing the right lengths",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: using the diameter as the radius.\nWrong working: \"A sphere has diameter 12 cm, so its surface area is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4\\pi \\times 12^2 = 576\\pi"
+        },
+        {
+          "type": "text",
+          "text": " cm²\".\nWhy it is wrong: the radius is half the diameter, 6 cm. The area is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4\\pi \\times 6^2 = 144\\pi"
+        },
+        {
+          "type": "text",
+          "text": " cm². Using 12 makes it 4 times too big.\nHow to spot it: underline the word \"diameter\" and halve it before you start."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 2: using the slant height in a volume.\nWrong working: \"The cone has "
+        },
+        {
+          "type": "inline_math",
+          "latex": "r = 4"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "l = 8.5"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "V = \\frac{1}{3}\\pi \\times 16 \\times 8.5"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: volume needs the perpendicular height, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h = 7.5"
+        },
+        {
+          "type": "text",
+          "text": " cm. The slant height is longer, so the answer comes out too big.\nHow to spot it: ask: does this length meet the base at 90°? Only that length is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 3: using the height in the curved surface.\nWrong working: \"Curved surface "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= \\pi r h = \\pi \\times 5 \\times 12 = 60\\pi"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: the curved surface uses the slant height: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi r l = \\pi \\times 5 \\times 13 = 65\\pi"
+        },
+        {
+          "type": "text",
+          "text": ". The surface slopes, so it is longer than the height.\nHow to spot it: if the question gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h"
+        },
+        {
+          "type": "text",
+          "text": " and asks for an area, you almost always need "
+        },
+        {
+          "type": "inline_math",
+          "latex": "l"
+        },
+        {
+          "type": "text",
+          "text": " first, by Pythagoras."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 4: forgetting the one third.\nWrong working: \"Pyramid with base 36 cm² and height 10 cm: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "V = 36 \\times 10 = 360"
+        },
+        {
+          "type": "text",
+          "text": " cm³\".\nWhy it is wrong: that is the prism. A pyramid is one third of it: 120 cm³.\nHow to spot it: pyramids and cones come to a point. Things that come to a point have "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{3}"
+        },
+        {
+          "type": "text",
+          "text": " in the volume."
+        }
+      ]
+    },
+    {
+      "stable_key": "g5-56-sphere-example",
+      "position": 12,
+      "type": "worked_example",
+      "title": "Example 4: a hemispherical bowl",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "An open bowl is a hemisphere with inside diameter 18 cm. Leave your answers in terms of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi"
+        },
+        {
+          "type": "text",
+          "text": ".\n(a) Find how much water the bowl can hold (its capacity).\n(b) Find the area of the inside surface of the bowl.\n(c) A solid hemisphere has the same radius. Find its total surface area."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The radius is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "18 \\div 2 = 9"
+            },
+            {
+              "type": "text",
+              "text": " cm. The capacity is the volume of the hemisphere, half of a sphere."
+            },
+            {
+              "type": "display_math",
+              "latex": "V = \\frac{2}{3}\\pi r^3 = \\frac{2}{3} \\times 729 \\times \\pi = 2 \\times 243 \\times \\pi = 486\\pi \\text{ cm}^3"
+            },
+            {
+              "type": "text",
+              "text": "By hand: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "9^3 = 9 \\times 9 \\times 9 = 81 \\times 9 = 729"
+            },
+            {
+              "type": "text",
+              "text": ", and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "729 \\div 3 = 243"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The bowl is open, so there is no flat face. Only the curved surface counts."
+            },
+            {
+              "type": "display_math",
+              "latex": "2\\pi r^2 = 2 \\times 81 \\times \\pi = 162\\pi \\text{ cm}^2"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) A solid hemisphere has the curved surface and a flat circle."
+            },
+            {
+              "type": "display_math",
+              "latex": "2\\pi r^2 + \\pi r^2 = 162\\pi + 81\\pi = 243\\pi \\text{ cm}^2"
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) The whole sphere would hold ⁴⁄₃ × 729π = 972π, and 486π is half of it. (b) The whole sphere's surface is 4 × 81π = 324π, and 162π is half of it. (c) 243π = 3πr² with r² = 81 ✓."
+    },
+    {
+      "stable_key": "g5-56-recall",
+      "position": 13,
+      "type": "active_recall",
+      "title": "Quick check: the surface area of a sphere",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A sphere has diameter 12 cm. Its surface area is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k\\pi"
+        },
+        {
+          "type": "text",
+          "text": " cm². Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ". Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "144",
+        "canonical_latex": "144",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The radius is 6 cm. Surface area "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 4\\pi r^2 = 4 \\times 36 \\times \\pi = 144\\pi"
+        },
+        {
+          "type": "text",
+          "text": " cm², so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = 144"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 576, which uses the diameter 12 as the radius. Another is 288, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 \\times 6 \\times 12"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "g5-56-composite",
+      "position": 14,
+      "type": "explanation",
+      "title": "Composite solids: add, take away and count the outside",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A composite solid is made of simpler solids joined together, or with a piece taken out."
+        },
+        {
+          "type": "text",
+          "text": "\n\n• Volume: add the volumes of the pieces. Take away the volume of any hole.\n• Surface area: count only the surfaces on the outside, the ones you could paint or touch."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy the join does not count. When a cone sits on a hemisphere, the flat circle of the cone and the flat circle of the hemisphere are pressed together. They are inside the solid now. You cannot paint them."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMake a list of the outside surfaces before you calculate. For example: \"the curved surface of the cone and the curved surface of the hemisphere, but no flat circles\"."
+        }
+      ]
+    },
+    {
+      "stable_key": "g5-56-composite-example",
+      "position": 15,
+      "type": "worked_example",
+      "title": "Example 5: a cone on a hemisphere",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A solid toy is a cone of radius 4 cm and perpendicular height 3 cm, fixed on top of a hemisphere of radius 4 cm. The flat faces fit exactly. Answer each part, and leave your answers in terms of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "g5-lesson-06-toy"
+        },
+        {
+          "type": "text",
+          "text": "(a) Find the volume of the toy.\n(b) Find the total surface area of the toy."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Add the two volumes."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{cone} = \\frac{1}{3} \\times \\pi \\times 16 \\times 3 = 16\\pi, \\qquad \\text{hemisphere} = \\frac{2}{3} \\times \\pi \\times 64 = \\frac{128}{3}\\pi"
+            },
+            {
+              "type": "display_math",
+              "latex": "V = 16\\pi + \\frac{128}{3}\\pi = \\frac{48}{3}\\pi + \\frac{128}{3}\\pi = \\frac{176}{3}\\pi = 58\\tfrac{2}{3}\\pi \\text{ cm}^3"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Outside surfaces: the curved surface of the cone and the curved surface of the hemisphere. The flat circles are on the join."
+            },
+            {
+              "type": "text",
+              "text": "\n\nThe slant height of the cone: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "l^2 = 4^2 + 3^2 = 25"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "l = 5"
+            },
+            {
+              "type": "text",
+              "text": " cm."
+            },
+            {
+              "type": "display_math",
+              "latex": "S = \\pi \\times 4 \\times 5 + 2 \\times \\pi \\times 4^2 = 20\\pi + 32\\pi = 52\\pi \\text{ cm}^2"
+            }
+          ]
+        }
+      ],
+      "verification_note": "(a) The hemisphere (128/3 π, about 42.7π) is bigger than the cone (16π), which makes sense: the cone is only 3 cm high, but the hemisphere is 4 cm deep. (b) If you wrongly added both flat circles, you would get 52π + 32π = 84π. Neither circle can be painted, so 52π is right."
+    },
+    {
+      "stable_key": "g5-56-recall-composite",
+      "position": 16,
+      "type": "active_recall",
+      "title": "Quick check: the outside of a composite solid",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A solid is a cylinder of radius 3 cm and height 10 cm, with a hemisphere of radius 3 cm fixed on its top face. The bottom of the cylinder is a flat circle. The total surface area is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k\\pi"
+        },
+        {
+          "type": "text",
+          "text": " cm². Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ". Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "87",
+        "canonical_latex": "87",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Outside: the curved surface of the cylinder, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2\\pi r h = 2 \\times 3 \\times 10 \\times \\pi = 60\\pi"
+        },
+        {
+          "type": "text",
+          "text": "; the bottom circle, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi r^2 = 9\\pi"
+        },
+        {
+          "type": "text",
+          "text": "; and the curved surface of the hemisphere, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2\\pi r^2 = 18\\pi"
+        },
+        {
+          "type": "text",
+          "text": ". Total "
+        },
+        {
+          "type": "inline_math",
+          "latex": "60\\pi + 9\\pi + 18\\pi = 87\\pi"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = 87"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 96, which also counts the top circle of the cylinder. It is covered by the hemisphere."
+        }
+      ]
+    },
+    {
+      "stable_key": "g5-56-similar-solids",
+      "position": 17,
+      "type": "explanation",
+      "title": "Similar solids: lengths, areas and volumes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Two solids are similar if one is an enlargement of the other: every length is multiplied by the same scale factor "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\text{lengths} \\times k, \\qquad \\text{areas} \\times k^2, \\qquad \\text{volumes} \\times k^3"
+        },
+        {
+          "type": "text",
+          "text": "Why. An area is found by multiplying two lengths, so it is multiplied by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k \\times k = k^2"
+        },
+        {
+          "type": "text",
+          "text": ". A volume is found by multiplying three lengths, so it is multiplied by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k \\times k \\times k = k^3"
+        },
+        {
+          "type": "text",
+          "text": ". For example, a cube of side 2 cm has volume 8 cm³. Double the side to 4 cm and the volume is 64 cm³: 8 times as much, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2^3 = 8"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nLiquid in a cone. When a cone is held vertex down, the liquid inside makes a smaller cone. Its sloping sides lie along the container's sides, so it is similar to the container. Its depth and radius are both "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " times the container's."
+        },
+        {
+          "type": "text",
+          "text": "\n\nGoing backwards. If you know the volume factor, take the cube root to get "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ". If the volume is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{27}{64}"
+        },
+        {
+          "type": "text",
+          "text": " of the full cone, then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k = \\frac{3}{4}"
+        },
+        {
+          "type": "text",
+          "text": ", because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3^3 = 27"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4^3 = 64"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "g5-56-similar-example",
+      "position": 18,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): water in a cone",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A container is a cone with radius 8 cm and height 24 cm. It is held vertex down. Water fills "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{27}{64}"
+        },
+        {
+          "type": "text",
+          "text": " of its volume. Leave your answers in terms of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi"
+        },
+        {
+          "type": "text",
+          "text": " where needed."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "g5-lesson-06-liquid"
+        },
+        {
+          "type": "text",
+          "text": "(a) Find the depth of the water.\n(b) Find the radius of the water surface, and the volume of the water.\n(c) All the water is poured into an empty cylinder of radius 6 cm. Find the depth of the water in the cylinder.\n(d) How much more water is needed to fill the cone?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The water is a cone similar to the container. Its volume is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k^3"
+            },
+            {
+              "type": "text",
+              "text": " times the container's."
+            },
+            {
+              "type": "display_math",
+              "latex": "k^3 = \\frac{27}{64} \\quad\\Rightarrow\\quad k = \\frac{3}{4}, \\qquad \\text{depth} = \\frac{3}{4} \\times 24 = 18 \\text{ cm}"
+            },
+            {
+              "type": "text",
+              "text": "Why it is not "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{27}{64} \\times 24"
+            },
+            {
+              "type": "text",
+              "text": ": that would treat the volume factor as a length factor."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The radius is also multiplied by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{3}{4} \\times 8 = 6"
+            },
+            {
+              "type": "text",
+              "text": " cm."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{water} = \\frac{1}{3} \\times \\pi \\times 6^2 \\times 18 = 36 \\times 6 \\times \\pi = 216\\pi \\text{ cm}^3"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) The cylinder holds "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\pi \\times 6^2 \\times d = 36\\pi d"
+            },
+            {
+              "type": "text",
+              "text": ". The volume stays "
+            },
+            {
+              "type": "inline_math",
+              "latex": "216\\pi"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "36\\pi d = 216\\pi \\quad\\Rightarrow\\quad d = 216 \\div 36 = 6 \\text{ cm}"
+            },
+            {
+              "type": "text",
+              "text": "Why it is only 6 cm: the cylinder's radius, 6 cm, is the same as the radius of the water surface, so the cylinder and the water cone have the same base. A cylinder holds three times as much as a cone with the same base and height, so the water reaches one third of the 18 cm."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(d) The full cone holds "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{3} \\times \\pi \\times 64 \\times 24 = 64 \\times 8 \\times \\pi = 512\\pi"
+            },
+            {
+              "type": "text",
+              "text": " cm³."
+            },
+            {
+              "type": "display_math",
+              "latex": "512\\pi - 216\\pi = 296\\pi \\text{ cm}^3"
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check (b) another way: 27/64 × 512π = 27 × 8π = 216π ✓, the same as from r = 6 and h = 18. In (a), the water is three quarters of the way up, but it is less than half the volume (27/64 < 32/64), because the cone is narrow at the bottom. In (c), 18 ÷ 3 = 6 ✓."
+    },
+    {
+      "stable_key": "g5-56-errors-2",
+      "position": 19,
+      "type": "explanation",
+      "title": "Common mistakes (2): surfaces, units and scale factors",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 5: counting the join.\nWrong working: \"Toy surface "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 20\\pi + 32\\pi + 16\\pi + 16\\pi = 84\\pi"
+        },
+        {
+          "type": "text",
+          "text": "\", adding both flat circles.\nWhy it is wrong: the two flat circles are pressed together inside the toy. Only the outside counts: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "52\\pi"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: list the outside surfaces in words before you add."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 6: adding a base to an open solid.\nWrong working: \"The open bowl has inside area "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2\\pi r^2 + \\pi r^2 = 243\\pi"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: an open bowl has no flat top. Its inside area is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2\\pi r^2 = 162\\pi"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: look for \"open\", \"hollow\", \"no lid\" and \"party hat\". They mean no base."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 7: changing cubic units by 100.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.5 \\text{ m}^3 = 0.5 \\times 100 = 50 \\text{ cm}^3"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: a cubic metre is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100 \\times 100 \\times 100 = 1000000"
+        },
+        {
+          "type": "text",
+          "text": " cm³. So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.5 \\text{ m}^3 = 500000 \\text{ cm}^3"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: change the lengths to cm first, then work out the volume."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 8: using "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " for a volume.\nWrong working: \"The water is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{4}"
+        },
+        {
+          "type": "text",
+          "text": " of the depth, so it is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{4}"
+        },
+        {
+          "type": "text",
+          "text": " of the volume\".\nWhy it is wrong: volumes are multiplied by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k^3"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\left(\\frac{3}{4}\\right)^3 = \\frac{27}{64}"
+        },
+        {
+          "type": "text",
+          "text": ", less than half.\nHow to spot it: say \"length "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ", area "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k^2"
+        },
+        {
+          "type": "text",
+          "text": ", volume "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k^3"
+        },
+        {
+          "type": "text",
+          "text": "\" every time."
+        }
+      ]
+    },
+    {
+      "stable_key": "g5-56-exam-tips",
+      "position": 20,
+      "type": "explanation",
+      "title": "Exam tips: wording, layout and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"Diameter\": halve it. \"Radius\": use it as it is.\n• \"Perpendicular height\" or \"vertical height\": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h"
+        },
+        {
+          "type": "text",
+          "text": ", for volume. \"Slant height\": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "l"
+        },
+        {
+          "type": "text",
+          "text": ", for curved area.\n• \"Open\", \"closed\", \"solid\", \"hollow\": decide which flat faces count.\n• \"In terms of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi"
+        },
+        {
+          "type": "text",
+          "text": "\": keep "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi"
+        },
+        {
+          "type": "text",
+          "text": ". \"Use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi \\approx \\frac{22}{7}"
+        },
+        {
+          "type": "text",
+          "text": "\": multiply at the end. A radius that is a multiple of 7 makes this easy.\n• \"Melted down and recast\", \"no metal is lost\": the volume stays the same."
+        },
+        {
+          "type": "text",
+          "text": "\n\nLayout. Write the formula in letters first, then with numbers, then the answer with its unit. For a composite solid, write a list of the outside surfaces."
+        },
+        {
+          "type": "text",
+          "text": "\n\nCheck your answer by hand:\n1. Units: cm³ for volume, cm² for area.\n2. A pyramid or cone is one third of the matching prism or cylinder. Work out the prism and compare.\n3. A slant height is longer than the height and longer than the radius.\n4. Put the answer back into the formula when you worked backwards.\n5. Cubes to know: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2^3 = 8"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3^3 = 27"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4^3 = 64"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5^3 = 125"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6^3 = 216"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "9^3 = 729"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10^3 = 1000"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nTyping answers. When the answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k\\pi"
+        },
+        {
+          "type": "text",
+          "text": ", type only "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": ", such as 65. If "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": " is a fraction, you may type it as a fraction, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "176/3"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "g5-56-recall-challenge",
+      "position": 21,
+      "type": "active_recall",
+      "title": "Challenge check: melt and recast",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A solid metal sphere of radius 6 cm is melted down. All the metal is used to make solid cones, each with base radius 3 cm and perpendicular height 4 cm. No metal is lost. How many cones are made? Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "24",
+        "canonical_latex": "24",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Sphere: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{4}{3}\\pi \\times 6^3 = \\frac{4}{3} \\times 216 \\times \\pi = 288\\pi"
+        },
+        {
+          "type": "text",
+          "text": " cm³. One cone: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{3}\\pi \\times 3^2 \\times 4 = 12\\pi"
+        },
+        {
+          "type": "text",
+          "text": " cm³. Number of cones "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 288\\pi \\div 12\\pi = 24"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 8, which forgets the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{3}"
+        },
+        {
+          "type": "text",
+          "text": " in the cone: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi \\times 9 \\times 4 = 36\\pi"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "288 \\div 36 = 8"
+        },
+        {
+          "type": "text",
+          "text": ". Another is 72, which uses "
+        },
+        {
+          "type": "inline_math",
+          "latex": "r"
+        },
+        {
+          "type": "text",
+          "text": " instead of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "r^2"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{3} \\times \\pi \\times 3 \\times 4 = 4\\pi"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "288 \\div 4 = 72"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ]
     },
     {
       "stable_key": "g5-lesson-06-summary",
-      "position": 15,
+      "position": 22,
       "type": "summary",
-      "title": "Mensuration checklist",
+      "title": "Summary: pyramid, cone and sphere on one screen",
       "blocks": [
         {
           "type": "text",
-          "text": "Mark radius versus diameter and vertical height versus slant height. Choose volume or surface area, list the exposed faces, and convert lengths before substituting."
+          "text": "Lengths: radius (half the diameter), perpendicular height "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h"
         },
         {
           "type": "text",
-          "text": "Use cubic units for volume and square units for area. Retain π and full calculator precision until the final line, round only as requested, and check that a one-third or one-half factor has not been missed."
+          "text": " for volume, slant height "
+        },
+        {
+          "type": "inline_math",
+          "latex": "l"
         },
         {
           "type": "text",
-          "text": "For similar solids with length scale factor k, multiply areas by k² and volumes by k³; to go from a volume ratio back to a length ratio, take the cube root."
+          "text": " for curved area. For a cone, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "l^2 = r^2 + h^2"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nPyramid: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "V = \\frac{1}{3} \\times \\text{base area} \\times h"
+        },
+        {
+          "type": "text",
+          "text": ". Surface: base + every triangle ("
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2} \\times \\text{edge} \\times \\text{slant height}"
+        },
+        {
+          "type": "text",
+          "text": ")."
+        },
+        {
+          "type": "text",
+          "text": "\n\nCone: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "V = \\frac{1}{3}\\pi r^2 h"
+        },
+        {
+          "type": "text",
+          "text": ". Curved surface "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi r l"
+        },
+        {
+          "type": "text",
+          "text": ". Closed: add "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\pi r^2"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nSphere: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "V = \\frac{4}{3}\\pi r^3"
+        },
+        {
+          "type": "text",
+          "text": ", surface "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4\\pi r^2"
+        },
+        {
+          "type": "text",
+          "text": ". Hemisphere: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "V = \\frac{2}{3}\\pi r^3"
+        },
+        {
+          "type": "text",
+          "text": ", curved "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2\\pi r^2"
+        },
+        {
+          "type": "text",
+          "text": ", solid total "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3\\pi r^2"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nComposite: add or take away volumes. Count only the outside surfaces; joins do not count."
+        },
+        {
+          "type": "text",
+          "text": "\n\nSimilar solids: lengths "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\times k"
+        },
+        {
+          "type": "text",
+          "text": ", areas "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\times k^2"
+        },
+        {
+          "type": "text",
+          "text": ", volumes "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\times k^3"
+        },
+        {
+          "type": "text",
+          "text": ". Melted and recast: the volume stays the same."
+        },
+        {
+          "type": "text",
+          "text": "\n\nCheck: units, the one third, slant height longer than "
+        },
+        {
+          "type": "inline_math",
+          "latex": "h"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "r"
+        },
+        {
+          "type": "text",
+          "text": ", and put the answer back in."
         }
       ]
     }
@@ -465,7 +2314,7 @@
       "asset_key": "g5-lesson-06-pyramid",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g5-lesson-06-pyramid-r3.svg",
+      "path": "assets/g5-lesson-06-pyramid-r5.svg",
       "alt_text": "Square-based pyramid with base side a. The perpendicular height h runs from the apex to the centre of the base with the right angle marked, and the slant height l runs down a triangular face to the midpoint of a base edge. Hidden edges are dashed. V = ⅓ × base area × h.",
       "generation_spec": {
         "renderer": "nextscholar-mensuration-svg-v2",
@@ -718,7 +2567,7 @@
       "asset_key": "g5-lesson-06-cone",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g5-lesson-06-cone-r3.svg",
+      "path": "assets/g5-lesson-06-cone-r5.svg",
       "alt_text": "Cone with base radius r, perpendicular height h from the vertex to the centre of the base with the right angle marked, and slant height l along the sloping surface, with l² = r² + h². The hidden half of the base is dashed.",
       "generation_spec": {
         "renderer": "nextscholar-mensuration-svg-v2",
@@ -869,7 +2718,7 @@
       "asset_key": "g5-lesson-06-sphere",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g5-lesson-06-sphere-r3.svg",
+      "path": "assets/g5-lesson-06-sphere-r5.svg",
       "alt_text": "A sphere with radius r from its centre to the surface, and a solid hemisphere with radius r from the centre of its flat circular face to the edge.",
       "generation_spec": {
         "renderer": "nextscholar-mensuration-svg-v2",
@@ -1006,6 +2855,726 @@
       "sha256": "b14495fd36cac851f811de438a0bff6e0156dc5a34241c9e5ea91f34a29811c1",
       "width": 600,
       "height": 420
+    },
+    {
+      "asset_key": "g5-lesson-06-closed-cone",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g5-lesson-06-closed-cone-r5.svg",
+      "alt_text": "Closed cone with base radius r = 4 cm and perpendicular height h = 7.5 cm from the vertex to the centre of the base, right angle marked. The slant edge is drawn but not labelled. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-mensuration-svg-v2",
+        "diagram_kind": "cone",
+        "lesson_key": "g5-lesson-06",
+        "template": "cone_total_area",
+        "inputs": {
+          "radius": {
+            "value": 4,
+            "unit": "cm"
+          },
+          "height": {
+            "value": 7.5,
+            "unit": "cm"
+          }
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "radius": {
+            "value": 4,
+            "unit": "cm"
+          },
+          "height": {
+            "value": 7.5,
+            "unit": "cm"
+          }
+        },
+        "forbidden_visible_labels": [
+          "157.1",
+          "157.08",
+          "106.8",
+          "106.81",
+          "50.3",
+          "50.27",
+          "8.5",
+          "8.50",
+          "50π",
+          "34π"
+        ],
+        "unknowns": [],
+        "solids": [
+          {
+            "type": "cone",
+            "orientation": "vertex_up",
+            "points": {
+              "O": "O",
+              "V": "V",
+              "L": "L",
+              "R": "R"
+            }
+          }
+        ],
+        "viewbox": [
+          600.0,
+          514.0
+        ],
+        "points": {
+          "O": [
+            340.0,
+            350.0
+          ],
+          "V": [
+            340.0,
+            50.0
+          ],
+          "L": [
+            180.0,
+            350.0
+          ],
+          "R": [
+            500.0,
+            350.0
+          ]
+        },
+        "segments": [
+          {
+            "key": "VL",
+            "from": "V",
+            "to": "L",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "VR",
+            "from": "V",
+            "to": "R",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "VO",
+            "from": "V",
+            "to": "O",
+            "hidden": true,
+            "role": "edge"
+          },
+          {
+            "key": "OR",
+            "from": "O",
+            "to": "R",
+            "hidden": true,
+            "role": "edge"
+          }
+        ],
+        "ellipses": {
+          "base": {
+            "center": "O",
+            "rx": 160.0,
+            "ry": 54.4
+          }
+        },
+        "right_angles": [
+          {
+            "vertex": "O",
+            "arms": [
+              "V",
+              "R"
+            ],
+            "marker_size": 16
+          }
+        ],
+        "leaders": [
+          {
+            "target": "segment:OR",
+            "from": [
+              420.0,
+              350.0
+            ],
+            "to": [
+              444.06,
+              418.75
+            ]
+          },
+          {
+            "target": "segment:VO",
+            "from": [
+              340.0,
+              200.0
+            ],
+            "to": [
+              233.22,
+              162.63
+            ]
+          }
+        ],
+        "labels": [
+          {
+            "text": "r = 4 cm",
+            "target": "segment:OR"
+          },
+          {
+            "text": "h = 7.5 cm",
+            "target": "segment:VO"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "vertical",
+            "points": [
+              "V",
+              "O"
+            ]
+          },
+          {
+            "type": "ellipse_centre",
+            "ellipse": "base",
+            "point": "O"
+          },
+          {
+            "type": "on_ellipse",
+            "ellipse": "base",
+            "points": [
+              "L",
+              "R"
+            ]
+          },
+          {
+            "type": "midpoint",
+            "point": "O",
+            "of": [
+              "L",
+              "R"
+            ]
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "2799a476a9cbd3e7ec8464209ebd13413b82e1867ec7f9d4382d478729cf67ff",
+      "width": 600,
+      "height": 514
+    },
+    {
+      "asset_key": "g5-lesson-06-toy",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g5-lesson-06-toy-r5.svg",
+      "alt_text": "Solid made of a cone joined to a hemisphere of the same radius r = 4 cm. The cone's perpendicular height is h = 3 cm. The joining circle's hidden half is dashed. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-mensuration-svg-v2",
+        "diagram_kind": "cone_hemisphere",
+        "lesson_key": "g5-lesson-06",
+        "template": "cone_hemisphere_volume",
+        "inputs": {
+          "radius": {
+            "value": 4,
+            "unit": "cm"
+          },
+          "height": {
+            "value": 3,
+            "unit": "cm"
+          }
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "radius": {
+            "value": 4,
+            "unit": "cm"
+          },
+          "cone_height": {
+            "value": 3,
+            "unit": "cm"
+          }
+        },
+        "forbidden_visible_labels": [
+          "184.3",
+          "184.31",
+          "50.3",
+          "50.27",
+          "134.0",
+          "134",
+          "134.04"
+        ],
+        "unknowns": [],
+        "solids": [
+          {
+            "type": "cone",
+            "orientation": "vertex_up",
+            "points": {
+              "O": "O",
+              "V": "V",
+              "L": "L",
+              "R": "R"
+            }
+          },
+          {
+            "type": "hemisphere",
+            "open": false,
+            "points": {
+              "O": "hO",
+              "L": "hL",
+              "R": "hR"
+            }
+          }
+        ],
+        "viewbox": [
+          600.0,
+          408.0
+        ],
+        "points": {
+          "hO": [
+            330.0,
+            158.5
+          ],
+          "hL": [
+            180.0,
+            158.5
+          ],
+          "hR": [
+            480.0,
+            158.5
+          ],
+          "O": [
+            330.0,
+            158.5
+          ],
+          "V": [
+            330.0,
+            46.0
+          ],
+          "L": [
+            180.0,
+            158.5
+          ],
+          "R": [
+            480.0,
+            158.5
+          ]
+        },
+        "segments": [
+          {
+            "key": "VL",
+            "from": "V",
+            "to": "L",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "VR",
+            "from": "V",
+            "to": "R",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "VO",
+            "from": "V",
+            "to": "O",
+            "hidden": true,
+            "role": "edge"
+          },
+          {
+            "key": "OR",
+            "from": "O",
+            "to": "R",
+            "hidden": true,
+            "role": "edge"
+          }
+        ],
+        "ellipses": {
+          "hrim": {
+            "center": "hO",
+            "rx": 150.0,
+            "ry": 51.0
+          },
+          "base": {
+            "center": "O",
+            "rx": 150.0,
+            "ry": 51.0
+          }
+        },
+        "right_angles": [
+          {
+            "vertex": "O",
+            "arms": [
+              "V",
+              "R"
+            ],
+            "marker_size": 16
+          }
+        ],
+        "leaders": [
+          {
+            "target": "segment:OR",
+            "from": [
+              405.0,
+              158.5
+            ],
+            "to": [
+              507.31,
+              250.58
+            ]
+          },
+          {
+            "target": "segment:VO",
+            "from": [
+              330.0,
+              102.25
+            ],
+            "to": [
+              258.79,
+              77.33
+            ]
+          }
+        ],
+        "labels": [
+          {
+            "text": "r = 4 cm",
+            "target": "segment:OR"
+          },
+          {
+            "text": "h = 3 cm",
+            "target": "segment:VO"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "vertical",
+            "points": [
+              "V",
+              "O"
+            ]
+          },
+          {
+            "type": "ellipse_centre",
+            "ellipse": "base",
+            "point": "O"
+          },
+          {
+            "type": "on_ellipse",
+            "ellipse": "base",
+            "points": [
+              "L",
+              "R"
+            ]
+          },
+          {
+            "type": "midpoint",
+            "point": "O",
+            "of": [
+              "L",
+              "R"
+            ]
+          },
+          {
+            "type": "same_point",
+            "points": [
+              "hO",
+              "O"
+            ]
+          },
+          {
+            "type": "same_point",
+            "points": [
+              "hR",
+              "R"
+            ]
+          },
+          {
+            "type": "same_point",
+            "points": [
+              "hL",
+              "L"
+            ]
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "4182923fa8d3d3101b878230946189968bc70cf20c1f1a613fb882fa9020a0c9",
+      "width": 600,
+      "height": 408
+    },
+    {
+      "asset_key": "g5-lesson-06-liquid",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g5-lesson-06-liquid-r5.svg",
+      "alt_text": "Conical container held with its vertex pointing down, height h = 24 cm, rim radius r = 8 cm. Liquid fills 27/64 of the volume and forms a smaller cone at the tip; its depth is marked but not given. The cone and the depth are drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-mensuration-svg-v2",
+        "diagram_kind": "inverted_cone_liquid",
+        "lesson_key": "g5-lesson-06",
+        "template": "liquid_depth",
+        "inputs": {
+          "height": {
+            "value": 24,
+            "unit": "cm"
+          },
+          "radius": {
+            "value": 8,
+            "unit": "cm"
+          },
+          "volume_fraction": 0.421875,
+          "volume_fraction_text": "27/64",
+          "draw_true_depth": true
+        },
+        "not_to_scale": false,
+        "dimensions": {
+          "height": {
+            "value": 24,
+            "unit": "cm"
+          },
+          "volume_fraction": 0.421875
+        },
+        "forbidden_visible_labels": [
+          "18",
+          "1/2",
+          "½",
+          "0.5",
+          "half"
+        ],
+        "unknowns": [
+          {
+            "target": "segment:WV",
+            "label": "depth"
+          }
+        ],
+        "solids": [
+          {
+            "type": "cone",
+            "orientation": "vertex_down",
+            "points": {
+              "O": "O",
+              "V": "V",
+              "L": "L",
+              "R": "R"
+            },
+            "liquid_surface": "W"
+          }
+        ],
+        "viewbox": [
+          600.0,
+          526.0
+        ],
+        "points": {
+          "O": [
+            270.0,
+            136.0
+          ],
+          "V": [
+            270.0,
+            436.0
+          ],
+          "L": [
+            170.0,
+            136.0
+          ],
+          "R": [
+            370.0,
+            136.0
+          ],
+          "dim-OR-1": [
+            270.0,
+            86.0
+          ],
+          "dim-OR-2": [
+            370.0,
+            86.0
+          ],
+          "W": [
+            270.0,
+            211.0
+          ],
+          "WL": [
+            195.0,
+            211.0
+          ],
+          "WR": [
+            345.0,
+            211.0
+          ],
+          "dim-OV-1": [
+            398.0,
+            136.0
+          ],
+          "dim-OV-2": [
+            398.0,
+            436.0
+          ],
+          "dim-WV-1": [
+            155.0,
+            211.0
+          ],
+          "dim-WV-2": [
+            155.0,
+            436.0
+          ]
+        },
+        "segments": [
+          {
+            "key": "VL",
+            "from": "V",
+            "to": "L",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "VR",
+            "from": "V",
+            "to": "R",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "VO",
+            "from": "V",
+            "to": "O",
+            "hidden": true,
+            "role": "edge"
+          },
+          {
+            "key": "OR",
+            "from": "O",
+            "to": "R",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "dim-OR",
+            "from": "dim-OR-1",
+            "to": "dim-OR-2",
+            "hidden": false,
+            "role": "dimension"
+          },
+          {
+            "key": "dim-OV",
+            "from": "dim-OV-1",
+            "to": "dim-OV-2",
+            "hidden": false,
+            "role": "dimension"
+          },
+          {
+            "key": "dim-WV",
+            "from": "dim-WV-1",
+            "to": "dim-WV-2",
+            "hidden": false,
+            "role": "dimension"
+          }
+        ],
+        "ellipses": {
+          "base": {
+            "center": "O",
+            "rx": 100.0,
+            "ry": 34.0
+          },
+          "liquid": {
+            "center": "W",
+            "rx": 75.0,
+            "ry": 25.5
+          }
+        },
+        "right_angles": [
+          {
+            "vertex": "O",
+            "arms": [
+              "V",
+              "R"
+            ],
+            "marker_size": 16
+          }
+        ],
+        "dimension_lines": [
+          {
+            "segment": "dim-OR",
+            "measures": "OR"
+          },
+          {
+            "segment": "dim-OV",
+            "measures": "OV"
+          },
+          {
+            "segment": "dim-WV",
+            "measures": "WV"
+          }
+        ],
+        "labels": [
+          {
+            "text": "r = 8 cm",
+            "target": "segment:OR"
+          },
+          {
+            "text": "h = 24 cm",
+            "target": "segment:OV"
+          },
+          {
+            "text": "depth",
+            "target": "segment:WV"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "vertical",
+            "points": [
+              "V",
+              "O"
+            ]
+          },
+          {
+            "type": "ellipse_centre",
+            "ellipse": "base",
+            "point": "O"
+          },
+          {
+            "type": "on_ellipse",
+            "ellipse": "base",
+            "points": [
+              "L",
+              "R"
+            ]
+          },
+          {
+            "type": "midpoint",
+            "point": "O",
+            "of": [
+              "L",
+              "R"
+            ]
+          },
+          {
+            "type": "vertical",
+            "points": [
+              "W",
+              "V"
+            ]
+          },
+          {
+            "type": "collinear",
+            "points": [
+              "V",
+              "WL",
+              "L"
+            ]
+          },
+          {
+            "type": "collinear",
+            "points": [
+              "V",
+              "WR",
+              "R"
+            ]
+          },
+          {
+            "type": "ellipse_centre",
+            "ellipse": "liquid",
+            "point": "W"
+          }
+        ],
+        "min_phone_font_px": 13.13,
+        "drawn_to_scale": {
+          "liquid_depth": true
+        }
+      },
+      "sha256": "586030dcb2aee2b395d8a2003b76d23941465f02149a8ccc1bf99b99b26668c6",
+      "width": 600,
+      "height": 526
     }
   ]
 }

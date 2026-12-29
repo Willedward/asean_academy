@@ -1,56 +1,52 @@
 {
   "stable_key": "gat-b001-b5ff9dbc18",
-  "revision": 1,
+  "revision": 2,
   "status": "draft",
   "pool": "test",
   "type_key": "gat-type-number",
-  "difficulty": 1,
-  "prompt": "Which number comes next? 15, 24, 33, 42, 51, ?",
+  "difficulty": 5,
+  "prompt": "Which number comes next? 2, 9, 28, 65, 126, ?",
   "picture": null,
   "choices": [
     {
       "key": "A",
-      "text": "70",
+      "text": "187",
       "picture": null
     },
     {
       "key": "B",
-      "text": "62",
+      "text": "197",
       "picture": null
     },
     {
       "key": "C",
-      "text": "60",
+      "text": "215",
       "picture": null
     },
     {
       "key": "D",
-      "text": "63",
+      "text": "216",
       "picture": null
     },
     {
       "key": "E",
-      "text": "50",
+      "text": "217",
       "picture": null
     }
   ],
-  "correct_choice": "C",
-  "explanation": "The gaps are all +9.\nSo after 51 comes 60.",
+  "correct_choice": "E",
+  "explanation": "Each number is 1 more than a cube: 1 + 1, 8 + 1, 27 + 1, 64 + 1, 125 + 1.\nThe next cube is 6 x 6 x 6 = 216, so the next number is 217.",
   "marks": 1,
   "provenance": {
-    "author": "gatgen v5 (2 Nov 2026)",
+    "author": "gat_series v1 (13 Dec 2026)",
     "rights": "original",
-    "source_reference": "apps/web/src/living-islands/lib/gatgen.ts",
+    "source_reference": "question_bank/src/question_bank/gat_series.py",
     "generator": {
-      "name": "gatgen",
-      "version": "v5 (2 Nov 2026)",
-      "kind": "number",
-      "seed": 257820694,
-      "settings": {
-        "colour": false,
-        "choices": 5,
-        "right_choice": "C"
-      }
+      "name": "gat_series",
+      "version": "v1 (13 Dec 2026)",
+      "kind": "cubes-plus-one",
+      "seed": 0,
+      "settings": {}
     }
   }
 }

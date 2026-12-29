@@ -1,0 +1,344 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 2,
+  "stable_key": "g2-l5-756",
+  "bank_key": "g3-sec2-g2-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "G2",
+  "primary_outcome": "2.5",
+  "title": "A lamp of unknown height",
+  "difficulty": 5,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "A street lamp is at the top of a vertical post on level ground. Ann, who is 1.5 m tall, stands on the ground some distance from the post, and her shadow is 2 m long. She then walks 3 m further away from the post, in a straight line, and her shadow is now 3 m long."
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": "a",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the height of the lamp above the ground, in m."
+        }
+      ],
+      "marks": 4,
+      "primary_outcome": "2.5",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "6",
+        "canonical_latex": "6",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "m",
+          "accepted": [
+            "m"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The lamp, Ann's head and the tip of her shadow give similar triangles, so her shadow is always the same fraction of her distance from the post."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "If she first stands "
+            },
+            {
+              "type": "inline_math",
+              "latex": "d"
+            },
+            {
+              "type": "text",
+              "text": " m from the post, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{2}{d}=\\frac{3}{d+3}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Shadow length is proportional to Ann's distance from the post, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{2}{d}=\\frac{3}{d+3}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "2d+6=3d\\;\\Rightarrow\\;d=6"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The tip of the shadow is then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "6+2=8"
+            },
+            {
+              "type": "text",
+              "text": " m from the post, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{h}{8}=\\frac{1.5}{2}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "h=6"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Ann and her brother Ben, who is 2 m tall, start together at the foot of the post and walk away from it in the same direction. Ann walks at 0.9 m/s. Ben walks at the steady speed that keeps the tip of his shadow exactly at the tip of Ann's shadow. Find Ben's speed, in m/s."
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "2.5",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "0.8",
+        "canonical_latex": "0.8",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "m/s",
+          "accepted": [
+            "m/s"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "For a person "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " m from the post, the tip of the shadow is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t"
+            },
+            {
+              "type": "text",
+              "text": " m from the post, where "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{t}{6}=\\frac{t-x}{\\text{height}}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Ann's tip is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{4}{3}x"
+            },
+            {
+              "type": "text",
+              "text": " from the post and Ben's tip is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{3}{2}x"
+            },
+            {
+              "type": "text",
+              "text": ", so their tips move at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{4}{3}"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{3}{2}"
+            },
+            {
+              "type": "text",
+              "text": " of their walking speeds."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Ann: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{t}{6}=\\frac{t-x}{1.5}\\Rightarrow t=\\frac{4}{3}x"
+            },
+            {
+              "type": "text",
+              "text": ", so her tip moves at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{4}{3}\\times0.9=1.2"
+            },
+            {
+              "type": "text",
+              "text": " m/s."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Ben: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{t}{6}=\\frac{t-x}{2}\\Rightarrow t=\\frac{3}{2}x"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{3}{2}v=1.2"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "v=0.8"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_marks": 7,
+  "assets": [],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "Approved December maths pilot",
+      "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+    ],
+    "created_at": "2026-12-15T00:00:00Z",
+    "authored_by": "Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Rewritten to be genuinely harder on 20 Dec 2026; needs re-approval before publishing again."
+  }
+}

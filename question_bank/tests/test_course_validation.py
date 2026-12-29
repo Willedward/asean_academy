@@ -25,7 +25,7 @@ def test_complete_secondary_1_course_source_is_valid(repository_root, course_ban
     assert report.course.stable_key == "g3-sec1-math"
     assert len(report.lessons) == 52
     assert len(report.pools.pools) == 72
-    assert report.as_dict()["allocated_question_count"] == 1040
+    assert report.as_dict()["allocated_question_count"] == 1120
     assert not [
         issue
         for issue in non_legacy_diagram_warnings(structural_warnings(report))
@@ -49,7 +49,12 @@ def test_integrated_secondary_1_n5_lessons_meet_the_depth_gate(repository_root):
         assert lesson.position == position
         assert lesson.outcomes == [f"5.{position}"]
         assert lesson_note_depth_shortfalls(lesson) == []
-        assert lesson.assets == []
+        # N5 lessons may carry only checked data-chart diagrams (n5-lesson-05: a growing pattern).
+        assert all(
+            asset.kind == "chart"
+            and (asset.generation_spec or {}).get("renderer") == "nextscholar-data-chart-svg-v1"
+            for asset in lesson.assets
+        )
 
 
 def test_unit_may_have_several_reserve_pools_but_one_checkpoint_pool():
@@ -97,8 +102,8 @@ def test_secondary_2_authored_course_source_is_valid(repository_root, course_ban
         "G2", "S2", "N2", "G4", "G5", "N5", "N6", "N7", "S1",
     ]
     assert len(report.lessons) == 35
-    assert len(report.pools.pools) == 54
-    assert report.as_dict()["allocated_question_count"] == 936
+    assert len(report.pools.pools) == 57
+    assert report.as_dict()["allocated_question_count"] == 978 + 32  # + Sec 2 hard-extension challenges (n2, g5, s1, n6, g2, n5, n7, g4)
     assert not [
         issue
         for issue in non_legacy_diagram_warnings(structural_warnings(report))
@@ -164,7 +169,8 @@ def test_integrated_secondary_2_g5_lesson_meets_the_depth_and_asset_gates(reposi
     assert lesson.stable_key == "g5-lesson-06"
     assert lesson.outcomes == ["5.6"]
     assert lesson_note_depth_shortfalls(lesson) == []
-    assert len(lesson.assets) == 3
+    # Three teaching diagrams and three worked-example diagrams (rewritten notes, revision 5).
+    assert len(lesson.assets) == 6
     for asset in lesson.assets:
         asset_path = course_root / asset.path
         assert asset_path.is_file()
@@ -172,10 +178,8 @@ def test_integrated_secondary_2_g5_lesson_meets_the_depth_and_asset_gates(reposi
 
 
 def test_integrated_secondary_2_n5_lessons_meet_the_depth_gate(repository_root):
-    lesson_root = (
-        repository_root
-        / "backend_resources/courses/g3_math/secondary_2/g2/v1/lessons"
-    )
+    course_root = repository_root / "backend_resources/courses/g3_math/secondary_2/g2/v1"
+    lesson_root = course_root / "lessons"
     lesson_paths = sorted(lesson_root.glob("n5-*.json"))
 
     assert [path.stem for path in lesson_paths] == [
@@ -187,7 +191,17 @@ def test_integrated_secondary_2_n5_lessons_meet_the_depth_gate(repository_root):
         assert lesson.position == position
         assert lesson.outcomes == [f"5.{position + 8}"]
         assert lesson_note_depth_shortfalls(lesson) == []
-        assert lesson.assets == []
+        # Only the expansion, identities and quadratic lessons have a teaching diagram: the grid.
+        expected_assets = {
+            "n5-lesson-09": ["n5-lesson-09-grid"],
+            "n5-lesson-12": ["n5-lesson-12-square-grid"],
+            "n5-lesson-14": ["n5-lesson-14-split-grid"],
+        }.get(lesson.stable_key, [])
+        assert [asset.asset_key for asset in lesson.assets] == expected_assets
+        for asset in lesson.assets:
+            asset_path = course_root / asset.path
+            assert asset_path.is_file()
+            assert hashlib.sha256(asset_path.read_bytes()).hexdigest() == asset.sha256
 
 
 def test_integrated_secondary_2_n6_lessons_meet_the_depth_and_asset_gates(repository_root):
@@ -250,7 +264,9 @@ def test_integrated_secondary_2_s1_lessons_meet_the_depth_and_asset_gates(reposi
         assert lesson.position == position
         assert lesson.outcomes == [f"1.{position + 4}"]
         assert lesson_note_depth_shortfalls(lesson) == []
-        assert len(lesson.assets) == 1
+        # The rewritten s1 notes draw a chart for most worked examples.
+        expected = {"s1-lesson-05": 5, "s1-lesson-06": 4, "s1-lesson-07": 4, "s1-lesson-08": 2, "s1-lesson-09": 3, "s1-lesson-10": 3}.get(lesson.stable_key, 1)
+        assert len(lesson.assets) == expected
         for asset in lesson.assets:
             asset_path = course_root / asset.path
             assert asset_path.is_file()
@@ -355,8 +371,26 @@ def test_all_questions_are_allocated_once(repository_root, course_bank_root):
         item.question_key for pool in report.pools.pools for item in pool.items
     ]
 
-    assert len(allocated) == 1040
-    assert len(set(allocated)) == 1040
+    assert len(allocated) == 1120
+    assert len(set(allocated)) == 1120
+
+
+def test_mixed_topic_pilot_questions_stay_out_of_learner_pools(
+    repository_root, course_bank_root, tmp_path
+):
+    """Questions in a -mixed-b batch are review-only: unpooled is fine, pooled is an error."""
+    source = repository_root / "backend_resources/courses/g3_math/secondary_1/n1/v1"
+    assert validate_course(source, course_bank_root).valid
+    course_root = tmp_path / "course"
+    shutil.copytree(source, course_root)
+    pool_path = course_root / "question_pools/n2.json"
+    payload = json.loads(pool_path.read_text())
+    payload["pools"][0]["items"][-1]["question_key"] = "n2-l3-801"
+    pool_path.write_text(json.dumps(payload))
+
+    report = validate_course(course_root, course_bank_root)
+
+    assert "pool_contains_review_only_question" in {issue.code for issue in report.errors}
 
 
 def test_lesson_required_practice_must_match_its_pool(

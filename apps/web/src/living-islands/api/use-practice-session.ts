@@ -9,6 +9,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { ApiRequestError } from "@/lib/api/errors";
+import { lockFromApiError, planStore } from "../billing/plan-store";
 import {
   getNextQuestion,
   getPracticeSession,
@@ -45,7 +46,7 @@ export const KEPT = "Could not check. Your answer is kept. Try again.";
 /** Part positions in the order the screen shows them (questionFromApi sorts parts by position). */
 const positionsOf = (current: NextQuestionResponse | null) => [...(current?.question?.parts ?? [])].sort((a, b) => a.position - b.position).map((p) => p.position);
 
-export function usePracticeSession(sessionId: string, api: PracticeApi = defaultPracticeApi): PracticeLive & { loading: boolean; assets: AssetResolver } {
+export function usePracticeSession(sessionId: string, api: PracticeApi = defaultPracticeApi): PracticeLive & { loading: boolean; assets: AssetResolver; lessonKey: string | null } {
   const [current, setCurrent] = useState<NextQuestionResponse | null>(null);
   const [attempt, setAttempt] = useState<AttemptResponse | null>(null);
   const [hints, setHints] = useState<HintResponse[]>([]);
@@ -69,7 +70,11 @@ export function usePracticeSession(sessionId: string, api: PracticeApi = default
   const load = useCallback(async () => {
     setBusy(true);
     try { await show(await api.getNextQuestion(sessionId)); }
-    catch (e) { setError(message(e, "Practice could not be loaded.")); }
+    catch (e) {
+      /* an unknown, old or someone else's session (404), or a link that is not a session id (422) */
+      const missing = e instanceof ApiRequestError && (e.status === 404 || e.code === "validation_error");
+      setError(missing ? "We couldn't find this practice paper. It may be an old link." : message(e, "Practice could not be loaded."));
+    }
     finally { setBusy(false); setLoading(false); }
   }, [api, sessionId, show]);
 
@@ -121,17 +126,22 @@ export function usePracticeSession(sessionId: string, api: PracticeApi = default
     finally { setBusy(false); }
   }, [api, busy, current, hintStage, recover, sessionId]);
 
-  const showSolution = useCallback(async (): Promise<boolean> => {
+  /* "shown": the worked solution is open. "skipped": the free plan's weekly worked solutions are used up, so the
+   * server skipped the question without its solution (it still comes back in review). false: nothing happened. */
+  const showSolution = useCallback(async (): Promise<"shown" | "skipped" | false> => {
     const q = current?.question;
     if (!q || busy) return false;
     setBusy(true);
     try {
       const response = await api.giveUp(sessionId, q.stable_key);
-      setSolution(response.solution);
+      setSolution(response.solution ?? null);
       setError(null);
-      return true;
+      if (!response.solution) { planStore.solutionsUsedUp(); return "skipped"; }
+      return "shown";
     } catch (e) {
       if (e instanceof ApiRequestError && e.code === "solution_locked") setError("Show me how opens after 2 tries.");
+      /* the free plan: this week's worked solutions are used up (the sheet says so; hints stay free) */
+      else if (lockFromApiError(e)) setError(null);
       else await recover(e, "The solution could not be opened.");
       return false;
     } finally { setBusy(false); }
@@ -151,6 +161,7 @@ export function usePracticeSession(sessionId: string, api: PracticeApi = default
 
   return {
     loading,
+    lessonKey: current?.session.lesson_key ?? null,
     assets,
     question,
     position: current?.position ?? (current?.session.resolved_count ?? 0) + 1,

@@ -436,7 +436,7 @@ export const tutorEntries: PreviewEntry[] = [
   },
   {
     key: "plan",
-    title: "12 · Free plan: the tutor is part of the Season pass",
+    title: "12 · Free plan: the tutor is part of the Practice + AI Tutor plan",
     group: "AI tutor (V2)",
     canvas: ["TutorPlan.m"],
     render: () => (

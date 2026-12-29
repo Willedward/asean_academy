@@ -13,7 +13,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 
 - Outcome: `4.1`
 - Difficulty: `1`
-- Marks: `1`
+- Marks: `3`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
@@ -24,7 +24,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 
 - Outcome: `4.1`
 - Difficulty: `1`
-- Marks: `1`
+- Marks: `3`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
@@ -35,7 +35,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 
 - Outcome: `4.1`
 - Difficulty: `2`
-- Marks: `2`
+- Marks: `4`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
@@ -46,7 +46,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 
 - Outcome: `4.1`
 - Difficulty: `2`
-- Marks: `2`
+- Marks: `4`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
@@ -57,7 +57,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 
 - Outcome: `4.1`
 - Difficulty: `2`
-- Marks: `2`
+- Marks: `4`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
@@ -67,8 +67,8 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 [Open this question in the HTML preview](index.html#g4-l3-501)
 
 - Outcome: `4.1`
-- Difficulty: `3`
-- Marks: `3`
+- Difficulty: `2`
+- Marks: `5`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
@@ -78,8 +78,8 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 [Open this question in the HTML preview](index.html#g4-l3-502)
 
 - Outcome: `4.1`
-- Difficulty: `3`
-- Marks: `3`
+- Difficulty: `2`
+- Marks: `5`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
@@ -89,8 +89,8 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 [Open this question in the HTML preview](index.html#g4-l4-501)
 
 - Outcome: `4.1`
-- Difficulty: `4`
-- Marks: `4`
+- Difficulty: `3`
+- Marks: `6`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
@@ -100,8 +100,8 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 [Open this question in the HTML preview](index.html#g4-l4-502)
 
 - Outcome: `4.1`
-- Difficulty: `4`
-- Marks: `4`
+- Difficulty: `3`
+- Marks: `6`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
@@ -155,7 +155,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 [Open this question in the HTML preview](index.html#g4-l3-503)
 
 - Outcome: `4.2`
-- Difficulty: `3`
+- Difficulty: `2`
 - Marks: `3`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
@@ -166,7 +166,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 [Open this question in the HTML preview](index.html#g4-l3-504)
 
 - Outcome: `4.2`
-- Difficulty: `3`
+- Difficulty: `2`
 - Marks: `3`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
@@ -177,7 +177,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 [Open this question in the HTML preview](index.html#g4-l3-505)
 
 - Outcome: `4.2`
-- Difficulty: `3`
+- Difficulty: `2`
 - Marks: `3`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
@@ -188,7 +188,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 [Open this question in the HTML preview](index.html#g4-l4-503)
 
 - Outcome: `4.2`
-- Difficulty: `4`
+- Difficulty: `2`
 - Marks: `4`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
@@ -199,7 +199,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 [Open this question in the HTML preview](index.html#g4-l5-501)
 
 - Outcome: `4.2`
-- Difficulty: `5`
+- Difficulty: `2`
 - Marks: `5`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
@@ -211,7 +211,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 
 - Outcome: `4.3`
 - Difficulty: `1`
-- Marks: `1`
+- Marks: `3`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
@@ -222,7 +222,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 
 - Outcome: `4.3`
 - Difficulty: `1`
-- Marks: `1`
+- Marks: `3`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
@@ -255,7 +255,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 
 - Outcome: `4.3`
 - Difficulty: `3`
-- Marks: `3`
+- Marks: `5`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
@@ -266,7 +266,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 
 - Outcome: `4.3`
 - Difficulty: `3`
-- Marks: `3`
+- Marks: `5`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
@@ -277,7 +277,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 
 - Outcome: `4.3`
 - Difficulty: `3`
-- Marks: `3`
+- Marks: `5`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
@@ -287,7 +287,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 [Open this question in the HTML preview](index.html#g4-l4-504)
 
 - Outcome: `4.3`
-- Difficulty: `4`
+- Difficulty: `3`
 - Marks: `4`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`

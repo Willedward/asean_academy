@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { Stage } from "../../art/hornbill-art";
 import { AssetContext, Blocks } from "../../components/blocks";
 import { HornbillPortrait } from "../../components/hornbills";
-import { MathsKeys, insertAtCaret } from "../../components/maths-keys";
+import { MathsKeys, acceptsExact, insertAtCaret } from "../../components/maths-keys";
 import { sampleAsset } from "../../content/sample-course";
 import type { Question } from "../../content/types";
 import { checkAnswer, readsAs, sampleAnswer } from "../../lib/answer-check";
@@ -203,7 +203,6 @@ export function MathsMock({ version, seed: seed0 = 1, sample = false, stage, onC
             <span className={P.pill()}>Question {n + 1}</span>
             <span className={P.pill()}>{q.marks} mark{q.marks === 1 ? "" : "s"}</span>
             <span className={P.pill()}>About {Math.max(1, Math.round(mockPace(q.marks, total, spec.minutes) / 60))} min</span>
-            <span className={P.diff} aria-label={`Difficulty ${q.difficulty} of 5`}>{[1, 2, 3, 4, 5].map((d) => <i key={d} className={P.diffDot(d <= q.difficulty)} />)}</span>
           </div>
           {q.stem.length > 0 && <div className={P.stem}><Blocks blocks={q.stem} /></div>}
           {q.parts.map((p, k) => (
@@ -215,7 +214,7 @@ export function MathsMock({ version, seed: seed0 = 1, sample = false, stage, onC
                 <input className={P.ans()} id={`mmAns${k}`} aria-label={`Answer${p.label ? ` to part ${p.label}` : ""}`} aria-describedby={`mmAns${k}-reads`} placeholder="Your answer" autoComplete="off" spellCheck={false}
                   value={vals[k] ?? ""} onChange={(e) => setVal(k, e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); if (n < qs.length - 1) go(n + 1); } }} />
               </div>
-              <MathsKeys onKey={(key) => { const el = document.getElementById(`mmAns${k}`) as HTMLInputElement | null; if (el) setVal(k, insertAtCaret(el, key)); }} />
+              <MathsKeys exact={acceptsExact(p.response)} onKey={(key) => { const el = document.getElementById(`mmAns${k}`) as HTMLInputElement | null; if (el) setVal(k, insertAtCaret(el, key)); }} />
               {vals[k] && <div id={`mmAns${k}-reads`} className={P.reads} dangerouslySetInnerHTML={{ __html: readsAs(vals[k]!) }} />}
             </div>
           ))}

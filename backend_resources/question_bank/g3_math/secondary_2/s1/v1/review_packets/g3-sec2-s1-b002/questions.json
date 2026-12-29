@@ -1,7 +1,7 @@
 [
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 4,
     "stable_key": "s1-l1-506",
     "bank_key": "g3-sec2-s1-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -10,7 +10,7 @@
     "primary_outcome": "1.10",
     "title": "Estimated mean with four observations per class",
     "difficulty": 1,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -100,7 +100,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 4,
     "stable_key": "s1-l2-510",
     "bank_key": "g3-sec2-s1-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -109,7 +109,7 @@
     "primary_outcome": "1.10",
     "title": "Weighted mean from a symmetric frequency table",
     "difficulty": 2,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -226,7 +226,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "s1-l3-507",
     "bank_key": "g3-sec2-s1-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -235,7 +235,7 @@
     "primary_outcome": "1.10",
     "title": "Missing middle-class frequency from a target mean",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -368,7 +368,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 7,
     "stable_key": "s1-l3-508",
     "bank_key": "g3-sec2-s1-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -376,8 +376,8 @@
     "topic_code": "S1",
     "primary_outcome": "1.5",
     "title": "Observations at or above 10 on a histogram",
-    "difficulty": 3,
-    "calculator_allowed": true,
+    "difficulty": 1,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -397,7 +397,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Use the histogram. How many observations are in the classes "
+            "text": "The histogram shows the mass, x kg, of parcels delivered to a shop in one week. Use the histogram. How many observations are in the classes "
           },
           {
             "type": "inline_math",
@@ -493,7 +493,7 @@
         "asset_key": "s1-l3-508-diagram",
         "kind": "chart",
         "format": "svg",
-        "path": "assets/s1-l3-508-diagram-r4.svg",
+        "path": "assets/s1-l3-508-diagram-r7.svg",
         "alt_text": "Histogram with 3 classes; frequency values 5, 7, 6.",
         "generation_spec": {
           "renderer": "nextscholar-data-chart-svg-v1",
@@ -502,7 +502,7 @@
           "outcome": "1.5",
           "template": "histogram",
           "inputs": {
-            "title": "Frequency histogram",
+            "title": "Masses of parcels",
             "bins": [
               {
                 "start": 0,
@@ -525,7 +525,8 @@
             "y_label": "Frequency",
             "forbidden_visible_labels": [
               "13"
-            ]
+            ],
+            "x_label": "Mass, x (kg)"
           },
           "viewbox": [
             720,
@@ -646,7 +647,7 @@
             "tick_step": 2.0
           }
         },
-        "sha256": "9f37c7e8e3052403a30fb8f96596073711b4ffc6e0de2e8cd9d1cc61f1ea61f5",
+        "sha256": "ef35cb1e6a9bc8b2fc1a1b4d5b587819ec1087fca89be072ce3229744d3db8f5",
         "width": 720,
         "height": 480
       }
@@ -669,7 +670,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 6,
     "stable_key": "s1-l5-501",
     "bank_key": "g3-sec2-s1-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -677,8 +678,8 @@
     "topic_code": "S1",
     "primary_outcome": "1.5",
     "title": "Missing histogram frequency density",
-    "difficulty": 5,
-    "calculator_allowed": true,
+    "difficulty": 3,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -698,7 +699,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "The histogram represents 63 observations in four classes. The classes 0–5, 5–10 and 10–15 have frequencies 13, 19 and 11 respectively. The final class, 15–23, is marked unknown. Find its frequency density."
+            "text": "The histogram shows the time, x minutes, that people waited for a bus. The histogram represents 63 observations in four classes. The classes 0–5, 5–10 and 10–15 have frequencies 13, 19 and 11 respectively. The final class, 15–23, is marked unknown. Find its frequency density."
           }
         ],
         "marks": 5,
@@ -792,8 +793,8 @@
         "asset_key": "s1-l5-501-diagram",
         "kind": "chart",
         "format": "svg",
-        "path": "assets/s1-l5-501-diagram-r3.svg",
-        "alt_text": "Histogram with 4 classes; density values 2.6, 3.8, 2.2, unknown.",
+        "path": "assets/s1-l5-501-diagram-r6.svg",
+        "alt_text": "Histogram with 4 classes; frequency density values 2.6, 3.8, 2.2, unknown.",
         "generation_spec": {
           "renderer": "nextscholar-data-chart-svg-v1",
           "diagram_kind": "histogram",
@@ -801,7 +802,7 @@
           "outcome": "1.5",
           "template": "histogram",
           "inputs": {
-            "title": "Frequency-density histogram",
+            "title": "Waiting times for a bus",
             "bins": [
               {
                 "start": 0,
@@ -826,10 +827,11 @@
             ],
             "y_max": 4,
             "tick_step": 1,
-            "y_label": "Density",
+            "y_label": "Frequency density",
             "forbidden_visible_labels": [
               "2.5"
-            ]
+            ],
+            "x_label": "Waiting time, x (minutes)"
           },
           "viewbox": [
             720,
@@ -969,7 +971,7 @@
             "tick_step": 1.0
           }
         },
-        "sha256": "f981bb65afc38fff52c9b2682859876ef41b997e0dce26e9dc8344e6616baa04",
+        "sha256": "18c40d367ecdc25d4f7788facd7f713b25e2e5c8e7f7c8f990029672e96b26de",
         "width": 720,
         "height": 480
       }
@@ -1249,7 +1251,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "s1-l2-511",
     "bank_key": "g3-sec2-s1-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1354,7 +1356,7 @@
         "asset_key": "s1-l2-511-diagram",
         "kind": "chart",
         "format": "svg",
-        "path": "assets/s1-l2-511-diagram-r4.svg",
+        "path": "assets/s1-l2-511-diagram-r5.svg",
         "alt_text": "Stem-and-leaf diagram. stem 6, leaves 1 4 6 6 9. Key: 6|1 means 61.",
         "generation_spec": {
           "renderer": "nextscholar-data-chart-svg-v1",
@@ -1398,7 +1400,7 @@
           "forbidden_visible_labels": [],
           "min_phone_font_px": 12.43
         },
-        "sha256": "0e1abd78cb3caff58a60400fbb8fa77a67d4bfeddcd08e426efe44c69aca9d9f",
+        "sha256": "d3893c7a7ff8224fa1b00503bf7d6ad96ef5042db3a7da42cc1718c3d10771c5",
         "width": 720,
         "height": 480
       }
@@ -1421,7 +1423,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 7,
     "stable_key": "s1-l3-509",
     "bank_key": "g3-sec2-s1-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1429,8 +1431,8 @@
     "topic_code": "S1",
     "primary_outcome": "1.5",
     "title": "Observations in the last two classes of a histogram",
-    "difficulty": 3,
-    "calculator_allowed": true,
+    "difficulty": 1,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -1450,7 +1452,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Use the histogram. How many observations are in the classes "
+            "text": "The histogram shows the height, x cm, of seedlings grown in a school garden. Use the histogram. How many observations are in the classes "
           },
           {
             "type": "inline_math",
@@ -1546,7 +1548,7 @@
         "asset_key": "s1-l3-509-diagram",
         "kind": "chart",
         "format": "svg",
-        "path": "assets/s1-l3-509-diagram-r4.svg",
+        "path": "assets/s1-l3-509-diagram-r7.svg",
         "alt_text": "Histogram with 3 classes; frequency values 6, 8, 7.",
         "generation_spec": {
           "renderer": "nextscholar-data-chart-svg-v1",
@@ -1555,7 +1557,7 @@
           "outcome": "1.5",
           "template": "histogram",
           "inputs": {
-            "title": "Frequency histogram",
+            "title": "Heights of seedlings",
             "bins": [
               {
                 "start": 0,
@@ -1578,7 +1580,8 @@
             "y_label": "Frequency",
             "forbidden_visible_labels": [
               "15"
-            ]
+            ],
+            "x_label": "Height, x (cm)"
           },
           "viewbox": [
             720,
@@ -1699,7 +1702,7 @@
             "tick_step": 2.0
           }
         },
-        "sha256": "93ee8dd6a821c03a10e451a061da1f6e816e5251e4161485e5eab5df5939fd8a",
+        "sha256": "e1120509d0ae24adfda0222f8f648f3918096e33c6733923eace968aec7759a4",
         "width": 720,
         "height": 480
       }
@@ -1722,7 +1725,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 4,
     "stable_key": "s1-l4-507",
     "bank_key": "g3-sec2-s1-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1730,8 +1733,8 @@
     "topic_code": "S1",
     "primary_outcome": "1.10",
     "title": "Compare grouped means",
-    "difficulty": 4,
-    "calculator_allowed": true,
+    "difficulty": 3,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -2043,7 +2046,7 @@
     "topic_code": "S1",
     "primary_outcome": "1.6",
     "title": "Compare the shapes of two large groups",
-    "difficulty": 3,
+    "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -2145,7 +2148,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "s1-l3-511",
     "bank_key": "g3-sec2-s1-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2154,7 +2157,7 @@
     "primary_outcome": "1.7",
     "title": "How much taller a bar looks on a cut-off axis",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -2274,7 +2277,7 @@
         "asset_key": "s1-l3-511-diagram",
         "kind": "chart",
         "format": "svg",
-        "path": "assets/s1-l3-511-diagram-r4.svg",
+        "path": "assets/s1-l3-511-diagram-r5.svg",
         "alt_text": "Bar chart with First: 140, Second: 155.",
         "generation_spec": {
           "renderer": "nextscholar-data-chart-svg-v1",
@@ -2665,7 +2668,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 5,
+    "revision": 6,
     "stable_key": "s1-l2-513",
     "bank_key": "g3-sec2-s1-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2674,7 +2677,7 @@
     "primary_outcome": "1.7",
     "title": "Apparent increase in museum visitors",
     "difficulty": 2,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -2794,7 +2797,7 @@
         "asset_key": "s1-l2-513-diagram",
         "kind": "chart",
         "format": "svg",
-        "path": "assets/s1-l2-513-diagram-r5.svg",
+        "path": "assets/s1-l2-513-diagram-r6.svg",
         "alt_text": "Bar chart with First day: 105, Second day: 110.",
         "generation_spec": {
           "renderer": "nextscholar-data-chart-svg-v1",
@@ -3045,7 +3048,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 4,
     "stable_key": "s1-l3-512",
     "bank_key": "g3-sec2-s1-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -3054,7 +3057,7 @@
     "primary_outcome": "1.7",
     "title": "Comparing displayed bar heights",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -3174,7 +3177,7 @@
         "asset_key": "s1-l3-512-diagram",
         "kind": "chart",
         "format": "svg",
-        "path": "assets/s1-l3-512-diagram-r3.svg",
+        "path": "assets/s1-l3-512-diagram-r4.svg",
         "alt_text": "Bar chart with First: 150, Second: 164.",
         "generation_spec": {
           "renderer": "nextscholar-data-chart-svg-v1",
@@ -3314,7 +3317,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "s1-l5-502",
     "bank_key": "g3-sec2-s1-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -3322,8 +3325,8 @@
     "topic_code": "S1",
     "primary_outcome": "1.8",
     "title": "Recover the fourth ordered value from mean and median",
-    "difficulty": 5,
-    "calculator_allowed": true,
+    "difficulty": 3,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -3598,7 +3601,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "s1-l2-516",
     "bank_key": "g3-sec2-s1-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -3618,7 +3621,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Use code 1 for mean, 2 for median and 3 for mode. Five monthly electricity bills are S$42, S$44, S$45, S$47 and S$200 (one month had a repair charge). Which measure best describes a typical month without being pulled upward by the unusual bill?"
+            "text": "Use code 1 for mean, 2 for median and 3 for mode. Five monthly electricity bills are $42, $44, $45, $47 and $200 (one month had a repair charge). Which measure best describes a typical month without being pulled upward by the unusual bill?"
           }
         ],
         "marks": 2,
@@ -3660,7 +3663,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The median is S$45, close to most bills. The mean is pulled upward by S$200, and no value repeats. "
+                "text": "The median is $45, close to most bills. The mean is pulled upward by $200, and no value repeats. "
               },
               {
                 "type": "display_math",
@@ -3708,7 +3711,7 @@
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 6,
     "stable_key": "s1-l3-513",
     "bank_key": "g3-sec2-s1-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -3717,14 +3720,14 @@
     "primary_outcome": "1.8",
     "title": "Recover the fifth value from a known mean",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -3820,9 +3823,80 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "The fifth value was 3 units too low. After increasing that value by 3, what is the corrected mean of all five values?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "1.8",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "63/5",
+          "canonical_latex": "\\frac{63}{5}",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Only one entry changes, so the total changes by the correction."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Spread the change in total across five entries."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Only one entry changes, so the total changes by the correction."
+              },
+              {
+                "type": "inline_math",
+                "latex": "(5(12)-20+(20+3))/5"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "\\frac{63}{5}"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 3,
+    "total_marks": 5,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -3834,15 +3908,15 @@
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
       "created_at": "2026-10-15T22:00:00+08:00",
-      "authored_by": "OpenAI Codex",
+      "authored_by": "Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Awaiting Mathematics and editorial review."
+      "review_notes": null
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "s1-l4-508",
     "bank_key": "g3-sec2-s1-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -3850,7 +3924,7 @@
     "topic_code": "S1",
     "primary_outcome": "1.6",
     "title": "Look up counts for each interval",
-    "difficulty": 4,
+    "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -3862,7 +3936,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Use code 1 for a dot diagram, 2 for a histogram and 3 for a grouped frequency table. A school network logs 3,600 reaction times measured to the nearest millisecond. A reader needs to look up how many times fall in each 50 ms band, as numbers rather than a picture. Which code is the most suitable?"
+            "text": "Use code 1 for a dot diagram, 2 for a histogram and 3 for a grouped frequency table. A school network logs 3600 reaction times measured to the nearest millisecond. A reader needs to look up how many times fall in each 50 ms band, as numbers rather than a picture. Which code is the most suitable?"
           }
         ],
         "marks": 4,
@@ -4161,7 +4235,7 @@
     "topic_code": "S1",
     "primary_outcome": "1.9",
     "title": "Compare centre under skew",
-    "difficulty": 3,
+    "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -4295,7 +4369,7 @@
     "topic_code": "S1",
     "primary_outcome": "1.9",
     "title": "Choose a centre that uses every balanced score",
-    "difficulty": 4,
+    "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",

@@ -324,6 +324,12 @@ def _part_answer(part) -> str:
     return response.canonical_answer
 
 
+def _further_reading_text(passage: EnglishPassage) -> str:
+    reading = passage.further_reading
+    link = f" <{reading.url}>" if reading.url else ""
+    return f"{reading.title} ({reading.source}){link}. {reading.note}"
+
+
 def export_english_reviewer_batch(root: Path, batch_path: Path, output: Path) -> dict[str, object]:
     foundation = validate_english_foundation(root)
     if not foundation.valid:
@@ -363,7 +369,20 @@ def export_english_reviewer_batch(root: Path, batch_path: Path, output: Path) ->
                 f"**Instructions:** {question.instructions}",
                 "",
                 *(
-                    [f"**Passage: {passage.title}**", "", *passage.paragraphs, ""]
+                    [
+                        f"**Passage: {passage.title}**",
+                        "",
+                        *[
+                            f"{index}. {paragraph}"
+                            for index, paragraph in enumerate(passage.paragraphs, 1)
+                        ],
+                        "",
+                        *(
+                            [f"**Liked this? Read more:** {_further_reading_text(passage)}", ""]
+                            if passage.further_reading is not None
+                            else []
+                        ),
+                    ]
                     if passage is not None
                     else []
                 ),
@@ -405,11 +424,18 @@ def export_english_reviewer_batch(root: Path, batch_path: Path, output: Path) ->
         passage_html = ""
         if passage is not None:
             paragraphs = "".join(
-                f"<p>{html.escape(paragraph)}</p>" for paragraph in passage.paragraphs
+                f"<p><span class='paragraph-number'>{index}.</span> {html.escape(paragraph)}</p>"
+                for index, paragraph in enumerate(passage.paragraphs, 1)
+            )
+            reading = (
+                f"<p><strong>Liked this? Read more:</strong> "
+                f"{html.escape(_further_reading_text(passage))}</p>"
+                if passage.further_reading is not None
+                else ""
             )
             passage_html = (
                 f"<section class='passage'><h3>{html.escape(passage.title)}</h3>"
-                f"{paragraphs}</section>"
+                f"{paragraphs}{reading}</section>"
             )
         bank_html = ""
         if bank:
@@ -447,7 +473,7 @@ def export_english_reviewer_batch(root: Path, batch_path: Path, output: Path) ->
 
 
 def _without_review_workflow_metadata(value):
-    if isinstance(value, list):
+    if isinstance(value, list | tuple):
         return [_without_review_workflow_metadata(item) for item in value]
     if not isinstance(value, dict):
         return value
@@ -494,7 +520,8 @@ def _route_question_html(question, passages) -> str:
     passage_html = ""
     if passage is not None:
         paragraphs = "".join(
-            f"<p>{html.escape(paragraph)}</p>" for paragraph in passage.paragraphs
+            f"<p><span class='paragraph-number'>{index}.</span> {html.escape(paragraph)}</p>"
+            for index, paragraph in enumerate(passage.paragraphs, 1)
         )
         passage_html = (
             f"<section class='passage'><h4>{html.escape(passage.title)}</h4>"
@@ -573,8 +600,13 @@ def english_route_review_selection(
         )
     )
     form_modules = [form.module_code for form in forms]
-    if len(forms) != 20 or any(form_modules.count(f"E{index}") != 2 for index in range(10)):
-        raise ValueError("The route reviewer packet requires two checkpoints for every E0–E9 module")
+    module_codes = [module.module_code for module in catalogue.modules]
+    if len(forms) != 2 * len(module_codes) or any(
+        form_modules.count(code) != 2 for code in module_codes
+    ):
+        raise ValueError(
+            "The route reviewer packet requires two checkpoints for every catalogue module"
+        )
 
     lesson_question_keys = {
         key for lesson in lessons for section in lesson.sections for key in section.question_keys

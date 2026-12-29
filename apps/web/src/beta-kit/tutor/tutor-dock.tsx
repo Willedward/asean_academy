@@ -36,7 +36,7 @@ export interface TutorDockProps extends TutorIdentity {
   solutionOpen?: boolean;
   /** API: PracticeSessionResponse.mode. The tutor never appears in a checkpoint. */
   practiceMode?: string;
-  /** Free plan: the button shows a lock and opens the Season pass sheet. NEW (V2 plans). */
+  /** Free plan: the button shows a lock and opens the Practice + AI Tutor plan sheet. NEW (V2 plans). */
   plan?: "included" | "locked";
   /** e.g. "Question 2 · part (b)" */
   questionLabel: string;
@@ -49,7 +49,7 @@ export interface TutorDockProps extends TutorIdentity {
   signInHref?: string;
   /** NEW backend. Leave out to hide "Report this reply". */
   onReport?: (report: { sessionId: string; messageId: string; reason: TutorReportReason; note: string }) => Promise<void>;
-  /** NEW backend. Sends the Season pass details to the parent. */
+  /** NEW backend. Sends the Practice + AI Tutor plan details to the parent. */
   onSendToParent?: () => Promise<void>;
   accessToken?: string;
   /**

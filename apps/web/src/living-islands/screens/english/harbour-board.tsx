@@ -90,8 +90,11 @@ export function HarbourBoard({ progress, stage, doneTargets = [], essays = [], o
   const done = week.filter((r) => r.done).length;
   const pct = week.length ? Math.round((done / week.length) * 100) : 0;
 
+  /* one gold button on the page: the first thing still to do */
+  const next = [...week, ...stops].find((r) => !r.done && !r.locked && r.target);
+
   const card = (r: Row) => (
-    <li key={r.label} className={cx(compact ? "grid grid-cols-[36px_minmax(0,1fr)_auto] gap-2.5" : "grid grid-cols-[40px_1fr_auto] gap-3", "items-center rounded-[16px] border-2 border-b-4 px-3 py-[7px]", r.done ? "border-[#9bdccf] bg-[#f1faf7]" : "border-ns-dark bg-white")}>
+    <li key={r.label} className={cx(compact ? "grid grid-cols-[36px_minmax(0,1fr)_auto] gap-2.5" : "grid grid-cols-[40px_1fr_auto] gap-3", "items-center rounded-[16px] border-2 border-b-4 px-3 py-[7px]", r.done ? "border-[#e4e1d8] bg-[#f1faf7]" : "border-ns-dark bg-white")}>
       <span aria-hidden className={cx("flex h-9 w-9 items-center justify-center rounded-[12px] border-2 border-ns-dark text-[17px] font-black", r.done ? "bg-[#17796f] text-white" : r.locked ? "bg-[#eee7d7] text-[#5f5a4d]" : "bg-[#fde4dc] text-[#8f3b23]")}>
         {r.done ? <Check {...LI} /> : ICON[r.kind]}
       </span>
@@ -102,14 +105,14 @@ export function HarbourBoard({ progress, stage, doneTargets = [], essays = [], o
       {r.locked ? (
         <span className="rounded-full bg-[#eee7d7] px-3 py-1 text-[12px] font-black text-[#5f5a4d]">{r.locked}</span>
       ) : r.target ? (
-        <button type="button" className={kb(r.done ? "g" : "", true)} onClick={() => r.target && onAction(r.target)} aria-label={`${r.done ? "Again" : "Go"}: ${r.label}`}>{r.done ? "Again" : "Go"}</button>
+        <button type="button" className={kb(r === next ? "" : "g", true)} onClick={() => r.target && onAction(r.target)} aria-label={`${r.done ? "Again" : "Go"}: ${r.label}`}>{r.done ? "Again" : "Go"}</button>
       ) : null}
       <span className="sr-only">{r.done ? "(done)" : "(to do)"}</span>
     </li>
   );
 
   return (
-    <div className={compact ? EC.harbour : E.harbour} role="dialog" aria-label="Harbour board" data-li-learn={compact || undefined}>
+    <div className={compact ? EC.harbour : E.harbour} role="dialog" aria-label="Harbour board" data-li-learn={compact || undefined} data-ui="study" data-calm>
       <div className={compact ? "mx-auto box-border flex w-full max-w-[760px] flex-col gap-4 px-3 pt-3 pb-6" : "absolute inset-0 box-border grid grid-cols-[1fr_360px] gap-6 px-8 pt-5 pb-6"}>
         <div className={compact ? "flex flex-col gap-3" : "flex min-h-0 flex-col gap-3"}>
           <div className="flex flex-wrap items-center gap-3">
@@ -119,9 +122,9 @@ export function HarbourBoard({ progress, stage, doneTargets = [], essays = [], o
           </div>
           <h1 className={`m-0 li-display ${compact ? "text-[26px]" : "text-[34px]"} leading-tight`}>This week&apos;s English</h1>
 
-          {/* the board itself: a wooden frame with pinned notes */}
-          <div className={cx(compact ? "p-2" : "min-h-0 flex-1 overflow-y-auto overscroll-contain p-3", "flex flex-col gap-3 rounded-[24px] border-[3px] border-b-[6px] border-ns-dark bg-[#c9925e]")+"  shadow-[inset_0_0_0_6px_#a8733f]"}>
-            <section aria-label="This week" className={cx("flex flex-col gap-2 rounded-[16px] bg-[#fffaf0] py-2.5", compact ? "px-2.5" : "px-4")}>
+          {/* this week's list and the stop's list, in one calm panel (was a wooden frame) */}
+          <div className={cx(compact ? "p-2" : "min-h-0 flex-1 overflow-y-auto overscroll-contain p-3", "flex flex-col gap-3 rounded-[24px] border border-[#e4e1d8] bg-white")}>
+            <section aria-label="This week" className={cx("flex flex-col gap-2 rounded-[16px] bg-white py-2.5", compact ? "px-2.5" : "px-4")}>
               <div className="flex items-baseline gap-2">
                 <h2 className={`m-0 ${TITLE_FONT} text-[20px]`}>This week</h2>
                 <span className={E.small}>{done} of {week.length} done</span>
@@ -129,7 +132,7 @@ export function HarbourBoard({ progress, stage, doneTargets = [], essays = [], o
               <ul className="m-0 flex list-none flex-col gap-1.5 p-0">{week.map(card)}</ul>
             </section>
             {essays.length ? (
-              <section aria-label="Waiting for marking" className={cx("flex flex-col gap-2 rounded-[16px] bg-[#fffaf0] py-2.5", compact ? "px-2.5" : "px-4")}>
+              <section aria-label="Waiting for marking" className={cx("flex flex-col gap-2 rounded-[16px] bg-white py-2.5", compact ? "px-2.5" : "px-4")}>
                 <div className="flex items-baseline gap-2">
                   <h2 className={`m-0 ${TITLE_FONT} text-[20px]`}>Waiting for marking</h2>
                   <span className={E.small}>{essays.length} essay{essays.length === 1 ? "" : "s"}</span>
@@ -148,7 +151,7 @@ export function HarbourBoard({ progress, stage, doneTargets = [], essays = [], o
               </section>
             ) : null}
             {stops.length ? (
-              <section aria-label="From the stops" className={cx("flex flex-col gap-2 rounded-[16px] bg-[#fffaf0] py-2.5", compact ? "px-2.5" : "px-4")}>
+              <section aria-label="From the stops" className={cx("flex flex-col gap-2 rounded-[16px] bg-white py-2.5", compact ? "px-2.5" : "px-4")}>
                 <div className="flex items-baseline gap-2">
                   <h2 className={`m-0 ${TITLE_FONT} text-[20px]`}>From your stop</h2>
                   <span className={E.small}>{m ? `${m.module_code} ${englishModuleTitle(m.module_code, m.title)}` : code}</span>
@@ -176,7 +179,7 @@ export function HarbourBoard({ progress, stage, doneTargets = [], essays = [], o
           <div className="flex flex-col gap-2 rounded-[20px] border-[3px] border-b-[6px] border-ns-dark bg-[#fff4ef] px-4 py-4">
             <b className={`${TITLE_FONT} text-[20px]`}>Essay practice</b>
             <span className={E.small}>{essays.length ? `${essays.length} waiting for marking, ${MARKING_BACK}. Write another any time.` : "Write an essay and an alumnus marks it in about 3 days."}</span>
-            <button type="button" className={kb("", true, "self-start")} onClick={() => onAction("english-essay:E6")}>Write an essay</button>
+            <button type="button" className={kb("g", true, "self-start")} onClick={() => onAction("english-essay:E6")}>Write an essay</button>
           </div>
         </div>
       </div>

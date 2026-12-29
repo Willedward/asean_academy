@@ -12,7 +12,7 @@
     "difficulty": 1,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "draft",
+    "status": "published",
     "stem": [],
     "parts": [
       {
@@ -85,8 +85,8 @@
       ],
       "created_at": "2026-10-13T10:30:00+08:00",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": null,
-      "reviewed_by": null,
+      "reviewed_at": "2026-12-02T12:08:12.084785Z",
+      "reviewed_by": "NextScholar content review",
       "review_notes": "Diagram removed; text-only. Awaiting Mathematics and editorial review."
     }
   },
@@ -103,7 +103,7 @@
     "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "draft",
+    "status": "published",
     "stem": [
       {
         "type": "text",
@@ -376,8 +376,8 @@
       ],
       "created_at": "2026-10-13T10:30:00+08:00",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": null,
-      "reviewed_by": null,
+      "reviewed_at": "2026-12-02T12:08:12.084785Z",
+      "reviewed_by": "NextScholar content review",
       "review_notes": "Diagram regenerated from the content data with nextscholar-plane-geometry-svg-v1; awaiting Mathematics and editorial review."
     }
   },
@@ -391,7 +391,7 @@
     "topic_code": "G1",
     "primary_outcome": "1.1",
     "title": "Angle type from a ratio",
-    "difficulty": 3,
+    "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -499,7 +499,7 @@
       "authored_by": "OpenAI Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Diagram regenerated from the content data with nextscholar-plane-geometry-svg-v1; awaiting Mathematics and editorial review."
+      "review_notes": "Difficulty re-rated on 19 Dec 2026 under the agreed scale; needs re-approval before publishing again."
     }
   },
   {
@@ -512,7 +512,7 @@
     "topic_code": "G1",
     "primary_outcome": "1.1",
     "title": "Acute and obtuse expressions",
-    "difficulty": 4,
+    "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -636,7 +636,7 @@
       "authored_by": "OpenAI Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Difficulty re-rated on 19 Dec 2026 under the agreed scale; needs re-approval before publishing again."
     }
   },
   {
@@ -652,7 +652,7 @@
     "difficulty": 1,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "draft",
+    "status": "published",
     "stem": [
       {
         "type": "text",
@@ -898,50 +898,55 @@
       ],
       "created_at": "2026-10-13T10:30:00+08:00",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": null,
-      "reviewed_by": null,
+      "reviewed_at": "2026-12-02T12:08:12.084785Z",
+      "reviewed_by": "NextScholar content review",
       "review_notes": "Diagram regenerated from the content data with nextscholar-plane-geometry-svg-v1; awaiting Mathematics and editorial review."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 4,
     "stable_key": "g1-l2-002",
     "bank_key": "g3-sec1-g1-v1",
     "curriculum_version": "g3_math_v1_draft",
     "school_level": "secondary_1",
     "topic_code": "G1",
     "primary_outcome": "1.2",
-    "title": "Algebra on a straight line",
+    "title": "Angles on a straight line",
     "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "draft",
-    "stem": [],
+    "status": "published",
+    "stem": [
+      {
+        "type": "text",
+        "text": "Two adjacent angles on a straight line are "
+      },
+      {
+        "type": "inline_math",
+        "latex": "3x^\\circ"
+      },
+      {
+        "type": "text",
+        "text": " and "
+      },
+      {
+        "type": "inline_math",
+        "latex": "(2x+40)^\\circ"
+      },
+      {
+        "type": "text",
+        "text": "."
+      }
+    ],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
-            "text": "Adjacent angles on a straight line are "
-          },
-          {
-            "type": "inline_math",
-            "latex": "3x^\\circ"
-          },
-          {
-            "type": "text",
-            "text": " and "
-          },
-          {
-            "type": "inline_math",
-            "latex": "(2x+30)^\\circ"
-          },
-          {
-            "type": "text",
-            "text": ". Find "
+            "text": "Find "
           },
           {
             "type": "inline_math",
@@ -958,8 +963,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "30",
-          "canonical_latex": "30",
+          "canonical_answer": "28",
+          "canonical_latex": "28",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -971,7 +976,15 @@
             "content": [
               {
                 "type": "text",
-                "text": "Their sum is 180°."
+                "text": "Angles on a straight line add up to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "180^\\circ"
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           },
@@ -980,11 +993,178 @@
             "content": [
               {
                 "type": "text",
-                "text": "Form and solve "
+                "text": "Collect the "
               },
               {
                 "type": "inline_math",
-                "latex": "3x+2x+30=180"
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": " terms after forming your equation."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "3x+2x+40=180"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "5x=140,\\quad x=28"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the size of the larger of the two angles, in degrees."
+          }
+        ],
+        "marks": 1,
+        "primary_outcome": "1.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "96",
+          "canonical_latex": "96",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Substitute your value of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": " into both expressions."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Compare the two angles."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The angles are "
+              },
+              {
+                "type": "inline_math",
+                "latex": "84^\\circ"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "96^\\circ"
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "display_math",
+                "latex": "\\text{Larger angle}=96^\\circ"
+              }
+            ],
+            "mark_type": "B",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "label": "c",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "The arm between the two angles is extended backwards through the vertex to form a straight line. Find the angle that is vertically opposite the "
+          },
+          {
+            "type": "inline_math",
+            "latex": "3x^\\circ"
+          },
+          {
+            "type": "text",
+            "text": " angle, in degrees."
+          }
+        ],
+        "marks": 1,
+        "primary_outcome": "1.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "84",
+          "canonical_latex": "84",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Vertically opposite angles are equal."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Work out the value of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "3x"
               },
               {
                 "type": "text",
@@ -999,27 +1179,16 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "5x+30=180"
+                "latex": "3x=3(28)=84^\\circ"
               }
             ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "x=30"
-              }
-            ],
-            "mark_type": "A",
+            "mark_type": "B",
             "mark_value": 1
           }
         ]
       }
     ],
-    "total_marks": 2,
+    "total_marks": 4,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -1030,11 +1199,11 @@
         "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
-      "created_at": "2026-10-13T10:30:00+08:00",
-      "authored_by": "OpenAI Codex",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
+      "created_at": "2026-12-07T12:00:00+08:00",
+      "authored_by": "Claude",
+      "reviewed_at": "2026-12-10T18:24:15.364489Z",
+      "reviewed_by": "NextScholar content review",
+      "review_notes": "Subject and editorial approvals are recorded in Content review."
     }
   },
   {
@@ -1050,7 +1219,7 @@
     "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "draft",
+    "status": "published",
     "stem": [
       {
         "type": "text",
@@ -1322,8 +1491,8 @@
       ],
       "created_at": "2026-10-13T10:30:00+08:00",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": null,
-      "reviewed_by": null,
+      "reviewed_at": "2026-12-03T15:33:59.992818Z",
+      "reviewed_by": "NextScholar content review",
       "review_notes": "Diagram regenerated from the content data with nextscholar-plane-geometry-svg-v1; awaiting Mathematics and editorial review."
     }
   },
@@ -1337,7 +1506,7 @@
     "topic_code": "G1",
     "primary_outcome": "1.2",
     "title": "Intersection with opposite expressions",
-    "difficulty": 4,
+    "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -1453,7 +1622,7 @@
       "authored_by": "OpenAI Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Difficulty re-rated on 19 Dec 2026 under the agreed scale; needs re-approval before publishing again."
     }
   },
   {
@@ -1469,7 +1638,7 @@
     "difficulty": 1,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "draft",
+    "status": "published",
     "stem": [
       {
         "type": "text",
@@ -1750,8 +1919,8 @@
       ],
       "created_at": "2026-10-13T10:30:00+08:00",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": null,
-      "reviewed_by": null,
+      "reviewed_at": "2026-12-02T12:08:12.084785Z",
+      "reviewed_by": "NextScholar content review",
       "review_notes": "Diagram regenerated from the content data with nextscholar-plane-geometry-svg-v1; awaiting Mathematics and editorial review."
     }
   },
@@ -1768,7 +1937,7 @@
     "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "draft",
+    "status": "published",
     "stem": [],
     "parts": [
       {
@@ -1876,9 +2045,9 @@
       ],
       "created_at": "2026-10-13T10:30:00+08:00",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
+      "reviewed_at": "2026-12-02T12:08:12.084785Z",
+      "reviewed_by": "NextScholar content review",
+      "review_notes": "Subject and editorial approvals are recorded in Content review."
     }
   },
   {
@@ -1891,7 +2060,7 @@
     "topic_code": "G1",
     "primary_outcome": "1.3",
     "title": "Co-interior ratio",
-    "difficulty": 3,
+    "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -2187,12 +2356,12 @@
       "authored_by": "OpenAI Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Diagram regenerated from the content data with nextscholar-plane-geometry-svg-v1; awaiting Mathematics and editorial review."
+      "review_notes": "Difficulty re-rated on 19 Dec 2026 under the agreed scale; needs re-approval before publishing again."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "g1-l5-001",
     "bank_key": "g3-sec1-g1-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2200,7 +2369,7 @@
     "topic_code": "G1",
     "primary_outcome": "1.3",
     "title": "Angle between two transversals",
-    "difficulty": 5,
+    "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -2243,7 +2412,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Draw a line through the meeting point, parallel to the given lines."
+                "text": "Look at the shape made by the two upward rays from P and the upper parallel line."
               }
             ]
           },
@@ -2252,7 +2421,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Use alternate angles at the meeting point, then the fact that the three angles on the new line lie on a straight line."
+                "text": "The angles of a triangle add up to 180°."
               }
             ]
           }
@@ -2263,7 +2432,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Draw a line through P parallel to the given lines. Alternate angles give 38° and 67° at P, on either side of x."
+                "text": "The two upward rays from P and the upper line form a triangle with angles 38°, 67° and x."
               }
             ],
             "mark_type": "M",
@@ -2274,7 +2443,7 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "38^\\circ+x+67^\\circ=180^\\circ"
+                "latex": "x+38^\\circ+67^\\circ=180^\\circ"
               }
             ],
             "mark_type": "M",
@@ -2300,7 +2469,7 @@
         "asset_key": "g1-l5-001-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g1-l5-001-diagram-r4.svg",
+        "path": "assets/g1-l5-001-diagram-r5.svg",
         "alt_text": "Two parallel horizontal lines, shown with arrow marks, and two transversals that cross at point P between them. Going up from P, one transversal reaches the upper line to the left, making an angle marked 38° with it, and the other reaches it to the right, making an angle marked 67°. The angle at P between the two upward rays is marked x. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-plane-geometry-svg-v1",
@@ -2562,7 +2731,7 @@
       "authored_by": "OpenAI Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Diagram regenerated from the content data with nextscholar-plane-geometry-svg-v1; awaiting Mathematics and editorial review."
+      "review_notes": "Difficulty re-rated on 19 Dec 2026 under the agreed scale; needs re-approval before publishing again."
     }
   },
   {
@@ -2578,7 +2747,7 @@
     "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "draft",
+    "status": "published",
     "stem": [],
     "parts": [
       {
@@ -2651,9 +2820,9 @@
       ],
       "created_at": "2026-10-13T10:30:00+08:00",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
+      "reviewed_at": "2026-12-02T12:08:12.084785Z",
+      "reviewed_by": "NextScholar content review",
+      "review_notes": "Subject and editorial approvals are recorded in Content review."
     }
   },
   {
@@ -2669,7 +2838,7 @@
     "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "draft",
+    "status": "published",
     "stem": [
       {
         "type": "text",
@@ -2988,8 +3157,8 @@
       ],
       "created_at": "2026-10-13T10:30:00+08:00",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": null,
-      "reviewed_by": null,
+      "reviewed_at": "2026-12-02T12:08:12.084785Z",
+      "reviewed_by": "NextScholar content review",
       "review_notes": "Diagram regenerated from the content data with nextscholar-plane-geometry-svg-v1; awaiting Mathematics and editorial review."
     }
   },
@@ -3006,7 +3175,7 @@
     "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "draft",
+    "status": "published",
     "stem": [
       {
         "type": "text",
@@ -3322,8 +3491,8 @@
       ],
       "created_at": "2026-10-13T10:30:00+08:00",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": null,
-      "reviewed_by": null,
+      "reviewed_at": "2026-12-02T12:08:12.084785Z",
+      "reviewed_by": "NextScholar content review",
       "review_notes": "Diagram regenerated from the content data with nextscholar-plane-geometry-svg-v1; awaiting Mathematics and editorial review."
     }
   },
@@ -3340,7 +3509,7 @@
     "difficulty": 1,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "draft",
+    "status": "published",
     "stem": [],
     "parts": [
       {
@@ -3413,8 +3582,8 @@
       ],
       "created_at": "2026-10-13T10:30:00+08:00",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": null,
-      "reviewed_by": null,
+      "reviewed_at": "2026-12-02T12:08:12.084785Z",
+      "reviewed_by": "NextScholar content review",
       "review_notes": "Diagram removed; text-only. Awaiting Mathematics and editorial review."
     }
   },
@@ -3431,7 +3600,7 @@
     "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "draft",
+    "status": "published",
     "stem": [],
     "parts": [
       {
@@ -3504,9 +3673,9 @@
       ],
       "created_at": "2026-10-13T10:30:00+08:00",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
+      "reviewed_at": "2026-12-02T12:08:12.084785Z",
+      "reviewed_by": "NextScholar content review",
+      "review_notes": "Subject and editorial approvals are recorded in Content review."
     }
   },
   {
@@ -3519,7 +3688,7 @@
     "topic_code": "G1",
     "primary_outcome": "1.5",
     "title": "Equal diagonals that bisect",
-    "difficulty": 3,
+    "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -3736,7 +3905,7 @@
       "authored_by": "OpenAI Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Diagram regenerated from the content data with nextscholar-plane-geometry-svg-v1; awaiting Mathematics and editorial review."
+      "review_notes": "Difficulty re-rated on 19 Dec 2026 under the agreed scale; needs re-approval before publishing again."
     }
   },
   {
@@ -3749,7 +3918,7 @@
     "topic_code": "G1",
     "primary_outcome": "1.5",
     "title": "Exactly one pair of parallel sides",
-    "difficulty": 4,
+    "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -3838,7 +4007,7 @@
       "authored_by": "OpenAI Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Difficulty re-rated on 19 Dec 2026 under the agreed scale; needs re-approval before publishing again."
     }
   },
   {
@@ -3854,7 +4023,7 @@
     "difficulty": 1,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "draft",
+    "status": "published",
     "stem": [
       {
         "type": "text",
@@ -4120,8 +4289,8 @@
       ],
       "created_at": "2026-10-13T10:30:00+08:00",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": null,
-      "reviewed_by": null,
+      "reviewed_at": "2026-12-02T12:08:12.084785Z",
+      "reviewed_by": "NextScholar content review",
       "review_notes": "Diagram regenerated from the content data with nextscholar-plane-geometry-svg-v1; awaiting Mathematics and editorial review."
     }
   },
@@ -4138,7 +4307,7 @@
     "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "draft",
+    "status": "published",
     "stem": [],
     "parts": [
       {
@@ -4219,9 +4388,9 @@
       ],
       "created_at": "2026-10-13T10:30:00+08:00",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
+      "reviewed_at": "2026-12-02T12:08:12.084785Z",
+      "reviewed_by": "NextScholar content review",
+      "review_notes": "Subject and editorial approvals are recorded in Content review."
     }
   },
   {
@@ -4234,7 +4403,7 @@
     "topic_code": "G1",
     "primary_outcome": "1.6",
     "title": "Sides from an interior sum",
-    "difficulty": 3,
+    "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -4342,7 +4511,7 @@
       "authored_by": "OpenAI Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Diagram removed; text-only. Awaiting Mathematics and editorial review."
+      "review_notes": "Difficulty re-rated on 19 Dec 2026 under the agreed scale; needs re-approval before publishing again."
     }
   },
   {
@@ -4358,7 +4527,7 @@
     "difficulty": 4,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "draft",
+    "status": "published",
     "stem": [],
     "parts": [
       {
@@ -4485,9 +4654,9 @@
       ],
       "created_at": "2026-10-13T10:30:00+08:00",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
+      "reviewed_at": "2026-12-02T12:08:12.084785Z",
+      "reviewed_by": "NextScholar content review",
+      "review_notes": "Subject and editorial approvals are recorded in Content review."
     }
   },
   {
@@ -4503,7 +4672,7 @@
     "difficulty": 1,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "draft",
+    "status": "published",
     "stem": [
       {
         "type": "text",
@@ -4787,8 +4956,8 @@
       ],
       "created_at": "2026-10-13T10:30:00+08:00",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": null,
-      "reviewed_by": null,
+      "reviewed_at": "2026-12-02T12:08:12.084785Z",
+      "reviewed_by": "NextScholar content review",
       "review_notes": "Diagram regenerated from the content data with nextscholar-plane-geometry-svg-v1; awaiting Mathematics and editorial review."
     }
   },
@@ -4805,7 +4974,7 @@
     "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "draft",
+    "status": "published",
     "stem": [
       {
         "type": "text",
@@ -5056,8 +5225,8 @@
       ],
       "created_at": "2026-10-13T10:30:00+08:00",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": null,
-      "reviewed_by": null,
+      "reviewed_at": "2026-12-02T12:08:12.084785Z",
+      "reviewed_by": "NextScholar content review",
       "review_notes": "Diagram regenerated from the content data with nextscholar-plane-geometry-svg-v1; awaiting Mathematics and editorial review."
     }
   },
@@ -5071,7 +5240,7 @@
     "topic_code": "G1",
     "primary_outcome": "1.7",
     "title": "Compass radius in an SSS construction",
-    "difficulty": 3,
+    "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -5309,7 +5478,7 @@
       "authored_by": "OpenAI Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Diagram regenerated from the content data with nextscholar-plane-geometry-svg-v1; awaiting Mathematics and editorial review."
+      "review_notes": "Difficulty re-rated on 19 Dec 2026 under the agreed scale; needs re-approval before publishing again."
     }
   }
 ]

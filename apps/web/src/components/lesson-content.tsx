@@ -17,6 +17,7 @@ import {
   type ContentAsset,
   type ContentBlock,
 } from "@/components/math-content";
+import { ReadingBlocks } from "@/components/reading-blocks";
 import { Button } from "@/components/ui/button";
 import {
   checkLessonActiveRecall,
@@ -25,6 +26,7 @@ import {
   type ActiveRecallAttemptResponse,
   type LessonSectionProgressResponse,
 } from "@/lib/api/progress";
+import { isMistakesSection } from "@/lib/reading-layout";
 
 type BaseSection = {
   stable_key: string;
@@ -489,11 +491,15 @@ export function LessonContent({
               <div
                 className={
                   appearance === "nextscholar"
-                    ? "whitespace-pre-line text-base leading-8 text-ns-ink"
-                    : "whitespace-pre-line text-base leading-8 text-slate-700"
+                    ? "max-w-[70ch] text-base leading-[1.7] text-ns-ink"
+                    : "max-w-[70ch] text-base leading-[1.7] text-slate-700"
                 }
               >
-                <MathContent {...assetProps} blocks={section.blocks} />
+                <ReadingBlocks
+                  blocks={section.blocks}
+                  mistakes={isMistakesSection(section.title)}
+                  render={(run) => <MathContent {...assetProps} blocks={run} />}
+                />
               </div>
             ) : null}
 
@@ -506,7 +512,12 @@ export function LessonContent({
                       : "rounded-2xl bg-slate-100 p-4 text-lg font-semibold leading-8"
                   }
                 >
-                  <MathContent {...assetProps} blocks={section.prompt} />
+                  <ReadingBlocks
+                    blocks={section.prompt}
+                    render={(run) => (
+                      <MathContent {...assetProps} blocks={run} />
+                    )}
+                  />
                 </div>
                 <ol className="mt-5 space-y-4 pl-0">
                   {section.steps.map((step) => (
@@ -523,11 +534,16 @@ export function LessonContent({
                       <div
                         className={
                           appearance === "nextscholar"
-                            ? "min-w-0 grow whitespace-pre-line pt-0.5 leading-8 text-ns-ink"
-                            : "min-w-0 grow whitespace-pre-line pt-0.5 leading-8 text-slate-700"
+                            ? "min-w-0 max-w-[70ch] grow pt-0.5 leading-[1.7] text-ns-ink"
+                            : "min-w-0 max-w-[70ch] grow pt-0.5 leading-[1.7] text-slate-700"
                         }
                       >
-                        <MathContent {...assetProps} blocks={step.content} />
+                        <ReadingBlocks
+                          blocks={step.content}
+                          render={(run) => (
+                            <MathContent {...assetProps} blocks={run} />
+                          )}
+                        />
                       </div>
                     </li>
                   ))}

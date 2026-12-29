@@ -6,6 +6,7 @@ import {
   getVerifiedSession,
   isAuthenticationConfigured,
 } from "@/lib/auth/session";
+import { forwardedClientAddress } from "@/lib/server/client-address";
 import { ensureLearningApiReady } from "@/lib/server/learning-api-readiness";
 
 const FORWARDED_REQUEST_HEADERS = [
@@ -13,25 +14,49 @@ const FORWARDED_REQUEST_HEADERS = [
   "content-type",
   "idempotency-key",
   "x-request-id",
+  // The free lesson's short-lived visitor token (try_lesson.py); it is not an account session.
+  "x-try-lesson-token",
 ] as const;
 const FORWARDED_RESPONSE_HEADERS = [
+  "content-disposition",
   "content-type",
   "content-security-policy",
   "retry-after",
   "x-content-type-options",
   "x-request-id",
 ] as const;
-const PUBLIC_PATHS = new Set(["health"]);
+// The landing page posts sign-ups before anyone has an account, and parents pay without one.
+const PUBLIC_PATHS = new Set([
+  "health",
+  "waitlist",
+  "payments",
+  "payments/amount",
+  "payments/options",
+  "payments/qris-image",
+  "payments/status",
+  "payments/status/screenshot",
+  // The private status link carries the token these check; parents need no account.
+  "payments/upgrade",
+  "payments/upgrade-options",
+  // Try a free lesson before signing up; the visitor token is checked by the API. Claiming needs an account.
+  "try-lesson",
+  "try-lesson/start",
+  "try-lesson/answer",
+  "try-lesson/finish",
+]);
+
+// Public, but a signed-in parent's holds are kept per account rather than per network.
+const OPTIONAL_AUTH_PATHS = new Set(["payments/amount"]);
 
 type Context = { params: Promise<{ path: string[] }> };
 
 // The API sees this server's address, so per-address limits need the learner's own.
 function setClientAddress(request: NextRequest, headers: Headers) {
   const secret = process.env.ASEAN_ACADEMY_ABUSE_HASH_SECRET;
-  const address = request.headers
-    .get("x-forwarded-for")
-    ?.split(",", 1)[0]
-    ?.trim();
+  const address = forwardedClientAddress(
+    request.headers.get("x-forwarded-for"),
+    Number(process.env.ASEAN_ACADEMY_TRUSTED_PROXY_HOPS ?? "1"),
+  );
   if (!secret || !address) return;
   headers.set("x-academy-client-address", address);
   headers.set(
@@ -110,6 +135,9 @@ async function forward(
     const session = await getVerifiedSession();
     if (!session) return authenticationError();
     headers.set("Authorization", `Bearer ${session.accessToken}`);
+  } else if (isAuthenticationConfigured() && OPTIONAL_AUTH_PATHS.has(relativePath)) {
+    const session = await getVerifiedSession();
+    if (session) headers.set("Authorization", `Bearer ${session.accessToken}`);
   }
 
   const hasBody = request.method !== "GET" && request.method !== "HEAD";
@@ -142,9 +170,14 @@ async function forward(
   }
 
   const contentType = upstream.headers.get("content-type")?.toLowerCase() ?? "";
+  // 204 and 304 carry no body by definition (for example closing a deletion request).
+  const emptyBody = upstream.status === 204 || upstream.status === 304;
   if (
+    !emptyBody &&
     !contentType.includes("application/json") &&
-    !contentType.startsWith("image/")
+    !contentType.startsWith("image/") &&
+    // Staff CSV downloads (Admin > Tutor usage).
+    !contentType.startsWith("text/csv")
   ) {
     return invalidUpstreamResponse(
       upstream,
@@ -161,7 +194,7 @@ async function forward(
     const value = upstream.headers.get(name);
     if (value) responseHeaders.set(name, value);
   });
-  return new Response(upstream.body, {
+  return new Response(emptyBody ? null : upstream.body, {
     status: upstream.status,
     statusText: upstream.statusText,
     headers: responseHeaders,

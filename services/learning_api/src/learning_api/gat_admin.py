@@ -135,7 +135,7 @@ def progress(connection, learner_id):
 
 
 def deletion_fingerprint(connection, learner_id):
-    """Bind a signed erasure preview to GAT evidence, including same-count saves.
+    """Bind a signed erasure preview to GAT and maths-mock evidence, including saves.
 
     Source rows are hashed on the server and never returned to the administrator.
     This complements the existing whole-account counts; no new retention policy.
@@ -150,6 +150,8 @@ def deletion_fingerprint(connection, learner_id):
         "select to_regclass('public.gat_test_sessions') is not null as present"
     ).fetchone()["present"]
     tables = (preview if available(connection) else ()) + (LEARNER_TABLES if learner else ())
+    if connection.execute("select to_regclass('public.maths_mock_sessions') as name").fetchone()["name"]:
+        tables += (("maths_mock_sessions", "student_id=%s"), ("maths_mock_start_keys", "student_id=%s"))
     if not tables:
         return "gat-absent"
     digest = hashlib.sha256(b"gat-deletion-snapshot-v1")

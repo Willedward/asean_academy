@@ -9,13 +9,13 @@ from decimal import Decimal
 from typing import Any
 from uuid import UUID
 
-import psycopg
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 from question_bank.checking import CONFIGURATION_MESSAGE, check_answer
 from question_bank.diagnostic_repository import DIAGNOSTIC_ANCHOR_COURSE_KEY
 from question_bank.models import AlgebraicResponse, NumericResponse
 
+from .db import connect
 from .diagnostic_recommendations import (
     RECOMMENDATION_POLICY_VERSION,
     build_topic_results,
@@ -41,7 +41,7 @@ def _fingerprint(value: dict[str, Any]) -> str:
 
 def _format_message(response_type: str, error: str) -> str:
     if response_type == "numeric":
-        return f"{error} Leave out units, and use a point for decimals, such as 3.8."
+        return f"{error} Type just the number, such as 3800 or 3.8."
     return error
 
 
@@ -62,7 +62,7 @@ class PostgresDiagnosticRepository:
         self.database_url = database_url
 
     def _connect(self):
-        return psycopg.connect(
+        return connect(
             self.database_url,
             connect_timeout=10,
             prepare_threshold=None,
@@ -433,8 +433,10 @@ class PostgresDiagnosticRepository:
         parts = connection.execute(
             """
             select parts.question_version_id, parts.position, parts.label,
-                   parts.prompt_blocks, parts.marks, parts.response_type
+                   parts.prompt_blocks, parts.marks, parts.response_type,
+                   coalesce(specs.comparison_mode::text = 'exact_surd', false) as exact_form
             from math_question_parts parts
+            left join math_answer_specs specs on specs.question_part_id = parts.id
             join diagnostic_form_items items
               on items.question_version_id = parts.question_version_id
             where items.form_id = %s
@@ -465,6 +467,7 @@ class PostgresDiagnosticRepository:
                     "marks": part["marks"],
                     "response_type": part["response_type"],
                     "input_placeholder": "Enter your final answer",
+                    "exact_form": part["exact_form"],
                 }
             )
         assets_by_version: dict[UUID, list[dict]] = defaultdict(list)

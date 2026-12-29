@@ -297,7 +297,7 @@ export function LiveDiagnosticPlayer({
 
       <Card className="gap-5 p-6 lg:p-8">
         <div className="flex flex-wrap items-center gap-2">
-          <Tag>Outcome {item.outcome_code}</Tag>
+          {/* no outcome while answering (William, 7 Dec 2026); the result names the topics */}
           <Tag tone="brand">
             {item.question.calculator_allowed
               ? "Calculator allowed"

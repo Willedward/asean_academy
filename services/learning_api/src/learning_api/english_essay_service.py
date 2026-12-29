@@ -55,6 +55,8 @@ class EnglishEssayService:
             / "backend_resources/english/v1/prompts/english-essay-prompt-school-learning-transfer-v1-v2.json"
         )
         self.prompt = json.loads(source.read_text())
+        if self.prompt.get("exposure_pool", "essay_practice") != "essay_practice":
+            raise ValueError("Essay practice must never serve a full-mock composition topic")
         rubric_source = (
             repository_root
             / "backend_resources/english/v1/rubrics/english-essay-rubric-instructional-v1-v2.json"

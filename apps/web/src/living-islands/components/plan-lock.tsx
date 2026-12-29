@@ -2,18 +2,18 @@
 
 /* ------------------------------------------------------------------------------------------------
  * Phase 21: the one lock look and copy for the free plan, on student screens (game look, English only).
- * Students never see prices or payment. U-19: the "Yours to use now" list is the main message, then "Your parent can
- * turn this on." and a "Show my parent" button that sends the parent a link (no in-app purchase for children).
+ * Students never see prices or payment. The "Yours to use now" list is the main message, then "This is part of the
+ * full course. Ask your parent to choose a plan." and a link to the plans page (no in-app purchase for children).
  *
  *   LockIcon      the padlock
  *   LockBadge     a small "Full plan" tag (lesson stops and buttons)
  *   LockedCard    a card in place of a locked thing (checkpoints, the full planner)
  *   LockSheet     the sheet any locked button opens (the app shell draws it from planStore.lock)
- *   SolutionsNote "3 of 5 worked solutions left this week, more on Monday" on the free plan
+ *   SolutionsNote "3 worked solutions left this week" on the free plan
  * ---------------------------------------------------------------------------------------------- */
-import { createContext, useContext, useRef } from "react";
+import { createContext, useRef } from "react";
 
-import { FREE_FOR_YOU, LOCK_COPY, LOCK_NOTE, SHOW_PARENT, YOURS_NOW, solutionsLine, type LockReason } from "../billing/plan-rules";
+import { FREE_FOR_YOU, LOCK_COPY, LOCK_HEADLINE, LOCK_NOTE, PLANS_HREF, SEE_PLANS, YOURS_NOW, solutionsLine, type LockReason } from "../billing/plan-rules";
 import { planStore } from "../billing/plan-store";
 import { studentStore } from "../student-store";
 import { kb } from "./learn-keys";
@@ -52,16 +52,15 @@ export function LockBadge({ className = "", label = "Full plan" }: { className?:
 /** A card in place of something locked. `small` for the island pop-up. */
 export function LockedCard({ reason, small, className = "" }: { reason: LockReason; small?: boolean; className?: string }) {
   const c = LOCK_COPY[reason];
-  const parent = useContext(ParentNameContext);
   return (
     <div role="note" aria-label={`${c.title}: part of the full plan`} className={`flex flex-col gap-1.5 rounded-[16px] border-2 border-dashed border-[#c99a3c] bg-[#fff7e6] ${small ? "px-3 py-2" : "px-4 py-3"} ${className}`}>
       <span className="flex items-center gap-1.5 text-[13px] font-black text-[#5c3d07]"><LockIcon size={13} />{c.title}</span>
       {!small && <span className="text-[14px] leading-snug text-[#4e6667]">{c.line}</span>}
-      <span className="text-[14px] font-bold leading-snug text-[#4e6667]">{LOCK_NOTE}</span>
-      <button type="button" onClick={() => askParent(parent)}
+      <span className="text-[14px] font-bold leading-snug text-[#4e6667]">{LOCK_HEADLINE} {LOCK_NOTE}</span>
+      <a href={PLANS_HREF}
         className="min-h-[40px] self-start cursor-pointer rounded-[12px] border-2 border-b-4 border-ns-dark bg-white px-3 py-1 text-[13px] font-black text-ns-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ns-ink in-[[data-compact]]:min-h-11 transition-transform duration-100 active:not-disabled:translate-y-[2px] active:not-disabled:border-b-2 motion-reduce:transition-none motion-reduce:active:not-disabled:translate-y-0">
-        {SHOW_PARENT.en}
-      </button>
+        {SEE_PLANS.en}
+      </a>
     </div>
   );
 }
@@ -71,7 +70,7 @@ export function LockLine({ reason }: { reason: LockReason }) {
   return (
     <button type="button" onClick={() => planStore.showLock(reason)}
       className="flex min-h-11 w-full cursor-pointer items-center gap-2 rounded-[12px] border-2 border-dashed border-[#c99a3c] bg-[#fff7e6] px-3 py-1.5 text-left text-[14px] font-extrabold leading-snug text-ns-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ns-ink">
-      <LockIcon size={14} className="text-[#5c3d07]" />{LOCK_NOTE}
+      <LockIcon size={14} className="text-[#5c3d07]" />{LOCK_HEADLINE} {LOCK_NOTE}
     </button>
   );
 }
@@ -80,39 +79,37 @@ export function LockLine({ reason }: { reason: LockReason }) {
 export function LockSheet({ reason, compact, onClose }: { reason: LockReason; compact: boolean; onClose: () => void }) {
   const c = LOCK_COPY[reason];
   const ok = useRef<HTMLButtonElement>(null);
-  const parent = useContext(ParentNameContext);
   /* Sheet: focus starts on OK, Tab stays in the sheet, the app behind is inert, focus goes back to the locked button */
   return (
     <Sheet backdropClassName={`absolute inset-0 z-[120] flex bg-ns-dark/45 ${compact ? "items-end" : "items-center justify-center"}`} onClose={onClose} initialFocus={ok}
-      label={`${c.title}: part of the full plan`} dialogProps={{ "data-li-lock": reason }}
-      className={`flex flex-col gap-3 border-[3px] border-ns-dark bg-[#fffaf0] text-ns-ink ${compact ? "w-full rounded-t-[24px] border-b-0 px-4 pt-4 pb-[max(16px,env(safe-area-inset-bottom))]" : "w-[440px] rounded-[24px] border-b-[7px] px-6 py-5"}`}>
+      label={`${c.title}: part of the full plan`} dialogProps={{ "data-li-lock": reason, "data-ui": "study", "data-calm": "" }}
+      className={`flex flex-col gap-3 bg-white text-ns-ink shadow-[0_12px_32px_rgb(15_61_64/0.10)] ${compact ? "w-full rounded-t-[24px] px-4 pt-4 pb-[max(16px,env(safe-area-inset-bottom))]" : "w-[440px] rounded-[24px] px-6 py-5"}`}>
         <div className="flex items-center gap-3">
-          <span className="flex size-12 flex-none items-center justify-center rounded-full border-[3px] border-ns-dark bg-[#f2a93b] text-ns-ink"><LockIcon size={22} /></span>
+          <span className="flex size-12 flex-none items-center justify-center rounded-full bg-[#fdf0d5] text-ns-ink"><LockIcon size={22} /></span>
           <h2 className={`m-0 ${TITLE_FONT} text-[24px] font-semibold leading-tight`}>{c.title}</h2>
         </div>
         <p className="m-0 text-[15px] leading-snug text-[#4e6667]">{c.line}</p>
-        <div className="rounded-[16px] border-2 border-[#9bdccf] bg-white px-3 py-2.5">
+        <div className="rounded-[16px] bg-[#e6f0ef] px-3 py-2.5">
           <b className={`${TITLE_FONT} text-[18px] font-semibold leading-tight text-ns-ink`}>{YOURS_NOW.en}</b>
           <ul className="m-0 mt-1 flex list-none flex-col gap-0.5 p-0 text-[15px]">
             {FREE_FOR_YOU.map((f) => <li key={f} className="flex items-start gap-1.5"><span className="text-[#1b7f88]" aria-hidden="true"><CheckIcon /></span>{f}</li>)}
           </ul>
         </div>
-        <p className="m-0 text-[15px] font-bold leading-snug text-[#4e6667]">{LOCK_NOTE}</p>
+        <p className="m-0 text-[15px] font-bold leading-snug text-[#4e6667]">{LOCK_HEADLINE} {LOCK_NOTE}</p>
         <div className={`flex gap-2 ${compact ? "flex-col" : "flex-wrap"}`}>
           <button ref={ok} type="button" onClick={onClose}
             className={kb("", false, "min-h-12 flex-1")}>
             OK
           </button>
-          <button type="button" onClick={() => { askParent(parent); onClose(); }}
-            className={kb("g", false, "min-h-12 flex-1")}>
-            {SHOW_PARENT.en}
-          </button>
+          <a href={PLANS_HREF} className={kb("g", false, "min-h-12 flex-1 text-center no-underline")}>
+            {SEE_PLANS.en}
+          </a>
         </div>
     </Sheet>
   );
 }
 
-/** "3 of 5 worked solutions left this week, more on Monday" (nothing on the full plan). */
+/** "3 worked solutions left this week" (nothing on the full plan). */
 export function SolutionsNote({ left, className = "" }: { left: number; className?: string }) {
   const line = solutionsLine(left);
   if (!line) return null;

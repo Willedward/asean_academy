@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 7,
   "stable_key": "s1-l3-508",
   "bank_key": "g3-sec2-s1-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -8,8 +8,8 @@
   "topic_code": "S1",
   "primary_outcome": "1.5",
   "title": "Observations at or above 10 on a histogram",
-  "difficulty": 3,
-  "calculator_allowed": true,
+  "difficulty": 1,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
@@ -29,7 +29,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "Use the histogram. How many observations are in the classes "
+          "text": "The histogram shows the mass, x kg, of parcels delivered to a shop in one week. Use the histogram. How many observations are in the classes "
         },
         {
           "type": "inline_math",
@@ -125,7 +125,7 @@
       "asset_key": "s1-l3-508-diagram",
       "kind": "chart",
       "format": "svg",
-      "path": "assets/s1-l3-508-diagram-r4.svg",
+      "path": "assets/s1-l3-508-diagram-r7.svg",
       "alt_text": "Histogram with 3 classes; frequency values 5, 7, 6.",
       "generation_spec": {
         "renderer": "nextscholar-data-chart-svg-v1",
@@ -134,7 +134,7 @@
         "outcome": "1.5",
         "template": "histogram",
         "inputs": {
-          "title": "Frequency histogram",
+          "title": "Masses of parcels",
           "bins": [
             {
               "start": 0,
@@ -157,7 +157,8 @@
           "y_label": "Frequency",
           "forbidden_visible_labels": [
             "13"
-          ]
+          ],
+          "x_label": "Mass, x (kg)"
         },
         "viewbox": [
           720,
@@ -278,7 +279,7 @@
           "tick_step": 2.0
         }
       },
-      "sha256": "9f37c7e8e3052403a30fb8f96596073711b4ffc6e0de2e8cd9d1cc61f1ea61f5",
+      "sha256": "ef35cb1e6a9bc8b2fc1a1b4d5b587819ec1087fca89be072ce3229744d3db8f5",
       "width": 720,
       "height": 480
     }

@@ -13,7 +13,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 
 - Outcome: `5.10`
 - Difficulty: `2`
-- Marks: `2`
+- Marks: `4`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
@@ -34,8 +34,8 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 [Open this question in the HTML preview](index.html#n5-l4-514)
 
 - Outcome: `5.13`
-- Difficulty: `4`
-- Marks: `4`
+- Difficulty: `3`
+- Marks: `6`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
@@ -51,13 +51,13 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
 
-## n5-l2-525 — Trapezium with an unknown height
+## n5-l2-525 — Subject of the trapezium area formula
 
 [Open this question in the HTML preview](index.html#n5-l2-525)
 
 - Outcome: `5.11`
 - Difficulty: `2`
-- Marks: `2`
+- Marks: `4`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
@@ -67,7 +67,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 [Open this question in the HTML preview](index.html#n5-l3-525)
 
 - Outcome: `5.11`
-- Difficulty: `3`
+- Difficulty: `2`
 - Marks: `3`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
@@ -90,7 +90,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 
 - Outcome: `5.12`
 - Difficulty: `2`
-- Marks: `2`
+- Marks: `4`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
@@ -123,7 +123,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 
 - Outcome: `5.13`
 - Difficulty: `2`
-- Marks: `2`
+- Marks: `4`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
@@ -134,7 +134,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 
 - Outcome: `5.13`
 - Difficulty: `3`
-- Marks: `3`
+- Marks: `5`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
@@ -144,7 +144,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 [Open this question in the HTML preview](index.html#n5-l5-504)
 
 - Outcome: `5.12`
-- Difficulty: `5`
+- Difficulty: `4`
 - Marks: `5`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
@@ -156,7 +156,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 
 - Outcome: `5.14`
 - Difficulty: `2`
-- Marks: `2`
+- Marks: `4`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
@@ -177,8 +177,8 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 [Open this question in the HTML preview](index.html#n5-l4-515)
 
 - Outcome: `5.14`
-- Difficulty: `4`
-- Marks: `4`
+- Difficulty: `3`
+- Marks: `6`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
@@ -210,8 +210,8 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 [Open this question in the HTML preview](index.html#n5-l4-516)
 
 - Outcome: `5.9`
-- Difficulty: `4`
-- Marks: `4`
+- Difficulty: `2`
+- Marks: `6`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
@@ -266,7 +266,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 
 - Outcome: `5.9`
 - Difficulty: `2`
-- Marks: `2`
+- Marks: `4`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
@@ -276,8 +276,8 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 [Open this question in the HTML preview](index.html#n5-l3-531)
 
 - Outcome: `5.9`
-- Difficulty: `3`
-- Marks: `3`
+- Difficulty: `2`
+- Marks: `5`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`
 - Reviewer notes: _Replace this text with notes, or write `None`._
@@ -287,7 +287,7 @@ Add a note whenever a change is requested. Keep question keys unchanged.
 [Open this question in the HTML preview](index.html#n5-l5-505)
 
 - Outcome: `5.16`
-- Difficulty: `5`
+- Difficulty: `3`
 - Marks: `5`
 - Mathematics decision: `pending`
 - Editorial decision: `pending`

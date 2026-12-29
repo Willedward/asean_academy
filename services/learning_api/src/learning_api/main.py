@@ -15,6 +15,7 @@ from fastapi.responses import JSONResponse
 from psycopg.rows import dict_row
 
 from . import __version__
+from .ai_usage import router as ai_usage_router
 from .config import REQUIRED_SCHEMA_REVISION, Settings
 from .content_sync import ContentSyncError, verify_database_content
 from .contracts import (
@@ -33,8 +34,15 @@ from .conventions import (
     request_id_from,
 )
 from .course_catalogue import CourseCatalogue
+from .db import close_pools, connect, open_pool
+from .english_essay_live_worker import start_background_worker
 from .identity import E2ETokenVerifier, SupabaseTokenVerifier, TokenVerifier
+from .league import admin_router as league_admin_router
+from .league import router as league_router
+from .manual_payments import UPLOAD_BODY_LIMIT_BYTES, UPLOAD_PATHS
+from .manual_payments import router as payments_router
 from .observability import configure_logging
+from .parent_accounts import router as parent_router
 from .routers.admin import router as admin_router
 from .routers.admin_analytics import router as admin_analytics_router
 from .routers.content_assets import router as content_assets_router
@@ -43,18 +51,24 @@ from .routers.courses import router as courses_router
 from .routers.diagnostics import router as diagnostics_router
 from .routers.engagement_preview import router as engagement_preview_router
 from .routers.english import router as english_router
+from .routers.english_words import router as english_words_router
 from .routers.essay_job_preview import router as essay_job_preview_router
 from .routers.gat import router as gat_router
 from .routers.gat_preview import router as gat_preview_router
 from .routers.identity import router as identity_router
+from .routers.maths_mocks import router as maths_mocks_router
 from .routers.practice import router as practice_router
 from .routers.progress import router as progress_router
 from .routers.progress_history import router as progress_history_router
+from .routers.question_bank_browse import router as question_bank_browse_router
 from .routers.question_reports import router as question_reports_router
 from .routers.review_queue import router as review_queue_router
 from .routers.tutor import admin_router as tutor_admin_router
 from .routers.tutor import router as tutor_router
 from .routers.tutor_evaluation import router as tutor_evaluation_router
+from .study_reminders import router as study_reminders_router
+from .try_lesson import router as try_lesson_router
+from .waitlist import router as waitlist_router
 
 LOGGER = logging.getLogger("learning_api")
 
@@ -66,7 +80,10 @@ def _protect_review_cache(request: Request, response) -> None:
         or path.startswith("/api/v1/admin/content/")
         or path.startswith("/api/v1/admin/gat/")
         or path.startswith("/api/v1/gat/")
+        or path.startswith("/api/v1/maths-mocks/")
         or path.startswith("/api/v1/test/gat")
+        or path.startswith("/api/v1/try-lesson")
+        or path.startswith("/api/v1/me/push-subscriptions")
         or path.startswith("/api/v1/test/engagement/")
         or path.startswith("/api/v1/test/essay-jobs/")
         or (
@@ -75,6 +92,33 @@ def _protect_review_cache(request: Request, response) -> None:
         )
     ):
         response.headers["Cache-Control"] = "private, no-store"
+
+
+VALIDATION_FALLBACK_MESSAGE = "The request did not match the API contract."
+
+
+def validation_message(errors) -> str:
+    """A reason a person can act on. Clients show this; the full list stays in details."""
+    for error in errors:
+        # Our own validators raise ValueError with a sentence written for people.
+        if error.get("type") == "value_error":
+            return str(error.get("msg", "")).removeprefix("Value error, ") or VALIDATION_FALLBACK_MESSAGE
+    for error in errors:
+        location = [part for part in error.get("loc", ()) if isinstance(part, str) and part != "body"]
+        if not location:
+            continue
+        label = location[-1].replace("_", " ")
+        kind = error.get("type", "")
+        limit = error.get("ctx") or {}
+        if kind == "missing" or (kind == "string_too_short" and limit.get("min_length") == 1):
+            return f"Fill in the {label}."
+        if kind == "string_too_short":
+            return f"The {label} is too short."
+        if kind == "string_too_long":
+            return f"The {label} is too long."
+        if kind == "string_pattern_mismatch":
+            return f"Check the {label}: it is not in the right format."
+    return VALIDATION_FALLBACK_MESSAGE
 
 
 def _error_response(
@@ -113,9 +157,19 @@ def create_app(
 
     @asynccontextmanager
     async def lifespan(app):
+        if settings.database_url:
+            open_pool(settings.database_url)
         if settings.database_url and settings.environment != "test":
             verify_database_content(settings.database_url, app.state.course_catalogue)
-        yield
+        # Off by default. Refuses to start unless the flag, provider, key and database are set.
+        essay_worker = start_background_worker(settings)
+        app.state.essay_worker = essay_worker
+        try:
+            yield
+        finally:
+            if essay_worker is not None:
+                essay_worker.stop()
+            close_pools()
 
     application = FastAPI(
         lifespan=lifespan,
@@ -156,13 +210,16 @@ def create_app(
     application.state.course_catalogue = CourseCatalogue(
         settings.repository_root,
         allow_drafts=settings.allow_draft_content,
+        mixed_islands_enabled=settings.mixed_islands_enabled,
     )
     application.add_middleware(
         CORSMiddleware,
         allow_origins=list(settings.cors_origins),
         allow_credentials=True,
         allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-        allow_headers=["Authorization", "Content-Type", "Idempotency-Key", "X-Request-ID"],
+        allow_headers=[
+            "Authorization", "Content-Type", "Idempotency-Key", "X-Request-ID", "X-Try-Lesson-Token"
+        ],
         expose_headers=[
             REQUEST_ID_HEADER,
             RELEASE_SHA_HEADER,
@@ -173,24 +230,44 @@ def create_app(
         ],
     )
 
+    def _body_limit(path: str) -> int:
+        # Payment screenshots and the QRIS image are the only large bodies.
+        if path in UPLOAD_PATHS:
+            return max(settings.max_request_body_bytes, UPLOAD_BODY_LIMIT_BYTES)
+        return settings.max_request_body_bytes
+
+    async def _read_body_within(request: Request, limit: int) -> bool:
+        chunks: list[bytes] = []
+        received = 0
+        async for chunk in request.stream():
+            received += len(chunk)
+            if received > limit:
+                return False
+            chunks.append(chunk)
+        # Starlette passes a body read here on to the route.
+        request._body = b"".join(chunks)
+        return True
+
     @application.middleware("http")
     async def request_context(request: Request, call_next):
         request.state.request_id = request_id_from(request.headers.get(REQUEST_ID_HEADER))
         started_at = perf_counter()
+        limit = _body_limit(request.url.path)
         content_length = request.headers.get("content-length")
-        if (
-            request.method in {"POST", "PUT", "PATCH"}
-            and request.url.path.startswith("/api/v1/")
-            and content_length
-            and content_length.isdecimal()
-            and int(content_length) > settings.max_request_body_bytes
-        ):
+        too_large = bool(
+            content_length and content_length.isdecimal() and int(content_length) > limit
+        )
+        if not too_large:
+            # Content-Length can be absent (chunked) or wrong, so count what actually arrives and stop
+            # reading past the limit. The bytes read are handed on to the route unchanged.
+            too_large = not await _read_body_within(request, limit)
+        if too_large:
             response = _error_response(
                 request,
                 status_code=status.HTTP_413_CONTENT_TOO_LARGE,
                 code="request_too_large",
                 message="The request body is too large.",
-                details={"max_bytes": settings.max_request_body_bytes},
+                details={"max_bytes": limit},
             )
         else:
             response = await call_next(request)
@@ -247,7 +324,7 @@ def create_app(
             request,
             status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             code="validation_error",
-            message="The request did not match the API contract.",
+            message=validation_message(exc.errors()),
             details={
                 "fields": [
                     {key: value for key, value in error.items() if key not in {"ctx", "url"}}
@@ -311,7 +388,7 @@ def create_app(
             dependencies = ReadinessDependencies(database="local", schema_status="local")
         else:
             try:
-                with psycopg.connect(
+                with connect(
                     settings.database_url,
                     connect_timeout=5,
                     prepare_threshold=None,
@@ -490,6 +567,7 @@ def create_app(
     async def unexpected_error_contract() -> None:
         raise RuntimeError("private failure detail")
 
+    application.include_router(maths_mocks_router)
     application.include_router(gat_router)
     application.include_router(gat_preview_router)
     application.include_router(engagement_preview_router)
@@ -501,15 +579,25 @@ def create_app(
     application.include_router(content_assets_router)
     application.include_router(courses_router)
     application.include_router(english_router)
+    application.include_router(english_words_router)
     application.include_router(diagnostics_router)
     application.include_router(practice_router)
     application.include_router(progress_router)
     application.include_router(progress_history_router)
+    application.include_router(question_bank_browse_router)
     application.include_router(question_reports_router)
     application.include_router(review_queue_router)
     application.include_router(tutor_router)
     application.include_router(tutor_admin_router)
     application.include_router(tutor_evaluation_router)
+    application.include_router(waitlist_router)
+    application.include_router(try_lesson_router)
+    application.include_router(study_reminders_router)
+    application.include_router(parent_router)
+    application.include_router(payments_router)
+    application.include_router(league_router)
+    application.include_router(league_admin_router)
+    application.include_router(ai_usage_router)
 
     return application
 

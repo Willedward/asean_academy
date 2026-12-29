@@ -284,8 +284,7 @@ export function EnglishQuestionView({ question: q, mode, value, onChange, fit = 
     <div className={E.qhead}>
       {number !== undefined && <span className={E.pill(false)}>Question {number}</span>}
       <span className={E.pill()}>{QUESTION_TYPE_NAME[q.question_type]}</span>
-      {/* labelled, so the dots don't read as a second progress count (QA T4-30) */}
-      <span className={E.diff} role="img" aria-label={`Difficulty ${q.difficulty} of 5`} title={`Difficulty ${q.difficulty} of 5`}><span aria-hidden className="mr-0.5 text-[11px] font-black uppercase tracking-[.05em] text-[#4e6667]">Difficulty</span>{[1, 2, 3, 4, 5].map((d) => <i key={d} className={E.diffDot(d <= q.difficulty)} />)}</span>
+      {/* no difficulty while answering (William, 7 Dec 2026); the question type is the format, not the topic */}
       {exam && <span className={E.small}>Results at the end</span>}
       {onReport && <button className={E.report} type="button" onClick={() => onReport(q.stable_key)}>{FLAG}Report a problem</button>}
     </div>

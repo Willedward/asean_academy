@@ -11,8 +11,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { type Stage } from "../../art/hornbill-art";
 import { AssetContext, Blocks } from "../../components/blocks";
 import { HornbillPortrait } from "../../components/hornbills";
-import { MathsKeys, insertAtCaret } from "../../components/maths-keys";
-import { lessonAt } from "../../content/sample-course";
+import { MathsKeys, acceptsExact, insertAtCaret } from "../../components/maths-keys";
 import type { Question, QuestionPart } from "../../content/types";
 import { checkAnswer, readsAs } from "../../lib/answer-check";
 import { playSfx, playSfxLater } from "../../lib/sfx";
@@ -22,7 +21,7 @@ import {
   PRACTICE_XP_PER_MARK, REVIEW_XP_PER_MARK, emptyLog,
   type MathsSpot, type Outcome, type ReviewItem, type TryAgainLog,
 } from "./retry-rules";
-import { codeOf, dailyMixed, lessonTitle, sampleReviewAsset, samplePool, siblingFor } from "./review-data";
+import { codeOf, dailyMixed, sampleReviewAsset, samplePool, siblingFor } from "./review-data";
 import { nextBackLine, useTryAgainCounts } from "../../student-store";
 import { LADDER_STEPS, SAMPLE_TEST_DAY, SAMPLE_TODAY, ladderOutcome, ladderSummary, ladderToday, logLadder, logMisses, type LadderItem } from "./spaced-ladder";
 import { RvSim, TaDots, XpLine } from "./ta-dots";
@@ -254,7 +253,6 @@ export function ReviewSession({ mode, stage, xp: xp0, onClose, onFinish, progres
     onFinish({ cleared, later, xp, gained: xp - xp0, log: nextLog, spaced }, next);
   };
 
-  const pill = (it: ReviewItem) => `${codeOf(it.i)} · ${lessonAt(it.i, it.k)?.title ?? lessonTitle(it.i, it.k)}`;
 
   /* ---------------- result (prototype rvResult) ---------------- */
   if (result) {
@@ -331,17 +329,17 @@ export function ReviewSession({ mode, stage, xp: xp0, onClose, onFinish, progres
           </div>
         )}
         <div className={P.meta}>
-          <span className={P.pill()}>{pill(item)}</span>
+          {/* no topic or difficulty while answering (William, 7 Dec 2026); the results list names each lesson */}
+          <span className={P.pill()}>{review ? "Review" : "Mixed review"}</span>
           <span className={P.pill(q.calc)}>{q.calc ? "Calculator allowed" : "No calculator"}</span>
           <span className={P.pill()}>{q.marks} mark{q.marks === 1 ? "" : "s"}</span>
-          <span className={P.diff} aria-label={`Difficulty ${q.difficulty} of 5`}>{[1, 2, 3, 4, 5].map((d) => <i key={d} className={P.diffDot(d <= q.difficulty)} />)}</span>
         </div>
         {q.stem.length > 0 && <div className={P.stem}><Blocks blocks={q.stem} /></div>}
         {q.parts.map((p, k) => {
           const st = ps[k]!, done = st.st === "right" || st.st === "shown", hs = p.hints ?? [], sol = p.solution ?? [], showN = st.full ? sol.length : st.work;
           const id = `qAns${k}`;
           const setVal = (val: string) => setPart(k, (s) => ({ ...s, val, st: s.st === "wrong" ? "open" : s.st }));
-          const keys = <MathsKeys onKey={(key) => { const el = document.getElementById(id) as HTMLInputElement | null; if (el) setVal(insertAtCaret(el, key)); }} />;
+          const keys = <MathsKeys exact={acceptsExact(p.response)} onKey={(key) => { const el = document.getElementById(id) as HTMLInputElement | null; if (el) setVal(insertAtCaret(el, key)); }} />;
           /* "reads as" only while typing and only when it differs from what was typed (not repeated after Check) */
           const shown = st.val && st.st !== "wrong" ? readsAs(st.val) : "";
           const reads = <div id={`${id}-reads`} className={P.reads} dangerouslySetInnerHTML={{ __html: shown && shown !== st.val ? shown : "" }} />;

@@ -11,6 +11,7 @@ from pydantic import ValidationError
 from .authoring import (
     export_reviewer_batch,
     plan_all_batches,
+    plan_extension_batch,
     validate_authoring_pipeline,
     write_authoring_schemas,
     write_missing_blueprints,
@@ -50,6 +51,8 @@ from .english_form_equivalence import form_equivalence_report, render_markdown
 from .english_quality import english_quality_findings, write_quality_baseline
 from .english_repository import EnglishObjectiveImporter
 from .english_validation import validate_english_foundation, write_english_schemas
+from .english_word_list import validate_word_lists
+from .english_word_list_repository import WordListImporter
 from .practice import PracticeEngine
 from .practice_web import serve_practice
 from .preview import serve
@@ -278,6 +281,21 @@ def parser():
     authoring_plan.add_argument("--syllabus", type=Path, default=DEFAULT_SYLLABUS)
     authoring_plan.add_argument("--house-rules", type=Path, default=DEFAULT_HOUSE_RULES)
     authoring_plan.add_argument("--batch-size", type=int, default=26)
+    authoring_plan_extension = commands.add_parser(
+        "authoring-plan-extension",
+        help="Grow one topic past its blueprint with a 1–10-question mock or challenge batch",
+    )
+    authoring_plan_extension.add_argument("blueprint", type=Path)
+    authoring_plan_extension.add_argument("--kind", choices=("mock", "challenge"), required=True)
+    authoring_plan_extension.add_argument(
+        "--cell",
+        action="append",
+        required=True,
+        metavar="OUTCOME:DIFFICULTY:COUNT",
+        help="For example 7.4:5:3. Repeat for each cell; difficulty must be 4 or 5.",
+    )
+    authoring_plan_extension.add_argument("--syllabus", type=Path, default=DEFAULT_SYLLABUS)
+    authoring_plan_extension.add_argument("--house-rules", type=Path, default=DEFAULT_HOUSE_RULES)
     authoring_validate = commands.add_parser(
         "authoring-validate",
         help="Validate blueprints, manifests, answers, assets, and cross-bank duplicates",
@@ -463,6 +481,13 @@ def parser():
     english_authoring_validate.add_argument(
         "--near-duplicate-threshold", type=float, default=0.9
     )
+    english_word_list_validate = commands.add_parser(
+        "english-word-list-validate",
+        help="Validate the English daily word lists under word_list/",
+    )
+    english_word_list_validate.add_argument(
+        "root", type=Path, nargs="?", default=DEFAULT_ENGLISH_FOUNDATION
+    )
     english_quality_baseline = commands.add_parser(
         "english-quality-baseline",
         help="Rewrite the known English quality findings after fixing some of them",
@@ -541,6 +566,14 @@ def main(argv=None):
         )
         print(json.dumps(report.as_dict(), indent=2))
         return 0 if report.valid else 1
+    if args.command == "english-word-list-validate":
+        results = validate_word_lists(args.root)
+        print(
+            json.dumps(
+                {str(path): report.as_dict() for path, report in results}, indent=2
+            )
+        )
+        return 0 if results and all(report.valid for _, report in results) else 1
     if args.command == "english-quality-baseline":
         foundation = validate_english_foundation(args.root.resolve())
         count = write_quality_baseline(
@@ -615,7 +648,8 @@ def main(argv=None):
             raise SystemExit("Install the postgres extra: uv sync --extra postgres") from exc
         with psycopg.connect(database_url, prepare_threshold=None) as connection:
             result = EnglishObjectiveImporter(connection).import_all(foundation)
-        print(json.dumps({"status": "complete", "result": result}, indent=2))
+            words = WordListImporter(connection).import_all(args.root)
+        print(json.dumps({"status": "complete", "result": result, "word_lists": words}, indent=2))
         return 0
     if args.command == "diagnostic-authoring-plan":
         result = plan_diagnostic_authoring_banks(
@@ -796,6 +830,23 @@ def main(argv=None):
             preferred_batch_size=args.batch_size,
         )
         print(json.dumps({"status": "complete", **result}, indent=2))
+        return 0
+    if args.command == "authoring-plan-extension":
+        allocation: dict[tuple[str, int], int] = {}
+        for cell in args.cell:
+            outcome, difficulty, count = cell.split(":")
+            allocation[(outcome, int(difficulty))] = (
+                allocation.get((outcome, int(difficulty)), 0) + int(count)
+            )
+        path = plan_extension_batch(
+            args.blueprint,
+            REPOSITORY_ROOT,
+            args.syllabus,
+            args.house_rules,
+            allocation,
+            kind=args.kind,
+        )
+        print(json.dumps({"status": "complete", "planned": str(path)}, indent=2))
         return 0
     if args.command == "authoring-validate":
         report = validate_authoring_pipeline(

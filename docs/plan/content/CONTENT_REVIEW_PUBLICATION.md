@@ -161,6 +161,27 @@ The confirmation text states that the action records a request and does not dire
 publish. Current draft content has no decisions or requests, so the student application
 continues to show the development-preview restrictions.
 
+## Publish approved content in bulk
+
+Rehearsed on 4 December 2026 with all 2,735 publishable items on a disposable database.
+
+1. An academic administrator opens `/admin/content`, gives a reason under **Publish approved content**, checks the
+   total and confirms. Anything without both current approvals is left out. GAT questions go with their set.
+2. Create a branch whose name starts with `release/publish-` and run:
+
+   ```bash
+   uv run --project services/learning_api --locked python services/learning_api/scripts/publish_approved_content.py
+   ```
+
+   It asks for the review database address, only reads that database, and marks the requested files as published at
+   their current revision. If the result would fail the release checks, it puts every file back.
+3. Open a pull request with those files alone. CI proves that only release status and review details changed. The
+   one-batch ownership rule doesn't apply to these branches.
+4. After merging, the deploy refuses published content that has no approvals in the database it is deploying to.
+
+A production database separate from the review site starts without any approvals. Decide how they move across
+before the first production release.
+
 ## Release gate and deployment
 
 Run locally from the repository root:

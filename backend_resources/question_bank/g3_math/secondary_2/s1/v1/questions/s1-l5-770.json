@@ -1,0 +1,415 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 2,
+  "stable_key": "s1-l5-770",
+  "bank_key": "g3-sec2-s1-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "S1",
+  "primary_outcome": "1.8",
+  "title": "A mean with a fraction",
+  "difficulty": 4,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "Mei's test marks are whole numbers out of 20. She has taken fewer than 20 tests so far, and her mean mark is "
+    },
+    {
+      "type": "inline_math",
+      "latex": "13.375"
+    },
+    {
+      "type": "text",
+      "text": "."
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": "a",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the two possible numbers of tests she has taken so far. Give them in increasing order."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "1.8",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "ordered_numeric_list",
+        "canonical_expression": "[8,16]",
+        "canonical_latex": "8,\\;16",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "order": "ascending",
+          "allow_equivalent_fractions": true
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Write "
+            },
+            {
+              "type": "inline_math",
+              "latex": "13.375"
+            },
+            {
+              "type": "text",
+              "text": " as a fraction in its simplest form. Her total mark must be a whole number."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "13.375=\\frac{107}{8}"
+            },
+            {
+              "type": "text",
+              "text": ". If she has taken "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " tests, her total is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{107n}{8}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "13.375=\\frac{107}{8}"
+            },
+            {
+              "type": "text",
+              "text": ", so her total "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{107n}{8}"
+            },
+            {
+              "type": "text",
+              "text": " is a whole number only if "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n"
+            },
+            {
+              "type": "text",
+              "text": " is a multiple of 8."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "n<20"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n=8"
+            },
+            {
+              "type": "text",
+              "text": " or "
+            },
+            {
+              "type": "inline_math",
+              "latex": "16"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "After one more test, her mean mark is a whole number, and it is higher than before. Find her mark in this test."
+        }
+      ],
+      "marks": 4,
+      "primary_outcome": "1.8",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "19",
+        "canonical_latex": "19",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Try each number of tests from part (a). The new mean is the new total divided by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n+1"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "For "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n=8"
+            },
+            {
+              "type": "text",
+              "text": " the total is 107; for "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n=16"
+            },
+            {
+              "type": "text",
+              "text": " it is 214. Her new mark is from 0 to 20."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "n=8"
+            },
+            {
+              "type": "text",
+              "text": ": new mean "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{107+m}{9}"
+            },
+            {
+              "type": "text",
+              "text": ". To be a whole number above 13.375 it must be 14 or more."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "\\frac{107+m}{9}=14"
+            },
+            {
+              "type": "text",
+              "text": " gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "m=19"
+            },
+            {
+              "type": "text",
+              "text": "; a mean of 15 would need "
+            },
+            {
+              "type": "inline_math",
+              "latex": "m=28>20"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "n=16"
+            },
+            {
+              "type": "text",
+              "text": ": new mean "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{214+m}{17}"
+            },
+            {
+              "type": "text",
+              "text": "; 14 would need "
+            },
+            {
+              "type": "inline_math",
+              "latex": "m=24>20"
+            },
+            {
+              "type": "text",
+              "text": ", so this case is impossible."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Her mark was 19."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "label": "c",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "After that, she scores 20 in every test. How many more tests does she need for her mean mark to be at least 16?"
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "1.8",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "5",
+        "canonical_latex": "5",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "She has taken 9 tests with a total of 126."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "\\frac{126+20j}{9+j}\\ge16"
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "126+20j\\ge144+16j\\;\\Rightarrow\\;j\\ge4.5"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "She needs 5 more tests."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_marks": 8,
+  "assets": [],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "Approved December maths pilot",
+      "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+    ],
+    "created_at": "2026-12-15T00:00:00Z",
+    "authored_by": "Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 follows the 21 Dec 2026 independent audit; needs re-approval before publishing again."
+  }
+}

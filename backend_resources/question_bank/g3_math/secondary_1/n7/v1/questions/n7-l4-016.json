@@ -1,18 +1,23 @@
 {
   "schema_version": "1.0.0",
-  "revision": 3,
+  "revision": 4,
   "stable_key": "n7-l4-016",
   "bank_key": "g3-sec1-n7-v1",
   "curriculum_version": "g3_math_v1_draft",
   "school_level": "secondary_1",
   "topic_code": "N7",
   "primary_outcome": "7.4",
-  "title": "Two-digit number from its digits",
-  "difficulty": 4,
+  "title": "Queues at the ferry",
+  "difficulty": 3,
   "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
-  "stem": [],
+  "stem": [
+    {
+      "type": "text",
+      "text": "A passenger in a single queue counts twice as many people ahead as behind. After 21 people board and leave the queue, there are twice as many behind as ahead. Nobody else moves in or out."
+    }
+  ],
   "parts": [
     {
       "position": 1,
@@ -20,31 +25,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A two-digit number has tens digit "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x"
-        },
-        {
-          "type": "text",
-          "text": " and units digit "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x+3"
-        },
-        {
-          "type": "text",
-          "text": ". The number is 9 more than 4 times the sum of its digits. Find "
-        },
-        {
-          "type": "inline_math",
-          "latex": "x"
-        },
-        {
-          "type": "text",
-          "text": "."
+          "text": "How many people were in the queue at first, including the passenger?"
         }
       ],
       "marks": 3,
@@ -53,8 +34,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "6",
-        "canonical_latex": "6",
+        "canonical_answer": "43",
+        "canonical_latex": "43",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -66,15 +47,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Write the number as "
-            },
-            {
-              "type": "inline_math",
-              "latex": "10x+(x+3)"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Which count stays fixed?"
             }
           ]
         },
@@ -83,15 +56,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Write the digit sum as "
-            },
-            {
-              "type": "inline_math",
-              "latex": "x+(x+3)"
-            },
-            {
-              "type": "text",
-              "text": "."
+              "text": "Use the number behind as the unknown."
             }
           ]
         }
@@ -99,36 +64,25 @@
       "solution": [
         {
           "position": 1,
+          "mark_type": "M",
+          "mark_value": 2,
           "content": [
             {
-              "type": "display_math",
-              "latex": "11x+3=8x+21"
+              "type": "text",
+              "text": "With b behind, there were 2b ahead. Now b = 2(2b − 21), so b = 14."
             }
-          ],
-          "mark_type": "M",
-          "mark_value": 1
+          ]
         },
         {
           "position": 2,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "3x=18"
-            }
-          ],
-          "mark_type": "M",
-          "mark_value": 1
-        },
-        {
-          "position": 3,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "x=6"
-            }
-          ],
           "mark_type": "A",
-          "mark_value": 1
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Including the passenger gives 28 + 14 + 1 = 43."
+            }
+          ]
         }
       ]
     }
@@ -148,6 +102,6 @@
     "authored_by": "OpenAI Codex",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Rewritten by Codex on 21 Dec 2026 (stage 3, round 5). The new problem and solution require fresh subject and editorial approval."
   }
 }

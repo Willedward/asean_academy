@@ -15,7 +15,7 @@ from question_bank.validation import validate_bank
 
 G2 = "backend_resources/question_bank/g3_math/secondary_2/g2/v1"
 NEW_FIGURES = {
-    "B001": ["g2-l2-507", "g2-l4-503"],
+    "B001": ["g2-l2-507"],
     "B002": ["g2-l4-505", "g2-l3-516"],
     "B003": ["g2-l3-520", "g2-l2-523", "g2-l4-509", "g2-l4-511", "g2-l4-512"],
     "B004": ["g2-l3-530"],
@@ -214,6 +214,25 @@ def test_the_answer_is_not_plotted_on_a_numbered_grid():
     assert "−1" in spec["forbidden_visible_labels"]
     spec = render("centre_unknown_line")[0].generation_spec
     assert "C" not in spec["points"]
+
+
+def test_the_centre_grid_reaches_a_point_on_either_side_of_the_centre():
+    # A point left of the centre keeps the old range.
+    spec = render("centre_given_ray")[0].generation_spec
+    assert (spec["grid"]["x"], spec["grid"]["y"]) == ([-5, 5], [-4, 8])
+    # A point right of and above the centre is inside the grid, with its image.
+    diagram = sim.centre_given_ray({"centre": [-1, 1], "point": [5, 4], "factor": [2, 3]}, ["6"])
+    grid = diagram.generation_spec["grid"]
+    assert grid["x"][0] < -1 and grid["x"][1] > 5
+    assert grid["y"][0] < 1 and grid["y"][1] > 4
+    assert diagram.content_findings == []
+
+
+def test_the_shadow_alt_text_can_name_a_person_s_shadow():
+    inputs = {"height": m(1.6), "shadow": m(2), "other_shadow": m(15), "names": ["girl", "tree"]}
+    assert "The girl is marked 1.6 m and its shadow 2 m." in sim.shadow_pair(inputs).alt_text
+    diagram = sim.shadow_pair({**inputs, "possessive": "her"})
+    assert "The girl is marked 1.6 m and her shadow 2 m." in diagram.alt_text
 
 
 def test_the_shadow_item_with_a_small_stick_keeps_the_true_factor_without_crowded_marks():
@@ -514,7 +533,7 @@ def test_every_listed_g2_question_is_drawn_or_refused(repository_root):
             diagram = render_question_asset(question, asset)
             assert diagram.content_findings == [], question["stable_key"]
             drawn += 1
-    assert drawn == 24
+    assert drawn == 23
 
 
 def copy_bank(repository_root, tmp_path):

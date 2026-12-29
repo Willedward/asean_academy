@@ -1,104 +1,168 @@
 {
   "schema_version": "1.0.0",
-  "revision": 3,
+  "revision": 4,
   "stable_key": "n7-lesson-03",
   "course_key": "g3-sec1-math",
   "unit_key": "g3-sec1-n7",
   "position": 3,
   "status": "draft",
   "title": "Solving simple fractional equations reducible to linear equations",
-  "summary": "Clear denominators with a common multiple, then solve and check the resulting linear equation.",
+  "summary": "Solve equations with fractions by multiplying every term on both sides by the lowest common multiple of the denominators, keeping each top in a bracket, including fractions on both sides, a fraction of x, and a letter on the bottom.",
   "outcomes": [
     "7.3"
   ],
   "prerequisite_lessons": [
     "n7-lesson-02"
   ],
-  "estimated_minutes": 50,
+  "estimated_minutes": 55,
   "objectives": [
-    "Identify a lowest common multiple for all denominators.",
-    "Multiply every term by the same common multiple.",
-    "Solve the resulting linear equation and verify it in the original fractional equation."
+    "Clear the fractions in an equation by multiplying every term on both sides by the lowest common multiple of the denominators, with each numerator in a bracket.",
+    "Solve the linear equation that is left, including fractions on both sides and a fraction of x such as three quarters of x, and check in the first equation.",
+    "Solve a simple equation with the letter on the bottom of a fraction, say which value the letter cannot take, and use fraction equations for times and speeds."
   ],
   "mastery_policy_key": "n7-default-v1",
   "sections": [
     {
-      "stable_key": "n7-73-method",
+      "stable_key": "n7-03-key-ideas",
       "position": 1,
       "type": "explanation",
-      "title": "Clear numerical denominators safely",
+      "title": "Key ideas: clear the fractions first",
       "blocks": [
         {
           "type": "text",
-          "text": "A fractional equation with numerical denominators can be converted into an equivalent linear equation by multiplying every term on both sides by a common multiple of all denominators. The lowest common multiple usually keeps the numbers smallest."
+          "text": "An equation with fractions is easier once the fractions are gone. Multiply every term on both sides by a number that every denominator divides into. The best choice is the lowest common multiple (LCM) of the denominators (N1 Lesson 2)."
         },
         {
           "type": "display_math",
-          "latex": "\\frac{x+1}{3}-\\frac{x-2}{4}=5"
+          "latex": "\\frac{x}{2} + \\frac{x}{3} = 10 \\quad \\xrightarrow{\\;\\times 6\\;} \\quad 3x + 2x = 60"
         },
         {
           "type": "text",
-          "text": "The lowest common multiple is 12. Multiplying every complete term by 12 gives 4(x + 1) - 3(x - 2) = 60. Mark each cancelled denominator so that no term is missed."
+          "text": "Why it works: it is the balance rule from N7 Lesson 1. Multiplying both sides by 6 keeps them equal. And "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6 \\times \\frac{x}{2} = 3x"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6 \\times \\frac{x}{3} = 2x"
+        },
+        {
+          "type": "text",
+          "text": ": each fraction becomes a whole-number term.\n\nWhy every term: the whole of each side is multiplied by 6. A term without a fraction, such as the 10, is multiplied too. Missing one term breaks the balance.\n\nWhy a bracket round each top: the line of a fraction acts like a bracket. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{x - 2}{4}"
+        },
+        {
+          "type": "text",
+          "text": " means "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x - 2) \\div 4"
+        },
+        {
+          "type": "text",
+          "text": ". So"
+        },
+        {
+          "type": "display_math",
+          "latex": "12 \\times \\frac{x - 2}{4} = 3(x - 2) = 3x - 6, \\quad \\text{not } 3x - 2"
+        },
+        {
+          "type": "text",
+          "text": "After the fractions are gone, solve the linear equation as in N7 Lesson 2."
         }
       ]
     },
     {
-      "stable_key": "n7-73-numerators",
+      "stable_key": "n7-03-method",
       "position": 2,
       "type": "explanation",
-      "title": "Treat each numerator as one grouped expression",
+      "title": "A method that works every time",
       "blocks": [
         {
           "type": "text",
-          "text": "A fraction bar groups its whole numerator. When the numerator contains more than one term, keep brackets after clearing the denominator. A minus sign before a fraction subtracts the entire numerator, so it must distribute to every term when brackets are expanded."
+          "text": "Step 1. Find the LCM of all the denominators.\nStep 2. Multiply every term on both sides by the LCM. Write each numerator in a bracket.\nStep 3. Cancel each denominator into the LCM, so every term is a whole-number term.\nStep 4. Expand the brackets. Watch the sign in front of each one.\nStep 5. Solve the linear equation (N7 Lesson 2).\nStep 6. Check in the first equation, with the fractions.\n\nWhen there is only one fraction and nothing else on its side, there is a shortcut: undo the division last done. "
         },
         {
-          "type": "display_math",
-          "latex": "-\\frac{x-3}{5}\\xrightarrow{\\times 5}-(x-3)=-x+3"
+          "type": "inline_math",
+          "latex": "\\frac{x - 4}{5} = 3"
         },
         {
           "type": "text",
-          "text": "Writing -(x - 3) as -x - 3 is incorrect because the sign of -3 must also reverse. Delay expansion until all denominators have been cancelled; this makes the structure easier to audit."
+          "text": " means "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x - 4 = 15"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nA fraction of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ", such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{4}x = 18"
+        },
+        {
+          "type": "text",
+          "text": ", is undone by multiplying by the flipped fraction: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 18 \\times \\frac{4}{3} = 24"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ]
     },
     {
-      "stable_key": "n7-73-check-original",
+      "stable_key": "n7-03-example-1",
       "position": 3,
-      "type": "explanation",
-      "title": "Solve the linear equation, then check the fractions",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "After denominators are cleared, expand brackets, collect like terms and solve as in an ordinary linear equation. The clearing step is valid because the common multiple is a non-zero number, so the transformed equation has the same solutions."
-        },
-        {
-          "type": "display_math",
-          "latex": "6\\left(\\frac{x+2}{3}+\\frac{x-1}{2}\\right)=6(6)"
-        },
-        {
-          "type": "text",
-          "text": "Verify the answer in the original fractional equation rather than only in the cleared version. Simplify each fraction separately and confirm that the two original sides match. This check catches a missed term or a bracket-sign error."
-        }
-      ]
-    },
-    {
-      "stable_key": "n7-73-example",
-      "position": 4,
       "type": "worked_example",
-      "title": "Worked example: use the lowest common multiple",
+      "title": "Example 1 (basic): one fraction",
       "prompt": [
         {
           "type": "text",
-          "text": "Solve "
+          "text": "Solve (a) "
         },
         {
           "type": "inline_math",
-          "latex": "\\frac{x+1}{3}+\\frac{x-1}{2}=4"
+          "latex": "\\frac{x}{4} - 3 = 2"
         },
         {
           "type": "text",
-          "text": "."
+          "text": " (b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2x + 1}{3} = 5"
+        },
+        {
+          "type": "text",
+          "text": " (c) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{4}x = 18"
         }
       ],
       "steps": [
@@ -107,11 +171,19 @@
           "content": [
             {
               "type": "text",
-              "text": "The lowest common multiple of 3 and 2 is 6. Multiply every term by 6."
+              "text": "(a) Add 3 to both sides: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{x}{4} = 5"
+            },
+            {
+              "type": "text",
+              "text": ". Multiply both sides by 4:"
             },
             {
               "type": "display_math",
-              "latex": "2(x+1)+3(x-1)=24"
+              "latex": "x = 20"
             }
           ]
         },
@@ -120,11 +192,27 @@
           "content": [
             {
               "type": "text",
-              "text": "Expand and collect like terms."
+              "text": "(b) Multiply both sides by 3: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2x + 1 = 15"
+            },
+            {
+              "type": "text",
+              "text": ". Take 1: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2x = 14"
+            },
+            {
+              "type": "text",
+              "text": ". Divide by 2:"
             },
             {
               "type": "display_math",
-              "latex": "2x+2+3x-3=24\\Rightarrow5x-1=24"
+              "latex": "x = 7"
             }
           ]
         },
@@ -133,84 +221,66 @@
           "content": [
             {
               "type": "text",
-              "text": "Finish the linear equation."
+              "text": "(c) Multiply both sides by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{4}{3}"
+            },
+            {
+              "type": "text",
+              "text": ", the flipped fraction:"
             },
             {
               "type": "display_math",
-              "latex": "5x=25\\Rightarrow x=5"
+              "latex": "x = 18 \\times \\frac{4}{3} = 24"
+            },
+            {
+              "type": "text",
+              "text": "Why "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{4}{3}"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{4}{3} \\times \\frac{3}{4} = 1"
+            },
+            {
+              "type": "text",
+              "text": ", so the left side becomes "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": ". You can also multiply by 4 ("
+            },
+            {
+              "type": "inline_math",
+              "latex": "3x = 72"
+            },
+            {
+              "type": "text",
+              "text": ") and then divide by 3."
             }
           ]
         }
       ],
-      "verification_note": "Substituting x = 5 into the original equation gives 6/3 + 4/2 = 2 + 2 = 4."
-    },
-    {
-      "stable_key": "n7-73-subtraction-example",
-      "position": 5,
-      "type": "worked_example",
-      "title": "Worked example: preserve brackets during subtraction",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Solve "
-        },
-        {
-          "type": "inline_math",
-          "latex": "\\frac{2x-1}{4}-\\frac{x+2}{6}=\\frac34"
-        },
-        {
-          "type": "text",
-          "text": "."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "The lowest common multiple of 4 and 6 is 12. Multiply every term by 12."
-            },
-            {
-              "type": "display_math",
-              "latex": "3(2x-1)-2(x+2)=9"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "content": [
-            {
-              "type": "text",
-              "text": "Expand both grouped numerators, including the subtraction."
-            },
-            {
-              "type": "display_math",
-              "latex": "6x-3-2x-4=9"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "content": [
-            {
-              "type": "text",
-              "text": "Collect terms and solve."
-            },
-            {
-              "type": "display_math",
-              "latex": "4x-7=9\\Rightarrow4x=16\\Rightarrow x=4"
-            }
-          ]
-        }
-      ],
-      "verification_note": "For x = 4, the original left side is 7/4 - 6/6 = 7/4 - 1 = 3/4, matching the right side."
+      "verification_note": "Check (a): 20 ÷ 4 − 3 = 5 − 3 = 2. Check (b): (2(7) + 1) ÷ 3 = 15 ÷ 3 = 5. Check (c): a quarter of 24 is 6, so three quarters of 24 is 18."
     },
     {
       "stable_key": "n7-73-recall",
-      "position": 6,
+      "position": 4,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: one fraction",
       "prompt": [
         {
           "type": "text",
@@ -218,11 +288,11 @@
         },
         {
           "type": "inline_math",
-          "latex": "\\frac{x-4}{5}=3"
+          "latex": "\\frac{x - 4}{5} = 3"
         },
         {
           "type": "text",
-          "text": "."
+          "text": ". Type only the number, for example 6, not x = 6. A fraction answer can be typed like 7/2."
         }
       ],
       "response": {
@@ -238,23 +308,1266 @@
       "feedback": [
         {
           "type": "text",
-          "text": "Multiplying both sides by 5 gives x - 4 = 15, so x = 19."
+          "text": "Multiply both sides by 5: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x - 4 = 15"
+        },
+        {
+          "type": "text",
+          "text": ". Add 4: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 19"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{19 - 4}{5} = \\frac{15}{5} = 3"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 11, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x - 4 = 15"
+        },
+        {
+          "type": "text",
+          "text": " and then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "15 - 4"
+        },
+        {
+          "type": "text",
+          "text": ", which takes 4 away instead of adding. Another is 7, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x - 4 = 3"
+        },
+        {
+          "type": "text",
+          "text": " and then adding 4, which forgets to multiply by 5."
         }
       ]
     },
     {
-      "stable_key": "n7-lesson-03-summary",
-      "position": 7,
-      "type": "summary",
-      "title": "Method checklist",
-      "blocks": [
+      "stable_key": "n7-03-example-2",
+      "position": 5,
+      "type": "worked_example",
+      "title": "Example 2: two fractions",
+      "prompt": [
         {
           "type": "text",
-          "text": "Find a common multiple of every denominator and multiply every complete term on both sides. Keep brackets around multi-term numerators and distribute subtraction signs carefully."
+          "text": "Solve "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{x}{2} + \\frac{x}{3} = 10"
         },
         {
           "type": "text",
-          "text": "Solve the resulting linear equation, then substitute into the original fractional equation to check that both sides have the same value."
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The LCM of 2 and 3 is 6. Multiply every term by 6:"
+            },
+            {
+              "type": "display_math",
+              "latex": "6 \\times \\frac{x}{2} + 6 \\times \\frac{x}{3} = 6 \\times 10"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "3x + 2x = 60 \\quad\\Rightarrow\\quad 5x = 60 \\quad\\Rightarrow\\quad x = 12"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Why 6 and not "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2 \\times 3"
+            },
+            {
+              "type": "text",
+              "text": ": here they are the same. With 4 and 6, the LCM is 12, but "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4 \\times 6 = 24"
+            },
+            {
+              "type": "text",
+              "text": " also works, with bigger numbers. The LCM keeps the numbers small."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check: 12 ÷ 2 + 12 ÷ 3 = 6 + 4 = 10."
+    },
+    {
+      "stable_key": "n7-03-check-two-fractions",
+      "position": 6,
+      "type": "active_recall",
+      "title": "Quick check: two fractions",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Solve "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{x}{3} + \\frac{x}{4} = 14"
+        },
+        {
+          "type": "text",
+          "text": ". Type only the number, for example 6, not x = 6. A fraction answer can be typed like 7/2."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "24",
+        "canonical_latex": "24",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The LCM of 3 and 4 is 12. Multiply every term by 12: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4x + 3x = 168"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7x = 168"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 24"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{24}{3} + \\frac{24}{4} = 8 + 6 = 14"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 2, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4x + 3x = 14"
+        },
+        {
+          "type": "text",
+          "text": ", which does not multiply the 14 by 12. Another is 49, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2x}{7} = 14"
+        },
+        {
+          "type": "text",
+          "text": ", which adds the tops and the bottoms."
+        }
+      ]
+    },
+    {
+      "stable_key": "n7-03-example-3",
+      "position": 7,
+      "type": "worked_example",
+      "title": "Example 3: tops with two terms",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Solve "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{x + 1}{4} - \\frac{x - 2}{6} = 1"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The LCM of 4 and 6 is 12. Multiply every term by 12, with each top in a bracket:"
+            },
+            {
+              "type": "display_math",
+              "latex": "3(x + 1) - 2(x - 2) = 12"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Expand. The minus sign in front of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2(x - 2)"
+            },
+            {
+              "type": "text",
+              "text": " gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-2x + 4"
+            },
+            {
+              "type": "text",
+              "text": " (N5 Lesson 7)."
+            },
+            {
+              "type": "display_math",
+              "latex": "3x + 3 - 2x + 4 = 12 \\quad\\Rightarrow\\quad x + 7 = 12 \\quad\\Rightarrow\\quad x = 5"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Why the bracket matters: without it you get "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3x + 3 - 2x - 2 = 12"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 11"
+            },
+            {
+              "type": "text",
+              "text": ". The minus in front of the fraction applies to the whole top, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x - 2"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check: (5 + 1) ÷ 4 − (5 − 2) ÷ 6 = 6/4 − 3/6 = 3/2 − 1/2 = 1."
+    },
+    {
+      "stable_key": "n7-03-example-4",
+      "position": 8,
+      "type": "worked_example",
+      "title": "Example 4: a fraction on each side",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Solve "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2x - 1}{3} = \\frac{x + 4}{2}"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The LCM of 3 and 2 is 6. Multiply both sides by 6:"
+            },
+            {
+              "type": "display_math",
+              "latex": "2(2x - 1) = 3(x + 4)"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "4x - 2 = 3x + 12 \\quad\\Rightarrow\\quad x - 2 = 12 \\quad\\Rightarrow\\quad x = 14"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Why this is \"cross-multiplying\": with one fraction on each side, multiplying by 6 puts each top with the other side's bottom: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2(2x - 1) = 3(x + 4)"
+            },
+            {
+              "type": "text",
+              "text": ". It is the same balance step, not a new rule."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check: (2(14) − 1) ÷ 3 = 27 ÷ 3 = 9 and (14 + 4) ÷ 2 = 18 ÷ 2 = 9."
+    },
+    {
+      "stable_key": "n7-03-check-both-sides",
+      "position": 9,
+      "type": "active_recall",
+      "title": "Quick check: a fraction on each side",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Solve "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{x + 2}{5} = \\frac{x - 1}{2}"
+        },
+        {
+          "type": "text",
+          "text": ". Type only the number, for example 6, not x = 6. A fraction answer can be typed like 7/2."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "3",
+        "canonical_latex": "3",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Multiply both sides by 10: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2(x + 2) = 5(x - 1)"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x + 4 = 5x - 5"
+        },
+        {
+          "type": "text",
+          "text": ". Take "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 = 3x - 5"
+        },
+        {
+          "type": "text",
+          "text": ". Add 5: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "9 = 3x"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 3"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{5}{5} = 1"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2}{2} = 1"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 1, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x + 2 = 5x - 1"
+        },
+        {
+          "type": "text",
+          "text": ", which leaves out the brackets. Another is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-\\frac{1}{3}"
+        },
+        {
+          "type": "text",
+          "text": ", from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x + 4 = 5x + 5"
+        },
+        {
+          "type": "text",
+          "text": ", which loses the minus sign."
+        }
+      ]
+    },
+    {
+      "stable_key": "n7-03-example-5",
+      "position": 10,
+      "type": "worked_example",
+      "title": "Example 5: the letter on the bottom",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Solve "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{15}{x - 2} = \\frac{5}{2}"
+        },
+        {
+          "type": "text",
+          "text": ". Which value can "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " not take?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " cannot be 2, because then the bottom is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2 - 2 = 0"
+            },
+            {
+              "type": "text",
+              "text": ", and dividing by 0 has no answer."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Multiply both sides by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2(x - 2)"
+            },
+            {
+              "type": "text",
+              "text": ", a multiple of both bottoms:"
+            },
+            {
+              "type": "display_math",
+              "latex": "15 \\times 2 = 5(x - 2) \\quad\\Rightarrow\\quad 30 = 5x - 10 \\quad\\Rightarrow\\quad 40 = 5x \\quad\\Rightarrow\\quad x = 8"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Why multiply by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x - 2"
+            },
+            {
+              "type": "text",
+              "text": ": it is a number, even though we do not know it yet, and it is not 0. So the balance rule still works."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check: 15 ÷ (8 − 2) = 15 ÷ 6 = 5/2. And x = 8 is not the value 2 that is not allowed."
+    },
+    {
+      "stable_key": "n7-03-check-fraction-of-x",
+      "position": 11,
+      "type": "active_recall",
+      "title": "Quick check: a fraction of x",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Solve "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{4}x - 2 = 7"
+        },
+        {
+          "type": "text",
+          "text": ". Type only the number, for example 6, not x = 6. A fraction answer can be typed like 7/2."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "12",
+        "canonical_latex": "12",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Add 2: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{4}x = 9"
+        },
+        {
+          "type": "text",
+          "text": ". Multiply by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{4}{3}"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 9 \\times \\frac{4}{3} = 12"
+        },
+        {
+          "type": "text",
+          "text": ". Check: three quarters of 12 is 9, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "9 - 2 = 7"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 6.75, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "9 \\times \\frac{3}{4}"
+        },
+        {
+          "type": "text",
+          "text": ", which multiplies by the fraction instead of its flip. Another is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{20}{3}"
+        },
+        {
+          "type": "text",
+          "text": ", from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{4}x = 5"
+        },
+        {
+          "type": "text",
+          "text": ", which takes 2 away instead of adding."
+        }
+      ]
+    },
+    {
+      "stable_key": "n7-03-example-6",
+      "position": 12,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): a journey",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A cyclist rides from A to B at 12 km/h. Then she rides from B to C, which is 15 km further than A to B, at 18 km/h. The whole ride takes "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2\\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": " hours. Find the distance from A to B."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Let the distance from A to B be "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " km. Then B to C is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x + 15"
+            },
+            {
+              "type": "text",
+              "text": " km. Time = distance ÷ speed (N4 Lesson 1)."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{time A to B} = \\frac{x}{12} \\text{ h}, \\qquad \\text{time B to C} = \\frac{x + 15}{18} \\text{ h}"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The times add up to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2\\frac{1}{2} = \\frac{5}{2}"
+            },
+            {
+              "type": "text",
+              "text": " hours:"
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{x}{12} + \\frac{x + 15}{18} = \\frac{5}{2}"
+            },
+            {
+              "type": "text",
+              "text": "The LCM of 12 and 18 is 36. Multiply every term by 36:"
+            },
+            {
+              "type": "display_math",
+              "latex": "3x + 2(x + 15) = 90"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "3x + 2x + 30 = 90 \\quad\\Rightarrow\\quad 5x = 60 \\quad\\Rightarrow\\quad x = 12"
+            },
+            {
+              "type": "text",
+              "text": "So A to B is 12 km."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "Why not average the speeds: she rides for 1 hour at 12 km/h and for "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1\\frac{1}{2}"
+            },
+            {
+              "type": "text",
+              "text": " hours at 18 km/h. She spends longer at the faster speed, so her average speed is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "39 \\div 2\\frac{1}{2} = 15.6"
+            },
+            {
+              "type": "text",
+              "text": " km/h, not the mean of 12 and 18, which is 15 (N4 Lesson 1). Adding the two times avoids that trap."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check in the story: A to B is 12 km at 12 km/h, 1 hour. B to C is 12 + 15 = 27 km at 18 km/h, 27 ÷ 18 = 1.5 hours. The total is 2.5 hours, as given."
+    },
+    {
+      "stable_key": "n7-03-mistakes",
+      "position": 13,
+      "type": "explanation",
+      "title": "Common mistakes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: not multiplying every term.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{x}{3} + \\frac{x}{4} = 14"
+        },
+        {
+          "type": "text",
+          "text": ", times 12: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4x + 3x = 14"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: the 14 is multiplied too: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4x + 3x = 168"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: count the terms. Every term on both sides must change.\n\nMistake 2: no bracket round a top.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "12 \\times \\frac{x - 2}{6} = 2x - 2"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12 \\div 6 = 2"
+        },
+        {
+          "type": "text",
+          "text": ", and the 2 multiplies all of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x - 2"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x - 4"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: always write "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2(x - 2)"
+        },
+        {
+          "type": "text",
+          "text": " first, then expand.\n\nMistake 3: a minus in front of a fraction.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "-\\frac{x - 2}{6}"
+        },
+        {
+          "type": "text",
+          "text": " becomes "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2x - 4"
+        },
+        {
+          "type": "text",
+          "text": " after times 12.\"\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2(x - 2) = -2x + 4"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: the minus belongs to the whole top.\n\nMistake 4: adding fractions top and bottom.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{x}{3} + \\frac{x}{4} = \\frac{2x}{7}"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: fractions are added over a common denominator: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{4x}{12} + \\frac{3x}{12} = \\frac{7x}{12}"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: try "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 12"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 + 3 = 7"
+        },
+        {
+          "type": "text",
+          "text": ", but "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{24}{7}"
+        },
+        {
+          "type": "text",
+          "text": " is not 7.\n\nMistake 5: multiplying by the fraction instead of its flip.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{4}x = 9"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 9 \\times \\frac{3}{4}"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: to undo \"times "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{4}"
+        },
+        {
+          "type": "text",
+          "text": "\", multiply by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{4}{3}"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 12"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " must be bigger than 9, because "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{4}"
+        },
+        {
+          "type": "text",
+          "text": " of it is 9.\n\nMistake 6: a common multiple that does not work.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{x}{4} + \\frac{x}{6} = 5"
+        },
+        {
+          "type": "text",
+          "text": ": multiply by 10.\"\nWhy it is wrong: 10 is not a multiple of 4 or 6, so the fractions stay. Use 12.\nHow to spot it: check that each denominator divides into your number.\n\nMistake 7: forgetting the value the letter cannot take.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{15}{x - 2} = \\frac{5}{2}"
+        },
+        {
+          "type": "text",
+          "text": ": any answer is fine.\"\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 2"
+        },
+        {
+          "type": "text",
+          "text": " makes the bottom 0. If you ever get "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 2"
+        },
+        {
+          "type": "text",
+          "text": ", there is no solution.\nHow to spot it: write \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "x \\ne 2"
+        },
+        {
+          "type": "text",
+          "text": "\" before you start.\n\nMistake 8: averaging speeds.\nWrong working: \"12 km/h and 18 km/h, so 15 km/h for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2\\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": " hours is 37.5 km.\"\nWhy it is wrong: she rides 1 hour at 12 km/h and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1\\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": " hours at 18 km/h, so the distance is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12 + 27 = 39"
+        },
+        {
+          "type": "text",
+          "text": " km. The mean of two speeds is the average speed only when the times are equal. Add the two times instead.\nHow to spot it: check in the story. Does each part take the time you found?"
+        }
+      ]
+    },
+    {
+      "stable_key": "n7-03-exam-tips",
+      "position": 14,
+      "type": "explanation",
+      "title": "Exam tips: wording, typing and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"Solve\" means find the value of the letter.\n• \"Fractional equation\" means an equation with the letter in a fraction.\n• \"Form an equation\" means write the equation from the story first, then solve it.\n• \"Give your answer as an exact value\" means a fraction, not a rounded decimal.\n\nLayout. Write \"LCM = …\" first. Then write the line with every numerator in a bracket, before you expand.\n\nCheck your answer by hand:\n1. Put the answer into the first equation, with the fractions. Each fraction should simplify.\n2. For a letter on the bottom, check the bottom is not 0.\n3. In a story, check the answer in words: times, distances, money.\n4. Check the size: for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{4}x = 9"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " must be more than 9.\n\nTyping answers. Type only the number, for example 24, not x = 24. A fraction answer is typed with a slash, for example 7/2. Do not type \"x =\" or units."
+        }
+      ]
+    },
+    {
+      "stable_key": "n7-03-check-challenge",
+      "position": 15,
+      "type": "active_recall",
+      "title": "Challenge check: a minus between fractions",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Solve "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{x - 3}{4} - \\frac{x + 1}{6} = 1"
+        },
+        {
+          "type": "text",
+          "text": ". Type only the number, for example 6, not x = 6. A fraction answer can be typed like 7/2."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "23",
+        "canonical_latex": "23",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The LCM of 4 and 6 is 12. Multiply every term by 12: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3(x - 3) - 2(x + 1) = 12"
+        },
+        {
+          "type": "text",
+          "text": ". Expand: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x - 9 - 2x - 2 = 12"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x - 11 = 12"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 23"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{20}{4} - \\frac{24}{6} = 5 - 4 = 1"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 19, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-2(x + 1) = -2x + 2"
+        },
+        {
+          "type": "text",
+          "text": ", which gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x - 7 = 12"
+        },
+        {
+          "type": "text",
+          "text": ". Another is 12, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3(x - 3) - 2(x + 1) = 1"
+        },
+        {
+          "type": "text",
+          "text": ", which does not multiply the right side by 12."
+        }
+      ]
+    },
+    {
+      "stable_key": "n7-03-summary",
+      "position": 16,
+      "type": "summary",
+      "title": "Summary: fractional equations on one screen",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Clear the fractions: multiply every term on both sides by the LCM of the denominators. Put each top in a bracket."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\frac{x + 1}{4} - \\frac{x - 2}{6} = 1 \\;\\xrightarrow{\\times 12}\\; 3(x + 1) - 2(x - 2) = 12 \\;\\to\\; x + 7 = 12 \\;\\to\\; x = 5"
+        },
+        {
+          "type": "text",
+          "text": "One fraction alone: undo it. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{x - 4}{5} = 3"
+        },
+        {
+          "type": "text",
+          "text": " gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x - 4 = 15"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 19"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nA fraction of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ": multiply by the flip. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{4}x = 18"
+        },
+        {
+          "type": "text",
+          "text": " gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 24"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nA fraction on each side: multiply both sides by the LCM. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2x - 1}{3} = \\frac{x + 4}{2}"
+        },
+        {
+          "type": "text",
+          "text": " gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2(2x - 1) = 3(x + 4)"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nLetter on the bottom: say which value it cannot take first.\n\nCheck in the first equation, with the fractions."
         }
       ]
     }
@@ -263,9 +1576,9 @@
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-14T01:25:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Revision 2 expands the teaching sequence and worked examples; awaiting Mathematics and editorial review."
+    "review_notes": "Revision 4: full lesson notes rewritten to the pilot standard (December 2026). Uses N1 (LCM, fractions), N4 (speed, time = distance ÷ speed), N5 (expanding, a minus in front of a bracket) and N7 Lessons 1 and 2. Every fraction is cleared by the LCM, with each numerator in a bracket. A letter on the bottom appears only in simple cases, with the value it cannot take stated. Money is in dollars. No diagram: the steps are shown as display maths. The check n7-73-recall keeps its stable key and question. Awaiting founder approval and Mathematics and editorial review."
   }
 }

@@ -8,6 +8,7 @@ import type { ReactNode, Ref } from "react";
 import type { Lang, Words } from "../parent/parent-data";
 import { PV_BAR, PV_CLOSE, PV_PHONE, PV_SCROLL, PV_WIN, PvChrome, PvNotes, PvSeg, PvTitle, PvCompact, PvToast, PvUrl, StageLayer, pvStage, usePvCompact } from "../misc/stage-layer";
 import { FOCUS, btn } from "../../components/brand-ui";
+import { DISPLAY } from "../../components/calm/calm";
 import { CONSENTS, type Choices, type ConsentKey, type ConsentRecord } from "./signup-rules";
 
 export type Dev = "phone" | "desk";
@@ -20,7 +21,7 @@ export const B = {
   main: `mx-auto box-border flex w-full max-w-[540px] flex-col gap-4 p-4 ${BRAND_FONT} text-[#0f3d40] animate-[li-pvfade_.35s_ease_both] motion-reduce:animate-none in-[.pv-desk]:py-7`,
   card: "flex flex-col gap-3 rounded-[20px] border border-[#e4e1d8] bg-white p-5 in-[.pv-desk]:p-6 [&_p]:m-0 [&_p]:text-[15px] [&_p]:leading-[1.55] [&_p]:text-[#0f3d40]",
   soft: "flex flex-col gap-2 rounded-[16px] border border-transparent bg-[#f2f0e9] px-4 py-3 [&_p]:m-0 [&_p]:text-[15px] [&_p]:leading-[1.5] [&_p]:text-[#0f3d40]",
-  h1: `m-0 ${BRAND_FONT} text-[26px] font-bold leading-[1.15] tracking-[-0.015em] text-balance text-left text-[#0f3d40] in-[.pv-desk]:text-[30px]`,
+  h1: `m-0 ${DISPLAY} text-[26px] font-semibold leading-[1.1] tracking-[-0.015em] text-balance text-left text-[#0f3d40] in-[.pv-desk]:text-[30px]`,
   h2: `m-0 ${BRAND_FONT} text-[20px] font-bold leading-[1.25] tracking-[-0.01em] text-left text-[#0f3d40]`,
   eye: "text-[14px] font-semibold text-[#176f77]",
   fine: "m-0 text-[13px] leading-[1.45] text-[#4e6667]",

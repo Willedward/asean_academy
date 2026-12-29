@@ -27,7 +27,8 @@ export type TutorNotice =
   | { kind: "quota_low"; remaining: number; resetsAt: string }
   | { kind: "out_for_today"; resetsAt: string | null }
   | { kind: "offline"; requestId?: string }
-  | { kind: "rate_limited"; requestId?: string }
+  /** retryAfterSeconds: the server's wait, which is up to the whole 10 minute window, not "a few seconds". */
+  | { kind: "rate_limited"; requestId?: string; retryAfterSeconds?: number }
   | { kind: "session_expired" }
   | { kind: "closed" }
   | { kind: "unavailable_question" }
@@ -38,7 +39,7 @@ export type TutorNotice =
 /**
  * How the "Ask the hornbill" entry point shows.
  * hidden: before the first try, in checkpoints, or when the tutor is switched off.
- * locked: free plan, opens the Season pass sheet.
+ * locked: free plan, opens the Practice + AI Tutor plan sheet.
  */
 export type TutorLaunchState = "hidden" | "available" | "locked";
 

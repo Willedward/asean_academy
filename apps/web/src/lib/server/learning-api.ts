@@ -42,7 +42,7 @@ function baseUrl(): string {
 }
 
 type ErrorBody = {
-  error?: { code?: string; message?: string; request_id?: string };
+  error?: { code?: string; message?: string; request_id?: string; details?: Record<string, unknown> | null };
 };
 
 export class ServerLearningApiError extends Error {
@@ -51,6 +51,8 @@ export class ServerLearningApiError extends Error {
     readonly status: number,
     readonly code: string,
     readonly requestId?: string,
+    /** The error's details, for example { feature } on plan_upgrade_required. */
+    readonly details?: Record<string, unknown> | null,
   ) {
     super(message);
     this.name = "ServerLearningApiError";
@@ -69,6 +71,7 @@ async function parseError(response: Response): Promise<ServerLearningApiError> {
     response.status,
     body.error?.code ?? "learning_api_error",
     body.error?.request_id,
+    body.error?.details ?? null,
   );
 }
 
@@ -257,6 +260,13 @@ export async function getServerDiagnosticResult(
     session,
     `/api/v1/diagnostics/sessions/${encodeURIComponent(sessionId)}/result`,
   );
+}
+
+/** The real league: 404 unless the API switch is on. Opening it joins the learner, opted out. */
+export async function getServerLeagueProgress(
+  session: VerifiedSession,
+): Promise<components["schemas"]["LeagueProgress"]> {
+  return getServerJson(session, "/api/v1/league/progress");
 }
 
 /** Test-only engagement routes: 404 outside a local test environment. */

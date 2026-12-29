@@ -1,9 +1,11 @@
-import { CalendarCheck, Map as MapIcon, Target, User, Users } from "lucide-react";
+import { CalendarCheck, CircleHelp, Map as MapIcon, Target, User, Users } from "lucide-react";
+import Link from "next/link";
 
 import { standingHornbillMarkup, type Stage } from "../art/hornbill-art";
 import type { Player } from "../types";
-import { liveTabs, type LiveNav, type RailKey } from "./rail";
+import { HELP_HREF, liveTabs, streakAria, type LiveNav, type RailActive, type RailKey } from "./rail";
 import { MusicIcon } from "./icons";
+import { NsMark } from "./ns-logo";
 
 /* ------------------------------------------------------------------------------------------------
  * Phone and tablet app shell (phase 19): the laptop's left rail becomes
@@ -44,14 +46,12 @@ export function TopBar({ player, stage, onChip, onMe, streakLabel, streakDim, mu
   const chip = "inline-flex min-h-[44px] flex-none items-center whitespace-nowrap rounded-full border px-3 text-[14px] font-extrabold tabular-nums hover:brightness-95 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ns-ink";
   return (
     <header className="flex flex-none items-center gap-2 border-b border-[#e4e1d8] bg-white px-3 py-1.5" aria-label="Your day">
-      <svg viewBox="0 0 40 40" width={30} height={30} aria-label="NextScholar" className={`flex-none ${wide ? "" : "hidden"}`}>
-        <path d="M8 30 L30 8" stroke="#0f3d40" strokeWidth={6} strokeLinecap="round" />
-        <path d="M16 34 L34 16" stroke="#c87a1e" strokeWidth={6} strokeLinecap="round" />
-      </svg>
-      <button type="button" aria-label={`${streakLabel ?? `${player.streakDays} days`} streak`} onClick={() => onChip?.("streak")} className={`${chip} ${streakDim ? "border-[#e4e1d8] bg-[#f1efe8] text-ns-muted" : "border-[#e0b65c] bg-[#fdf0d5] text-[#6b4a10]"}`}>
+      <NsMark size={34} className={wide ? "" : "hidden"} />
+      <button type="button" aria-label={streakAria(streakLabel ?? `${player.streakDays} days`)} onClick={() => onChip?.("streak")} className={`${chip} ${streakDim ? "border-[#e4e1d8] bg-[#f1efe8] text-ns-muted" : "border-[#e0b65c] bg-[#fdf0d5] text-[#6b4a10]"}`}>
         {streakLabel ?? `${player.streakDays} days`}
       </button>
       <span className="flex-1" />
+      {live && <Link href={HELP_HREF} aria-label="Help" className="inline-flex size-11 flex-none items-center justify-center rounded-full border border-[#e4e1d8] bg-white text-ns-ink hover:bg-[#f6f4ee] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ns-ink"><CircleHelp size={22} aria-hidden /></Link>}
       {music !== undefined && (
         <button type="button" aria-pressed={music} aria-label={music ? "Music on" : "Music off"} onClick={onMusic}
           className={`inline-flex size-11 flex-none items-center justify-center rounded-full border text-[18px] font-black text-ns-ink ${music ? "border-[#e0b65c] bg-[#fdf0d5]" : "border-[#e4e1d8] bg-white"}`}>
@@ -73,7 +73,7 @@ export function TopBar({ player, stage, onChip, onMe, streakLabel, streakDim, mu
   );
 }
 
-export function BottomBar({ active, due, onPick, live }: { active: RailKey; due?: number; onPick?: (k: RailKey) => void; live?: LiveNav }) {
+export function BottomBar({ active, due, onPick, live }: { active: RailActive; due?: number; onPick?: (k: RailKey) => void; live?: LiveNav }) {
   return (
     <nav aria-label="Main" className="flex flex-none items-stretch justify-around gap-1 border-t border-[#e4e1d8] bg-white px-2 pt-1 pb-[max(6px,env(safe-area-inset-bottom,0px))]">
       {liveTabs(TABS, live).map(({ key, label, Icon }) => {

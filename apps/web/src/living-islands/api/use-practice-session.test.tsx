@@ -45,6 +45,13 @@ function fakeApi(over: Partial<PracticeApi> = {}): PracticeApi {
 }
 
 describe("usePracticeSession", () => {
+  it("says a paper that is not yours or does not exist could not be found, in plain words", async () => {
+    const api = fakeApi({ getNextQuestion: vi.fn(async () => { throw new ApiRequestError("Practice session was not found.", 404, "practice_session_not_found"); }) });
+    const { result } = renderHook(() => usePracticeSession("nope", api));
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    expect(result.current.error).toBe("We couldn't find this practice paper. It may be an old link.");
+  });
+
   it("loads the current question without answers, with its place in the paper and its diagrams", async () => {
     const api = fakeApi();
     const { result } = renderHook(() => usePracticeSession("s-1", api));
@@ -94,7 +101,7 @@ describe("usePracticeSession", () => {
     const locked = fakeApi({ giveUp: vi.fn(async () => { throw new ApiRequestError("locked", 403, "solution_locked"); }) });
     const a = renderHook(() => usePracticeSession("s-1", locked));
     await waitFor(() => expect(a.result.current.question).not.toBeNull());
-    let shown = true;
+    let shown: "shown" | "skipped" | false = "shown";
     await act(async () => { shown = await a.result.current.showSolution(); });
     expect(shown).toBe(false);
     expect(a.result.current.error).toBe("Show me how opens after 2 tries.");
@@ -103,9 +110,21 @@ describe("usePracticeSession", () => {
     const b = renderHook(() => usePracticeSession("s-1", ok));
     await waitFor(() => expect(b.result.current.question).not.toBeNull());
     await act(async () => { shown = await b.result.current.showSolution(); });
-    expect(shown).toBe(true);
+    expect(shown).toBe("shown");
     expect(b.result.current.solutionShown).toBe(true);
     expect(b.result.current.question?.parts[0]?.solution).toEqual([{ position: 1, content: text("a = 7") }]);
+  });
+
+  it("skips without the solution once the free plan's worked solutions are used up", async () => {
+    const used = fakeApi({ giveUp: vi.fn(async () => ({ status: "gave_up" as const, solution: null,
+      solution_withheld_until: "2026-12-20T17:00:00Z" })) });
+    const c = renderHook(() => usePracticeSession("s-1", used));
+    await waitFor(() => expect(c.result.current.question).not.toBeNull());
+    let outcome: "shown" | "skipped" | false = false;
+    await act(async () => { outcome = await c.result.current.showSolution(); });
+    expect(outcome).toBe("skipped");
+    expect(c.result.current.solutionShown).toBe(false);
+    expect(c.result.current.error).toBeNull();
   });
 
   it("keeps the answer and says so when a check fails, and reloads a stale question", async () => {

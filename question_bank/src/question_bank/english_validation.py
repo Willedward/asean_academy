@@ -384,7 +384,8 @@ def validate_english_foundation(root: Path, *, publish: bool = False) -> English
                 _issue(report, "error", "passage_pin_checksum", path, ref.stable_key)
             _validate_cloze_markers(question, passage, path, report)
         _validate_short_text_determinism(question, path, report)
-        if publish and question.status not in {"reviewed", "published"}:
+        # A retired question is never served, so it needs no review before a publish.
+        if publish and question.status not in {"reviewed", "published", "retired"}:
             _issue(report, "error", "question_review_required", path, question.stable_key)
         report.questions.append(question)
 
@@ -486,6 +487,21 @@ def validate_english_foundation(root: Path, *, publish: bool = False) -> English
                         str(sorted(wrong_mastery_keys)),
                     )
         missing_questions = set(form.question_keys) - set(question_by_key)
+        if missing_questions and (
+            form.form_type == "mock" and form.status in {"planned", "draft"} and not publish
+        ):
+            # A draft full mock may be pinned before its questions land. It stays out of
+            # the report, so learners see it as content pending; publishing still fails.
+            _issue(
+                report,
+                "warning",
+                "assessment_form_questions_pending",
+                path,
+                str(sorted(missing_questions)),
+            )
+            if set(form.source_refs) - source_keys:
+                _issue(report, "error", "unknown_assessment_form_source", path, form.form_key)
+            continue
         if missing_questions:
             _issue(
                 report,

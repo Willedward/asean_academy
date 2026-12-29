@@ -18,7 +18,7 @@ test("Me shows the learner's own progress and keeps saved preferences; Plan open
   const pageErrors: string[] = [];
   page.on("pageerror", (error) => pageErrors.push(error.message));
 
-  await page.goto("/islands");
+  await page.goto("/home");
   /* let the sign-in redirect settle, or it aborts the next page load */
   await expect(page).toHaveURL(/\/login\?next=/);
   const signIn = await page.request.post("/auth/e2e-session", {
@@ -30,9 +30,9 @@ test("Me shows the learner's own progress and keeps saved preferences; Plan open
   await page.getByLabel("Name shown in the academy").fill(learner.displayName);
   await page.getByLabel("Beta invitation code").fill(learner.code);
   await page.getByRole("button", { name: "Join the beta course" }).click();
-  await page.waitForURL("**/islands/readiness");
+  await page.waitForURL("**/home/readiness");
 
-  await page.goto("/islands");
+  await page.goto("/home");
   await expect(page.locator("[data-look]").first()).toBeVisible();
 
   /* nothing that isn't there yet: no League or Group button, no XP or levels */
@@ -45,6 +45,28 @@ test("Me shows the learner's own progress and keeps saved preferences; Plan open
   await expect(page.getByRole("tab", { name: "Profile" })).toBeVisible();
   await expect(page.getByRole("tab", { name: "Badges" })).toHaveCount(0);
   await expect(page.getByRole("tab", { name: "League" })).toHaveCount(0);
+
+  /* nothing covers the title, the tabs or a button, on any tab or size (the readiness card once sat under the tabs) */
+  for (const size of [{ width: 1280, height: 720 }, { width: 1512, height: 860 }, { width: 820, height: 1180 }, { width: 390, height: 844 }]) {
+    await page.setViewportSize(size);
+    for (const name of ["Profile", "Progress", "Readiness", "Settings"]) {
+      await page.getByRole("tab", { name }).click();
+      const panel = page.getByRole("tabpanel");
+      for (const button of await panel.getByRole("button", { disabled: false }).all())
+        await button.click({ trial: true, timeout: 5_000 });
+      const covered = await page.evaluate(() => {
+        const title = document.querySelector("h1")!, box = title.getBoundingClientRect();
+        const top = document.elementFromPoint(box.left + 12, box.top + box.height / 2);
+        return box.top >= 0 && !!top && !title.contains(top) && !top.contains(title);
+      });
+      expect(covered, `${name} covers the title at ${size.width}px`).toBe(false);
+      /* and nothing runs out of its card (the Settings account card once did) */
+      const spilling = await panel.locator(":scope > div").evaluateAll((cards) =>
+        cards.filter((c) => c.scrollHeight > c.clientHeight + 2 || c.scrollWidth > c.clientWidth + 2).map((c) => c.textContent?.slice(0, 40)));
+      expect(spilling, `${name} at ${size.width}px`).toEqual([]);
+    }
+  }
+  await page.setViewportSize({ width: 1280, height: 720 });
 
   /* Progress: the learner's own lessons, all not started yet */
   await page.getByRole("tab", { name: "Progress" }).click();
@@ -86,9 +108,9 @@ test("Me shows the learner's own progress and keeps saved preferences; Plan open
   await expect(planPage).not.toContainText(/freeze|Today's 5|puzzle|Recheck|GAT/i);
   await page.screenshot({ path: "test-results/living-islands-plan.png" });
   await planPage.getByRole("button", { name: "Start" }).first().click();
-  await page.waitForURL(/\/islands\/lessons\//);
+  await page.waitForURL(/\/home\/lessons\//);
   await expect(page.getByText(/Video/)).toHaveCount(0);
-  await page.goto("/islands");
+  await page.goto("/home");
   for (const reload of [false, true]) {
     if (reload) await page.reload();
     await page.getByRole("button", { name: "Plan", exact: true }).click();

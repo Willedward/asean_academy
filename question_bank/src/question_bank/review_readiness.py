@@ -192,6 +192,22 @@ def _question_has_learner_visible_codename(question: Question) -> bool:
     return any(LEARNER_VISIBLE_CODENAME.search(text) for text in learner_text)
 
 
+RELEASE_FIELDS = {"status", "reviewed_at", "reviewed_by", "review_notes"}
+
+
+def _without_release_state(value):
+    """Publishing changes only release state, which a reviewer packet does not need to track."""
+    if isinstance(value, dict):
+        return {
+            key: _without_release_state(item)
+            for key, item in value.items()
+            if key not in RELEASE_FIELDS
+        }
+    if isinstance(value, list):
+        return [_without_release_state(item) for item in value]
+    return value
+
+
 def _packet_status(
     report: BatchValidationReport,
     manifest_path: Path,
@@ -240,7 +256,7 @@ def _packet_status(
             )
         )
     expected_questions = [question.model_dump(mode="json") for question in report.questions]
-    if packet_questions != expected_questions:
+    if _without_release_state(packet_questions) != _without_release_state(expected_questions):
         findings.append(
             ReadinessFinding(
                 "stale_packet_questions",

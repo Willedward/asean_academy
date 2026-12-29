@@ -1,0 +1,298 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 2,
+  "stable_key": "s1-l4-772",
+  "bank_key": "g3-sec2-s1-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "S1",
+  "primary_outcome": "1.9",
+  "title": "Judges' scores",
+  "difficulty": 4,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "Seven judges each give a performer a whole-number score from 0 to 10. The mean of the seven scores is 7. To reduce the effect of one unusual judge, the highest score and the lowest score are removed (one of each), and the mean of the remaining five scores is 7.4."
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": "a",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the smallest possible value of the lowest score."
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "1.9",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "2",
+        "canonical_latex": "2",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Find the total of all seven scores and the total of the middle five. What do the highest and lowest add up to?"
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The highest and the lowest add up to 12, and no score is more than 10."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Total of seven: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "49"
+            },
+            {
+              "type": "text",
+              "text": ". Total of the middle five: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "37"
+            },
+            {
+              "type": "text",
+              "text": ". So highest "
+            },
+            {
+              "type": "inline_math",
+              "latex": "+"
+            },
+            {
+              "type": "text",
+              "text": " lowest "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=12"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The highest is at most 10, so the lowest is at least 2."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "It is possible: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2,7,7,7,8,8,10"
+            },
+            {
+              "type": "text",
+              "text": ". The smallest lowest score is 2."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the greatest possible value of the lowest score."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "1.9",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "4",
+        "canonical_latex": "4",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The middle five scores must all lie between the lowest and the highest, and add up to 37."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "If the lowest is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "L"
+            },
+            {
+              "type": "text",
+              "text": ", the highest is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "12-L"
+            },
+            {
+              "type": "text",
+              "text": ", so the middle five add up to at most "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5(12-L)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "With lowest "
+            },
+            {
+              "type": "inline_math",
+              "latex": "L"
+            },
+            {
+              "type": "text",
+              "text": " and highest "
+            },
+            {
+              "type": "inline_math",
+              "latex": "12-L"
+            },
+            {
+              "type": "text",
+              "text": ", the middle five total at most "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5(12-L)"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "5(12-L)\\ge37"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "L\\le4.6"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "L=4"
+            },
+            {
+              "type": "text",
+              "text": " works: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4,7,7,7,8,8,8"
+            },
+            {
+              "type": "text",
+              "text": ". The greatest lowest score is 4."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_marks": 5,
+  "assets": [],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "Approved December maths pilot",
+      "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+    ],
+    "created_at": "2026-12-15T00:00:00Z",
+    "authored_by": "Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 4 follows the 21 Dec 2026 independent audit; needs re-approval before publishing again."
+  }
+}

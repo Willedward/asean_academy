@@ -10,9 +10,9 @@ from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
 from datetime import datetime
 
-import psycopg
 from psycopg.rows import dict_row
 
+from .db import connect
 from .postgres_practice import PostgresPracticeEngine
 from .review_queue import ReviewQueueRecord, ReviewQueueTotals
 
@@ -139,7 +139,7 @@ class PostgresReviewQueueRepository:
         self.database_url = database_url
 
     def _connect(self):
-        return psycopg.connect(
+        return connect(
             self.database_url,
             connect_timeout=10,
             prepare_threshold=None,

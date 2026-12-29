@@ -12,9 +12,9 @@ from datetime import UTC, datetime
 from uuid import UUID
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-import psycopg
 from psycopg.rows import dict_row
 
+from .db import connect
 from .engagement_policy import activity_day, aware_utc, week_start
 
 # Proposed pilot default (Western Indonesia Time, no daylight saving). William has not
@@ -100,7 +100,7 @@ class PostgresLearnerClock:
         self.default_timezone = valid_timezone(default_timezone)
 
     def clock(self, learner_id: str) -> dict:
-        with psycopg.connect(
+        with connect(
             self.database_url,
             connect_timeout=10,
             prepare_threshold=None,

@@ -21,7 +21,7 @@ test("a due review shows on Try again with its reason and step, is answered in t
   const pageErrors: string[] = [];
   page.on("pageerror", (error) => pageErrors.push(error.message));
 
-  await page.goto("/islands");
+  await page.goto("/home");
   await expect(page).toHaveURL(/\/login\?next=/);
   const signIn = await page.request.post("/auth/e2e-session", {
     data: { learner_id: learner.learner_id, email: learner.email },
@@ -32,10 +32,10 @@ test("a due review shows on Try again with its reason and step, is answered in t
   await page.getByLabel("Name shown in the academy").fill(learner.displayName);
   await page.getByLabel("Beta invitation code").fill(learner.code);
   await page.getByRole("button", { name: "Join the beta course" }).click();
-  await page.waitForURL("**/islands/readiness");
+  await page.waitForURL("**/home/readiness");
 
   /* the map's Up next card offers the review; it opens the Try again list */
-  await page.goto("/islands");
+  await page.goto("/home");
   await expect(page.getByText("Loading", { exact: true })).toHaveCount(0);
   await page.getByRole("button", { name: "Review (1)" }).first().click();
 
@@ -53,7 +53,7 @@ test("a due review shows on Try again with its reason and step, is answered in t
 
   /* Start review opens a retry paper for that lesson in the new UI */
   await page.getByRole("button", { name: "Start review" }).first().click();
-  await page.waitForURL(/\/islands\/practice\/[0-9a-f-]{36}$/);
+  await page.waitForURL(/\/home\/practice\/[0-9a-f-]{36}$/);
   const sessionId = new URL(page.url()).pathname.split("/").pop()!;
   const next = await currentQuestion(page, sessionId);
   expect(next.session.mode).toBe("retry_review");
@@ -64,7 +64,7 @@ test("a due review shows on Try again with its reason and step, is answered in t
   await page.getByRole("button", { name: /^Check/ }).click();
   await page.getByRole("button", { name: /Next question|See your paper score/ }).click();
   await page.getByRole("button", { name: "Back to the island" }).click();
-  await page.waitForURL(/\/islands$/);
+  await page.waitForURL(/\/home$/);
 
   /* the server moved it up a step: due again in 7 days, nothing due today */
   const queue = (await (await page.request.get("/api/v1/review-queue")).json()) as { counts: { due: number }; items: QueueItem[] };

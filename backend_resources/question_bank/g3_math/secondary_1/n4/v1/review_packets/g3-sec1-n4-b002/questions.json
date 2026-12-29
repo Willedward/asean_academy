@@ -12,7 +12,7 @@
     "difficulty": 1,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "draft",
+    "status": "published",
     "stem": [],
     "parts": [
       {
@@ -85,14 +85,14 @@
       ],
       "created_at": "2026-10-12T04:10:52.415875Z",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
+      "reviewed_at": "2026-12-14T14:41:37.488831Z",
+      "reviewed_by": "NextScholar content review",
+      "review_notes": "Subject and editorial approvals are recorded in Content review."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "n4-l1-008",
     "bank_key": "g3-sec1-n4-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -103,12 +103,12 @@
     "difficulty": 1,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "draft",
+    "status": "published",
     "stem": [],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -161,9 +161,80 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "At the speed in part (a), how many metres are covered during a further 18 seconds?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "4.1",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "108",
+          "canonical_latex": "108",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use the metres travelled in one second."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The speed and duration already use the same time unit."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use the metres travelled in one second."
+              },
+              {
+                "type": "inline_math",
+                "latex": "6\\times 18"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "108"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 1,
+    "total_marks": 3,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -175,10 +246,10 @@
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
       "created_at": "2026-10-12T04:10:52.415875Z",
-      "authored_by": "OpenAI Codex",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
+      "authored_by": "Codex",
+      "reviewed_at": "2026-12-14T14:41:37.488831Z",
+      "reviewed_by": "NextScholar content review",
+      "review_notes": "Subject and editorial approvals are recorded in Content review."
     }
   },
   {
@@ -194,7 +265,7 @@
     "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "draft",
+    "status": "published",
     "stem": [],
     "parts": [
       {
@@ -278,14 +349,14 @@
       ],
       "created_at": "2026-10-12T04:10:52.415875Z",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
+      "reviewed_at": "2026-12-14T14:41:37.488831Z",
+      "reviewed_by": "NextScholar content review",
+      "review_notes": "Subject and editorial approvals are recorded in Content review."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 4,
     "stable_key": "n4-l2-009",
     "bank_key": "g3-sec1-n4-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -301,7 +372,7 @@
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -373,9 +444,80 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "At the speed found in part (a), how many kilometres are travelled in 36 minutes?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "4.1",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "27/10",
+          "canonical_latex": "\\frac{27}{10}",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Distance is speed multiplied by elapsed time."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Write the time as a fraction of an hour."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Distance is speed multiplied by elapsed time."
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{9}{2}\\times 36/60"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "\\frac{27}{10}"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 2,
+    "total_marks": 4,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -387,15 +529,15 @@
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
       "created_at": "2026-10-12T04:10:52.415875Z",
-      "authored_by": "OpenAI Codex",
+      "authored_by": "Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Subject and editorial approvals are recorded in Content review."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "n4-l2-010",
     "bank_key": "g3-sec1-n4-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -406,12 +548,12 @@
     "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "draft",
+    "status": "published",
     "stem": [],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -475,9 +617,80 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "At that same rate, how many litres are delivered in 4 minutes and 30 seconds?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "4.1",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "675",
+          "canonical_latex": "675",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Convert the extra seconds to a fraction of a minute."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Multiply the rate by the full duration."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Convert the extra seconds to a fraction of a minute."
+              },
+              {
+                "type": "inline_math",
+                "latex": "150(4+0.5)"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "675"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 2,
+    "total_marks": 4,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -489,15 +702,15 @@
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
       "created_at": "2026-10-12T04:10:52.415875Z",
-      "authored_by": "OpenAI Codex",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
+      "authored_by": "Codex",
+      "reviewed_at": "2026-12-14T14:41:37.488831Z",
+      "reviewed_by": "NextScholar content review",
+      "review_notes": "Subject and editorial approvals are recorded in Content review."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 4,
     "stable_key": "n4-l3-009",
     "bank_key": "g3-sec1-n4-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -513,11 +726,11 @@
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
-            "text": "A hiker covers 9 km in 30 minutes and then 15 km in 45 minutes. Find the hiker's average speed for the entire journey in kilometres per hour."
+            "text": "A hiker covers 6 km in 1 hour 30 minutes and then 4 km in 1 hour. Find the hiker's average speed for the entire journey in kilometres per hour."
           }
         ],
         "marks": 3,
@@ -526,8 +739,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "19.2",
-          "canonical_latex": "19.2\\text{ km/h}",
+          "canonical_answer": "4",
+          "canonical_latex": "4\\text{ km/h}",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -548,7 +761,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Add the two distances and convert the total of 75 minutes to hours."
+                "text": "Add the two distances and add the two times in hours."
               }
             ]
           }
@@ -559,7 +772,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "\\text{Total distance}=9+15=24\\text{ km}"
+                "latex": "\\text{Total distance}=6+4=10\\text{ km}"
               }
             ],
             "mark_type": "M",
@@ -570,7 +783,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "\\text{Total time}=75\\text{ min}=1.25\\text{ h}"
+                "latex": "\\text{Total time}=1.5+1=2.5\\text{ h}"
               }
             ],
             "mark_type": "M",
@@ -581,7 +794,78 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "\\frac{24}{1.25}=19.2\\text{ km/h}"
+                "latex": "\\frac{10}{2.5}=4\\text{ km/h}"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "At the speed found in part (a), how many kilometres are travelled in 36 minutes?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "4.1",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "12/5",
+          "canonical_latex": "\\frac{12}{5}",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Distance is speed multiplied by elapsed time."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Write the time as a fraction of an hour."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Distance is speed multiplied by elapsed time."
+              },
+              {
+                "type": "inline_math",
+                "latex": "4\\times 36/60"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "\\frac{12}{5}"
               }
             ],
             "mark_type": "A",
@@ -590,7 +874,7 @@
         ]
       }
     ],
-    "total_marks": 3,
+    "total_marks": 5,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -602,10 +886,10 @@
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
       "created_at": "2026-10-12T04:10:52.415875Z",
-      "authored_by": "OpenAI Codex",
+      "authored_by": "Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Subject and editorial approvals are recorded in Content review."
     }
   },
   {
@@ -621,7 +905,7 @@
     "difficulty": 3,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "draft",
+    "status": "published",
     "stem": [],
     "parts": [
       {
@@ -724,14 +1008,14 @@
       ],
       "created_at": "2026-10-12T04:10:52.415875Z",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
+      "reviewed_at": "2026-12-14T14:41:37.488831Z",
+      "reviewed_by": "NextScholar content review",
+      "review_notes": "Subject and editorial approvals are recorded in Content review."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 5,
     "stable_key": "n4-l4-005",
     "bank_key": "g3-sec1-n4-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -740,14 +1024,14 @@
     "primary_outcome": "4.1",
     "title": "Distance travelled at the lower speed",
     "difficulty": 4,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -765,7 +1049,13 @@
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": null
+          "unit": {
+            "canonical": "km",
+            "accepted": [
+              "km"
+            ],
+            "required": false
+          }
         },
         "hints": [
           {
@@ -849,9 +1139,86 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "How many minutes did the cyclist spend riding at 24 km/h?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "4.1",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "120",
+          "canonical_latex": "120",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "minutes",
+            "accepted": [
+              "minutes"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Find the distance ridden at 24 km/h first."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Time is distance divided by speed. Change hours to minutes."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "\\frac{84-36}{24}=2"
+              },
+              {
+                "type": "text",
+                "text": " h"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "2\\times60=120"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 4,
+    "total_marks": 6,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -863,15 +1230,15 @@
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
       "created_at": "2026-10-12T04:10:52.415875Z",
-      "authored_by": "OpenAI Codex",
+      "authored_by": "Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Changed on 25 Dec 2026 after the second maths audit: part (b) is now part of the story (time at 24 km/h) instead of a filler map part; units declared. Needs re-approval before publishing again."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 5,
     "stable_key": "n4-l5-002",
     "bank_key": "g3-sec1-n4-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -879,15 +1246,15 @@
     "topic_code": "N4",
     "primary_outcome": "4.1",
     "title": "Three-stage journey allocation",
-    "difficulty": 5,
-    "calculator_allowed": true,
+    "difficulty": 4,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -905,7 +1272,13 @@
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
-          "unit": null
+          "unit": {
+            "canonical": "km",
+            "accepted": [
+              "km"
+            ],
+            "required": false
+          }
         },
         "hints": [
           {
@@ -1032,9 +1405,98 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "How many minutes did the final stage take?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "4.1",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "60",
+          "canonical_latex": "60",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "minutes",
+            "accepted": [
+              "minutes"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Find the length of the final stage first."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Time is distance divided by speed. Change hours to minutes."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Final stage: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "180-36-2\\times36=72"
+              },
+              {
+                "type": "text",
+                "text": " km, taking "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{72}{72}=1"
+              },
+              {
+                "type": "text",
+                "text": " h."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "1\\times60=60"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 5,
+    "total_marks": 7,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -1046,15 +1508,15 @@
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
       "created_at": "2026-10-12T04:10:52.415875Z",
-      "authored_by": "OpenAI Codex",
+      "authored_by": "Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Changed on 25 Dec 2026 after the second maths audit: part (b) is now part of the story (time for the final stage) instead of a filler map part; units declared. Needs re-approval before publishing again."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "n4-l1-009",
     "bank_key": "g3-sec1-n4-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1065,12 +1527,12 @@
     "difficulty": 1,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "draft",
+    "status": "published",
     "stem": [],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -1123,9 +1585,80 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "At the speed in part (a), how many metres are covered during a further 21 seconds?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "4.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "3024/5",
+          "canonical_latex": "\\frac{3024}{5}",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use the metres travelled in one second."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The speed and duration already use the same time unit."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use the metres travelled in one second."
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{144}{5}\\times 21"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "\\frac{3024}{5}"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 1,
+    "total_marks": 3,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -1137,15 +1670,15 @@
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
       "created_at": "2026-10-12T04:10:52.415875Z",
-      "authored_by": "OpenAI Codex",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
+      "authored_by": "Codex",
+      "reviewed_at": "2026-12-14T14:41:37.488831Z",
+      "reviewed_by": "NextScholar content review",
+      "review_notes": "Subject and editorial approvals are recorded in Content review."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 3,
     "stable_key": "n4-l1-010",
     "bank_key": "g3-sec1-n4-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1156,12 +1689,12 @@
     "difficulty": 1,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "draft",
+    "status": "published",
     "stem": [],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -1214,9 +1747,80 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "At that same rate, how many litres are delivered in 4 minutes and 30 seconds?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "4.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "675",
+          "canonical_latex": "675",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Convert the extra seconds to a fraction of a minute."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Multiply the rate by the full duration."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Convert the extra seconds to a fraction of a minute."
+              },
+              {
+                "type": "inline_math",
+                "latex": "150(4+0.5)"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "675"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 1,
+    "total_marks": 3,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -1228,15 +1832,15 @@
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
       "created_at": "2026-10-12T04:10:52.415875Z",
-      "authored_by": "OpenAI Codex",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
+      "authored_by": "Codex",
+      "reviewed_at": "2026-12-14T14:41:37.488831Z",
+      "reviewed_by": "NextScholar content review",
+      "review_notes": "Subject and editorial approvals are recorded in Content review."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "n4-l2-011",
     "bank_key": "g3-sec1-n4-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1247,12 +1851,12 @@
     "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "draft",
+    "status": "published",
     "stem": [],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -1316,9 +1920,80 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "At the speed in part (a), how many metres are covered during a further 27 seconds?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "4.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "810",
+          "canonical_latex": "810",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use the metres travelled in one second."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The speed and duration already use the same time unit."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use the metres travelled in one second."
+              },
+              {
+                "type": "inline_math",
+                "latex": "30\\times 27"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "810"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 2,
+    "total_marks": 4,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -1330,15 +2005,15 @@
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
       "created_at": "2026-10-12T04:10:52.415875Z",
-      "authored_by": "OpenAI Codex",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
+      "authored_by": "Codex",
+      "reviewed_at": "2026-12-14T14:41:37.488831Z",
+      "reviewed_by": "NextScholar content review",
+      "review_notes": "Subject and editorial approvals are recorded in Content review."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "n4-l2-012",
     "bank_key": "g3-sec1-n4-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1349,12 +2024,12 @@
     "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "draft",
+    "status": "published",
     "stem": [],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -1418,9 +2093,80 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "At the speed in part (a), how many metres are covered during a further 18 seconds?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "4.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "486/5",
+          "canonical_latex": "\\frac{486}{5}",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use the metres travelled in one second."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The speed and duration already use the same time unit."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use the metres travelled in one second."
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{27}{5}\\times 18"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "\\frac{486}{5}"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 2,
+    "total_marks": 4,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -1432,15 +2178,15 @@
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
       "created_at": "2026-10-12T04:10:52.415875Z",
-      "authored_by": "OpenAI Codex",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
+      "authored_by": "Codex",
+      "reviewed_at": "2026-12-14T14:41:37.488831Z",
+      "reviewed_by": "NextScholar content review",
+      "review_notes": "Subject and editorial approvals are recorded in Content review."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 4,
     "stable_key": "n4-l3-011",
     "bank_key": "g3-sec1-n4-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1448,7 +2194,7 @@
     "topic_code": "N4",
     "primary_outcome": "4.2",
     "title": "Race speed in kilometres per hour",
-    "difficulty": 3,
+    "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -1456,7 +2202,7 @@
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -1539,9 +2285,80 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "At the speed found in part (a), how many kilometres are travelled in 18 minutes?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "4.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "81/5",
+          "canonical_latex": "\\frac{81}{5}",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Distance is speed multiplied by elapsed time."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Write the time as a fraction of an hour."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Distance is speed multiplied by elapsed time."
+              },
+              {
+                "type": "inline_math",
+                "latex": "54\\times 18/60"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "\\frac{81}{5}"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 3,
+    "total_marks": 5,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -1553,10 +2370,10 @@
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
       "created_at": "2026-10-12T04:10:52.415875Z",
-      "authored_by": "OpenAI Codex",
+      "authored_by": "Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Difficulty re-rated on 19 Dec 2026 under the agreed scale; needs re-approval before publishing again."
     }
   },
   {
@@ -1569,7 +2386,7 @@
     "topic_code": "N4",
     "primary_outcome": "4.2",
     "title": "Converting to kilometres per minute",
-    "difficulty": 3,
+    "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -1669,12 +2486,12 @@
       "authored_by": "OpenAI Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Difficulty re-rated on 19 Dec 2026 under the agreed scale; needs re-approval before publishing again."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "n4-l3-013",
     "bank_key": "g3-sec1-n4-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1682,7 +2499,7 @@
     "topic_code": "N4",
     "primary_outcome": "4.2",
     "title": "Factory cart speed conversion",
-    "difficulty": 3,
+    "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
@@ -1690,7 +2507,7 @@
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -1765,9 +2582,80 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "At the speed in part (a), how many metres are covered during a further 21 seconds?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "4.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "189",
+          "canonical_latex": "189",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use the metres travelled in one second."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The speed and duration already use the same time unit."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use the metres travelled in one second."
+              },
+              {
+                "type": "inline_math",
+                "latex": "9\\times 21"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "189"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 3,
+    "total_marks": 5,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -1779,15 +2667,15 @@
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
       "created_at": "2026-10-12T04:10:52.415875Z",
-      "authored_by": "OpenAI Codex",
+      "authored_by": "Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Difficulty re-rated on 19 Dec 2026 under the agreed scale; needs re-approval before publishing again."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 4,
     "stable_key": "n4-l4-006",
     "bank_key": "g3-sec1-n4-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1795,15 +2683,15 @@
     "topic_code": "N4",
     "primary_outcome": "4.2",
     "title": "Converting a pipe's flow rate",
-    "difficulty": 4,
-    "calculator_allowed": true,
+    "difficulty": 2,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -1829,7 +2717,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "A cubic metre contains 1,000,000 cubic centimetres, and a minute contains 60 seconds."
+                "text": "A cubic metre contains 1000000 cubic centimetres, and a minute contains 60 seconds."
               }
             ]
           },
@@ -1849,7 +2737,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "1\\text{ m}^3=1{,}000{,}000\\text{ cm}^3"
+                "latex": "1\\text{ m}^3=1000000\\text{ cm}^3"
               }
             ],
             "mark_type": "B",
@@ -1860,7 +2748,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "0.072\\text{ m}^3=72{,}000\\text{ cm}^3"
+                "latex": "0.072\\text{ m}^3=72000\\text{ cm}^3"
               }
             ],
             "mark_type": "M",
@@ -1882,7 +2770,78 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "\\frac{72{,}000}{60}=1200\\text{ cm}^3\\text{/s}"
+                "latex": "\\frac{72000}{60}=1200\\text{ cm}^3\\text{/s}"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "At the speed in part (a), how many metres are covered during a further 24 seconds?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "4.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "28800",
+          "canonical_latex": "28800",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use the metres travelled in one second."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The speed and duration already use the same time unit."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use the metres travelled in one second."
+              },
+              {
+                "type": "inline_math",
+                "latex": "1200\\times 24"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "28800"
               }
             ],
             "mark_type": "A",
@@ -1891,7 +2850,7 @@
         ]
       }
     ],
-    "total_marks": 4,
+    "total_marks": 6,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -1903,15 +2862,15 @@
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
       "created_at": "2026-10-12T04:10:52.415875Z",
-      "authored_by": "OpenAI Codex",
+      "authored_by": "Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Difficulty re-rated on 19 Dec 2026 under the agreed scale; needs re-approval before publishing again."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "n4-l5-003",
     "bank_key": "g3-sec1-n4-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1919,8 +2878,8 @@
     "topic_code": "N4",
     "primary_outcome": "4.2",
     "title": "Rainwater collection rate",
-    "difficulty": 5,
-    "calculator_allowed": true,
+    "difficulty": 3,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -2041,12 +3000,12 @@
       "authored_by": "OpenAI Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Difficulty re-rated on 19 Dec 2026 under the agreed scale; needs re-approval before publishing again."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 3,
     "stable_key": "n4-l1-011",
     "bank_key": "g3-sec1-n4-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2062,7 +3021,7 @@
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -2115,49 +3074,14 @@
             "mark_value": 1
           }
         ]
-      }
-    ],
-    "total_marks": 1,
-    "assets": [],
-    "provenance": {
-      "authoring_method": "original_generated",
-      "style_references": [
-        "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
-        "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
-        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
-        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
-        "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
-      ],
-      "created_at": "2026-10-12T04:10:52.415875Z",
-      "authored_by": "OpenAI Codex",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
-    }
-  },
-  {
-    "schema_version": "1.0.0",
-    "revision": 2,
-    "stable_key": "n4-l2-013",
-    "bank_key": "g3-sec1-n4-v1",
-    "curriculum_version": "g3_math_v1_draft",
-    "school_level": "secondary_1",
-    "topic_code": "N4",
-    "primary_outcome": "4.3",
-    "title": "Coach travelling time",
-    "difficulty": 2,
-    "calculator_allowed": false,
-    "question_type": "structured",
-    "status": "draft",
-    "stem": [],
-    "parts": [
+      },
       {
-        "position": 1,
-        "label": null,
+        "position": 2,
+        "label": "b",
         "prompt": [
           {
             "type": "text",
-            "text": "A coach travels 63 km at a constant speed of 84 km/h. Find the travelling time in minutes."
+            "text": "On a map, 2 cm represents 1 km. A trip covers the distance in part (a) and then comes back the same way. What length on the map, in centimetres, represents the whole trip there and back?"
           }
         ],
         "marks": 2,
@@ -2166,8 +3090,8 @@
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "45",
-          "canonical_latex": "45\\text{ min}",
+          "canonical_answer": "120",
+          "canonical_latex": "120",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -2179,7 +3103,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Time equals distance divided by speed."
+                "text": "The trip there and back is twice the distance in part (a)."
               }
             ]
           },
@@ -2188,15 +3112,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Find "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{63}{84}"
-              },
-              {
-                "type": "text",
-                "text": " hours, then convert the result to minutes."
+                "text": "Each kilometre is 2 cm on the map."
               }
             ]
           }
@@ -2206,8 +3122,12 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\text{Time}=\\frac{63}{84}=0.75\\text{ h}"
+                "type": "text",
+                "text": "The trip there and back is twice the distance in part (a)."
+              },
+              {
+                "type": "inline_math",
+                "latex": "2(30)\\times 2"
               }
             ],
             "mark_type": "M",
@@ -2217,8 +3137,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "0.75\\times60=45\\text{ min}"
+                "type": "inline_math",
+                "latex": "120"
               }
             ],
             "mark_type": "A",
@@ -2227,7 +3147,7 @@
         ]
       }
     ],
-    "total_marks": 2,
+    "total_marks": 3,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -2239,10 +3159,186 @@
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
       "created_at": "2026-10-12T04:10:52.415875Z",
-      "authored_by": "OpenAI Codex",
+      "authored_by": "Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Subject and editorial approvals are recorded in Content review."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 3,
+    "stable_key": "n4-l2-013",
+    "bank_key": "g3-sec1-n4-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_1",
+    "topic_code": "N4",
+    "primary_outcome": "4.3",
+    "title": "Coach travelling time and return speed",
+    "difficulty": 2,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "published",
+    "stem": [
+      {
+        "type": "text",
+        "text": "A coach travels 63 km at a constant speed of 84 km/h."
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the travelling time, in minutes."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "4.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "45",
+          "canonical_latex": "45",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Time is distance divided by speed."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Your time is in hours. Multiply by 60 to change it to minutes."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "\\frac{63}{84}=\\frac{3}{4}\\text{ h}"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "\\frac{3}{4}\\times 60=45\\text{ min}"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "The coach returns along the same road in 42 minutes. Find its average speed on the return journey, in km/h."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "4.1",
+        "secondary_outcomes": [
+          "4.2"
+        ],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "90",
+          "canonical_latex": "90",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Change 42 minutes to hours first."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Divide the distance by the time in hours."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "42\\text{ min}=0.7\\text{ h}"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "\\frac{63}{0.7}=90\\text{ km/h}"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 4,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+        "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+      ],
+      "created_at": "2026-12-07T12:00:00+08:00",
+      "authored_by": "Claude",
+      "reviewed_at": "2026-12-14T14:41:37.488831Z",
+      "reviewed_by": "NextScholar content review",
+      "review_notes": "Subject and editorial approvals are recorded in Content review."
     }
   },
   {
@@ -2258,7 +3354,7 @@
     "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "draft",
+    "status": "published",
     "stem": [],
     "parts": [
       {
@@ -2342,14 +3438,14 @@
       ],
       "created_at": "2026-10-12T04:10:52.415875Z",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
+      "reviewed_at": "2026-12-14T14:41:37.488831Z",
+      "reviewed_by": "NextScholar content review",
+      "review_notes": "Subject and editorial approvals are recorded in Content review."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 3,
     "stable_key": "n4-l2-015",
     "bank_key": "g3-sec1-n4-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2365,7 +3461,7 @@
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -2429,9 +3525,80 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "On a map, 2 cm represents 1 km. A trip covers the distance in part (a) and then comes back the same way. What length on the map, in centimetres, represents the whole trip there and back?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "4.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "196",
+          "canonical_latex": "196",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The trip there and back is twice the distance in part (a)."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Each kilometre is 2 cm on the map."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The trip there and back is twice the distance in part (a)."
+              },
+              {
+                "type": "inline_math",
+                "latex": "2(49)\\times 2"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "196"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 2,
+    "total_marks": 4,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -2443,15 +3610,15 @@
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
       "created_at": "2026-10-12T04:10:52.415875Z",
-      "authored_by": "OpenAI Codex",
+      "authored_by": "Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Subject and editorial approvals are recorded in Content review."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 3,
     "stable_key": "n4-l3-014",
     "bank_key": "g3-sec1-n4-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2460,9 +3627,9 @@
     "primary_outcome": "4.3",
     "title": "Car catching a delivery van",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
-    "status": "draft",
+    "status": "published",
     "stem": [],
     "parts": [
       {
@@ -2573,14 +3740,14 @@
       ],
       "created_at": "2026-10-12T04:10:52.415875Z",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
+      "reviewed_at": "2026-12-14T14:41:37.488831Z",
+      "reviewed_by": "NextScholar content review",
+      "review_notes": "Subject and editorial approvals are recorded in Content review."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 5,
     "stable_key": "n4-l3-015",
     "bank_key": "g3-sec1-n4-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2589,14 +3756,14 @@
     "primary_outcome": "4.3",
     "title": "Speed needed to recover lost time",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -2687,9 +3854,80 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "At the speed found in part (a), how many kilometres are travelled in 12 minutes?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "4.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "24",
+          "canonical_latex": "24",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Distance is speed multiplied by elapsed time."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Write the time as a fraction of an hour."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Distance is speed multiplied by elapsed time."
+              },
+              {
+                "type": "inline_math",
+                "latex": "120\\times 12/60"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "24"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 3,
+    "total_marks": 5,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -2701,15 +3939,15 @@
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
       "created_at": "2026-10-12T04:10:52.415875Z",
-      "authored_by": "OpenAI Codex",
+      "authored_by": "Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Subject and editorial approvals are recorded in Content review."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 5,
     "stable_key": "n4-l4-007",
     "bank_key": "g3-sec1-n4-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2717,15 +3955,15 @@
     "topic_code": "N4",
     "primary_outcome": "4.3",
     "title": "Meeting point after a delayed departure",
-    "difficulty": 4,
-    "calculator_allowed": true,
+    "difficulty": 3,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -2827,59 +4065,24 @@
             "mark_value": 1
           }
         ]
-      }
-    ],
-    "total_marks": 4,
-    "assets": [],
-    "provenance": {
-      "authoring_method": "original_generated",
-      "style_references": [
-        "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
-        "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
-        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
-        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
-        "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
-      ],
-      "created_at": "2026-10-12T04:10:52.415875Z",
-      "authored_by": "OpenAI Codex",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
-    }
-  },
-  {
-    "schema_version": "1.0.0",
-    "revision": 2,
-    "stable_key": "n4-l4-008",
-    "bank_key": "g3-sec1-n4-v1",
-    "curriculum_version": "g3_math_v1_draft",
-    "school_level": "secondary_1",
-    "topic_code": "N4",
-    "primary_outcome": "4.3",
-    "title": "River journey distance",
-    "difficulty": 4,
-    "calculator_allowed": true,
-    "question_type": "structured",
-    "status": "draft",
-    "stem": [],
-    "parts": [
+      },
       {
-        "position": 1,
-        "label": null,
+        "position": 2,
+        "label": "b",
         "prompt": [
           {
             "type": "text",
-            "text": "A boat travels from a jetty to a marker downstream at 18 km/h and returns along the same route at 12 km/h. The total travelling time is 10 hours. Find the one-way distance from the jetty to the marker in kilometres."
+            "text": "On a map, 2 cm represents 1 km. A trip covers the distance in part (a) and then comes back the same way. What length on the map, in centimetres, represents the whole trip there and back?"
           }
         ],
-        "marks": 4,
+        "marks": 2,
         "primary_outcome": "4.3",
         "secondary_outcomes": [],
         "response": {
           "type": "numeric",
           "comparison_mode": "exact_numeric",
-          "canonical_answer": "72",
-          "canonical_latex": "72\\text{ km}",
+          "canonical_answer": "490",
+          "canonical_latex": "490",
           "accepted_answers": [],
           "absolute_tolerance": null,
           "rounding_precision": null,
@@ -2891,7 +4094,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Let the one-way distance be the same unknown for both directions, but use the two different speeds."
+                "text": "The trip there and back is twice the distance in part (a)."
               }
             ]
           },
@@ -2900,15 +4103,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Set "
-              },
-              {
-                "type": "inline_math",
-                "latex": "\\frac{d}{18}+\\frac{d}{12}"
-              },
-              {
-                "type": "text",
-                "text": " equal to 10."
+                "text": "Each kilometre is 2 cm on the map."
               }
             ]
           }
@@ -2918,8 +4113,12 @@
             "position": 1,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{d}{18}+\\frac{d}{12}=10"
+                "type": "text",
+                "text": "The trip there and back is twice the distance in part (a)."
+              },
+              {
+                "type": "inline_math",
+                "latex": "2(\\frac{245}{2})\\times 2"
               }
             ],
             "mark_type": "M",
@@ -2929,30 +4128,8 @@
             "position": 2,
             "content": [
               {
-                "type": "display_math",
-                "latex": "\\frac{2d+3d}{36}=10"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "5d=360"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 4,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "d=72\\text{ km}"
+                "type": "inline_math",
+                "latex": "490"
               }
             ],
             "mark_type": "A",
@@ -2961,7 +4138,7 @@
         ]
       }
     ],
-    "total_marks": 4,
+    "total_marks": 6,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -2973,10 +4150,318 @@
         "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
       ],
       "created_at": "2026-10-12T04:10:52.415875Z",
-      "authored_by": "OpenAI Codex",
+      "authored_by": "Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Difficulty re-rated on 19 Dec 2026 under the agreed scale; needs re-approval before publishing again."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 5,
+    "stable_key": "n4-l4-008",
+    "bank_key": "g3-sec1-n4-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_1",
+    "topic_code": "N4",
+    "primary_outcome": "4.3",
+    "title": "Meeting twice on the road",
+    "difficulty": 4,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "Ali and Ben set off at the same time, Ali from town "
+      },
+      {
+        "type": "inline_math",
+        "latex": "A"
+      },
+      {
+        "type": "text",
+        "text": " towards town "
+      },
+      {
+        "type": "inline_math",
+        "latex": "B"
+      },
+      {
+        "type": "text",
+        "text": " and Ben from "
+      },
+      {
+        "type": "inline_math",
+        "latex": "B"
+      },
+      {
+        "type": "text",
+        "text": " towards "
+      },
+      {
+        "type": "inline_math",
+        "latex": "A"
+      },
+      {
+        "type": "text",
+        "text": ", on the same road. Each travels at his own constant speed. They first pass each other 30 km from "
+      },
+      {
+        "type": "inline_math",
+        "latex": "A"
+      },
+      {
+        "type": "text",
+        "text": ". Each carries on to the far town, turns round at once and heads back. Both of them reach the far town before they meet again, and they pass each other for the second time 20 km from "
+      },
+      {
+        "type": "inline_math",
+        "latex": "B"
+      },
+      {
+        "type": "text",
+        "text": "."
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the distance from "
+          },
+          {
+            "type": "inline_math",
+            "latex": "A"
+          },
+          {
+            "type": "text",
+            "text": " to "
+          },
+          {
+            "type": "inline_math",
+            "latex": "B"
+          },
+          {
+            "type": "text",
+            "text": ", in km."
+          }
+        ],
+        "marks": 4,
+        "primary_outcome": "4.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "70",
+          "canonical_latex": "70",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "km",
+            "accepted": [
+              "km"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Up to the first meeting, how far have Ali and Ben travelled together? And up to the second meeting?"
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Up to the second meeting they have travelled three times as far together as up to the first, so each has travelled three times as far."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Up to the first meeting they have travelled one length of the road together, and Ali has travelled 30 km."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Up to the second meeting they have travelled three lengths together, so Ali has travelled "
+              },
+              {
+                "type": "inline_math",
+                "latex": "3\\times30=90"
+              },
+              {
+                "type": "text",
+                "text": " km."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "text",
+                "text": "Ali has then gone the whole road and come back 20 km, so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AB+20=90"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 4,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "AB=70"
+              },
+              {
+                "type": "text",
+                "text": " km"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Ali cycles at 15 km/h. Find Ben's speed, in km/h."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "4.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "20",
+          "canonical_latex": "20",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "km/h",
+            "accepted": [
+              "km/h"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "At the first meeting they have been travelling for the same time."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Compare the distances they have each covered by then."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "By the first meeting Ali has covered 30 km and Ben "
+              },
+              {
+                "type": "inline_math",
+                "latex": "70-30=40"
+              },
+              {
+                "type": "text",
+                "text": " km in the same time."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Ben's speed "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=15\\times\\frac{40}{30}=20"
+              },
+              {
+                "type": "text",
+                "text": " km/h"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 6,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+        "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+      ],
+      "created_at": "2026-10-12T04:10:52.415875Z",
+      "authored_by": "Codex",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
     }
   }
 ]

@@ -12,7 +12,7 @@
     "difficulty": 1,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "draft",
+    "status": "published",
     "stem": [],
     "parts": [
       {
@@ -85,9 +85,9 @@
       ],
       "created_at": "2026-10-13T11:30:00+08:00",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
+      "reviewed_at": "2026-12-11T18:16:23.247936Z",
+      "reviewed_by": "NextScholar content review",
+      "review_notes": "Subject and editorial approvals are recorded in Content review."
     }
   },
   {
@@ -103,7 +103,7 @@
     "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "draft",
+    "status": "published",
     "stem": [],
     "parts": [
       {
@@ -187,14 +187,14 @@
       ],
       "created_at": "2026-10-13T11:30:00+08:00",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
+      "reviewed_at": "2026-12-11T18:16:23.247936Z",
+      "reviewed_by": "NextScholar content review",
+      "review_notes": "Subject and editorial approvals are recorded in Content review."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 3,
     "stable_key": "g5-l3-025",
     "bank_key": "g3-sec1-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -203,14 +203,14 @@
     "primary_outcome": "5.1",
     "title": "Area after dimension changes",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
-    "status": "draft",
+    "status": "published",
     "stem": [],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -285,9 +285,76 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "What percentage decrease in area has resulted from these changes? Enter the numerical percentage."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "5.1",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "10",
+          "canonical_latex": "10",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Compare the lost area with the original parallelogram area."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Divide the area lost by the original area before converting to a percentage."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Compare the lost area with the original parallelogram area."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "100(80-72)/80=10"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 3,
+    "total_marks": 5,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -300,14 +367,14 @@
       ],
       "created_at": "2026-10-13T11:30:00+08:00",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
+      "reviewed_at": "2026-12-11T18:16:23.247936Z",
+      "reviewed_by": "NextScholar content review",
+      "review_notes": "Subject and editorial approvals are recorded in Content review."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 4,
     "stable_key": "g5-l3-026",
     "bank_key": "g3-sec1-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -316,14 +383,14 @@
     "primary_outcome": "5.1",
     "title": "Unshaded part of a trapezium",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
-    "status": "draft",
+    "status": "published",
     "stem": [],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -395,9 +462,76 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "What fraction of the entire trapezium is unmarked? Give an exact numerical answer."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "5.1",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "13/20",
+          "canonical_latex": "\\frac{13}{20}",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use the complete trapezium as the denominator."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use unmarked area over total area and simplify the fraction."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use the complete trapezium as the denominator."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "78/120=13/20"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 3,
+    "total_marks": 5,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -410,14 +544,14 @@
       ],
       "created_at": "2026-10-13T11:30:00+08:00",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
+      "reviewed_at": "2026-12-11T18:16:23.247936Z",
+      "reviewed_by": "NextScholar content review",
+      "review_notes": "Subject and editorial approvals are recorded in Content review."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 3,
     "stable_key": "g5-l4-013",
     "bank_key": "g3-sec1-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -425,8 +559,8 @@
     "topic_code": "G5",
     "primary_outcome": "5.1",
     "title": "Missing side in a composite figure",
-    "difficulty": 4,
-    "calculator_allowed": true,
+    "difficulty": 3,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -549,7 +683,7 @@
       "authored_by": "OpenAI Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Difficulty re-rated on 19 Dec 2026 under the agreed scale; needs re-approval before publishing again."
     }
   },
   {
@@ -565,7 +699,7 @@
     "difficulty": 1,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "draft",
+    "status": "published",
     "stem": [],
     "parts": [
       {
@@ -646,9 +780,9 @@
       ],
       "created_at": "2026-10-13T11:30:00+08:00",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
+      "reviewed_at": "2026-12-11T18:16:23.247936Z",
+      "reviewed_by": "NextScholar content review",
+      "review_notes": "Subject and editorial approvals are recorded in Content review."
     }
   },
   {
@@ -664,7 +798,7 @@
     "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "draft",
+    "status": "published",
     "stem": [],
     "parts": [
       {
@@ -756,9 +890,9 @@
       ],
       "created_at": "2026-10-13T11:30:00+08:00",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
+      "reviewed_at": "2026-12-11T18:16:23.247936Z",
+      "reviewed_by": "NextScholar content review",
+      "review_notes": "Subject and editorial approvals are recorded in Content review."
     }
   },
   {
@@ -774,7 +908,7 @@
     "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "draft",
+    "status": "published",
     "stem": [
       {
         "type": "text",
@@ -1129,14 +1263,14 @@
       ],
       "created_at": "2026-10-13T11:30:00+08:00",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": null,
-      "reviewed_by": null,
+      "reviewed_at": "2026-12-11T18:16:23.247936Z",
+      "reviewed_by": "NextScholar content review",
       "review_notes": "Diagram regenerated from the content data with nextscholar-sec1-mensuration-svg-v1; awaiting Mathematics and editorial review."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 5,
     "stable_key": "g5-l3-027",
     "bank_key": "g3-sec1-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -1145,14 +1279,14 @@
     "primary_outcome": "5.2",
     "title": "Planting area in a park section",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
-    "status": "draft",
+    "status": "published",
     "stem": [],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -1216,9 +1350,330 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "The remaining land is partitioned into equal plots of 12 m². How many plots can be made?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "5.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "13",
+          "canonical_latex": "13",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Divide the available land by the area of one plot."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use the remaining area as the dividend and the plot size as the divisor."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Divide the available land by the area of one plot."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "156/12=13"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 3,
+    "total_marks": 5,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
+        "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
+        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
+        "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
+      ],
+      "created_at": "2026-10-13T11:30:00+08:00",
+      "authored_by": "OpenAI Codex",
+      "reviewed_at": "2026-12-11T18:16:23.247936Z",
+      "reviewed_by": "NextScholar content review",
+      "review_notes": "Subject and editorial approvals are recorded in Content review."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 5,
+    "stable_key": "g5-l4-014",
+    "bank_key": "g3-sec1-g5-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_1",
+    "topic_code": "G5",
+    "primary_outcome": "5.2",
+    "title": "Three semicircles",
+    "difficulty": 3,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [],
+    "parts": [
+      {
+        "position": 1,
+        "label": null,
+        "prompt": [
+          {
+            "type": "inline_math",
+            "latex": "AB"
+          },
+          {
+            "type": "text",
+            "text": " is a straight line 14 cm long, and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "C"
+          },
+          {
+            "type": "text",
+            "text": " is a point on "
+          },
+          {
+            "type": "inline_math",
+            "latex": "AB"
+          },
+          {
+            "type": "text",
+            "text": " (you are not told where). Semicircles are drawn on "
+          },
+          {
+            "type": "inline_math",
+            "latex": "AB"
+          },
+          {
+            "type": "text",
+            "text": ", "
+          },
+          {
+            "type": "inline_math",
+            "latex": "AC"
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "inline_math",
+            "latex": "CB"
+          },
+          {
+            "type": "text",
+            "text": " as diameters, all on the same side of "
+          },
+          {
+            "type": "inline_math",
+            "latex": "AB"
+          },
+          {
+            "type": "text",
+            "text": ". The region inside the large semicircle but outside the two small ones is shaded. Find the perimeter of the shaded region, in cm. Take "
+          },
+          {
+            "type": "inline_math",
+            "latex": "\\pi"
+          },
+          {
+            "type": "text",
+            "text": " as "
+          },
+          {
+            "type": "inline_math",
+            "latex": "\\frac{22}{7}"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ],
+        "marks": 4,
+        "primary_outcome": "5.2",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "44",
+          "canonical_latex": "44",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "cm",
+            "accepted": [
+              "cm"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The perimeter is made of three arcs. Call "
+              },
+              {
+                "type": "inline_math",
+                "latex": "AC=x"
+              },
+              {
+                "type": "text",
+                "text": " cm, so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "CB=(14-x)"
+              },
+              {
+                "type": "text",
+                "text": " cm."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Add the lengths of the two small arcs. What happens to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": "?"
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The boundary is the large arc and the two small arcs."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Large arc "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=\\frac12\\pi\\times14=7\\pi"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "text",
+                "text": "Small arcs "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=\\frac12\\pi x+\\frac12\\pi(14-x)=7\\pi"
+              },
+              {
+                "type": "text",
+                "text": ", whatever "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x"
+              },
+              {
+                "type": "text",
+                "text": " is."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 4,
+            "content": [
+              {
+                "type": "text",
+                "text": "Perimeter "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=14\\pi=14\\times\\frac{22}{7}=44"
+              },
+              {
+                "type": "text",
+                "text": " cm"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 4,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -1233,371 +1688,7 @@
       "authored_by": "OpenAI Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
-    }
-  },
-  {
-    "schema_version": "1.0.0",
-    "revision": 3,
-    "stable_key": "g5-l4-014",
-    "bank_key": "g3-sec1-g5-v1",
-    "curriculum_version": "g3_math_v1_draft",
-    "school_level": "secondary_1",
-    "topic_code": "G5",
-    "primary_outcome": "5.2",
-    "title": "Area of a rectangular track",
-    "difficulty": 4,
-    "calculator_allowed": true,
-    "question_type": "structured",
-    "status": "draft",
-    "stem": [
-      {
-        "type": "text",
-        "text": "Use the schematic together with the measurements stated in the question. The diagram is not drawn to scale."
-      },
-      {
-        "type": "asset_ref",
-        "asset_key": "g5-l4-014-diagram"
-      }
-    ],
-    "parts": [
-      {
-        "position": 1,
-        "label": null,
-        "prompt": [
-          {
-            "type": "text",
-            "text": "A rectangular track has outside dimensions (x + 4) m by (x + 2) m and inside dimensions x m by (x - 2) m. Its area is 88 m². Find x. Enter the numerical value only."
-          }
-        ],
-        "marks": 4,
-        "primary_outcome": "5.2",
-        "secondary_outcomes": [],
-        "response": {
-          "type": "numeric",
-          "comparison_mode": "exact_numeric",
-          "canonical_answer": "10",
-          "canonical_latex": "10",
-          "accepted_answers": [],
-          "absolute_tolerance": null,
-          "rounding_precision": null,
-          "unit": null
-        },
-        "hints": [
-          {
-            "stage": 1,
-            "content": [
-              {
-                "type": "text",
-                "text": "The track area is outside area minus inside area."
-              }
-            ]
-          },
-          {
-            "stage": 2,
-            "content": [
-              {
-                "type": "text",
-                "text": "Expand "
-              },
-              {
-                "type": "inline_math",
-                "latex": "(x+4)(x+2)-x(x-2)=88"
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ],
-        "solution": [
-          {
-            "position": 1,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "(x+4)(x+2)-x(x-2)=88"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 2
-          },
-          {
-            "position": 2,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "8x+8=88"
-              }
-            ],
-            "mark_type": "M",
-            "mark_value": 1
-          },
-          {
-            "position": 3,
-            "content": [
-              {
-                "type": "display_math",
-                "latex": "x=10"
-              }
-            ],
-            "mark_type": "A",
-            "mark_value": 1
-          }
-        ]
-      }
-    ],
-    "total_marks": 4,
-    "assets": [
-      {
-        "asset_key": "g5-l4-014-diagram",
-        "kind": "geometry",
-        "format": "svg",
-        "path": "assets/g5-l4-014-diagram-r3.svg",
-        "alt_text": "A rectangular track shown as a shaded band between two rectangles. The outside rectangle is (x + 4) m by (x + 2) m and the inside rectangle is x m by (x − 2) m. Not drawn to scale.",
-        "generation_spec": {
-          "renderer": "nextscholar-sec1-mensuration-svg-v1",
-          "diagram_kind": "ring",
-          "question_key": "g5-l4-014",
-          "outcome": "5.2",
-          "template": "track_algebra",
-          "inputs": {
-            "outer_width": 4,
-            "outer_height": 2,
-            "inner_height": 2,
-            "area": {
-              "value": 88,
-              "unit": "m²"
-            },
-            "unit": "m"
-          },
-          "not_to_scale": true,
-          "dimensions": {
-            "expressions": [
-              "(x + 4) m",
-              "(x + 2) m",
-              "x m",
-              "(x − 2) m"
-            ]
-          },
-          "forbidden_visible_labels": [
-            "10",
-            "14",
-            "12",
-            "8"
-          ],
-          "unknowns": [],
-          "drawn_scale": 15.84,
-          "depth_factor": 0.5,
-          "figures": [
-            {
-              "type": "ring",
-              "outer": [
-                "A",
-                "B",
-                "C",
-                "D"
-              ],
-              "inner": [
-                "E",
-                "F",
-                "G",
-                "H"
-              ],
-              "uniform": true,
-              "widths": [],
-              "segments": [
-                "AB",
-                "BC",
-                "CD",
-                "DA",
-                "EF",
-                "FG",
-                "GH",
-                "HE"
-              ]
-            }
-          ],
-          "measures": [
-            {
-              "segment": "AB",
-              "label": "(x + 4) m",
-              "factor": 1.0,
-              "variable": "x",
-              "constant": 4.0
-            },
-            {
-              "segment": "DA",
-              "label": "(x + 2) m",
-              "factor": 1.0,
-              "variable": "x",
-              "constant": 2.0
-            },
-            {
-              "segment": "EF",
-              "label": "x m",
-              "factor": 1.0,
-              "variable": "x",
-              "constant": 0.0
-            },
-            {
-              "segment": "HE",
-              "label": "(x − 2) m",
-              "factor": 1.0,
-              "variable": "x",
-              "constant": -2.0
-            }
-          ],
-          "captions": [],
-          "shades": [
-            "outer-rectangle",
-            "inner-rectangle"
-          ],
-          "neutral_lengths": [
-            {
-              "variable": "x",
-              "drawn": 13.0,
-              "avoid": 10.0
-            }
-          ],
-          "viewbox": [
-            600.0,
-            366.0
-          ],
-          "points": {
-            "A": [
-              165.36,
-              277.6
-            ],
-            "B": [
-              434.64,
-              277.6
-            ],
-            "C": [
-              434.64,
-              40.0
-            ],
-            "D": [
-              165.36,
-              40.0
-            ],
-            "E": [
-              197.04,
-              245.92
-            ],
-            "F": [
-              402.96,
-              245.92
-            ],
-            "G": [
-              402.96,
-              71.68
-            ],
-            "H": [
-              197.04,
-              71.68
-            ]
-          },
-          "segments": [
-            {
-              "key": "AB",
-              "from": "A",
-              "to": "B",
-              "hidden": false,
-              "role": "edge"
-            },
-            {
-              "key": "BC",
-              "from": "B",
-              "to": "C",
-              "hidden": false,
-              "role": "edge"
-            },
-            {
-              "key": "CD",
-              "from": "C",
-              "to": "D",
-              "hidden": false,
-              "role": "edge"
-            },
-            {
-              "key": "DA",
-              "from": "D",
-              "to": "A",
-              "hidden": false,
-              "role": "edge"
-            },
-            {
-              "key": "EF",
-              "from": "E",
-              "to": "F",
-              "hidden": false,
-              "role": "edge"
-            },
-            {
-              "key": "FG",
-              "from": "F",
-              "to": "G",
-              "hidden": false,
-              "role": "edge"
-            },
-            {
-              "key": "GH",
-              "from": "G",
-              "to": "H",
-              "hidden": false,
-              "role": "edge"
-            },
-            {
-              "key": "HE",
-              "from": "H",
-              "to": "E",
-              "hidden": false,
-              "role": "edge"
-            }
-          ],
-          "right_angles": [],
-          "labels": [
-            {
-              "text": "(x + 4) m",
-              "target": "segment:AB"
-            },
-            {
-              "text": "(x + 2) m",
-              "target": "segment:DA"
-            },
-            {
-              "text": "x m",
-              "target": "segment:EF"
-            },
-            {
-              "text": "(x − 2) m",
-              "target": "segment:HE"
-            }
-          ],
-          "relationships": [],
-          "min_phone_font_px": 13.13
-        },
-        "sha256": "306fc5ac9a516c797a59ec508eaaf3691f96b3210e6cc18ecd55f70b2b9655f2",
-        "width": 600,
-        "height": 366
-      }
-    ],
-    "provenance": {
-      "authoring_method": "original_generated",
-      "style_references": [
-        "backend_resources/sample_papers/TMS 2023 1E Math P2 (QP).pdf",
-        "backend_resources/sample_papers/TMS 2023 1E Math P2 (ANS).pdf",
-        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Anglo Chinese School with Answers.pdf",
-        "backend_resources/sample_papers/2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf",
-        "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
-      ],
-      "created_at": "2026-10-13T11:30:00+08:00",
-      "authored_by": "OpenAI Codex",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": "Diagram regenerated from the content data with nextscholar-sec1-mensuration-svg-v1; awaiting Mathematics and editorial review."
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
     }
   },
   {
@@ -1613,7 +1704,7 @@
     "difficulty": 1,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "draft",
+    "status": "published",
     "stem": [],
     "parts": [
       {
@@ -1694,9 +1785,9 @@
       ],
       "created_at": "2026-10-13T11:30:00+08:00",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
+      "reviewed_at": "2026-12-11T18:16:23.247936Z",
+      "reviewed_by": "NextScholar content review",
+      "review_notes": "Subject and editorial approvals are recorded in Content review."
     }
   },
   {
@@ -1712,7 +1803,7 @@
     "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "draft",
+    "status": "published",
     "stem": [
       {
         "type": "text",
@@ -2087,8 +2178,8 @@
       ],
       "created_at": "2026-10-13T11:30:00+08:00",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": null,
-      "reviewed_by": null,
+      "reviewed_at": "2026-12-11T18:16:23.247936Z",
+      "reviewed_by": "NextScholar content review",
       "review_notes": "Diagram regenerated from the content data with nextscholar-sec1-mensuration-svg-v1; awaiting Mathematics and editorial review."
     }
   },
@@ -2105,7 +2196,7 @@
     "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "draft",
+    "status": "published",
     "stem": [],
     "parts": [
       {
@@ -2205,14 +2296,14 @@
       ],
       "created_at": "2026-10-13T11:30:00+08:00",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
+      "reviewed_at": "2026-12-11T18:16:23.247936Z",
+      "reviewed_by": "NextScholar content review",
+      "review_notes": "Subject and editorial approvals are recorded in Content review."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 4,
     "stable_key": "g5-l3-028",
     "bank_key": "g3-sec1-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2221,14 +2312,14 @@
     "primary_outcome": "5.3",
     "title": "Volume after changing prism length",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
-    "status": "draft",
+    "status": "published",
     "stem": [],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -2292,9 +2383,76 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "The shortened prism is melted and reshaped into cubes of edge 3 cm. How many cubes can be formed with no loss of material?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "5.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "16",
+          "canonical_latex": "16",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The volume of each cube is its edge cubed."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Cube the edge length before dividing the shortened prism volume by it."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The volume of each cube is its edge cubed."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "432/3^3=16"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 3,
+    "total_marks": 5,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -2307,14 +2465,14 @@
       ],
       "created_at": "2026-10-13T11:30:00+08:00",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
+      "reviewed_at": "2026-12-11T18:16:23.247936Z",
+      "reviewed_by": "NextScholar content review",
+      "review_notes": "Subject and editorial approvals are recorded in Content review."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 4,
     "stable_key": "g5-l4-015",
     "bank_key": "g3-sec1-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2322,8 +2480,8 @@
     "topic_code": "G5",
     "primary_outcome": "5.3",
     "title": "Volume from surface area",
-    "difficulty": 4,
-    "calculator_allowed": true,
+    "difficulty": 3,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -2446,12 +2604,12 @@
       "authored_by": "OpenAI Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Difficulty re-rated on 19 Dec 2026 under the agreed scale; needs re-approval before publishing again."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 1,
+    "revision": 2,
     "stable_key": "g5-l1-020",
     "bank_key": "g3-sec1-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2471,7 +2629,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Convert 750 000 cm³ to m³. Enter the numerical value only."
+            "text": "Convert 750000 cm³ to m³. Enter the numerical value only."
           }
         ],
         "marks": 1,
@@ -2493,7 +2651,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Divide by 1 000 000."
+                "text": "Divide by 1000000."
               }
             ]
           },
@@ -2502,7 +2660,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "750 000 is three quarters of 1 000 000."
+                "text": "750000 is three quarters of 1000000."
               }
             ]
           }
@@ -2537,12 +2695,12 @@
       "authored_by": "OpenAI Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Subject and editorial approvals are recorded in Content review."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 4,
     "stable_key": "g5-l2-029",
     "bank_key": "g3-sec1-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2562,7 +2720,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Convert 8 500 mm² to cm². Enter the numerical value only."
+            "text": "Convert 8500 mm² to cm². Enter the numerical value only."
           }
         ],
         "marks": 2,
@@ -2609,7 +2767,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Divide 8 500 by 100."
+                "text": "Divide 8500 by 100."
               }
             ]
           }
@@ -2655,12 +2813,12 @@
       "authored_by": "OpenAI Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Subject and editorial approvals are recorded in Content review."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 4,
     "stable_key": "g5-l2-030",
     "bank_key": "g3-sec1-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2680,7 +2838,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "Convert 64 000 mm³ to cm³. Enter the numerical value only."
+            "text": "Convert 64000 mm³ to cm³. Enter the numerical value only."
           }
         ],
         "marks": 2,
@@ -2711,11 +2869,11 @@
             "content": [
               {
                 "type": "inline_math",
-                "latex": "1\\text{ cm}^{3}=1\\,000\\text{ mm}^{3}"
+                "latex": "1\\text{ cm}^{3}=1000\\text{ mm}^{3}"
               },
               {
                 "type": "text",
-                "text": ", so divide by 1 000."
+                "text": ", so divide by 1000."
               }
             ]
           }
@@ -2761,12 +2919,12 @@
       "authored_by": "OpenAI Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Subject and editorial approvals are recorded in Content review."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 7,
     "stable_key": "g5-l3-029",
     "bank_key": "g3-sec1-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2774,19 +2932,19 @@
     "topic_code": "G5",
     "primary_outcome": "5.4",
     "title": "Cubes cut from a block",
-    "difficulty": 3,
-    "calculator_allowed": true,
+    "difficulty": 2,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
-            "text": "A block has volume 0.012 m³. It is cut into cubes of volume 1 500 cm³ each. How many complete cubes are formed? Enter the numerical value only."
+            "text": "A block of clay of volume 0.012 m³ is reshaped into cubes of volume 1500 cm³ each. How many complete cubes are formed? Enter the numerical value only."
           }
         ],
         "marks": 3,
@@ -2817,7 +2975,7 @@
             "content": [
               {
                 "type": "display_math",
-                "latex": "0.012\\text{ m}^{3}=12\\,000\\text{ cm}^{3}"
+                "latex": "0.012\\text{ m}^{3}=12000\\text{ cm}^{3}"
               }
             ]
           }
@@ -2846,9 +3004,76 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Each completed cube is packed in a carton with room for three cubes. How many empty spaces are there when the fewest cartons are used?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "5.4",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "1",
+          "canonical_latex": "1",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Include the partially filled carton."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Round the carton count up before subtracting the spaces that are occupied."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Include the partially filled carton."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "3(3)-8=1"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 3,
+    "total_marks": 5,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -2863,12 +3088,12 @@
       "authored_by": "OpenAI Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Difficulty re-rated on 19 Dec 2026 under the agreed scale; needs re-approval before publishing again."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 4,
     "stable_key": "g5-l4-016",
     "bank_key": "g3-sec1-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2876,8 +3101,8 @@
     "topic_code": "G5",
     "primary_outcome": "5.4",
     "title": "Area scale with converted length",
-    "difficulty": 4,
-    "calculator_allowed": true,
+    "difficulty": 2,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
@@ -2888,7 +3113,7 @@
         "prompt": [
           {
             "type": "text",
-            "text": "A rectangular banner has area 28 800 cm² and width 1.2 m. Its length is increased by 25% while the width stays fixed. Find the new area in m². Enter the numerical value only."
+            "text": "A rectangular banner has area 28800 cm² and width 1.2 m. Its length is increased by 25% while the width stays fixed. Find the new area in m². Enter the numerical value only."
           }
         ],
         "marks": 4,
@@ -2965,12 +3190,12 @@
       "authored_by": "OpenAI Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Difficulty re-rated on 19 Dec 2026 under the agreed scale; needs re-approval before publishing again."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 4,
+    "revision": 5,
     "stable_key": "g5-l5-004",
     "bank_key": "g3-sec1-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -2978,8 +3203,8 @@
     "topic_code": "G5",
     "primary_outcome": "5.4",
     "title": "Packing cubes with mixed units",
-    "difficulty": 5,
-    "calculator_allowed": true,
+    "difficulty": 3,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -3086,7 +3311,7 @@
         "asset_key": "g5-l5-004-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g5-l5-004-diagram-r4.svg",
+        "path": "assets/g5-l5-004-diagram-r5.svg",
         "alt_text": "A cuboid box with edges 1.2 m, 80 cm and 50 cm, and hidden edges dashed. One small cube of side 10 cm sits in the front bottom corner. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-sec1-mensuration-svg-v1",
@@ -3488,7 +3713,7 @@
       "authored_by": "OpenAI Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Diagram regenerated from the content data with nextscholar-sec1-mensuration-svg-v1; awaiting Mathematics and editorial review."
+      "review_notes": "Difficulty re-rated on 19 Dec 2026 under the agreed scale; needs re-approval before publishing again."
     }
   },
   {
@@ -3504,7 +3729,7 @@
     "difficulty": 1,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "draft",
+    "status": "published",
     "stem": [],
     "parts": [
       {
@@ -3585,9 +3810,9 @@
       ],
       "created_at": "2026-10-13T11:30:00+08:00",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
+      "reviewed_at": "2026-12-11T18:16:23.247936Z",
+      "reviewed_by": "NextScholar content review",
+      "review_notes": "Subject and editorial approvals are recorded in Content review."
     }
   },
   {
@@ -3603,7 +3828,7 @@
     "difficulty": 2,
     "calculator_allowed": false,
     "question_type": "structured",
-    "status": "draft",
+    "status": "published",
     "stem": [
       {
         "type": "text",
@@ -4146,14 +4371,14 @@
       ],
       "created_at": "2026-10-13T11:30:00+08:00",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": null,
-      "reviewed_by": null,
+      "reviewed_at": "2026-12-11T18:16:23.247936Z",
+      "reviewed_by": "NextScholar content review",
       "review_notes": "Diagram regenerated from the content data with nextscholar-sec1-mensuration-svg-v1; awaiting Mathematics and editorial review."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 3,
+    "revision": 5,
     "stable_key": "g5-l3-030",
     "bank_key": "g3-sec1-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -4162,14 +4387,14 @@
     "primary_outcome": "5.5",
     "title": "Remaining prism volume",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
-    "status": "draft",
+    "status": "published",
     "stem": [],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
@@ -4233,9 +4458,76 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Granules are poured into a mould at 25 cm³ per second. How many seconds will it take to deliver a volume of granules equal to the remaining prism volume?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "5.5",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "24",
+          "canonical_latex": "24",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Divide the volume to be delivered by the flow rate."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use the remaining volume from part (a) as the numerator of the time calculation."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Divide the volume to be delivered by the flow rate."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "600/25=24"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 3,
+    "total_marks": 5,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -4248,14 +4540,14 @@
       ],
       "created_at": "2026-10-13T11:30:00+08:00",
       "authored_by": "OpenAI Codex",
-      "reviewed_at": null,
-      "reviewed_by": null,
-      "review_notes": null
+      "reviewed_at": "2026-12-11T18:16:23.247936Z",
+      "reviewed_by": "NextScholar content review",
+      "review_notes": "Subject and editorial approvals are recorded in Content review."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 2,
+    "revision": 5,
     "stable_key": "g5-l3-031",
     "bank_key": "g3-sec1-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -4264,18 +4556,18 @@
     "primary_outcome": "5.5",
     "title": "Painting three joined cubes",
     "difficulty": 3,
-    "calculator_allowed": true,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [],
     "parts": [
       {
         "position": 1,
-        "label": null,
+        "label": "a",
         "prompt": [
           {
             "type": "text",
-            "text": "Three cubes of side 5 cm are joined face to face in an L-shape. Painting the exposed surface costs S$0.40 per cm². Find the painting cost in S$. Enter the numerical value only."
+            "text": "Three cubes of side 5 cm are joined face to face in an L-shape. Painting the exposed surface costs $0.40 per cm². Find the painting cost in $. Enter the numerical value only."
           }
         ],
         "marks": 3,
@@ -4351,9 +4643,76 @@
             "mark_value": 1
           }
         ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "One exposed face is covered with a label instead of being painted. What does painting the other exposed faces cost in dollars?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "5.5",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "130",
+          "canonical_latex": "130",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Deduct the cost of painting one square face."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The label covers one square whose side is the cube edge."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Deduct the cost of painting one square face."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "140-0.40(5^2)=130"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
       }
     ],
-    "total_marks": 3,
+    "total_marks": 5,
     "assets": [],
     "provenance": {
       "authoring_method": "original_generated",
@@ -4368,12 +4727,12 @@
       "authored_by": "OpenAI Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": null
+      "review_notes": "Subject and editorial approvals are recorded in Content review."
     }
   },
   {
     "schema_version": "1.0.0",
-    "revision": 5,
+    "revision": 6,
     "stable_key": "g5-l5-005",
     "bank_key": "g3-sec1-g5-v1",
     "curriculum_version": "g3_math_v1_draft",
@@ -4381,8 +4740,8 @@
     "topic_code": "G5",
     "primary_outcome": "5.5",
     "title": "Surface area of a cube with a cylindrical hole",
-    "difficulty": 5,
-    "calculator_allowed": true,
+    "difficulty": 4,
+    "calculator_allowed": false,
     "question_type": "structured",
     "status": "draft",
     "stem": [
@@ -4535,7 +4894,7 @@
         "asset_key": "g5-l5-005-diagram",
         "kind": "geometry",
         "format": "svg",
-        "path": "assets/g5-l5-005-diagram-r5.svg",
+        "path": "assets/g5-l5-005-diagram-r6.svg",
         "alt_text": "A cube of side 14 cm, with equal marks on three of its edges. A cylindrical hole of radius 3.5 cm opens on the top face and passes straight down through the solid. The hole's far rim and sides are dashed. Not drawn to scale.",
         "generation_spec": {
           "renderer": "nextscholar-sec1-mensuration-svg-v1",
@@ -4910,7 +5269,7 @@
       "authored_by": "OpenAI Codex",
       "reviewed_at": null,
       "reviewed_by": null,
-      "review_notes": "Diagram regenerated from the content data with nextscholar-sec1-mensuration-svg-v1; awaiting Mathematics and editorial review."
+      "review_notes": "Difficulty re-rated on 19 Dec 2026 under the agreed scale; needs re-approval before publishing again."
     }
   }
 ]

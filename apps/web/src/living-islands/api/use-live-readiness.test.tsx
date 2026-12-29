@@ -33,6 +33,55 @@ describe("useLiveReadiness", () => {
     await waitFor(() => expect(api.save).toHaveBeenCalledTimes(1));
   });
 
+  it("stays on a question whose answer the server refuses, with the message, and moves on once it saves", async () => {
+    const save = vi.fn().mockRejectedValueOnce(new Error("Enter a number, decimal or fraction.")).mockResolvedValue(undefined);
+    const { hook } = setup({ save });
+    answer(hook, 0, "abc");
+    act(() => hook.result.current.setRun({ ...hook.result.current.run, n: 1 }));
+    await waitFor(() => expect(hook.result.current.saveError).toBe("Enter a number, decimal or fraction."));
+    expect(hook.result.current.run.n).toBe(0);
+    expect(hook.result.current.run.ans[0]).toEqual(["abc"]);
+    answer(hook, 0, "7");
+    act(() => hook.result.current.setRun({ ...hook.result.current.run, n: 1 }));
+    await waitFor(() => expect(hook.result.current.run.n).toBe(1));
+    expect(hook.result.current.saveError).toBeNull();
+  });
+
+  it("ignores a second Save and next while the first save is in flight", async () => {
+    let done = () => {};
+    const save = vi.fn(() => new Promise<void>((r) => { done = r; }));
+    const { hook } = setup({ save });
+    answer(hook, 0, "7");
+    const run = hook.result.current.run;
+    act(() => hook.result.current.setRun({ ...run, n: 1 }));
+    act(() => hook.result.current.setRun({ ...run, n: 1 }));
+    expect(hook.result.current.saving).toBe(true);
+    await act(async () => done());
+    await waitFor(() => expect(hook.result.current.run.n).toBe(1));
+    expect(save).toHaveBeenCalledTimes(1);
+  });
+
+  it("Skip keeps an answer the server already has", async () => {
+    const saved = { ...session, items: [{ ...item(1), saved_answers: { "1": "10" }, saved_at: "x" }, item(2)] } as unknown as ApiDiagnosticSession;
+    const api: ReadinessApi = { save: vi.fn(async () => undefined), submit: vi.fn(async () => result) };
+    const hook = renderHook(() => useLiveReadiness(saved, null, [], api));
+    act(() => hook.result.current.setRun({ ...hook.result.current.run, step: "q", n: 0 }));
+    const run = hook.result.current.run;
+    act(() => hook.result.current.setRun({ ...run, n: 1, ans: run.ans.map((a, i) => (i === 0 ? [""] : a)) }));
+    await waitFor(() => expect(hook.result.current.run.n).toBe(1));
+    expect(hook.result.current.run.ans[0]).toEqual(["10"]);
+    expect(api.save).not.toHaveBeenCalled();
+  });
+
+  it("the X saves the open question before leaving", async () => {
+    const { api, hook } = setup();
+    answer(hook, 0, "7");
+    let ok = false;
+    await act(async () => { ok = await hook.result.current.saveOpen(); });
+    expect(ok).toBe(true);
+    expect(api.save).toHaveBeenCalledWith("s1", 1, { "1": "7" });
+  });
+
   it("does not save an empty answer", async () => {
     const { api, hook } = setup();
     act(() => hook.result.current.setRun({ ...hook.result.current.run, n: 1 }));

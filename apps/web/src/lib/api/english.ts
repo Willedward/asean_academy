@@ -649,3 +649,16 @@ export async function getEnglishDiagnosticResult(
   if (error || !data) throw new Error(apiErrorMessage(error, response.status));
   return data;
 }
+
+export async function saveEnglishMockComposition(
+  sessionId: string,
+  body: { topic: "narrative" | "discursive"; text: string; version: number; submit: boolean },
+): Promise<EnglishDiagnosticSessionResponse> {
+  fixtureGuard();
+  const { data, error, response } = await createApiClient().PUT(
+    "/api/v1/english/diagnostic-sessions/{session_id}/composition",
+    { params: { path: { session_id: sessionId } }, body },
+  );
+  if (error || !data) throw new Error(apiErrorMessage(error, response.status));
+  return data;
+}

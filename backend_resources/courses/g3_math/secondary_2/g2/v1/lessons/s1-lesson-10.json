@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "revision": 2,
+  "revision": 3,
   "stable_key": "s1-lesson-10",
   "course_key": "g3-sec2-math",
   "unit_key": "g3-sec2-s1",
   "position": 6,
   "status": "draft",
   "title": "Estimated mean for grouped data",
-  "summary": "Use class midpoints and frequencies to estimate a mean, solve missing-frequency problems and judge the limits of the estimate.",
+  "summary": "Use class midpoints and frequencies to estimate a mean from tables and histograms, including unequal and whole-number classes, solve for an unknown frequency, and judge the estimate with the least and greatest possible means.",
   "outcomes": [
     "1.10"
   ],
@@ -16,9 +16,9 @@
   ],
   "estimated_minutes": 60,
   "objectives": [
-    "Find class midpoints and construct frequency products.",
-    "Calculate an estimated grouped mean using Σfx/Σf.",
-    "Use a grouped-mean equation to find an unknown frequency."
+    "Find class midpoints for continuous, unequal and whole-number classes and build the fx column.",
+    "Calculate an estimated mean using Σfx ÷ Σf from a grouped table or a histogram, and explain why it is only an estimate.",
+    "Use a grouped-mean equation to find an unknown frequency, and find the least and greatest possible means and the median class."
   ],
   "mastery_policy_key": "s1-default-v1",
   "sections": [
@@ -26,15 +26,43 @@
       "stable_key": "s1-10-explanation-1",
       "position": 1,
       "type": "explanation",
-      "title": "Represent each class by its midpoint",
+      "title": "Key ideas: why grouped data only gives an estimate",
       "blocks": [
         {
           "type": "text",
-          "text": "Grouped data do not reveal individual observations, so use each class midpoint as a representative value. The midpoint is the average of the lower and upper class boundaries. Multiply it by the class frequency to estimate that class's contribution to the total. In the table, the class 10 to 20 means 10 ≤ t < 20: it includes 10 but not 20, so each value belongs to exactly one class. The columns are the midpoint x, the frequency f and their product fx."
+          "text": "When data are grouped into classes, you know how many values are in each class, but not the exact values. So you cannot find the exact mean. You can estimate it."
         },
         {
-          "type": "asset_ref",
-          "asset_key": "s1-lesson-10-diagram"
+          "type": "text",
+          "text": "\n\nThe idea: pretend every value in a class sits at the middle of the class, called the midpoint."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\text{midpoint} = \\frac{\\text{lower end} + \\text{upper end}}{2}"
+        },
+        {
+          "type": "text",
+          "text": "Why the midpoint: some values in a class are below the middle and some are above. On average, the errors partly cancel out."
+        },
+        {
+          "type": "text",
+          "text": "\n\nThen use the frequency-table method from the mean lesson, with the midpoint as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ":"
+        },
+        {
+          "type": "display_math",
+          "latex": "\\text{estimated mean} = \\frac{\\sum fx}{\\sum f}"
+        },
+        {
+          "type": "text",
+          "text": "Always call the answer an estimate, because the true values are not known."
         }
       ]
     },
@@ -42,11 +70,59 @@
       "stable_key": "s1-10-explanation-2",
       "position": 2,
       "type": "explanation",
-      "title": "Apply the weighted-mean formula",
+      "title": "Key ideas: midpoints of different kinds of class",
       "blocks": [
         {
           "type": "text",
-          "text": "Add every midpoint-frequency product to obtain Σfx, then divide by total frequency Σf. Keep the numerator and denominator visible to reduce transcription errors. Include every class even if its midpoint is zero."
+          "text": "• Continuous classes such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10 \\le t < 20"
+        },
+        {
+          "type": "text",
+          "text": ": the midpoint is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{10 + 20}{2} = 15"
+        },
+        {
+          "type": "text",
+          "text": ".\n• Unequal classes such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20 \\le t < 40"
+        },
+        {
+          "type": "text",
+          "text": ": the midpoint is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{20 + 40}{2} = 30"
+        },
+        {
+          "type": "text",
+          "text": ". Work out each midpoint from its own class ends: do not just add 10 to the last one.\n• Whole-number classes such as 1–10 and 11–20: the class 1–10 holds the whole numbers 1, 2, …, 10, so its midpoint is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1 + 10}{2} = 5.5"
+        },
+        {
+          "type": "text",
+          "text": ", not 5."
+        },
+        {
+          "type": "text",
+          "text": "\n\nFrom a histogram: each bar gives a class. Read the class ends from the horizontal axis and the frequency from the height (or from the area, if the axis says frequency density)."
+        },
+        {
+          "type": "text",
+          "text": "\n\nThe estimated mean must lie between the lowest and highest class ends. It is the \"balance point\" of the bars."
         }
       ]
     },
@@ -54,23 +130,163 @@
       "stable_key": "s1-10-explanation-3",
       "position": 3,
       "type": "explanation",
-      "title": "Interpret the result as an estimate",
+      "title": "Key ideas: unknown frequencies and limits",
       "blocks": [
         {
           "type": "text",
-          "text": "The answer is estimated because observations may not actually equal their class midpoints. Narrower classes usually reduce possible approximation error, but only the raw data give the exact mean. For an unknown frequency, place the variable in both Σfx and Σf before solving."
+          "text": "If the estimated mean is given but one frequency is unknown, call it "
+        },
+        {
+          "type": "inline_math",
+          "latex": "f"
+        },
+        {
+          "type": "text",
+          "text": ". Write "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sum fx"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sum f"
+        },
+        {
+          "type": "text",
+          "text": " in terms of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "f"
+        },
+        {
+          "type": "text",
+          "text": ", set the mean equal to the given value, and solve the linear equation."
+        },
+        {
+          "type": "text",
+          "text": "\n\nLimits. With whole-number classes, you can find the least and greatest possible values of the true mean:"
+        },
+        {
+          "type": "text",
+          "text": "\n\n• Least possible mean: every value is at the bottom of its class.\n• Greatest possible mean: every value is at the top of its class."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy: the true mean must lie between these two, so they show how far the estimate could be from the truth."
+        },
+        {
+          "type": "text",
+          "text": "\n\nThe median class is the class that contains the middle value. Use the running total of the frequencies to find it."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-10-method-steps",
+      "position": 4,
+      "type": "explanation",
+      "title": "A method that works every time",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Step 1. Write the class ends and find each midpoint "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ".\nStep 2. Write each frequency "
+        },
+        {
+          "type": "inline_math",
+          "latex": "f"
+        },
+        {
+          "type": "text",
+          "text": ". Add them to get "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sum f"
+        },
+        {
+          "type": "text",
+          "text": ".\nStep 3. Multiply to get each "
+        },
+        {
+          "type": "inline_math",
+          "latex": "fx"
+        },
+        {
+          "type": "text",
+          "text": ". Add them to get "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sum fx"
+        },
+        {
+          "type": "text",
+          "text": ".\nStep 4. Divide: estimated mean "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= \\sum fx \\div \\sum f"
+        },
+        {
+          "type": "text",
+          "text": ".\nStep 5. Check that the answer lies inside the range of the classes, and near the class with the most values."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy a table: four columns (class, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "f"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "fx"
+        },
+        {
+          "type": "text",
+          "text": ") keep every number in one place and make checking easy."
         }
       ]
     },
     {
       "stable_key": "s1-10-example-1",
-      "position": 4,
+      "position": 5,
       "type": "worked_example",
-      "title": "Worked example: calculate a grouped mean",
+      "title": "Example 1 (basic): estimate a mean from a grouped table",
       "prompt": [
         {
           "type": "text",
-          "text": "Use the table in the diagram to estimate the mean time."
+          "text": "The table shows the time 15 students spent reading one evening. Estimate the mean time."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "s1-lesson-10-prompt"
         }
       ],
       "steps": [
@@ -79,20 +295,48 @@
           "content": [
             {
               "type": "text",
-              "text": "Multiply each midpoint by its frequency and add."
+              "text": "Midpoints: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{10 + 20}{2} = 15"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{20 + 30}{2} = 25"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{30 + 40}{2} = 35"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Multiply each midpoint by its frequency, then add:"
+            },
+            {
+              "type": "asset_ref",
+              "asset_key": "s1-lesson-10-diagram"
             },
             {
               "type": "display_math",
-              "latex": "\\Sigma fx=15(4)+25(7)+35(3)=60+175+105=340"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "\\Sigma f=4+7+3=14"
+              "latex": "\\sum fx = 15 \\times 4 + 25 \\times 7 + 35 \\times 4 = 60 + 175 + 140 = 375"
             }
           ]
         },
@@ -101,71 +345,65 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "\\text{estimated mean}=\\frac{340}{14}\\approx24.3\\text{ minutes}"
+              "latex": "\\text{estimated mean} = \\frac{375}{15} = 25 \\text{ minutes}"
+            },
+            {
+              "type": "text",
+              "text": "Why 25 makes sense: the table is symmetric (4, 7, 4), so the balance point is the middle of the middle class."
             }
           ]
         }
       ],
-      "verification_note": "The estimate lies between the smallest and largest midpoints, 15 and 35, and closer to 25, where most of the data are."
-    },
-    {
-      "stable_key": "s1-10-example-2",
-      "position": 5,
-      "type": "worked_example",
-      "title": "Worked example: find a missing frequency",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Midpoints 10, 20 and 30 have frequencies 3, f and 5. The estimated mean is 22. Find f."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "\\frac{10(3)+20f+30(5)}{3+f+5}=22"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "180+20f=22(8+f)=176+22f"
-            }
-          ]
-        },
-        {
-          "position": 3,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "4=2f\\quad\\Rightarrow\\quad f=2"
-            }
-          ]
-        }
-      ],
-      "verification_note": "With f = 2, the total frequency is 10 and Σfx = 30 + 40 + 150 = 220, so the mean is 220 ÷ 10 = 22."
+      "verification_note": "Check: Σf = 4 + 7 + 4 = 15, the number of students ✓. The estimate 25 lies between 10 and 40 ✓, and in the class with the most students ✓."
     },
     {
       "stable_key": "s1-10-recall",
       "position": 6,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: estimate the mean",
       "prompt": [
         {
           "type": "text",
-          "text": "Grouped data have midpoints 6 and 18 with frequencies 3 and 1. Find the estimated mean."
+          "text": "10 bags of rice were weighed. 6 bags had a mass "
+        },
+        {
+          "type": "inline_math",
+          "latex": "m"
+        },
+        {
+          "type": "text",
+          "text": " kg in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0 \\le m < 10"
+        },
+        {
+          "type": "text",
+          "text": ", 3 bags in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10 \\le m < 20"
+        },
+        {
+          "type": "text",
+          "text": " and 1 bag in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20 \\le m < 30"
+        },
+        {
+          "type": "text",
+          "text": ". Estimate the mean mass in kg. Enter the number only."
         }
       ],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
-        "canonical_answer": "9",
-        "canonical_latex": "9",
+        "canonical_answer": "10",
+        "canonical_latex": "10",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -174,40 +412,1065 @@
       "feedback": [
         {
           "type": "text",
-          "text": "Σfx = 6(3) + 18(1) = 36 and Σf = 4, so the estimated mean is 36 ÷ 4 = 9."
+          "text": "The midpoints are 5, 15 and 25. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sum fx = 5 \\times 6 + 15 \\times 3 + 25 \\times 1 = 30 + 45 + 25 = 100"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sum f = 10"
+        },
+        {
+          "type": "text",
+          "text": ". The estimated mean is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100 \\div 10 = 10"
+        },
+        {
+          "type": "text",
+          "text": " kg. A common wrong answer is 15, the middle midpoint, which ignores that most bags are in the first class. Another is 33.3, from dividing 100 by the 3 classes."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-10-example-2",
+      "position": 7,
+      "type": "worked_example",
+      "title": "Example 2: classes of different widths",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The waiting times "
+        },
+        {
+          "type": "inline_math",
+          "latex": "t"
+        },
+        {
+          "type": "text",
+          "text": " minutes of 20 patients at a clinic were recorded: 5 patients in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0 \\le t < 10"
+        },
+        {
+          "type": "text",
+          "text": ", 8 in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10 \\le t < 20"
+        },
+        {
+          "type": "text",
+          "text": ", 6 in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20 \\le t < 40"
+        },
+        {
+          "type": "text",
+          "text": " and 1 in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "40 \\le t < 60"
+        },
+        {
+          "type": "text",
+          "text": ". Estimate the mean waiting time."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Midpoints: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{0 + 10}{2} = 5"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{10 + 20}{2} = 15"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{20 + 40}{2} = 30"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{40 + 60}{2} = 50"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "text",
+              "text": "\n\nWhy not 25 and 35 for the last two: the classes are 20 minutes wide, so their middles are 30 and 50."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "\\sum fx = 5 \\times 5 + 15 \\times 8 + 30 \\times 6 + 50 \\times 1 = 25 + 120 + 180 + 50 = 375"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "\\text{estimated mean} = \\frac{375}{20} = 18.75 \\text{ minutes}"
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check: Σf = 5 + 8 + 6 + 1 = 20 ✓. The estimate 18.75 lies inside 0 to 60 ✓, near the largest class 10 ≤ t < 20 but pulled up a little by the wide classes ✓."
+    },
+    {
+      "stable_key": "s1-10-recall-midpoint",
+      "position": 8,
+      "type": "active_recall",
+      "title": "Quick check: a midpoint",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the midpoint of the class "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20 \\le x < 35"
+        },
+        {
+          "type": "text",
+          "text": ". Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "27.5",
+        "canonical_latex": "27.5",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The midpoint is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{20 + 35}{2} = \\frac{55}{2} = 27.5"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 15, which is the class width "
+        },
+        {
+          "type": "inline_math",
+          "latex": "35 - 20"
+        },
+        {
+          "type": "text",
+          "text": ". Another is 25, from treating every class as 10 wide."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-10-example-3",
+      "position": 9,
+      "type": "worked_example",
+      "title": "Example 3: estimate the mean from a histogram",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The histogram shows the distances cycled by 20 members of a club in one week. Estimate the mean distance."
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "s1-lesson-10-histogram"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Read each class and frequency. The axis says \"Number of members\", and the classes are all 10 km wide, so the heights are the frequencies: 3, 5, 8 and 4."
+            },
+            {
+              "type": "text",
+              "text": "\n\nMidpoints: 5, 15, 25 and 35 km."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "\\sum fx = 5 \\times 3 + 15 \\times 5 + 25 \\times 8 + 35 \\times 4 = 15 + 75 + 200 + 140 = 430"
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{estimated mean} = \\frac{430}{20} = 21.5 \\text{ km}"
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check: 3 + 5 + 8 + 4 = 20 members ✓. The estimate 21.5 km lies in the 20 to 30 class, the tallest bar ✓."
+    },
+    {
+      "stable_key": "s1-10-errors",
+      "position": 10,
+      "type": "explanation",
+      "title": "Common mistakes (1): midpoints and dividing",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: using the class width or an end instead of the midpoint.\nWrong working: For "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20 \\le x < 35"
+        },
+        {
+          "type": "text",
+          "text": ", using "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 15"
+        },
+        {
+          "type": "text",
+          "text": " or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 35"
+        },
+        {
+          "type": "text",
+          "text": ".\nWhy it is wrong: 15 is the width and 35 is the upper end. The midpoint is 27.5.\nHow to spot it: the midpoint must be inside the class."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 2: dividing by the number of classes.\nWrong working: Estimated mean "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 375 \\div 3 = 125"
+        },
+        {
+          "type": "text",
+          "text": ".\nWhy it is wrong: there are 15 students, not 3. Divide by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sum f = 15"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: an estimate of 125 minutes for classes from 10 to 40 is impossible."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 3: dividing by the sum of the midpoints.\nWrong working: Estimated mean "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= \\frac{375}{15 + 25 + 35} = \\frac{375}{75} = 5"
+        },
+        {
+          "type": "text",
+          "text": ".\nWhy it is wrong: the mean is the total shared among the people, so divide by the number of people.\nHow to spot it: 5 is outside the classes 10 to 40, so it must be wrong."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 4: averaging the midpoints.\nWrong working: Estimated mean "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= \\frac{5 + 15 + 25}{3} = 15"
+        },
+        {
+          "type": "text",
+          "text": " kg for the rice bags.\nWhy it is wrong: this treats each class as if it had the same number of bags. 6 of the 10 bags are in the first class.\nHow to spot it: always multiply by the frequencies."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-10-example-4",
+      "position": 11,
+      "type": "worked_example",
+      "title": "Example 4: find an unknown frequency",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A grouped table has the midpoints 5, 15 and 25, with frequencies 3, 5 and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "f"
+        },
+        {
+          "type": "text",
+          "text": ". The estimated mean is 14. Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "f"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Write the totals in terms of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "f"
+            },
+            {
+              "type": "text",
+              "text": ":"
+            },
+            {
+              "type": "display_math",
+              "latex": "\\sum fx = 5 \\times 3 + 15 \\times 5 + 25f = 90 + 25f, \\qquad \\sum f = 8 + f"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Set the estimated mean equal to 14 and solve:"
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{90 + 25f}{8 + f} = 14 \\quad\\Rightarrow\\quad 90 + 25f = 112 + 14f \\quad\\Rightarrow\\quad 11f = 22 \\quad\\Rightarrow\\quad f = 2"
+            },
+            {
+              "type": "text",
+              "text": "Why multiply both sides by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "8 + f"
+            },
+            {
+              "type": "text",
+              "text": ": it clears the fraction and gives a linear equation."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check: Σfx = 90 + 50 = 140 and Σf = 10, so the mean is 140 ÷ 10 = 14 ✓. f is a positive whole number, as a frequency must be ✓."
+    },
+    {
+      "stable_key": "s1-10-recall-frequency",
+      "position": 12,
+      "type": "active_recall",
+      "title": "Quick check: the missing frequency",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A grouped table has the midpoints 10, 20 and 30, with frequencies 4, 6 and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "f"
+        },
+        {
+          "type": "text",
+          "text": ". The estimated mean is 20. Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "f"
+        },
+        {
+          "type": "text",
+          "text": ". Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "4",
+        "canonical_latex": "4",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "inline_math",
+          "latex": "\\frac{40 + 120 + 30f}{10 + f} = 20"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "160 + 30f = 200 + 20f"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10f = 40"
+        },
+        {
+          "type": "text",
+          "text": ", giving "
+        },
+        {
+          "type": "inline_math",
+          "latex": "f = 4"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{160 + 120}{14} = \\frac{280}{14} = 20"
+        },
+        {
+          "type": "text",
+          "text": " ✓. You can also see it by balance: the mean is the middle midpoint, so the classes on each side must have equal frequencies, 4 and 4. A common wrong answer is 6, from copying the middle frequency instead of solving the equation."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-10-example-5",
+      "position": 13,
+      "type": "worked_example",
+      "title": "Example 5: how good is the estimate?",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "12 students scored these marks: 5, 7, 8, 12, 14, 15, 18, 21, 22, 26, 27, 29. Answer each part.\n(a) Find the exact mean.\n(b) Group the marks into "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0 \\le x < 10"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10 \\le x < 20"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "20 \\le x < 30"
+        },
+        {
+          "type": "text",
+          "text": ", and estimate the mean.\n(c) Explain why the two answers differ."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The total is 204, so the exact mean is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{204}{12} = 17"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The frequencies are 3, 4 and 5, with midpoints 5, 15 and 25."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\sum fx = 15 + 60 + 125 = 200, \\qquad \\text{estimated mean} = \\frac{200}{12} = 16\\tfrac{2}{3}"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) The estimate pretends that every mark is at its midpoint. In the class "
+            },
+            {
+              "type": "inline_math",
+              "latex": "10 \\le x < 20"
+            },
+            {
+              "type": "text",
+              "text": ", the real marks 12, 14, 15, 18 add up to 59, but the estimate uses "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4 \\times 15 = 60"
+            },
+            {
+              "type": "text",
+              "text": ". Small errors like this, added over all the classes, make the estimate 4 less in total than the real total (200 against 204)."
+            },
+            {
+              "type": "text",
+              "text": "\n\nWhy it is still useful: the estimate is close (within "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{3}"
+            },
+            {
+              "type": "text",
+              "text": " of the true mean) and needs only the table."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check the frequencies: 3 + 4 + 5 = 12 ✓. Class totals: 5 + 7 + 8 = 20 (estimate 15), 59 (estimate 60), 21 + 22 + 26 + 27 + 29 = 125 (estimate 125). The differences −5, +1, 0 add up to −4, which matches 200 − 204 ✓."
+    },
+    {
+      "stable_key": "s1-10-errors-2",
+      "position": 14,
+      "type": "explanation",
+      "title": "Common mistakes (2): limits, histograms and wording",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 5: the wrong midpoint for whole-number classes.\nWrong working: For the class 1–10, using the midpoint 5.\nWhy it is wrong: the whole numbers in the class are 1 to 10, so the middle is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1 + 10}{2} = 5.5"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: add the smallest and largest numbers in the class and halve."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 6: reading frequency density as frequency.\nWrong working: On a histogram with unequal widths, using the bar heights as frequencies.\nWhy it is wrong: when the axis says frequency density, frequency = density × width.\nHow to spot it: read the label on the vertical axis before using the heights."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 7: calling the answer exact.\nWrong working: \"The mean time is 25 minutes\".\nWhy it is wrong: the values inside each class are not known. Say \"an estimate of the mean is 25 minutes\".\nHow to spot it: grouped data always gives an estimated mean."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 8: mixing up the median class and the modal class.\nWrong working: \"The median class is the one with the most values\".\nWhy it is wrong: that is the modal class. The median class contains the middle value, found from the running total.\nHow to spot it: for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": " values, find which class holds the value in position "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{n + 1}{2}"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-10-scholarship-example",
+      "position": 15,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): estimate and limits",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "10 students took a quiz marked in whole numbers. 2 scored 1–10 marks, 5 scored 11–20 marks and 3 scored 21–30 marks. Answer each part.\n(a) Find the greatest possible and least possible values of the mean.\n(b) Estimate the mean using midpoints.\n(c) Which class contains the median?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Greatest: every student scores the top of the class, 10, 20 or 30."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{2 \\times 10 + 5 \\times 20 + 3 \\times 30}{10} = \\frac{20 + 100 + 90}{10} = 21"
+            },
+            {
+              "type": "text",
+              "text": "Least: every student scores the bottom of the class, 1, 11 or 21."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{2 \\times 1 + 5 \\times 11 + 3 \\times 21}{10} = \\frac{2 + 55 + 63}{10} = 12"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The midpoints are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1 + 10}{2} = 5.5"
+            },
+            {
+              "type": "text",
+              "text": ", 15.5 and 25.5."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{2 \\times 5.5 + 5 \\times 15.5 + 3 \\times 25.5}{10} = \\frac{11 + 77.5 + 76.5}{10} = \\frac{165}{10} = 16.5"
+            },
+            {
+              "type": "text",
+              "text": "Why 16.5 is the middle of 12 and 21: every midpoint is exactly halfway between the bottom and top of its class, so the estimate is halfway between the least and greatest means."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) With 10 values, the median is halfway between the 5th and 6th. The first class holds the 1st and 2nd values; the second class holds the 3rd to 7th. So the median is in the class 11–20."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check: (12 + 21) ÷ 2 = 16.5 ✓, which matches (b). The true mean must lie between 12 and 21, and 16.5 does ✓. Running totals 2, 7, 10 end at 10 students ✓."
+    },
+    {
+      "stable_key": "s1-10-recall-least",
+      "position": 16,
+      "type": "active_recall",
+      "title": "Quick check: the least possible mean",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "8 students scored whole-number marks. 3 scored 1–10 marks and 5 scored 11–20 marks. Find the least possible value of the mean mark. Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "7.25",
+        "canonical_latex": "7.25",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Put every mark at the bottom of its class: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3 \\times 1 + 5 \\times 11}{8} = \\frac{3 + 55}{8} = \\frac{58}{8} = 7.25"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 11.75, the estimate using the midpoints 5.5 and 15.5. Another is 6, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1 + 11}{2}"
+        },
+        {
+          "type": "text",
+          "text": ", which ignores the frequencies."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-10-exam-tips",
+      "position": 17,
+      "type": "explanation",
+      "title": "Exam tips: wording, layout and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"Estimate the mean\": use midpoints and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sum fx \\div \\sum f"
+        },
+        {
+          "type": "text",
+          "text": ".\n• \"Explain why it is an estimate\": the exact values in each class are not known; midpoints are used instead.\n• \"Greatest possible\" or \"least possible\": use the top or bottom of each class, not the midpoint.\n• \"The modal class\": the class with the greatest frequency (with equal widths)."
+        },
+        {
+          "type": "text",
+          "text": "\n\nLayout. Draw the four-column table (class, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "f"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "fx"
+        },
+        {
+          "type": "text",
+          "text": ") with a total row. Examiners give marks for the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "fx"
+        },
+        {
+          "type": "text",
+          "text": " column even if the final division slips."
+        },
+        {
+          "type": "text",
+          "text": "\n\nCheck your answer by hand:\n1. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sum f"
+        },
+        {
+          "type": "text",
+          "text": " must equal the number of people or items.\n2. The estimate must lie inside the classes, near the biggest frequencies.\n3. For an unknown frequency, put it back and recompute the mean.\n4. Multiply midpoints such as 15.5 by splitting: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "5 \\times 15.5 = 75 + 2.5 = 77.5"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nTyping answers. Type the number only, without units. Type decimals with a point, such as 18.75. If the answer is not exact, type it as a fraction, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "50/3"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "s1-10-recall-challenge",
+      "position": 18,
+      "type": "active_recall",
+      "title": "Challenge check: the greatest possible mean",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Some marks, all whole numbers, are grouped into the classes 1–10, 11–20 and 21–30. The frequencies are in the ratio "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 : 4 : 5"
+        },
+        {
+          "type": "text",
+          "text": ". Find the greatest possible value of the mean mark. Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "24",
+        "canonical_latex": "24",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Take frequencies 1, 4 and 5 (any multiple gives the same mean). The greatest mean puts every mark at the top of its class: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1 \\times 10 + 4 \\times 20 + 5 \\times 30}{10} = \\frac{240}{10} = 24"
+        },
+        {
+          "type": "text",
+          "text": ". Check with frequencies 2, 8, 10: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{480}{20} = 24"
+        },
+        {
+          "type": "text",
+          "text": " ✓. A common wrong answer is 19.5, the estimate using midpoints 5.5, 15.5 and 25.5. Another is 15, the least possible mean, from using the bottom of each class."
         }
       ]
     },
     {
       "stable_key": "s1-10-summary",
-      "position": 7,
+      "position": 19,
       "type": "summary",
-      "title": "Lesson checklist",
+      "title": "Summary: estimated mean for grouped data on one screen",
       "blocks": [
         {
           "type": "text",
-          "text": "Estimated mean = Σfx ÷ Σf, using each class midpoint as x."
+          "text": "Midpoint = (lower end + upper end) ÷ 2. For whole-number classes such as 1–10, it is 5.5."
         },
         {
           "type": "text",
-          "text": "Find each midpoint, add an fx column, divide the two totals, and remember that the result is an estimate. For a missing frequency, put the unknown into both Σfx and Σf."
+          "text": "\n\nEstimated mean = "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sum fx \\div \\sum f"
+        },
+        {
+          "type": "text",
+          "text": ", with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " the midpoint. Divide by the number of values, not the number of classes."
+        },
+        {
+          "type": "text",
+          "text": "\n\nIt is an estimate because the exact values are not known. Greatest and least possible means use the top and bottom of each class."
+        },
+        {
+          "type": "text",
+          "text": "\n\nUnknown frequency: write "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sum fx"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sum f"
+        },
+        {
+          "type": "text",
+          "text": " in terms of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "f"
+        },
+        {
+          "type": "text",
+          "text": ", set the mean equal to the value given and solve."
+        },
+        {
+          "type": "text",
+          "text": "\n\nCheck: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sum f"
+        },
+        {
+          "type": "text",
+          "text": " is the total count, and the estimate lies inside the classes, near the biggest frequencies."
         }
       ]
     }
   ],
   "assets": [
     {
-      "asset_key": "s1-lesson-10-diagram",
+      "asset_key": "s1-lesson-10-prompt",
       "kind": "chart",
       "format": "svg",
-      "path": "assets/s1-lesson-10-grouped-mean-r2.svg",
-      "alt_text": "Grouped frequency table for times t in minutes, with columns midpoint x, frequency f and fx. Class 10 to 20 (10 ≤ t < 20) has x = 15, f = 4 and fx = 60. Class 20 to 30 has x = 25, f = 7 and fx = 175. Class 30 to 40 has x = 35, f = 3 and fx = 105. The totals are f = 14 and fx = 340.",
+      "path": "assets/s1-lesson-10-prompt-r3.svg",
+      "alt_text": "Grouped frequency table titled Time 15 students spent reading, with time t in minutes. 4 students in the class 10 ≤ t < 20, 7 students in 20 ≤ t < 30 and 4 students in 30 ≤ t < 40.",
       "generation_spec": {
         "renderer": "nextscholar-data-chart-svg-v1",
         "diagram_kind": "data_table",
         "lesson_key": "s1-lesson-10",
         "template": "data_table",
         "inputs": {
+          "corner": "Time (min)",
+          "columns": [
+            "Number of students"
+          ],
+          "rows": [
+            "10 ≤ t < 20",
+            "20 ≤ t < 30",
+            "30 ≤ t < 40"
+          ],
+          "cells": [
+            [
+              4
+            ],
+            [
+              7
+            ],
+            [
+              4
+            ]
+          ],
+          "compact": true,
+          "title": "Time 15 students spent reading",
+          "alt_text": "Grouped frequency table titled Time 15 students spent reading, with time t in minutes. 4 students in the class 10 ≤ t < 20, 7 students in 20 ≤ t < 30 and 4 students in 30 ≤ t < 40."
+        },
+        "viewbox": [
+          720,
+          407
+        ],
+        "chart_marks": [
+          {
+            "key": "cell-0-0",
+            "kind": "table-cell",
+            "value": "4",
+            "tag": "text",
+            "geometry": {
+              "x": "497.5",
+              "y": "209.24"
+            }
+          },
+          {
+            "key": "cell-1-0",
+            "kind": "table-cell",
+            "value": "7",
+            "tag": "text",
+            "geometry": {
+              "x": "497.5",
+              "y": "277.24"
+            }
+          },
+          {
+            "key": "cell-2-0",
+            "kind": "table-cell",
+            "value": "4",
+            "tag": "text",
+            "geometry": {
+              "x": "497.5",
+              "y": "345.24"
+            }
+          }
+        ],
+        "chart_ticks": [],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43
+      },
+      "sha256": "d0dd520548ee3a6f5f9bfc8a07f78707b4db1dc339915c40bc7ef5d0224f099a",
+      "width": 720,
+      "height": 407
+    },
+    {
+      "asset_key": "s1-lesson-10-diagram",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/s1-lesson-10-diagram-r3.svg",
+      "alt_text": "Working table titled Working: midpoint x, frequency f, with columns midpoint x, frequency f and fx. Class 10 to 20 minutes (10 ≤ t < 20): x = 15, f = 4, fx = 60. Class 20 to 30: x = 25, f = 7, fx = 175. Class 30 to 40: x = 35, f = 4, fx = 140. Totals: f = 15 and fx = 375.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "data_table",
+        "lesson_key": "s1-lesson-10",
+        "template": "data_table",
+        "inputs": {
+          "corner": "Time (min)",
           "columns": [
             "x",
             "f",
@@ -232,21 +1495,22 @@
             ],
             [
               35,
-              3,
-              105
+              4,
+              140
             ],
             [
               "",
-              14,
-              340
+              15,
+              375
             ]
           ],
-          "title": "Estimated mean from grouped times",
-          "alt_text": "Grouped frequency table for times t in minutes, with columns midpoint x, frequency f and fx. Class 10 to 20 (10 ≤ t < 20) has x = 15, f = 4 and fx = 60. Class 20 to 30 has x = 25, f = 7 and fx = 175. Class 30 to 40 has x = 35, f = 3 and fx = 105. The totals are f = 14 and fx = 340."
+          "compact": true,
+          "title": "Working: midpoint x, frequency f",
+          "alt_text": "Working table titled Working: midpoint x, frequency f, with columns midpoint x, frequency f and fx. Class 10 to 20 minutes (10 ≤ t < 20): x = 15, f = 4, fx = 60. Class 20 to 30: x = 25, f = 7, fx = 175. Class 30 to 40: x = 35, f = 4, fx = 140. Totals: f = 15 and fx = 375."
         },
         "viewbox": [
           720,
-          480
+          435
         ],
         "chart_marks": [
           {
@@ -322,7 +1586,7 @@
           {
             "key": "cell-2-1",
             "kind": "table-cell",
-            "value": "3",
+            "value": "4",
             "tag": "text",
             "geometry": {
               "x": "428.75",
@@ -332,7 +1596,7 @@
           {
             "key": "cell-2-2",
             "kind": "table-cell",
-            "value": "105",
+            "value": "140",
             "tag": "text",
             "geometry": {
               "x": "566.25",
@@ -352,7 +1616,7 @@
           {
             "key": "cell-3-1",
             "kind": "table-cell",
-            "value": "14",
+            "value": "15",
             "tag": "text",
             "geometry": {
               "x": "428.75",
@@ -362,7 +1626,7 @@
           {
             "key": "cell-3-2",
             "kind": "table-cell",
-            "value": "340",
+            "value": "375",
             "tag": "text",
             "geometry": {
               "x": "566.25",
@@ -374,7 +1638,216 @@
         "forbidden_visible_labels": [],
         "min_phone_font_px": 12.43
       },
-      "sha256": "11b42efd3345b24645d3bb9370cf2d2f0fd9f3a772ec80312843cf85d4e45856",
+      "sha256": "dbaf795fbd30f64089e508af7a9db2f9e46b911780407fd72f95aa103d0792d1",
+      "width": 720,
+      "height": 435
+    },
+    {
+      "asset_key": "s1-lesson-10-histogram",
+      "kind": "chart",
+      "format": "svg",
+      "path": "assets/s1-lesson-10-histogram-r3.svg",
+      "alt_text": "Histogram titled Distances cycled by 20 club members. Distance in km on the horizontal axis, in equal classes of 10 km from 0 to 40; number of members on the vertical axis from 0 to 8. The bars have heights 3 for 0 to 10, 5 for 10 to 20, 8 for 20 to 30 and 4 for 30 to 40 km.",
+      "generation_spec": {
+        "renderer": "nextscholar-data-chart-svg-v1",
+        "diagram_kind": "histogram",
+        "lesson_key": "s1-lesson-10",
+        "template": "histogram",
+        "inputs": {
+          "bins": [
+            {
+              "start": 0,
+              "end": 10,
+              "height": 3
+            },
+            {
+              "start": 10,
+              "end": 20,
+              "height": 5
+            },
+            {
+              "start": 20,
+              "end": 30,
+              "height": 8
+            },
+            {
+              "start": 30,
+              "end": 40,
+              "height": 4
+            }
+          ],
+          "y_max": 8,
+          "tick_step": 1,
+          "title": "Distances cycled by 20 club members",
+          "x_label": "Distance (km)",
+          "y_label": "Number of members",
+          "alt_text": "Histogram titled Distances cycled by 20 club members. Distance in km on the horizontal axis, in equal classes of 10 km from 0 to 40; number of members on the vertical axis from 0 to 8. The bars have heights 3 for 0 to 10, 5 for 10 to 20, 8 for 20 to 30 and 4 for 30 to 40 km."
+        },
+        "viewbox": [
+          720,
+          480
+        ],
+        "chart_marks": [
+          {
+            "key": "bin-0",
+            "kind": "histogram-bin",
+            "value": "3",
+            "tag": "rect",
+            "geometry": {
+              "x": "90",
+              "y": "268.75",
+              "width": "147.5",
+              "height": "116.25"
+            }
+          },
+          {
+            "key": "bin-1",
+            "kind": "histogram-bin",
+            "value": "5",
+            "tag": "rect",
+            "geometry": {
+              "x": "237.5",
+              "y": "191.25",
+              "width": "147.5",
+              "height": "193.75"
+            }
+          },
+          {
+            "key": "bin-2",
+            "kind": "histogram-bin",
+            "value": "8",
+            "tag": "rect",
+            "geometry": {
+              "x": "385",
+              "y": "75",
+              "width": "147.5",
+              "height": "310"
+            }
+          },
+          {
+            "key": "bin-3",
+            "kind": "histogram-bin",
+            "value": "4",
+            "tag": "rect",
+            "geometry": {
+              "x": "532.5",
+              "y": "230",
+              "width": "147.5",
+              "height": "155"
+            }
+          }
+        ],
+        "chart_ticks": [
+          {
+            "key": "y:0",
+            "axis": "y",
+            "value": "0",
+            "position": "385",
+            "label": "0"
+          },
+          {
+            "key": "y:1",
+            "axis": "y",
+            "value": "1",
+            "position": "346.25",
+            "label": "1"
+          },
+          {
+            "key": "y:2",
+            "axis": "y",
+            "value": "2",
+            "position": "307.5",
+            "label": "2"
+          },
+          {
+            "key": "y:3",
+            "axis": "y",
+            "value": "3",
+            "position": "268.75",
+            "label": "3"
+          },
+          {
+            "key": "y:4",
+            "axis": "y",
+            "value": "4",
+            "position": "230",
+            "label": "4"
+          },
+          {
+            "key": "y:5",
+            "axis": "y",
+            "value": "5",
+            "position": "191.25",
+            "label": "5"
+          },
+          {
+            "key": "y:6",
+            "axis": "y",
+            "value": "6",
+            "position": "152.5",
+            "label": "6"
+          },
+          {
+            "key": "y:7",
+            "axis": "y",
+            "value": "7",
+            "position": "113.75",
+            "label": "7"
+          },
+          {
+            "key": "y:8",
+            "axis": "y",
+            "value": "8",
+            "position": "75",
+            "label": "8"
+          },
+          {
+            "key": "x:0",
+            "axis": "x",
+            "value": "0",
+            "position": "90",
+            "label": "0"
+          },
+          {
+            "key": "x:10",
+            "axis": "x",
+            "value": "10",
+            "position": "237.5",
+            "label": "10"
+          },
+          {
+            "key": "x:20",
+            "axis": "x",
+            "value": "20",
+            "position": "385",
+            "label": "20"
+          },
+          {
+            "key": "x:30",
+            "axis": "x",
+            "value": "30",
+            "position": "532.5",
+            "label": "30"
+          },
+          {
+            "key": "x:40",
+            "axis": "x",
+            "value": "40",
+            "position": "680",
+            "label": "40"
+          }
+        ],
+        "forbidden_visible_labels": [],
+        "min_phone_font_px": 12.43,
+        "axis": {
+          "x_min": 0.0,
+          "x_max": 40.0,
+          "y_min": 0,
+          "y_max": 8.0,
+          "tick_step": 1.0
+        }
+      },
+      "sha256": "a1f3a5ce55edffcd94d871f9c26812e922cbd92c8aba13c458167111754e5103",
       "width": 720,
       "height": 480
     }
@@ -382,9 +1855,9 @@
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-15T22:00:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Diagram regenerated from the content data with nextscholar-data-chart-svg-v1; awaiting Mathematics and editorial review."
+    "review_notes": "Revision 3: full lesson notes rewritten to the pilot standard (December 2026); three diagrams drawn with nextscholar-data-chart-svg-v1. Awaiting founder approval and Mathematics and editorial review."
   }
 }

@@ -4,11 +4,11 @@ from __future__ import annotations
 
 from uuid import UUID
 
-import psycopg
 from question_bank.course_repository import lesson_content_hash
 from question_bank.repository import content_hash
 
 from .course_catalogue import CatalogueError, public_lesson_section
+from .db import connect
 from .gat_learning import GatLearningRepository
 
 
@@ -40,7 +40,7 @@ def authorize_content_asset(settings, learner, catalogue, kind, stable_key, asse
             if _references(lesson.sections, asset_key):
                 return
         _not_found()
-    with psycopg.connect(settings.database_url, connect_timeout=10) as connection:
+    with connect(settings.database_url, connect_timeout=10) as connection:
         role = connection.execute(
             "select role::text from profiles where id=%s", (learner.learner_id,)
         ).fetchone()
@@ -148,7 +148,7 @@ def gat_picture(settings, learner, catalogue, kind, owner, asset_key) -> str:
     if not settings.database_url:
         _not_found()
     if kind == "gat_question":
-        with psycopg.connect(settings.database_url, connect_timeout=10) as connection:
+        with connect(settings.database_url, connect_timeout=10) as connection:
             role = connection.execute(
                 "select role::text from profiles where id=%s", (learner.learner_id,)
             ).fetchone()

@@ -1,56 +1,52 @@
 {
   "stable_key": "gat-b001-2511584ac3",
-  "revision": 1,
+  "revision": 2,
   "status": "draft",
   "pool": "test",
   "type_key": "gat-type-number",
   "difficulty": 4,
-  "prompt": "Which number comes next? 1, 2, 3, 5, 8, ?",
+  "prompt": "Which number comes next? 3, 4, 8, 17, 33, ?",
   "picture": null,
   "choices": [
     {
       "key": "A",
-      "text": "11",
+      "text": "49",
       "picture": null
     },
     {
       "key": "B",
-      "text": "23",
+      "text": "56",
       "picture": null
     },
     {
       "key": "C",
-      "text": "15",
+      "text": "57",
       "picture": null
     },
     {
       "key": "D",
-      "text": "13",
+      "text": "58",
       "picture": null
     },
     {
       "key": "E",
-      "text": "16",
+      "text": "65",
       "picture": null
     }
   ],
   "correct_choice": "D",
-  "explanation": "Each number is the two before it added together.\nSo after 8 comes 13.",
+  "explanation": "Look at the gaps: +1, +4, +9, +16. These are square numbers: 1 x 1, 2 x 2, 3 x 3, 4 x 4.\nThe next gap is 5 x 5 = 25, so the next number is 33 + 25 = 58.",
   "marks": 1,
   "provenance": {
-    "author": "gatgen v5 (2 Nov 2026)",
+    "author": "gat_series v1 (13 Dec 2026)",
     "rights": "original",
-    "source_reference": "apps/web/src/living-islands/lib/gatgen.ts",
+    "source_reference": "question_bank/src/question_bank/gat_series.py",
     "generator": {
-      "name": "gatgen",
-      "version": "v5 (2 Nov 2026)",
-      "kind": "number",
-      "seed": 259366978,
-      "settings": {
-        "colour": false,
-        "choices": 5,
-        "right_choice": "D"
-      }
+      "name": "gat_series",
+      "version": "v1 (13 Dec 2026)",
+      "kind": "square-gaps",
+      "seed": 0,
+      "settings": {}
     }
   }
 }

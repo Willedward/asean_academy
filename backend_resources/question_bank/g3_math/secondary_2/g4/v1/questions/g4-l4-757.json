@@ -1,0 +1,350 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 3,
+  "stable_key": "g4-l4-757",
+  "bank_key": "g3-sec2-g4-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "G4",
+  "primary_outcome": "4.1",
+  "title": "Two ships",
+  "difficulty": 4,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "At noon, ship "
+    },
+    {
+      "type": "inline_math",
+      "latex": "A"
+    },
+    {
+      "type": "text",
+      "text": " is 50 km due west of a port. It sails due east, towards the port, at 6 km/h. At the same moment ship "
+    },
+    {
+      "type": "inline_math",
+      "latex": "B"
+    },
+    {
+      "type": "text",
+      "text": " leaves the port and sails due north at 8 km/h. Both keep the same speed and direction."
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": "a",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "At noon the ships are 50 km apart. After how many hours are they 50 km apart again?"
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "4.1",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "6",
+        "canonical_latex": "6",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "hours",
+          "accepted": [
+            "hours"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "After "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t"
+            },
+            {
+              "type": "text",
+              "text": " hours, how far is ship "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " from the port, and how far is ship "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": "?"
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The distance between them is the hypotenuse of a right-angled triangle with sides "
+            },
+            {
+              "type": "inline_math",
+              "latex": "50-6t"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "8t"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "d^2=(50-6t)^2+(8t)^2=2500-600t+100t^2"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "2500-600t+100t^2=2500\\;\\Rightarrow\\;100t(t-6)=0"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "t=6"
+            },
+            {
+              "type": "text",
+              "text": " hours"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the least distance between the ships, in km."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "4.1",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "40",
+        "canonical_latex": "40",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "km",
+          "accepted": [
+            "km"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The distance is 50 km at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=0"
+            },
+            {
+              "type": "text",
+              "text": " and at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=6"
+            },
+            {
+              "type": "text",
+              "text": ". When do you expect it to be least?"
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "d^2=100t^2-600t+2500"
+            },
+            {
+              "type": "text",
+              "text": " takes equal values at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=0"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=6"
+            },
+            {
+              "type": "text",
+              "text": ", so its least value is halfway between them."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "d^2"
+            },
+            {
+              "type": "text",
+              "text": " is 2500 at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=0"
+            },
+            {
+              "type": "text",
+              "text": " and at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=6"
+            },
+            {
+              "type": "text",
+              "text": ", so it is least halfway, at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=3"
+            },
+            {
+              "type": "text",
+              "text": ". Then ship "
+            },
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "50-18=32"
+            },
+            {
+              "type": "text",
+              "text": " km and ship "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": " is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "24"
+            },
+            {
+              "type": "text",
+              "text": " km from the port."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "d=\\sqrt{32^2+24^2}=\\sqrt{1600}=40"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_marks": 5,
+  "assets": [],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "Approved December maths pilot",
+      "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+    ],
+    "created_at": "2026-12-15T00:00:00Z",
+    "authored_by": "Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Changed on 25 Dec 2026 after the second maths audit: part (b) finds the least distance by symmetry (equal distances at t=0 and t=6), not by completing the square; units the prompt asks for are now declared, so a typed unit is accepted. Needs re-approval before publishing again."
+  }
+}

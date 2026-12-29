@@ -12,7 +12,9 @@ from ..dependencies import (
     EnrolledLearnerDependency,
     LearnerDependency,
     ProgressServiceDependency,
+    require_lesson,
 )
+from ..progress_repository import ProgressError
 
 router = APIRouter(prefix="/api/v1", tags=["courses"])
 
@@ -24,9 +26,9 @@ def _catalogue(request: Request) -> CourseCatalogue:
 def _safe(call):
     try:
         return call()
-    except CatalogueError as exc:
+    except (CatalogueError, ProgressError) as exc:
         raise HTTPException(
-            status_code=exc.status_code,
+            status_code=exc.status if isinstance(exc, ProgressError) else exc.status_code,
             detail={"code": exc.code, "message": str(exc)},
         ) from exc
 
@@ -55,6 +57,7 @@ async def course_map(
     course_key: Annotated[str, Path(pattern=r"^[a-z0-9-]+$")],
     progress: ProgressServiceDependency,
 ) -> CourseMapResponse:
+    _safe(lambda: progress.assert_course_access(course_key))
     course = _safe(lambda: _catalogue(request).course_map(course_key))
     return progress.apply_to_course_map(course)
 
@@ -68,6 +71,11 @@ async def course_map(
 async def lesson(
     request: Request,
     lesson_key: Annotated[str, Path(pattern=r"^[a-z0-9-]+$")],
-    _learner: EnrolledLearnerDependency,
+    progress: ProgressServiceDependency,
+    learner: EnrolledLearnerDependency,
 ) -> LessonResponse:
-    return _safe(lambda: _catalogue(request).lesson(lesson_key))
+    # The free plan: only the first lesson of each unit.
+    require_lesson(request, learner, lesson_key)
+    result = _safe(lambda: _catalogue(request).lesson(lesson_key))
+    _safe(lambda: progress.assert_course_access(result.course_key))
+    return result

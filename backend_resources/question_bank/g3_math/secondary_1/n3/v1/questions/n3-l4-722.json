@@ -1,0 +1,328 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 3,
+  "stable_key": "n3-l4-722",
+  "bank_key": "g3-sec1-n3-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_1",
+  "topic_code": "N3",
+  "primary_outcome": "3.6",
+  "title": "Up by x%, then down by x%",
+  "difficulty": 4,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "A shop raises the price of a bag by "
+    },
+    {
+      "type": "inline_math",
+      "latex": "x\\%"
+    },
+    {
+      "type": "text",
+      "text": ". Later, in a sale, it reduces the new price by "
+    },
+    {
+      "type": "inline_math",
+      "latex": "x\\%"
+    },
+    {
+      "type": "text",
+      "text": ". The sale price is 36% lower than the original price."
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": "a",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "3.6",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "60",
+        "canonical_latex": "60",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Percentage changes multiply: the sale price is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\left(1+\\frac{x}{100}\\right)\\times\\left(1-\\frac{x}{100}\\right)"
+            },
+            {
+              "type": "text",
+              "text": " of the original, and this must be 0.64."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Try whole tens for "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": ". For "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=50"
+            },
+            {
+              "type": "text",
+              "text": " the product is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1.5\\times0.5=0.75"
+            },
+            {
+              "type": "text",
+              "text": ". Do you need a larger or a smaller "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": "?"
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "\\left(1+\\frac{x}{100}\\right)\\left(1-\\frac{x}{100}\\right)=0.64"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "x=50"
+            },
+            {
+              "type": "text",
+              "text": " gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1.5\\times0.5=0.75"
+            },
+            {
+              "type": "text",
+              "text": ", too large; "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x=60"
+            },
+            {
+              "type": "text",
+              "text": " gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1.6\\times0.4=0.64"
+            },
+            {
+              "type": "text",
+              "text": ". The product gets smaller as "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " gets larger, so no other "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " works."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "x=60"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "After the sale, by what percentage must the sale price be increased to bring it back to the original price?"
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "3.6",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "56.25",
+        "canonical_latex": "56.25",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "%",
+          "accepted": [
+            "%"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The increase is a percentage of the sale price, not of the original price."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Find "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{100}{64}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Original "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\div"
+            },
+            {
+              "type": "text",
+              "text": " sale price "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=\\frac{100}{64}=1.5625"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Increase "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=56.25\\%"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_marks": 5,
+  "assets": [],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "Approved December maths pilot",
+      "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+    ],
+    "created_at": "2026-12-15T00:00:00Z",
+    "authored_by": "Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Changed on 25 Dec 2026 after the second maths audit: part (a) is solved by trying multipliers instead of the Sec 2 identity (1+a)(1-a)=1-a². Needs re-approval before publishing again."
+  }
+}

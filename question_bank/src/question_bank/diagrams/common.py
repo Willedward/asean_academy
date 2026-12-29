@@ -22,6 +22,8 @@ SIMILARITY_RENDERER = "nextscholar-similarity-svg-v1"
 CHECKED_RENDERERS |= {SIMILARITY_RENDERER}
 DATA_CHART_RENDERER = "nextscholar-data-chart-svg-v1"
 CHECKED_RENDERERS |= {DATA_CHART_RENDERER}
+COMPOSITE_RENDERER = "nextscholar-composite-figure-svg-v1"
+CHECKED_RENDERERS |= {COMPOSITE_RENDERER}
 
 
 class UnsupportedDiagram(ValueError):

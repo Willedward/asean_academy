@@ -16,8 +16,8 @@ const question: ApiQuestion = {
   stem: text("Write 360 as a product of primes."),
   assets: [{ asset_key: "tree", alt_text: "A factor tree", format: "svg", height: 100, width: 100, kind: "image", path: "x.svg" }],
   parts: [
-    { position: 2, label: "b", prompt: text("How many factors?"), marks: 1, response_type: "numeric", input_placeholder: "A number" },
-    { position: 1, label: "a", prompt: text("Index form"), marks: 1, response_type: "algebraic_expression", input_placeholder: "e.g. 2^3" },
+    { position: 2, label: "b", prompt: text("How many factors?"), marks: 1, response_type: "numeric", input_placeholder: "A number", exact_form: false },
+    { position: 1, label: "a", prompt: text("Index form"), marks: 1, response_type: "algebraic_expression", input_placeholder: "e.g. 2^3", exact_form: true },
   ],
 } as ApiQuestion;
 
@@ -27,6 +27,12 @@ describe("questionFromApi", () => {
     expect(q).toMatchObject({ key: "n1-l1-001", revision: 3, title: "Prime factors of 360", difficulty: 2, calc: false, marks: 2, outcome: "1.1" });
     expect(q.parts.map((p) => p.label)).toEqual(["a", "b"]);
     expect(q.parts[1]).toMatchObject({ marks: 1, placeholder: "A number", response: { type: "numeric", comparison_mode: SERVER_MARKED } });
+  });
+
+  it("marks an exact answer (√ and π allowed) so the screen can offer those keys", () => {
+    const q = questionFromApi(question);
+    expect(q.parts[0]!.response.exact).toBe(true);
+    expect(q.parts[1]!.response.exact).toBeUndefined();
   });
 
   it("carries no answer of any kind (audit F-02)", () => {

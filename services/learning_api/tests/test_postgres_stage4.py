@@ -77,8 +77,8 @@ def _seed_learner(connection, learner_id: str, email: str, code: str) -> None:
     connection.execute(
         """
         insert into beta_invitations (
-            token_sha256, email, course_version_id, expires_at
-        ) values (%s, %s, %s, %s)
+            token_sha256, email, course_version_id, expires_at, participant
+        ) values (%s, %s, %s, %s, 'adult')
         """,
         (
             invitation_digest(code),
@@ -949,6 +949,17 @@ def test_authenticated_postgres_practice_is_idempotent_immutable_and_isolated():
     assert attempt.status_code == 200
     assert attempt.json() == attempt_replay.json()
 
+    # the result screen lists every resolved question, even after a reload (glitch maths #3)
+    summary = _request(
+        app, "GET", f"/api/v1/practice-sessions/{first.json()['session_id']}", "learner-a"
+    ).json()
+    assert [row["stable_key"] for row in summary["questions"]] == [question_key]
+    row = summary["questions"][0]
+    assert row["status"] == "correct"
+    assert row["marks_awarded"] == row["marks_available"] > 0
+    assert row["incorrect_attempts"] == 0 and row["highest_hint_stage"] == 0
+    assert row["title"] and row["outcome_code"] and row["seconds"] >= 0
+
     with psycopg.connect(database_url) as connection:
         count = connection.execute(
             "select count(*) from attempts where student_id = %s", (learner_a,)
@@ -1034,7 +1045,7 @@ def test_beta_operations_are_admin_authorized_audited_and_immutable():
 
     created = repository.create_invitation(
         administrator,
-        CreateInvitationRequest(email=f"{uuid4()}@example.test"),
+        CreateInvitationRequest(participant="adult", email=f"{uuid4()}@example.test"),
         "postgres-admin-create",
     )
     assert created["status"] == "active"
@@ -1280,14 +1291,22 @@ def test_postgres_progress_reads_all_units_with_constant_connections(monkeypatch
     )
     assert accepted.status_code == 200, accepted.text
 
+    from learning_api import db
+
     real_connect = psycopg.connect
+    real_pool = db._pool
     connections = []
 
     def counting_connect(*args, **kwargs):
         connections.append(args)
         return real_connect(*args, **kwargs)
 
+    def counting_pool(*args, **kwargs):
+        connections.append(args)  # one pool lookup per checkout
+        return real_pool(*args, **kwargs)
+
     monkeypatch.setattr(psycopg, "connect", counting_connect)
+    monkeypatch.setattr(db, "_pool", counting_pool)
     response = _request(app, "GET", "/api/v1/progress", "progress-learner")
 
     assert response.status_code == 200, response.text
@@ -1321,18 +1340,18 @@ def test_postgres_lesson_section_completion_is_revision_pinned_and_owner_isolate
             (learner_id,),
         )
     repository = PostgresProgressRepository(database_url)
-    repository.start_lesson(learner_id, "n1-lesson-01", 2)
+    repository.start_lesson(learner_id, "n1-lesson-01", 3)
     repository.set_section_completion(
         learner_id,
         "n1-lesson-01",
-        2,
-        "prime-numbers",
+        3,
+        "n1-01-key-ideas",
         True,
     )
 
-    assert repository.completed_section_keys(learner_id, "n1-lesson-01", 2) == ["prime-numbers"]
-    assert repository.completed_section_keys(learner_id, "n1-lesson-01", 1) == []
-    assert repository.completed_section_keys(other_learner_id, "n1-lesson-01", 2) == []
+    assert repository.completed_section_keys(learner_id, "n1-lesson-01", 3) == ["n1-01-key-ideas"]
+    assert repository.completed_section_keys(learner_id, "n1-lesson-01", 2) == []
+    assert repository.completed_section_keys(other_learner_id, "n1-lesson-01", 3) == []
 
     with psycopg.connect(database_url) as connection:
         connection.execute("set local role authenticated")
@@ -1349,11 +1368,11 @@ def test_postgres_lesson_section_completion_is_revision_pinned_and_owner_isolate
     repository.set_section_completion(
         learner_id,
         "n1-lesson-01",
-        2,
-        "prime-numbers",
+        3,
+        "n1-01-key-ideas",
         False,
     )
-    assert repository.completed_section_keys(learner_id, "n1-lesson-01", 2) == []
+    assert repository.completed_section_keys(learner_id, "n1-lesson-01", 3) == []
 
 
 @pytest.mark.postgres
@@ -1543,4 +1562,68 @@ def test_postgres_english_full_mock_sessions_are_separate_per_form():
     assert repository.next_assignment(learner_id, sessions["mock_b"]["session_id"])[
         "question_key"
     ] == "ev-l5-102"
+    sid = sessions["mock_a"]["session_id"]
+    with psycopg.connect(database_url) as connection:
+        connection.execute(
+            "update english_diagnostic_sessions set started_at=now()-interval '101 minutes' where id=%s",
+            (sid,),
+        )
+    assert repository.next_assignment(learner_id, sid) is None
+    expired = repository.latest(learner_id, "mock_a")
+    assert expired["status"] == "completed"
+    assert expired["completed_at"] == expired["deadline_at"]
+    assert expired["score"] == 0 and expired["total_parts"] == 60
+    assert sum(row["total_parts"] for row in expired["task_scores"]) == 60
+    assert repository.session(learner_id, sid)["status"] == "completed"
+    assert repository.latest(learner_id, "mock_b")["status"] == "active"
+    data = dict(topic="narrative", text="The day began", version=0, submit=False)
+    repository.save_composition(learner_id, sid, data)
+    assert repository.session(learner_id, sid)["composition_response"]["text"] == data["text"]
+    result = repository.save_composition(learner_id, sid, dict(data, version=1, submit=True))
+    assert result["composition_response"]["submitted_at"]
 
+
+@pytest.mark.postgres
+def test_postgres_english_mocks_c_and_d_keep_their_own_sessions_and_compositions():
+    database_url = _database_url()
+    learner_id = str(uuid4())
+    with psycopg.connect(database_url) as connection:
+        connection.execute(
+            "insert into auth.users (id, email) values (%s, %s)",
+            (learner_id, f"{learner_id}@example.test"),
+        )
+    report = validate_english_foundation(
+        Path(__file__).resolve().parents[3] / "backend_resources/english/v1"
+    )
+    # The C and D questions may not have landed yet; mock A's questions stand in so the
+    # enum values and the widened composition check are exercised either way.
+    form = next(item for item in report.forms if item.form_key == "english-mock-sec3-a-v1")
+    questions = {item.stable_key: item for item in report.questions}
+    repository = PostgresEnglishDiagnosticRepository(database_url)
+    for purpose in ("mock_c", "mock_d"):
+        session = repository.create_session(
+            learner_id,
+            exam_profile_key=form.profile_key,
+            purpose=purpose,
+            form_key=f"english-mock-sec3-{purpose[-1]}-v1",
+            form_revision=1,
+            title=f"English full mock {purpose[-1].upper()}",
+            questions=[
+                (key, questions[key].revision, questions[key].question_type)
+                for key in form.question_keys
+            ],
+            expected_part_count=form.expected_scored_part_count,
+            idempotency_key=f"mock-{purpose}",
+            development_drafts=True,
+        )
+        sid = session["session_id"]
+        with psycopg.connect(database_url) as connection:
+            connection.execute(
+                "update english_diagnostic_sessions set started_at=now()-interval '101 minutes' where id=%s",
+                (sid,),
+            )
+        assert repository.next_assignment(learner_id, sid) is None
+        assert repository.latest(learner_id, purpose)["status"] == "completed"
+        data = dict(topic="discursive", text="I agree", version=0, submit=True)
+        result = repository.save_composition(learner_id, sid, data)
+        assert result["composition_response"]["submitted_at"]

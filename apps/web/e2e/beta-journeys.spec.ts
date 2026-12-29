@@ -52,10 +52,10 @@ async function onboard(
 }
 
 async function continueFromReadiness(page: Page) {
-  await page.waitForURL(/\/(?:diagnostics|islands\/readiness)$/);
-  if (new URL(page.url()).pathname === "/islands/readiness") {
+  await page.waitForURL(/\/(?:diagnostics|home\/readiness)$/);
+  if (new URL(page.url()).pathname === "/home/readiness") {
     await page.getByRole("button", { name: "Do it later" }).click();
-    await page.waitForURL("**/islands");
+    await page.waitForURL("**/home");
     await page.goto("/learn");
   } else {
     await page.getByRole("link", { name: "Continue to course" }).click();
@@ -160,7 +160,7 @@ test.describe.serial("authenticated beta journeys", () => {
       page.getByRole("button", { name: "Mark section incomplete" }),
     ).toBeVisible();
 
-    await page.getByRole("button", { name: "Start draft practice" }).click();
+    await page.getByRole("button", { name: /^Start (draft )?practice/ }).click();
     await page.waitForURL(/\/practice\/[0-9a-f-]+$/);
     await expect(
       page.getByRole("heading", { name: "Prime factorisation of 360" }),

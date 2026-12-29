@@ -1,0 +1,314 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 2,
+  "stable_key": "g5-l5-717",
+  "bank_key": "g3-sec1-g5-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_1",
+  "topic_code": "G5",
+  "primary_outcome": "5.3",
+  "title": "A pool with a sloping floor",
+  "difficulty": 3,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "A swimming pool is 25 m long and 10 m wide. Its floor slopes evenly, so the pool is 1 m deep at the shallow end and 3 m deep at the deep end. The ends and sides are vertical."
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": "a",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the volume of water the pool holds when full, in m³."
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "5.3",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "500",
+        "canonical_latex": "500",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "m³",
+          "accepted": [
+            "m³"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The pool is a prism. Which face is its cross-section?"
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The side wall is a trapezium with parallel sides 1 m and 3 m, 25 m apart."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The side wall is a trapezium: area "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac12(1+3)\\times25=50"
+            },
+            {
+              "type": "text",
+              "text": " m²."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The pool is a prism of length (width) 10 m."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "50\\times10=500"
+            },
+            {
+              "type": "text",
+              "text": " m³"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The empty pool is filled. Find the volume of water in it at the moment the water first covers the whole floor, in m³."
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "5.3",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "250",
+        "canonical_latex": "250",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "m³",
+          "accepted": [
+            "m³"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "At that moment, how deep is the water at the deep end?"
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The water's side view is a right-angled triangle."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The water just reaches the shallow end's floor, so it is 2 m deep at the deep end: its side view is a triangle with legs 25 m and 2 m."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "\\frac12\\times25\\times2\\times10=250"
+            },
+            {
+              "type": "text",
+              "text": " m³"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "label": "c",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Water is pumped into the empty pool at 50 m³ per hour. How many minutes does it take until the water is 1 m deep at the deep end?"
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "5.3",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "75",
+        "canonical_latex": "75",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "minutes",
+          "accepted": [
+            "minutes"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The water is again a triangular prism. How far along the pool does it reach?"
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The floor rises 2 m over 25 m, so 1 m over 12.5 m."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The floor rises 2 m over 25 m, so water 1 m deep at the deep end reaches 12.5 m along the pool."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Its side view is a triangle: volume "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac12\\times12.5\\times1\\times10=62.5"
+            },
+            {
+              "type": "text",
+              "text": " m³."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "62.5\\div50=1.25"
+            },
+            {
+              "type": "text",
+              "text": " h "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=75"
+            },
+            {
+              "type": "text",
+              "text": " minutes"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_marks": 8,
+  "assets": [],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "Approved December maths pilot",
+      "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+    ],
+    "created_at": "2026-12-15T00:00:00Z",
+    "authored_by": "Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 3) to be a genuine hard question; needs re-approval before publishing."
+  }
+}

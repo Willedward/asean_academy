@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 5,
   "stable_key": "g5-l3-530",
   "bank_key": "g3-sec2-g5-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -9,7 +9,7 @@
   "primary_outcome": "5.6",
   "title": "Total surface area of a cone",
   "difficulty": 3,
-  "calculator_allowed": true,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
@@ -29,21 +29,21 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A solid cone is wrapped completely in gold foil. The closed cone has radius 10 cm and perpendicular height 24 cm. Find its total surface area in cm², correct to 1 decimal place, to give the area of foil."
+          "text": "A solid cone is wrapped completely in gold foil. The closed cone has radius 10 cm and perpendicular height 24 cm. Find its total surface area in cm², to give the area of foil. Leave your answer in terms of π."
         }
       ],
       "marks": 3,
       "primary_outcome": "5.6",
       "secondary_outcomes": [],
       "response": {
-        "type": "numeric",
-        "comparison_mode": "rounded_dp",
-        "canonical_answer": "1131.0",
-        "canonical_latex": "1131.0",
-        "accepted_answers": [],
-        "absolute_tolerance": null,
-        "rounding_precision": 1,
-        "unit": null
+        "type": "algebraic_expression",
+        "comparison_mode": "exact_surd",
+        "canonical_expression": "360\\pi",
+        "canonical_latex": "360\\pi",
+        "variables": [],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {}
       },
       "hints": [
         {
@@ -125,7 +125,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "S=1130.973\\ldots=1131.0\\text{ cm}^2"
+              "latex": "S=360\\pi\\text{ cm}^2"
             }
           ],
           "mark_type": "A",
@@ -140,7 +140,7 @@
       "asset_key": "g5-l3-530-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g5-l3-530-diagram-r4.svg",
+      "path": "assets/g5-l3-530-diagram-r5.svg",
       "alt_text": "Closed cone with base radius r = 10 cm and perpendicular height h = 24 cm from the vertex to the centre of the base, right angle marked. The slant edge is drawn but not labelled. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-mensuration-svg-v2",

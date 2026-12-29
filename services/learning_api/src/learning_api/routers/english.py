@@ -16,6 +16,7 @@ from ..dependencies import (
     PracticeAttemptRateLimitDependency,
     PracticeSessionRateLimitDependency,
     PracticeSupportRateLimitDependency,
+    plan_feature,
 )
 from ..english_contracts import (
     ClassifyEnglishErrorRequest,
@@ -31,6 +32,7 @@ from ..english_contracts import (
     EnglishCheckpointAttemptResponse,
     EnglishCheckpointNextQuestionResponse,
     EnglishCheckpointSessionResponse,
+    EnglishCompositionSave,
     EnglishCourseMapResponse,
     EnglishDiagnosticAttemptResponse,
     EnglishDiagnosticNextQuestionResponse,
@@ -96,6 +98,7 @@ async def current_essay_prompt(
 @router.post(
     "/essay-drafts",
     operation_id="createEnglishEssayDraft",
+    dependencies=[plan_feature("english")],
     response_model=EnglishEssayDraftResponse,
     status_code=201,
     summary="Create or resume an owned essay draft pinned to the current prompt revision",
@@ -171,6 +174,7 @@ async def pre_submit_essay_draft(
 @router.post(
     "/essay-submissions",
     operation_id="createEnglishEssaySubmission",
+    dependencies=[plan_feature("english")],
     response_model=EnglishEssaySubmissionResponse,
     status_code=201,
     summary="Create an immutable essay snapshot after explicit learner confirmation",
@@ -409,6 +413,7 @@ async def list_mocks(service: EnglishDiagnosticServiceDependency) -> EnglishMock
 @router.post(
     "/mock-sessions",
     operation_id="createEnglishMockSession",
+    dependencies=[plan_feature("mocks")],
     response_model=EnglishDiagnosticSessionResponse,
     status_code=201,
     summary="Start or resume an English full mock",
@@ -476,6 +481,21 @@ async def submit_diagnostic_attempt(
     )
 
 
+@router.put(
+    "/diagnostic-sessions/{session_id}/composition",
+    operation_id="saveEnglishMockComposition",
+    dependencies=[plan_feature("mocks")],
+    response_model=EnglishDiagnosticSessionResponse,
+    summary="Save or submit a timed English mock composition",
+)
+async def save_mock_composition(
+    session_id: UUID,
+    body: EnglishCompositionSave,
+    service: EnglishDiagnosticServiceDependency,
+) -> EnglishDiagnosticSessionResponse:
+    return _safe(lambda: service.save_composition(str(session_id), body.model_dump()))
+
+
 @router.get(
     "/diagnostic-sessions/{session_id}/result",
     operation_id="getEnglishDiagnosticResult",
@@ -492,6 +512,7 @@ async def diagnostic_result(
 @router.get(
     "/lessons/{lesson_key}",
     operation_id="getEnglishLesson",
+    dependencies=[plan_feature("english")],
     response_model=EnglishLessonResponse,
     summary="Get one learner-safe English lesson revision",
 )
@@ -505,6 +526,7 @@ async def lesson(
 @router.post(
     "/practice-sessions",
     operation_id="createEnglishPracticeSession",
+    dependencies=[plan_feature("english")],
     response_model=EnglishPracticeSessionResponse,
     status_code=201,
     summary="Start or resume an idempotent English objective-practice session",
@@ -527,6 +549,7 @@ async def create_session(
 @router.post(
     "/checkpoint-sessions",
     operation_id="createEnglishCheckpointSession",
+    dependencies=[plan_feature("english")],
     response_model=EnglishCheckpointSessionResponse,
     status_code=201,
     summary="Start or resume an idempotent protected English module checkpoint",

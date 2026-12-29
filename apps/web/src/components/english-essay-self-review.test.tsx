@@ -7,6 +7,8 @@ import type {
   EnglishEssaySubmissionResponse,
 } from "@/lib/api/english";
 
+import { EssayLearnerViewContext } from "@/components/essay-learner-view";
+
 import { EnglishEssaySelfReview } from "./english-essay-self-review";
 
 const getWorkspace = vi.fn();
@@ -83,6 +85,7 @@ const workspace: EnglishEssaySelfReviewWorkspaceResponse = {
 };
 
 beforeEach(() => {
+  window.localStorage.clear();
   getWorkspace.mockReset();
   createReview.mockReset();
   getMarking.mockReset();
@@ -110,6 +113,35 @@ beforeEach(() => {
 afterEach(cleanup);
 
 describe("EnglishEssaySelfReview", () => {
+  it("keeps a half-filled review over a refresh and says what is still missing", async () => {
+    const learnerView = () => (
+      <EssayLearnerViewContext.Provider value={true}>
+        <EnglishEssaySelfReview submission={submission} />
+      </EssayLearnerViewContext.Provider>
+    );
+    const first = render(learnerView());
+    expect(await screen.findByText("Submitted essay")).toBeInTheDocument();
+    fireEvent.click(screen.getAllByRole("radio")[0]!);
+    fireEvent.change(screen.getAllByLabelText("Evidence from this essay")[0]!, {
+      target: { value: "My second paragraph." },
+    });
+    fireEvent.change(screen.getAllByLabelText("One specific improvement action")[0]!, {
+      target: { value: "   " },
+    });
+    expect(
+      screen.getByText(/Still to fill in: Task fulfilment and focus \(an action\); Organisation and cohesion \(a choice, evidence, an action\)/),
+    ).toBeInTheDocument();
+    first.unmount();
+
+    render(learnerView());
+    expect(await screen.findByText("Submitted essay")).toBeInTheDocument();
+    expect(screen.getAllByRole("radio")[0]).toBeChecked();
+    expect(screen.getAllByLabelText("Evidence from this essay")[0]).toHaveValue(
+      "My second paragraph.",
+    );
+    expect(screen.getByText(/the overall reflection; the tick box\./)).toBeInTheDocument();
+  });
+
   it("requires every criterion, evidence, action and disclaimer before immutable completion", async () => {
     const completed: EnglishEssaySelfReviewResponse = {
       self_review_id: "259273f4-a946-44b8-a205-7690e20867a9",

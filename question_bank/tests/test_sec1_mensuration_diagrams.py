@@ -4,6 +4,7 @@ import re
 import shutil
 
 import pytest
+from conftest import unpublish
 
 from question_bank.diagram_checks import DiagramContext
 from question_bank.diagrams import sec1_mensuration as sm
@@ -23,7 +24,7 @@ NEW_FIGURES = {
     "B001": ["g5-l2-003", "g5-l2-007"],
     "B002": ["g5-l2-011", "g5-l3-011", "g5-l3-012", "g5-l3-016", "g5-l4-008"],
     "B003": ["g5-l3-018", "g5-l3-020", "g5-l4-010", "g5-l4-012"],
-    "B004": ["g5-l2-026", "g5-l2-027", "g5-l2-031", "g5-l4-014"],
+    "B004": ["g5-l2-026", "g5-l2-027", "g5-l2-031"],
 }
 
 
@@ -756,7 +757,7 @@ def test_every_g5_question_with_a_diagram_is_drawn_or_refused(repository_root):
 def copy_bank(repository_root, tmp_path):
     target = tmp_path / "v1"
     shutil.copytree(repository_root / G5, target, ignore=shutil.ignore_patterns("review_packets"))
-    return target
+    return unpublish(target)
 
 
 def test_applying_all_batches_clears_strict_geometry(repository_root, tmp_path):
@@ -773,7 +774,7 @@ def test_applying_all_batches_clears_strict_geometry(repository_root, tmp_path):
         bool(json.loads(path.read_text(encoding="utf-8")).get("assets"))
         for path in (bank / "questions").glob("*.json")
     )
-    assert drawn == 27
+    assert drawn == 26
 
 
 def test_apply_revisions_files_and_records_the_decisions(repository_root, tmp_path):

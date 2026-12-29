@@ -40,7 +40,7 @@ test("a learner practises one type, takes a timed set across a reload, and gets 
   });
   await page.setViewportSize({ width: 390, height: 844 });
 
-  await page.goto("/islands");
+  await page.goto("/home");
   await expect(page).toHaveURL(/\/login\?next=/);
   const signIn = await page.request.post("/auth/e2e-session", {
     data: { learner_id: learner.learner_id, email: learner.email },
@@ -51,7 +51,7 @@ test("a learner practises one type, takes a timed set across a reload, and gets 
   await page.getByLabel("Name shown in the academy").fill(learner.displayName);
   await page.getByLabel("Beta invitation code").fill(learner.code);
   await page.getByRole("button", { name: "Join the beta course" }).click();
-  await page.waitForURL("**/islands/readiness");
+  await page.waitForURL("**/home/readiness");
 
   /* the setting is on, but nothing is published yet */
   const before = await page.request.get("/api/v1/gat/availability");
@@ -73,7 +73,7 @@ test("a learner practises one type, takes a timed set across a reload, and gets 
     },
   );
 
-  await page.goto("/islands/gat");
+  await page.goto("/home/gat");
   await expect(page.getByRole("region", { name: "Practise one type" })).toBeVisible();
   await expect(page.getByText("Made-up test questions", { exact: false })).toHaveCount(0);
   await expect(page.getByRole("region", { name: "Your tests" })).toHaveCount(0);
@@ -82,7 +82,7 @@ test("a learner practises one type, takes a timed set across a reload, and gets 
 
   /* practice: pictures, the answer only after answering, and the keyboard all the way */
   await page.getByRole("button", { name: "Practise Shape patterns" }).click();
-  await page.waitForURL(/\/islands\/gat\/practice\/[0-9a-f-]{36}$/);
+  await page.waitForURL(/\/home\/gat\/practice\/[0-9a-f-]{36}$/);
   await expect(page.getByRole("heading", { name: "Question 1 of 2" })).toBeVisible();
   const puzzle = page.getByRole("img", { name: /synthetic test picture/i });
   await expect(puzzle).toBeVisible();
@@ -106,13 +106,13 @@ test("a learner practises one type, takes a timed set across a reload, and gets 
   await page.getByRole("button", { name: "See how I did" }).click();
   await expect(page.getByRole("heading", { name: /^\d of 2 right$/ })).toBeVisible();
   await page.getByRole("button", { name: "Back to GAT" }).last().click();
-  await page.waitForURL("**/islands/gat");
+  await page.waitForURL("**/home/gat");
 
   /* the timed set */
   const first = page.getByRole("region", { name: "Synthetic test 1" });
   await expect(first.getByText("2 questions · 10 minutes")).toBeVisible();
   await first.getByRole("button", { name: "Start" }).click();
-  await page.waitForURL(/\/islands\/gat\/[0-9a-f-]{36}$/);
+  await page.waitForURL(/\/home\/gat\/[0-9a-f-]{36}$/);
   const url = page.url();
   await expect(page.getByRole("timer")).toHaveText(/^\d+:\d\d$/);
   const firstPrompt = await page.getByText(/^Synthetic question gat-/).innerText();
@@ -128,7 +128,7 @@ test("a learner practises one type, takes a timed set across a reload, and gets 
   await expect(page.getByRole("radio").first()).toBeChecked();
   /* leaving and coming back resumes the same test */
   await page.getByRole("button", { name: "Leave the test" }).click();
-  await page.waitForURL("**/islands/gat");
+  await page.waitForURL("**/home/gat");
   await first.getByRole("button", { name: "Continue" }).click();
   await page.waitForURL(url);
   await page.getByRole("button", { name: "Next", exact: true }).click();
@@ -144,11 +144,11 @@ test("a learner practises one type, takes a timed set across a reload, and gets 
 
   /* the next test is a different set */
   await page.getByRole("button", { name: "Back to GAT tests" }).last().click();
-  await page.waitForURL("**/islands/gat");
+  await page.waitForURL("**/home/gat");
   const second = page.getByRole("region", { name: "Synthetic test 2" });
   await expect(second).toContainText("1 of 2 tests taken");
   await second.getByRole("button", { name: "Start" }).click();
-  await page.waitForURL(/\/islands\/gat\/[0-9a-f-]{36}$/);
+  await page.waitForURL(/\/home\/gat\/[0-9a-f-]{36}$/);
   expect(page.url()).not.toBe(url);
   await expect(page.getByText(/^Synthetic question gat-/)).not.toHaveText(firstPrompt);
 

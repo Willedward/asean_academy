@@ -57,6 +57,7 @@ const session: DiagnosticSession = {
             marks: 1,
             response_type: "numeric",
             input_placeholder: "Enter your final answer",
+            exact_form: false,
           },
         ],
       },

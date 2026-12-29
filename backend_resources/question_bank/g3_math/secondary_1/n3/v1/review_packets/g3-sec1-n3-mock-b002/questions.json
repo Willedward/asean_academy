@@ -1,0 +1,2842 @@
+[
+  {
+    "schema_version": "1.0.0",
+    "revision": 2,
+    "stable_key": "n3-l4-707",
+    "bank_key": "g3-sec1-n3-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_1",
+    "topic_code": "N3",
+    "primary_outcome": "3.1",
+    "title": "Two papers, two kinds of average",
+    "difficulty": 4,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "An exam has two papers. Paper 1 is marked out of 50 and Paper 2 is marked out of 75. A student's overall percentage is the total of the two marks as a percentage of 125. Every mark is a whole number."
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Ben's overall percentage is 4 percentage points lower than the mean of his two paper percentages. He scored 39 marks on Paper 2. How many marks did he score on Paper 1?"
+          }
+        ],
+        "marks": 4,
+        "primary_outcome": "3.1",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "46",
+          "canonical_latex": "46",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Call the two paper percentages "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a\\%"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b\\%"
+              },
+              {
+                "type": "text",
+                "text": ". Write the overall percentage in terms of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b"
+              },
+              {
+                "type": "text",
+                "text": ": Paper 1 is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{50}{125}"
+              },
+              {
+                "type": "text",
+                "text": " of the exam."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Subtract the overall percentage from the mean "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{a+b}{2}"
+              },
+              {
+                "type": "text",
+                "text": ". What is left?"
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Overall "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=\\frac{50}{125}a+\\frac{75}{125}b=0.4a+0.6b"
+              },
+              {
+                "type": "text",
+                "text": "; mean "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=0.5a+0.5b"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Mean "
+              },
+              {
+                "type": "inline_math",
+                "latex": "-"
+              },
+              {
+                "type": "text",
+                "text": " overall "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=0.1(a-b)=4"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a-b=40"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "b=\\frac{39}{75}\\times100=52"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a=92"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 4,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "92\\%"
+              },
+              {
+                "type": "text",
+                "text": " of 50 "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=46"
+              },
+              {
+                "type": "text",
+                "text": " marks."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Mei's overall percentage is 10 percentage points lower than the mean of her two paper percentages. How many marks did she score on Paper 1?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "3.1",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "50",
+          "canonical_latex": "50",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use the same subtraction as in part (a)."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "How far apart can two percentages be?"
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "0.1(a-b)=10"
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a-b=100"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "This needs "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a=100"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "b=0"
+              },
+              {
+                "type": "text",
+                "text": ": she scored 50 marks on Paper 1 (and 0 on Paper 2)."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 6,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 2,
+    "stable_key": "n3-l5-708",
+    "bank_key": "g3-sec1-n3-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_1",
+    "topic_code": "N3",
+    "primary_outcome": "3.1",
+    "title": "A rounded like rate",
+    "difficulty": 4,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "A video shows the percentage of its votes that are likes, rounded to the nearest whole number (a half rounds up). Every vote is either a like or a dislike. The video shows 67%. Then one more person votes, with a like, and the video shows 70%."
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "How many votes are there now?"
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "3.1",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "10",
+          "canonical_latex": "10",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "One vote moved the percentage by about 3 percentage points. Is that a large or a small number of votes?"
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "With "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n"
+              },
+              {
+                "type": "text",
+                "text": " votes before, the like rate was close to "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{2}{3}"
+              },
+              {
+                "type": "text",
+                "text": " and one like adds roughly "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1}{3}\\div(n+1)"
+              },
+              {
+                "type": "text",
+                "text": " to it. Use this to narrow down "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n"
+              },
+              {
+                "type": "text",
+                "text": ", then test."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Before, the rate was in "
+              },
+              {
+                "type": "inline_math",
+                "latex": "[66.5\\%,\\,67.5\\%)"
+              },
+              {
+                "type": "text",
+                "text": "; after, in "
+              },
+              {
+                "type": "inline_math",
+                "latex": "[69.5\\%,\\,70.5\\%)"
+              },
+              {
+                "type": "text",
+                "text": ": one like raised it by between 2 and 4 percentage points."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "One like raises "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{k}{n}"
+              },
+              {
+                "type": "text",
+                "text": " by "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{n-k}{n(n+1)}\\approx\\frac{1}{3(n+1)}"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n+1"
+              },
+              {
+                "type": "text",
+                "text": " is about 8 to 16. Only "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n=9,12,15"
+              },
+              {
+                "type": "text",
+                "text": " give a rate that rounds to 67% ("
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{6}{9},\\frac{8}{12},\\frac{10}{15}"
+              },
+              {
+                "type": "text",
+                "text": ")."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "\\frac{7}{10}=70\\%"
+              },
+              {
+                "type": "text",
+                "text": " works, but "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{9}{13}\\approx69.2\\%"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{11}{16}\\approx68.8\\%"
+              },
+              {
+                "type": "text",
+                "text": " do not. There are 10 votes now."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "After that, every new vote is a like. How many more likes are needed before the video first shows 80% or more?"
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "3.1",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "5",
+          "canonical_latex": "5",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "You now know there are 7 likes out of 10 votes."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "After "
+              },
+              {
+                "type": "inline_math",
+                "latex": "m"
+              },
+              {
+                "type": "text",
+                "text": " more likes the rate is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{7+m}{10+m}"
+              },
+              {
+                "type": "text",
+                "text": ". Test values of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "m"
+              },
+              {
+                "type": "text",
+                "text": ", remembering the rounding."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "After "
+              },
+              {
+                "type": "inline_math",
+                "latex": "m"
+              },
+              {
+                "type": "text",
+                "text": " more likes the rate is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{7+m}{10+m}"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "m=4"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{11}{14}\\approx78.6\\%"
+              },
+              {
+                "type": "text",
+                "text": ", shown as 79%."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "m=5"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{12}{15}=80\\%"
+              },
+              {
+                "type": "text",
+                "text": ". 5 more likes."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "label": "c",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "What percentage does the video show after the first 2 of these new likes?"
+          }
+        ],
+        "marks": 1,
+        "primary_outcome": "3.1",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "75",
+          "canonical_latex": "75",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "%",
+            "accepted": [
+              "%"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Count the likes and the votes after 2 more likes."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Write the fraction as a percentage."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "\\frac{9}{12}=75\\%"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 7,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 2,
+    "stable_key": "n3-l4-709",
+    "bank_key": "g3-sec1-n3-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_1",
+    "topic_code": "N3",
+    "primary_outcome": "3.3",
+    "title": "People moving between towns",
+    "difficulty": 4,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "The population of town "
+      },
+      {
+        "type": "inline_math",
+        "latex": "B"
+      },
+      {
+        "type": "text",
+        "text": " is 160% of the population of town "
+      },
+      {
+        "type": "inline_math",
+        "latex": "A"
+      },
+      {
+        "type": "text",
+        "text": ". Then 2000 people move from town "
+      },
+      {
+        "type": "inline_math",
+        "latex": "B"
+      },
+      {
+        "type": "text",
+        "text": " to town "
+      },
+      {
+        "type": "inline_math",
+        "latex": "A"
+      },
+      {
+        "type": "text",
+        "text": ", and the population of town "
+      },
+      {
+        "type": "inline_math",
+        "latex": "B"
+      },
+      {
+        "type": "text",
+        "text": " becomes 120% of the population of town "
+      },
+      {
+        "type": "inline_math",
+        "latex": "A"
+      },
+      {
+        "type": "text",
+        "text": "."
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the population of town "
+          },
+          {
+            "type": "inline_math",
+            "latex": "A"
+          },
+          {
+            "type": "text",
+            "text": " before the move."
+          }
+        ],
+        "marks": 4,
+        "primary_outcome": "3.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "11000",
+          "canonical_latex": "11000",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Let town "
+              },
+              {
+                "type": "inline_math",
+                "latex": "A"
+              },
+              {
+                "type": "text",
+                "text": " have "
+              },
+              {
+                "type": "inline_math",
+                "latex": "a"
+              },
+              {
+                "type": "text",
+                "text": " people, so town "
+              },
+              {
+                "type": "inline_math",
+                "latex": "B"
+              },
+              {
+                "type": "text",
+                "text": " has "
+              },
+              {
+                "type": "inline_math",
+                "latex": "1.6a"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "After the move: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "1.6a-2000=1.2(a+2000)"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "1.6a-2000=1.2(a+2000)"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "1.6a-2000=1.2a+2400"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "0.4a=4400"
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 4,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "a=11000"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the population of town "
+          },
+          {
+            "type": "inline_math",
+            "latex": "B"
+          },
+          {
+            "type": "text",
+            "text": " after the move."
+          }
+        ],
+        "marks": 1,
+        "primary_outcome": "3.3",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "15600",
+          "canonical_latex": "15600",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Town "
+              },
+              {
+                "type": "inline_math",
+                "latex": "B"
+              },
+              {
+                "type": "text",
+                "text": " had 160% of 11000 people."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Subtract the 2000 who moved."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "display_math",
+                "latex": "17600-2000=15600"
+              }
+            ],
+            "mark_type": "B",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 5,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": null
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 2,
+    "stable_key": "n3-l5-710",
+    "bank_key": "g3-sec1-n3-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_1",
+    "topic_code": "N3",
+    "primary_outcome": "3.4",
+    "title": "Paying by card",
+    "difficulty": 3,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "Every customer at a café pays either by card or by cash. In January, "
+      },
+      {
+        "type": "inline_math",
+        "latex": "x\\%"
+      },
+      {
+        "type": "text",
+        "text": " of the customers paid by card. In February, the number of customers was 25% higher than in January, and the number who paid by card was 50% higher than in January. The percentage of customers who paid by card rose by 4 percentage points."
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find "
+          },
+          {
+            "type": "inline_math",
+            "latex": "x"
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ],
+        "marks": 4,
+        "primary_outcome": "3.4",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "20",
+          "canonical_latex": "20",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "What happens to a percentage when the part is multiplied by 1.5 and the whole by 1.25?"
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The card percentage is multiplied by "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\frac{1.5}{1.25}"
+              },
+              {
+                "type": "text",
+                "text": ". Compare that increase with the 4 percentage points."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The card percentage in February is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "x\\times\\frac{1.5}{1.25}=1.2x"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "So it rose by "
+              },
+              {
+                "type": "inline_math",
+                "latex": "0.2x"
+              },
+              {
+                "type": "text",
+                "text": " percentage points."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "0.2x=4"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 4,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "x=20"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the percentage increase in the number of customers who paid by cash, from January to February."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "3.4",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "18.75",
+          "canonical_latex": "18.75",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "%",
+            "accepted": [
+              "%"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Take 100 customers in January."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Work out the card and cash numbers for each month."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "January: 100 customers, 20 card, 80 cash. February: 125 customers, 30 card, 95 cash."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "\\frac{15}{80}\\times100\\%=18.75\\%"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "label": "c",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "In March, the percentage who paid by card was 6 percentage points higher than in February, and the number who paid by card was 20% higher than in February. Find the percentage decrease in the number of customers from February to March."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "3.4",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "4",
+          "canonical_latex": "4",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "%",
+            "accepted": [
+              "%"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "February's card percentage is 24%. What is March's?"
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Write the March card number in two ways: from February's number, and as a percentage of March's customers."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "With "
+              },
+              {
+                "type": "inline_math",
+                "latex": "C"
+              },
+              {
+                "type": "text",
+                "text": " customers in February, card users "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=0.24C"
+              },
+              {
+                "type": "text",
+                "text": ". In March, "
+              },
+              {
+                "type": "inline_math",
+                "latex": "1.2\\times0.24C=0.288C"
+              },
+              {
+                "type": "text",
+                "text": " is 30% of the customers."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "March customers "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=0.288C\\div0.3=0.96C"
+              },
+              {
+                "type": "text",
+                "text": ": a decrease of 4%."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 8,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 2,
+    "stable_key": "n3-l4-711",
+    "bank_key": "g3-sec1-n3-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_1",
+    "topic_code": "N3",
+    "primary_outcome": "3.5",
+    "title": "A cheaper supplier",
+    "difficulty": 3,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "A shop sells a lamp at a fixed price and makes a profit. If the shop's cost price for the lamp were 20% lower, with the same selling price, its profit as a percentage of the cost price would be 30 percentage points higher."
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the shop's actual profit as a percentage of the cost price."
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "3.5",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "20",
+          "canonical_latex": "20",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "%",
+            "accepted": [
+              "%"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The selling price stays the same. Write it as a multiple of the actual cost price, and also as a multiple of the lower cost price."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "If the actual profit is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "r\\%"
+              },
+              {
+                "type": "text",
+                "text": ", the selling price is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(1+\\frac{r}{100})"
+              },
+              {
+                "type": "text",
+                "text": " times the cost. With the lower cost it is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(1+\\frac{r+30}{100})"
+              },
+              {
+                "type": "text",
+                "text": " times 0.8 of the cost."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Let the actual cost be 100 and the profit "
+              },
+              {
+                "type": "inline_math",
+                "latex": "r\\%"
+              },
+              {
+                "type": "text",
+                "text": ": selling price "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=100+r"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "With cost 80 the profit is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "(r+30)\\%"
+              },
+              {
+                "type": "text",
+                "text": ": selling price "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=80\\times\\frac{130+r}{100}=104+0.8r"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "100+r=104+0.8r"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "0.2r=4"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inline_math",
+                "latex": "r=20"
+              },
+              {
+                "type": "text",
+                "text": ": a 20% profit (it would be 50%)."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "By what percentage would the cost price have to fall, with the same selling price, for the profit to be 60% of the new cost price?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "3.5",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "25",
+          "canonical_latex": "25",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "%",
+            "accepted": [
+              "%"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Use your answer to (a) to write the selling price in terms of the actual cost."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The selling price must be 160% of the new cost."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Selling price "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=1.2\\times"
+              },
+              {
+                "type": "text",
+                "text": " cost "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=1.6\\times"
+              },
+              {
+                "type": "text",
+                "text": " new cost, so new cost "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=\\frac{1.2}{1.6}=0.75"
+              },
+              {
+                "type": "text",
+                "text": " of the cost."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "A fall of 25%."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 5,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 3,
+    "stable_key": "n3-l5-712",
+    "bank_key": "g3-sec1-n3-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_1",
+    "topic_code": "N3",
+    "primary_outcome": "3.5",
+    "title": "Income tax in bands",
+    "difficulty": 3,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "In a country, yearly income tax is worked out like this: there is no tax on the first $20000 of income; the next $30000 (the part from $20000 to $50000) is taxed at 10%; any income above $50000 is taxed at 20%."
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Mei pays $5000 in tax for a year. Find her yearly income, in dollars."
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "3.5",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "60000",
+          "canonical_latex": "60000",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "$",
+            "accepted": [
+              "$"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "What is the most tax anyone with an income of $50000 or less can pay?"
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The rest of her tax comes from the 20% band."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "The 10% band gives at most "
+              },
+              {
+                "type": "inline_math",
+                "latex": "10\\%\\times30000=\\$3000"
+              },
+              {
+                "type": "text",
+                "text": ", so Mei earns more than $50000."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The other $2000 is 20% of her income above $50000, which is "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2000\\div0.2=\\$10000"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "text",
+                "text": "Income "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=\\$60000"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Her income then rises by 25%. Find the percentage increase in her tax."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "3.5",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "60",
+          "canonical_latex": "60",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "%",
+            "accepted": [
+              "%"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Find her new income and work out the tax band by band."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Compare the new tax with $5000."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "New income "
+              },
+              {
+                "type": "inline_math",
+                "latex": "\\$75000"
+              },
+              {
+                "type": "text",
+                "text": ": tax "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=3000+20\\%\\times25000=\\$8000"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Increase "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=\\frac{3000}{5000}\\times100\\%=60\\%"
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "label": "c",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Ben earns more than $20000, and his tax is exactly 10% of his whole income. Find his yearly income, in dollars."
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "3.5",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "70000",
+          "canonical_latex": "70000",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "$",
+            "accepted": [
+              "$"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "If Ben earned $50000 or less, could his tax be 10% of all his income?"
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Above $50000, write his tax with an unknown income and set it equal to 10% of the income."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Up to $50000 the first $20000 is untaxed, so the tax is less than 10% of the income. Above it: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "3000+0.2(I-50000)=0.1I"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "0.1I=7000"
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "I=\\$70000"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 7,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 2,
+    "stable_key": "n3-l4-713",
+    "bank_key": "g3-sec1-n3-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_1",
+    "topic_code": "N3",
+    "primary_outcome": "3.6",
+    "title": "Passing three subjects",
+    "difficulty": 4,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "All 200 students in a year group sat exams in Maths, Science and English. 80% passed Maths, 70% passed Science and 90% passed English."
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the least possible percentage of the students who passed all three subjects."
+          }
+        ],
+        "marks": 3,
+        "primary_outcome": "3.6",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "40",
+          "canonical_latex": "40",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": {
+            "canonical": "%",
+            "accepted": [
+              "%"
+            ],
+            "required": false
+          }
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Think about the students who failed instead of those who passed."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Count the failures in each subject. When are the fewest students left who failed nothing?"
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Failures: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "20\\%+30\\%+10\\%=60\\%"
+              },
+              {
+                "type": "text",
+                "text": " of the students, counted subject by subject."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Students who failed at least one subject make up at most 60%, and exactly 60% when nobody failed two subjects."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "text",
+                "text": "So at least "
+              },
+              {
+                "type": "inline_math",
+                "latex": "100\\%-60\\%=40\\%"
+              },
+              {
+                "type": "text",
+                "text": " passed all three."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "In fact, nobody failed all three subjects, and 55% of the students passed all three. How many students failed exactly two subjects?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "3.6",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "30",
+          "canonical_latex": "30",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Count the failures in two ways: subject by subject, and student by student."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "A student who failed two subjects is counted twice in the subject-by-subject total."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Subject failures: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "40+60+20=120"
+              },
+              {
+                "type": "text",
+                "text": ". Students who failed something: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "45\\%"
+              },
+              {
+                "type": "text",
+                "text": " of 200 "
+              },
+              {
+                "type": "inline_math",
+                "latex": "=90"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Each student who failed two subjects adds one extra failure, so "
+              },
+              {
+                "type": "inline_math",
+                "latex": "120-90=30"
+              },
+              {
+                "type": "text",
+                "text": " students."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 5,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "revision": 2,
+    "stable_key": "n3-l5-714",
+    "bank_key": "g3-sec1-n3-v1",
+    "curriculum_version": "g3_math_v1_draft",
+    "school_level": "secondary_1",
+    "topic_code": "N3",
+    "primary_outcome": "3.6",
+    "title": "One free or 20% off",
+    "difficulty": 4,
+    "calculator_allowed": false,
+    "question_type": "structured",
+    "status": "draft",
+    "stem": [
+      {
+        "type": "text",
+        "text": "Two shops sell the same pen at the same full price. Shop "
+      },
+      {
+        "type": "inline_math",
+        "latex": "P"
+      },
+      {
+        "type": "text",
+        "text": " gives one pen free in every complete group of 4 pens a customer takes, so 9 pens cost the same as 7 at full price. Shop "
+      },
+      {
+        "type": "inline_math",
+        "latex": "Q"
+      },
+      {
+        "type": "text",
+        "text": " gives 20% off every pen."
+      }
+    ],
+    "parts": [
+      {
+        "position": 1,
+        "label": "a",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "For how many whole numbers "
+          },
+          {
+            "type": "inline_math",
+            "latex": "n"
+          },
+          {
+            "type": "text",
+            "text": " from 1 to 20 is it strictly cheaper to buy "
+          },
+          {
+            "type": "inline_math",
+            "latex": "n"
+          },
+          {
+            "type": "text",
+            "text": " pens at Shop "
+          },
+          {
+            "type": "inline_math",
+            "latex": "P"
+          },
+          {
+            "type": "text",
+            "text": " than at Shop "
+          },
+          {
+            "type": "inline_math",
+            "latex": "Q"
+          },
+          {
+            "type": "text",
+            "text": "?"
+          }
+        ],
+        "marks": 4,
+        "primary_outcome": "3.6",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "11",
+          "canonical_latex": "11",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "At Shop "
+              },
+              {
+                "type": "inline_math",
+                "latex": "Q"
+              },
+              {
+                "type": "text",
+                "text": " you save 20% of the full price of "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n"
+              },
+              {
+                "type": "text",
+                "text": " pens. At Shop "
+              },
+              {
+                "type": "inline_math",
+                "latex": "P"
+              },
+              {
+                "type": "text",
+                "text": " you save the price of one pen per complete group of 4."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Shop "
+              },
+              {
+                "type": "inline_math",
+                "latex": "P"
+              },
+              {
+                "type": "text",
+                "text": " is cheaper when the number of free pens is more than "
+              },
+              {
+                "type": "inline_math",
+                "latex": "0.2n"
+              },
+              {
+                "type": "text",
+                "text": ". Go through the groups "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n=4"
+              },
+              {
+                "type": "text",
+                "text": " to 7, 8 to 11, and so on."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Saving at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "P"
+              },
+              {
+                "type": "text",
+                "text": ": one pen per complete group of 4. Saving at "
+              },
+              {
+                "type": "inline_math",
+                "latex": "Q"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "0.2n"
+              },
+              {
+                "type": "text",
+                "text": " pens. "
+              },
+              {
+                "type": "inline_math",
+                "latex": "P"
+              },
+              {
+                "type": "text",
+                "text": " is cheaper when free pens "
+              },
+              {
+                "type": "inline_math",
+                "latex": ">0.2n"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "n=1"
+              },
+              {
+                "type": "text",
+                "text": " to 3: no free pen, "
+              },
+              {
+                "type": "inline_math",
+                "latex": "Q"
+              },
+              {
+                "type": "text",
+                "text": " cheaper. One free pen beats "
+              },
+              {
+                "type": "inline_math",
+                "latex": "0.2n"
+              },
+              {
+                "type": "text",
+                "text": " only for "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n<5"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n=4"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 3,
+            "content": [
+              {
+                "type": "text",
+                "text": "Two free ("
+              },
+              {
+                "type": "inline_math",
+                "latex": "n=8"
+              },
+              {
+                "type": "text",
+                "text": " to 11) beats "
+              },
+              {
+                "type": "inline_math",
+                "latex": "0.2n"
+              },
+              {
+                "type": "text",
+                "text": " for "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n<10"
+              },
+              {
+                "type": "text",
+                "text": ": 8, 9. Three free (12 to 15) for "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n<15"
+              },
+              {
+                "type": "text",
+                "text": ": 12, 13, 14. Four free (16 to 19): all four. Five free at 20: "
+              },
+              {
+                "type": "inline_math",
+                "latex": "5>4"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 4,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "1+2+3+4+1=11"
+              },
+              {
+                "type": "text",
+                "text": " values."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "label": "b",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "For how many whole numbers "
+          },
+          {
+            "type": "inline_math",
+            "latex": "n"
+          },
+          {
+            "type": "text",
+            "text": " from 1 to 20 do the two shops charge the same for "
+          },
+          {
+            "type": "inline_math",
+            "latex": "n"
+          },
+          {
+            "type": "text",
+            "text": " pens?"
+          }
+        ],
+        "marks": 1,
+        "primary_outcome": "3.6",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "3",
+          "canonical_latex": "3",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Look for the boundary cases in part (a)."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "The number of free pens must equal "
+              },
+              {
+                "type": "inline_math",
+                "latex": "0.2n"
+              },
+              {
+                "type": "text",
+                "text": " exactly."
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "inline_math",
+                "latex": "n=5,10,15"
+              },
+              {
+                "type": "text",
+                "text": ": 3 values."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "label": "c",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Shop "
+          },
+          {
+            "type": "inline_math",
+            "latex": "Q"
+          },
+          {
+            "type": "text",
+            "text": " changes its offer to 22% off every pen. Now for how many whole numbers "
+          },
+          {
+            "type": "inline_math",
+            "latex": "n"
+          },
+          {
+            "type": "text",
+            "text": " from 1 to 20 is Shop "
+          },
+          {
+            "type": "inline_math",
+            "latex": "P"
+          },
+          {
+            "type": "text",
+            "text": " strictly cheaper?"
+          }
+        ],
+        "marks": 2,
+        "primary_outcome": "3.6",
+        "secondary_outcomes": [],
+        "response": {
+          "type": "numeric",
+          "comparison_mode": "exact_numeric",
+          "canonical_answer": "9",
+          "canonical_latex": "9",
+          "accepted_answers": [],
+          "absolute_tolerance": null,
+          "rounding_precision": null,
+          "unit": null
+        },
+        "hints": [
+          {
+            "stage": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Shop "
+              },
+              {
+                "type": "inline_math",
+                "latex": "P"
+              },
+              {
+                "type": "text",
+                "text": " is now cheaper when the free pens are more than "
+              },
+              {
+                "type": "inline_math",
+                "latex": "0.22n"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "Check the values from part (a) again; which of them no longer work?"
+              }
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "position": 1,
+            "content": [
+              {
+                "type": "text",
+                "text": "Of the 11 values from (a), 14 ("
+              },
+              {
+                "type": "inline_math",
+                "latex": "3<3.08"
+              },
+              {
+                "type": "text",
+                "text": ") and 19 ("
+              },
+              {
+                "type": "inline_math",
+                "latex": "4<4.18"
+              },
+              {
+                "type": "text",
+                "text": ") fail; the rest still work (for example "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n=9"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "2>1.98"
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inline_math",
+                "latex": "n=18"
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inline_math",
+                "latex": "4>3.96"
+              },
+              {
+                "type": "text",
+                "text": ")."
+              }
+            ],
+            "mark_type": "M",
+            "mark_value": 1
+          },
+          {
+            "position": 2,
+            "content": [
+              {
+                "type": "text",
+                "text": "9 values."
+              }
+            ],
+            "mark_type": "A",
+            "mark_value": 1
+          }
+        ]
+      }
+    ],
+    "total_marks": 7,
+    "assets": [],
+    "provenance": {
+      "authoring_method": "original_generated",
+      "style_references": [
+        "Approved December maths pilot",
+        "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+      ],
+      "created_at": "2026-12-15T00:00:00Z",
+      "authored_by": "Claude",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
+    }
+  }
+]

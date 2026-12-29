@@ -7,6 +7,7 @@ import {
   type ContentAsset,
   type ContentBlock,
 } from "@/components/math-content";
+import { ContentPublicationPanel } from "@/components/content-publication-panel";
 import { GatReviewPreview } from "@/components/gat-review-preview";
 import { Button } from "@/components/ui/button";
 import {
@@ -409,7 +410,7 @@ export function ReviewerPreview({
     return (
       <article className="space-y-5 rounded-2xl border border-teal-200 bg-teal-50/40 p-5">
         <div>
-          <p className="m-0 text-sm font-semibold uppercase text-teal-700">
+          <p className="m-0 text-sm font-semibold text-teal-700">
             English reviewer preview · Difficulty {question.difficulty} ·
             Outcome {question.outcome_code} · {label(question.exposure_pool)}
           </p>
@@ -494,7 +495,7 @@ export function ReviewerPreview({
     const lesson = content as unknown as ReviewEnglishLesson;
     return (
       <article className="space-y-5 rounded-2xl border bg-slate-50 p-5">
-        <p className="m-0 text-sm font-semibold uppercase text-teal-700">
+        <p className="m-0 text-sm font-semibold text-teal-700">
           {lesson.lesson_code} · {lesson.outcome_code} ·{" "}
           {lesson.estimated_minutes} minutes
         </p>
@@ -505,7 +506,7 @@ export function ReviewerPreview({
             className="rounded-xl border bg-white p-4"
             key={section.position}
           >
-            <p className="m-0 text-xs font-semibold uppercase text-teal-700">
+            <p className="m-0 text-xs font-semibold text-teal-700">
               {section.position}. {label(section.section_type)}
             </p>
             <h4 className="font-bold">{section.title}</h4>
@@ -530,7 +531,7 @@ export function ReviewerPreview({
     return (
       <article className="space-y-5 rounded-2xl border border-teal-200 bg-teal-50/40 p-5">
         <div>
-          <p className="m-0 text-sm font-semibold uppercase text-teal-700">
+          <p className="m-0 text-sm font-semibold text-teal-700">
             {preview.content_kind === "english_checkpoint_form"
               ? `English checkpoint form · ${form.module_code}`
               : `English assessment form · ${label(form.form_type ?? "assessment")}`}{" "}
@@ -572,7 +573,7 @@ export function ReviewerPreview({
     const passage = content as unknown as ReviewEnglishPassage;
     return (
       <article className="space-y-4 rounded-2xl border bg-slate-50 p-5">
-        <p className="m-0 text-sm font-semibold uppercase text-teal-700">
+        <p className="m-0 text-sm font-semibold text-teal-700">
           English passage · {label(passage.text_type)} · revision{" "}
           {passage.revision}
         </p>
@@ -592,7 +593,7 @@ export function ReviewerPreview({
     return (
       <article className="space-y-5 rounded-2xl border border-teal-200 bg-teal-50/40 p-5">
         <div>
-          <p className="m-0 text-sm font-semibold uppercase text-teal-700">
+          <p className="m-0 text-sm font-semibold text-teal-700">
             Reviewer preview · Difficulty {question.difficulty} · Outcome{" "}
             {question.primary_outcome} · {question.total_marks} marks
           </p>
@@ -627,7 +628,7 @@ export function ReviewerPreview({
               />
             </div>
             <div className="rounded-xl border bg-white p-4">
-              <p className="m-0 text-xs font-semibold uppercase text-teal-700">
+              <p className="m-0 text-xs font-semibold text-teal-700">
                 Canonical answer
               </p>
               <code>{canonicalAnswer(part.response)}</code>
@@ -678,7 +679,7 @@ export function ReviewerPreview({
     return (
       <article className="space-y-5 rounded-2xl border border-amber-200 bg-amber-50/40 p-5">
         <div>
-          <p className="m-0 text-sm font-semibold uppercase text-amber-800">
+          <p className="m-0 text-sm font-semibold text-amber-800">
             AI tutor calibration grounding · {grounding.topic_code} · revision{" "}
             {grounding.revision}
           </p>
@@ -699,7 +700,7 @@ export function ReviewerPreview({
                   className="space-y-3 rounded-xl border bg-white p-4"
                   key={section.section_key}
                 >
-                  <p className="m-0 text-xs font-semibold uppercase text-teal-700">
+                  <p className="m-0 text-xs font-semibold text-teal-700">
                     {label(section.section_type)} · {section.section_key}
                   </p>
                   <h5 className="font-bold">{section.title}</h5>
@@ -753,7 +754,7 @@ export function ReviewerPreview({
             className="rounded-xl border bg-white p-4"
             key={String(section.stable_key)}
           >
-            <p className="text-xs font-semibold uppercase text-teal-700">
+            <p className="text-xs font-semibold text-teal-700">
               {label(String(section.type))}
             </p>
             <h4 className="font-bold">{String(section.title)}</h4>
@@ -783,10 +784,27 @@ export function ReviewerPreview({
       </article>
     );
   }
+  if (preview.content_kind === "maths_mock") {
+    return <article className="space-y-4 rounded-2xl border p-5"><h3 className="text-xl font-bold">{String(content.title)}</h3><p>{Number(content.duration_seconds) / 60} minutes</p><p>{String(content.instructions)}</p><p>Review every pinned question before requesting publication of this paper.</p><ol className="list-decimal pl-5">{(content.items as { key: string; revision: number }[]).map((item) => <li key={item.key}>{item.key} · revision {item.revision}</li>)}</ol></article>;
+  }
+  if (preview.content_kind === "mixed_island") {
+    return (
+      <article className="space-y-4 rounded-2xl border bg-slate-50 p-5">
+        <h3 className="text-xl font-bold">{String(content.title)}</h3>
+        <p>Year-end mixed island. Approve the linked lesson and every selected question before requesting publication.</p>
+        {(["practice", "checkpoint", "mock"] as const).map((role) => (
+          <section key={role}>
+            <h4 className="font-bold capitalize">{role === "mock" ? "Reserved for mocks" : role}</h4>
+            <ul>{(content[role] as { key: string; revision: number }[]).map((item) => <li key={item.key}>{item.key} · revision {item.revision}</li>)}</ul>
+          </section>
+        ))}
+      </article>
+    );
+  }
   const course = content as unknown as ReviewCourse;
   return (
     <article className="space-y-4 rounded-2xl border bg-slate-50 p-5">
-      <p className="m-0 text-sm font-semibold uppercase text-teal-700">
+      <p className="m-0 text-sm font-semibold text-teal-700">
         {course.school_level.replaceAll("_", " ")} · {course.subject}
       </p>
       <h3 className="text-xl font-bold">{course.title}</h3>
@@ -978,7 +996,7 @@ function BulkReviewSession({
       className="space-y-5 rounded-2xl border-2 border-teal-200 bg-teal-50/50 p-5"
     >
       <div>
-        <p className="m-0 text-xs font-semibold uppercase text-teal-700">
+        <p className="m-0 text-xs font-semibold text-teal-700">
           {scope} review session
         </p>
         <h2 className="mt-1 text-xl font-bold" id="bulk-review-heading">
@@ -1387,6 +1405,7 @@ export function ContentReviewPanel({ academic }: { academic: boolean }) {
     status: "",
     state: "",
     batch: "",
+    progress: "",
     unit: "",
     route: "",
     search: "",
@@ -1397,6 +1416,9 @@ export function ContentReviewPanel({ academic }: { academic: boolean }) {
   const [revision, setRevision] = useState(0);
   const [data, setData] = useState<ContentQueue>();
   const [batchIds, setBatchIds] = useState<string[]>([]);
+  const [batchProgress, setBatchProgress] = useState<
+    Record<string, { total: number; accepted: number; progress: string }>
+  >({});
   const [unitKeys, setUnitKeys] = useState<string[]>([]);
   const [routeKeys, setRouteKeys] = useState<string[]>([]);
   const [releaseManifest, setReleaseManifest] =
@@ -1415,6 +1437,7 @@ export function ContentReviewPanel({ academic }: { academic: boolean }) {
   if (applied.status) query.set("source_status", applied.status);
   if (applied.state) query.set("review_state", applied.state);
   if (applied.batch) query.set("batch_id", applied.batch);
+  if (applied.progress) query.set("batch_progress", applied.progress);
   if (applied.unit) query.set("unit_key", applied.unit);
   if (applied.route) query.set("route_key", applied.route);
   if (applied.search) query.set("search", applied.search);
@@ -1434,6 +1457,14 @@ export function ContentReviewPanel({ academic }: { academic: boolean }) {
         if (active) {
           setData(value);
           setBatchIds(value.batch_ids);
+          setBatchProgress(
+            Object.fromEntries(
+              (value.batch_progress ?? []).map((entry) => [
+                entry.batch_id,
+                entry,
+              ]),
+            ),
+          );
           setUnitKeys(value.unit_keys);
           setRouteKeys(value.route_keys);
           setError(undefined);
@@ -1519,6 +1550,14 @@ export function ContentReviewPanel({ academic }: { academic: boolean }) {
         tutor calibration material; decisions remain append-only and tied to the
         exact content hash.
       </p>
+      {academic ? (
+        <ContentPublicationPanel
+          onChanged={() => setRevision((value) => value + 1)}
+          request={(body) =>
+            adminRequest("content/bulk-publication-requests", body)
+          }
+        />
+      ) : null}
       <form
         className="grid gap-3 rounded-2xl border bg-white p-4 md:grid-cols-7"
         onSubmit={(event) => {
@@ -1548,6 +1587,9 @@ export function ContentReviewPanel({ academic }: { academic: boolean }) {
             {batchIds.map((batchId) => (
               <option key={batchId} value={batchId}>
                 {batchId}
+                {batchProgress[batchId]
+                  ? ` (${batchProgress[batchId].accepted}/${batchProgress[batchId].total} accepted)`
+                  : ""}
               </option>
             ))}
           </select>
@@ -1625,6 +1667,8 @@ export function ContentReviewPanel({ academic }: { academic: boolean }) {
             <option value="english_passage">English passage</option>
             <option value="english_question">English question</option>
             <option value="gat_set">GAT set</option>
+            <option value="maths_mock">Maths mock</option>
+            <option value="mixed_island">Mixed island</option>
             <option value="gat_question">GAT question</option>
             <option value="tutor_grounding">Tutor grounding</option>
           </select>
@@ -1644,6 +1688,22 @@ export function ContentReviewPanel({ academic }: { academic: boolean }) {
             <option value="reviewed">Reviewed</option>
             <option value="published">Published</option>
             <option value="retired">Retired</option>
+          </select>
+        </label>
+        <label>
+          Batch progress
+          <select
+            aria-label="Batch progress"
+            className="mt-1 block w-full rounded-lg border p-2"
+            value={filters.progress}
+            onChange={(event) =>
+              setFilters({ ...filters, progress: event.target.value })
+            }
+          >
+            <option value="">All batches</option>
+            <option value="none">Nothing reviewed yet</option>
+            <option value="partial">Partly reviewed</option>
+            <option value="complete">All accepted</option>
           </select>
         </label>
         <label>
@@ -1780,7 +1840,7 @@ export function ContentReviewPanel({ academic }: { academic: boolean }) {
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <p className="m-0 text-xs font-semibold uppercase text-teal-700">
+                  <p className="m-0 text-xs font-semibold text-teal-700 first-letter:uppercase">
                     {item.content_kind} · {item.stable_key} · revision{" "}
                     {item.revision}
                     {item.batch_id ? ` · ${item.batch_id}` : ""}

@@ -30,6 +30,7 @@ CHECKED_GEOMETRY_RENDERERS = frozenset(
         "nextscholar-sec1-mensuration-svg-v1",
         "nextscholar-similarity-svg-v1",
         "nextscholar-data-chart-svg-v1",
+        "nextscholar-composite-figure-svg-v1",
     }
 )
 # Fixed-template generators whose assets raise advisory warnings until they are regenerated.

@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   RefreshCw,
 } from "lucide-react";
+import { CompositionPaper } from "./english-mock-clock";
 import { useEffect, useState } from "react";
 
 import {
@@ -85,6 +86,7 @@ export function EnglishDiagnosticResult({ sessionId }: { sessionId: string }) {
   const percentage = result.percentage ?? 0;
   return (
     <div className="flex flex-col gap-5">
+      <CompositionPaper key={sessionId} session={result} />
       <Card tone="success" className="items-center gap-4 py-9 text-center">
         <CheckCircle2 size={48} className="text-ns-success" aria-hidden />
         <Eyebrow>

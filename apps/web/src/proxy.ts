@@ -1,6 +1,8 @@
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 
+import { ADMIN_PATH_HEADER, isAdminPath } from "@/lib/auth/admin-path";
+import { newLearnerPath } from "@/lib/features/living-islands-ui";
 import { updateSession } from "@/lib/supabase/proxy";
 
 function betaKitIsDisabled(request: NextRequest): boolean {
@@ -20,6 +22,25 @@ export async function proxy(request: NextRequest) {
       status: 404,
       headers: { "Cache-Control": "no-store" },
     });
+  }
+  const newPath =
+    request.method === "GET" ? newLearnerPath(request.nextUrl.pathname) : null;
+  if (newPath) {
+    const url = request.nextUrl.clone();
+    url.pathname = newPath;
+    // Temporary: switching the setting back must bring the old pages back at once.
+    return NextResponse.redirect(url, {
+      status: 307,
+      headers: { "Cache-Control": "no-store" },
+    });
+  }
+  // Never trust the header from the browser; set it only for admin pages.
+  request.headers.delete(ADMIN_PATH_HEADER);
+  if (isAdminPath(request.nextUrl.pathname)) {
+    request.headers.set(
+      ADMIN_PATH_HEADER,
+      request.nextUrl.pathname + request.nextUrl.search,
+    );
   }
   return updateSession(request);
 }

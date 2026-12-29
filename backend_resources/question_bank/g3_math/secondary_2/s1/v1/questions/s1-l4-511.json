@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 7,
   "stable_key": "s1-l4-511",
   "bank_key": "g3-sec2-s1-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -8,8 +8,8 @@
   "topic_code": "S1",
   "primary_outcome": "1.5",
   "title": "Total frequency from two density rectangles",
-  "difficulty": 4,
-  "calculator_allowed": true,
+  "difficulty": 2,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
@@ -29,7 +29,7 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A frequency-density histogram has height 4 over the interval 0–5 and height 3 over 5–15. Use the two rectangle areas to calculate the total frequency."
+          "text": "The histogram shows the length, x minutes, of phone calls made from an office. A frequency-density histogram has height 4 over the interval 0–5 and height 3 over 5–15. Use the two rectangle areas to calculate the total frequency."
         }
       ],
       "marks": 4,
@@ -105,8 +105,8 @@
       "asset_key": "s1-l4-511-diagram",
       "kind": "chart",
       "format": "svg",
-      "path": "assets/s1-l4-511-diagram-r4.svg",
-      "alt_text": "Histogram with 2 classes; density values 4, 3.",
+      "path": "assets/s1-l4-511-diagram-r7.svg",
+      "alt_text": "Histogram with 2 classes; frequency density values 4, 3.",
       "generation_spec": {
         "renderer": "nextscholar-data-chart-svg-v1",
         "diagram_kind": "histogram",
@@ -114,7 +114,7 @@
         "outcome": "1.5",
         "template": "histogram",
         "inputs": {
-          "title": "Frequency-density histogram",
+          "title": "Lengths of phone calls",
           "bins": [
             {
               "start": 0,
@@ -129,10 +129,11 @@
           ],
           "y_max": 4,
           "tick_step": 1,
-          "y_label": "Density",
+          "y_label": "Frequency density",
           "forbidden_visible_labels": [
             "50"
-          ]
+          ],
+          "x_label": "Call length, x (minutes)"
         },
         "viewbox": [
           720,
@@ -234,7 +235,7 @@
           "tick_step": 1.0
         }
       },
-      "sha256": "84cdc3db517245031e05da4ca37e29b5795c1069af33a7fdf96bfef845903395",
+      "sha256": "1139c4a7d5a5dfe156daffcf060f6c36a0ce66c5221330ace5f24c7ca8974db0",
       "width": 720,
       "height": 480
     }

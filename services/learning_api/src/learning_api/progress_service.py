@@ -41,6 +41,7 @@ class ProgressService:
         report = self.catalogue.report_for_unit(unit_key)
         if report is None:
             raise ProgressError("unit_not_found", "The requested unit was not found.", 404)
+        self.assert_course_access(report.course.stable_key)
         unit = next(
             candidate for candidate in report.course.units if candidate.stable_key == unit_key
         )
@@ -66,6 +67,10 @@ class ProgressService:
         for report in self.catalogue.reports.values():
             for question in report.questions:
                 if question.stable_key not in unresolved:
+                    continue
+                mixed_lesson = getattr(report, "mixed_placements", {}).get(question.stable_key)
+                if mixed_lesson:
+                    counts[mixed_lesson] += 1
                     continue
                 manifest = next(
                     (
@@ -103,21 +108,52 @@ class ProgressService:
                     counts[lesson.stable_key] += 1
         return counts
 
+    def assert_course_access(self, course_key: str) -> None:
+        active = self.repository.active_course_keys(self.learner_id)
+        if active and course_key not in active:
+            raise ProgressError("course_not_found", "The requested course was not found.", 404)
+
     def assert_lesson_unlocked(self, lesson_key: str) -> None:
         lesson = self._authored_lesson_model(lesson_key)
         if lesson is None:
             raise ProgressError("lesson_not_found", "The requested lesson was not found.", 404)
-        records = self._lesson_records()
-        if any(
-            records.get(key) is None
-            or records[key].state not in {"proficient", "mastered"}
-            for key in lesson.prerequisite_lessons
-        ):
+        self.assert_course_access(lesson.course_key)
+        report = self.catalogue.report_for_lesson(lesson_key)
+        if not self._lesson_unlocked(report, lesson, self._lesson_records()):
             raise ProgressError(
                 "lesson_locked",
-                "Complete the prerequisite lesson practice before starting this lesson.",
+                (
+                    "Finish every island in this level to open Mixed problems."
+                    if self._is_mixed(lesson.unit_key)
+                    else "Complete the prerequisite lesson practice before starting this lesson."
+                ),
                 409,
             )
+
+    @staticmethod
+    def _is_mixed(unit_key: str) -> bool:
+        return unit_key.endswith("-mixed")
+
+    def _topic_islands_done(self, report, records: dict) -> bool:
+        """Every topic island of the level is finished: lessons proficient and checkpoint passed."""
+        return all(
+            (record := records.get(lesson.stable_key)) is not None
+            and record.state in {"proficient", "mastered"}
+            and (record.checkpoint_passed or not unit.checkpoint_question_count)
+            for unit in report.course.units
+            if not self._is_mixed(unit.stable_key)
+            for lesson in unit.lessons
+        )
+
+    def _lesson_unlocked(self, report, lesson, records: dict) -> bool:
+        """A lesson opens after its prerequisites; Mixed problems opens after the whole level."""
+        if self._is_mixed(lesson.unit_key) and not self._topic_islands_done(report, records):
+            return False
+        return all(
+            records.get(key) is not None
+            and records[key].state in {"proficient", "mastered"}
+            for key in lesson.prerequisite_lessons
+        )
 
     def start_lesson(self, lesson_key: str) -> dict:
         lesson = self.catalogue.lesson(lesson_key)
@@ -364,6 +400,8 @@ class ProgressService:
             records.get(key) is not None
             and records[key].state in {"proficient", "mastered"}
             for key in lesson_keys
+        ) and (
+            not self._is_mixed(unit.stable_key) or self._topic_islands_done(report, records)
         )
         if passed:
             state = "passed"
@@ -396,11 +434,7 @@ class ProgressService:
                 key=lambda lesson: (unit_positions[lesson.unit_key], lesson.position),
             )
             for lesson in lessons:
-                unlocked = all(
-                    records.get(key) is not None
-                    and records[key].state in {"proficient", "mastered"}
-                    for key in lesson.prerequisite_lessons
-                )
+                unlocked = self._lesson_unlocked(report, lesson, records)
                 responses.append(
                     self._lesson_response(
                         lesson,
@@ -503,7 +537,7 @@ class ProgressService:
                 (
                     lesson
                     for lesson in progress["lessons"]
-                    if lesson["state"] == "in_progress"
+                    if lesson["state"] == "in_progress" and lesson["unlocked"]
                 ),
                 None,
             )

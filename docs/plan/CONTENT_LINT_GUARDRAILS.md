@@ -25,6 +25,7 @@ deterministic rule can detect.
 | A template produced a prompt with no task ("A number is represented by x."). | Sec 1 N5 finding 6 | `content_prompt_without_question` |
 | v1 templates gave stage-2 hints that state the answer; house rules v2 forbid it but nothing enforced it. | Sec 1 G1 C-06, N7 R1, S1 C-01; Sec 2 S2 R2 | `content_hint_reveals_answer` |
 | `canonical_and_accepted_answers_pass_checker` feeds the canonical answer back to itself, so nothing compares it with the worked solution. | Sec 2 G4 R3, G5 R5 | `content_answer_solution_mismatch` |
+| Questions were authored for a calculator paper, but the Sec 3-entry test bans calculators (William, December 2026). | No-calculator rewrite, December 2026 | `content_calculator_required` |
 
 Diagram, renderer, checker (`checking.py`), lesson-depth and difficulty root causes are outside
 this change. `checking.py` is being changed in another pull request.
@@ -191,9 +192,18 @@ For numeric responses, the check reports a part when:
     multiplication, and stays silent on anything else.
   - Lesson active-recall feedback is not compared.
 
+### `content_calculator_required`
+
+Applies to G3 Mathematics only (bank or course key starting `g3-`). A question is reported
+when `calculator_allowed` is true, and a question or lesson is reported when its text mentions
+a calculator (except "without a calculator", "no calculator" or "non-calculator") or takes
+π as 3.14 (`π = 3.14`, `\pi\approx3.14`). π = 22/7 and answers in terms of π are fine. This
+check is an **error** in the committed policy: the whole catalogue was made calculator-free in
+December 2026, so new content must stay that way.
+
 ## Severity policy and promoting a check to an error
 
-Every check is a **warning** in the committed policy. Warnings appear in all reports and in the
+Every check except `content_calculator_required` is a **warning** in the committed policy. Warnings appear in all reports and in the
 `authoring-pr-check` summary, but they do not change any exit code. Existing content still
 triggers every check (see the baseline below).
 

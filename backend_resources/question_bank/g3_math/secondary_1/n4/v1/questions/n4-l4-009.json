@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 2,
+  "revision": 5,
   "stable_key": "n4-l4-009",
   "bank_key": "g3-sec1-n4-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -9,14 +9,14 @@
   "primary_outcome": "4.1",
   "title": "Second speed over equal distances",
   "difficulty": 4,
-  "calculator_allowed": true,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [],
   "parts": [
     {
       "position": 1,
-      "label": null,
+      "label": "a",
       "prompt": [
         {
           "type": "text",
@@ -34,7 +34,13 @@
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
-        "unit": null
+        "unit": {
+          "canonical": "km/h",
+          "accepted": [
+            "km/h"
+          ],
+          "required": false
+        }
       },
       "hints": [
         {
@@ -134,9 +140,98 @@
           "mark_value": 1
         }
       ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "marks": 2,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The whole journey took 1 hour 15 minutes. Find the length of each section, in km."
+        }
+      ],
+      "primary_outcome": "4.1",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "30",
+        "canonical_latex": "30",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "km",
+          "accepted": [
+            "km"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Use the average speed and the total time to find the total distance."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "1 hour 15 minutes is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{5}{4}"
+            },
+            {
+              "type": "text",
+              "text": " hours."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Total distance "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=48\\times\\frac{5}{4}=60"
+            },
+            {
+              "type": "text",
+              "text": " km."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "\\frac{60}{2}=30"
+            }
+          ]
+        }
+      ]
     }
   ],
-  "total_marks": 4,
+  "total_marks": 6,
   "assets": [],
   "provenance": {
     "authoring_method": "original_generated",
@@ -148,9 +243,9 @@
       "backend_resources/sample_papers/Math - Sec2 - SA2 - 2023 - Zhonghua Sec.pdf"
     ],
     "created_at": "2026-10-12T04:28:30.210410Z",
-    "authored_by": "OpenAI Codex",
+    "authored_by": "Codex",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": null
+    "review_notes": "Changed on 25 Dec 2026 after the second maths audit: part (b) is now part of the story (the length of each section) instead of a filler part; units declared. Needs re-approval before publishing again."
   }
 }

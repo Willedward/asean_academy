@@ -1,0 +1,407 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 2,
+  "stable_key": "n6-l5-762",
+  "bank_key": "g3-sec2-n6-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_2",
+  "topic_code": "N6",
+  "primary_outcome": "6.6",
+  "title": "Catching up",
+  "difficulty": 3,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "Ali and Ben run in the same direction along a straight track. At the start, Ben is 15 m ahead of Ali. Ben runs at a steady 12 m/s. Ali starts from rest at the same moment and speeds up, so that "
+    },
+    {
+      "type": "inline_math",
+      "latex": "t"
+    },
+    {
+      "type": "text",
+      "text": " seconds after the start he has run "
+    },
+    {
+      "type": "inline_math",
+      "latex": "3t^2"
+    },
+    {
+      "type": "text",
+      "text": " m."
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": "a",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the time, in seconds, at which Ali catches up with Ben."
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "6.6",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "5",
+        "canonical_latex": "5",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "s",
+          "accepted": [
+            "s"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "After "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t"
+            },
+            {
+              "type": "text",
+              "text": " seconds, Ben is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "15+12t"
+            },
+            {
+              "type": "text",
+              "text": " m from Ali's starting point."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Solve "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3t^2=15+12t"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "3t^2=15+12t"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "t^2-4t-5=0\\;\\Rightarrow\\;(t-5)(t+1)=0"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "t>0"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the greatest distance by which Ben is ahead of Ali, in m."
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "6.6",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "27",
+        "canonical_latex": "27",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "m",
+          "accepted": [
+            "m"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Ben's lead is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "15+12t-3t^2"
+            },
+            {
+              "type": "text",
+              "text": " m. Use part (a) to factorise it."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The lead is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-3(t-5)(t+1)"
+            },
+            {
+              "type": "text",
+              "text": ". Its graph is symmetrical about the line halfway between "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=-1"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=5"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Lead "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=15+12t-3t^2=-3(t-5)(t+1)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "It is zero at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=-1"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=5"
+            },
+            {
+              "type": "text",
+              "text": ", so it is greatest at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=2"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "15+24-12=27"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "label": "c",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Ben is 15 m ahead at the start. At what other time, in seconds, is he exactly 15 m ahead?"
+        }
+      ],
+      "marks": 1,
+      "primary_outcome": "6.6",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "4",
+        "canonical_latex": "4",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "s",
+          "accepted": [
+            "s"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Use the symmetry of the graph of the lead."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "t=0"
+            },
+            {
+              "type": "text",
+              "text": " and the answer are the same distance from "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=2"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "By symmetry about "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=2"
+            },
+            {
+              "type": "text",
+              "text": ", the lead is 15 m again at "
+            },
+            {
+              "type": "inline_math",
+              "latex": "t=4"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_marks": 7,
+  "assets": [],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "Approved December maths pilot",
+      "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+    ],
+    "created_at": "2026-12-15T00:00:00Z",
+    "authored_by": "Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3); difficulty 3 follows the 20 Dec 2026 independent audit; needs re-approval before publishing again."
+  }
+}

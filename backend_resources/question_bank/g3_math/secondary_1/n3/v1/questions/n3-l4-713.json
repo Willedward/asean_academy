@@ -1,0 +1,236 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 2,
+  "stable_key": "n3-l4-713",
+  "bank_key": "g3-sec1-n3-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_1",
+  "topic_code": "N3",
+  "primary_outcome": "3.6",
+  "title": "Passing three subjects",
+  "difficulty": 4,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "All 200 students in a year group sat exams in Maths, Science and English. 80% passed Maths, 70% passed Science and 90% passed English."
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": "a",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the least possible percentage of the students who passed all three subjects."
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "3.6",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "40",
+        "canonical_latex": "40",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "%",
+          "accepted": [
+            "%"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Think about the students who failed instead of those who passed."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Count the failures in each subject. When are the fewest students left who failed nothing?"
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Failures: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "20\\%+30\\%+10\\%=60\\%"
+            },
+            {
+              "type": "text",
+              "text": " of the students, counted subject by subject."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Students who failed at least one subject make up at most 60%, and exactly 60% when nobody failed two subjects."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "So at least "
+            },
+            {
+              "type": "inline_math",
+              "latex": "100\\%-60\\%=40\\%"
+            },
+            {
+              "type": "text",
+              "text": " passed all three."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "In fact, nobody failed all three subjects, and 55% of the students passed all three. How many students failed exactly two subjects?"
+        }
+      ],
+      "marks": 2,
+      "primary_outcome": "3.6",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "30",
+        "canonical_latex": "30",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Count the failures in two ways: subject by subject, and student by student."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "A student who failed two subjects is counted twice in the subject-by-subject total."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Subject failures: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "40+60+20=120"
+            },
+            {
+              "type": "text",
+              "text": ". Students who failed something: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "45\\%"
+            },
+            {
+              "type": "text",
+              "text": " of 200 "
+            },
+            {
+              "type": "inline_math",
+              "latex": "=90"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Each student who failed two subjects adds one extra failure, so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "120-90=30"
+            },
+            {
+              "type": "text",
+              "text": " students."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_marks": 5,
+  "assets": [],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "Approved December maths pilot",
+      "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+    ],
+    "created_at": "2026-12-15T00:00:00Z",
+    "authored_by": "Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3, round 2) to be a genuine hard question; needs re-approval before publishing."
+  }
+}

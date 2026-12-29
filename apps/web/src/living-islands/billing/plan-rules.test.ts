@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
-  BETA_FREE, priceSet, FEATURES, FREE_SOLUTIONS, LOCK_COPY, LOCK_NOTE, LOCK_NOTE_ID, SHOW_PARENT, YOURS_NOW, METHOD_ORDER, PRICE, addMonth, autoRenews, checkCode, englishLessonOpen, firstMonthTotal,
+  BETA_FREE, priceSet, FEATURES, FREE_SOLUTIONS, LOCK_COPY, LOCK_HEADLINE, LOCK_HEADLINE_ID, LOCK_NOTE, LOCK_NOTE_ID, PLANS_HREF, SEE_PLANS, SHOW_PARENT, YOURS_NOW, METHOD_ORDER, PRICE, addMonth, autoRenews, checkCode, englishLessonOpen, firstMonthTotal,
   lessonOpen, lockFor, nextMonday, reminderDay, solutionsLeft, solutionsLine, usedThisWeek, weekStart,
 } from "./plan-rules";
 import { planGate, planStore } from "./plan-store";
@@ -14,29 +14,36 @@ describe("what's free", () => {
       for (const t of ["tutor", "checkpoint:n3", "english-checkpoint:x", "lesson:n3:4", "english-lesson:E1:3", "practise:n1:2"]) expect(lockFor(k, t), t).toBeNull();
     }
   });
-  it("Lesson 1 of each island and stop is open on free, and its practice too", () => {
+  it("Lesson 1 of each maths island is open on free, and its practice too", () => {
     expect(lessonOpen("free", 0)).toBe(true);
     expect(lessonOpen("free", 1)).toBe(false);
-    expect(englishLessonOpen("free", 1)).toBe(true);
-    expect(englishLessonOpen("free", 2)).toBe(false);
-    for (const t of ["lesson:n3:0", "practise:n3:0", "retry:n1:0", "notes:n2:0", "english-lesson:E4:1", "english-lesson:E1"]) expect(lockFor("free", t), t).toBeNull();
+    for (const t of ["lesson:n3:0", "practise:n3:0", "retry:n1:0", "notes:n2:0"]) expect(lockFor("free", t), t).toBeNull();
   });
   it("lessons after Lesson 1 are locked on free, with their practice and notes", () => {
-    for (const t of ["lesson:n3:3", "practise:n3:1", "retry:n1:5", "notes:n2:1", "english-lesson:E5:2"]) expect(lockFor("free", t), t).toBe("lesson");
+    for (const t of ["lesson:n3:3", "practise:n3:1", "retry:n1:5", "notes:n2:1"]) expect(lockFor("free", t), t).toBe("lesson");
   });
-  it("checkpoints and the tutor are locked on free", () => {
+  it("English is locked on free (the plans page: no English practice), but not its readiness check", () => {
+    expect(englishLessonOpen("free", 1)).toBe(false);
+    expect(englishLessonOpen("full", 1)).toBe(true);
+    for (const t of ["english-lesson:E4:1", "english-lesson:E1", "english-practice:E4", "english-checkpoint:english-checkpoint-e3-banked-cloze-a-v1", "english-essay"]) expect(lockFor("free", t), t).toBe("english");
+    expect(lockFor("free", "english-readiness")).toBeNull();
+  });
+  it("checkpoints, mocks, GAT and the tutor are locked on free", () => {
     expect(lockFor("free", "checkpoint:n3")).toBe("checkpoint");
-    expect(lockFor("free", "english-checkpoint:english-checkpoint-e3-banked-cloze-a-v1")).toBe("checkpoint");
     expect(lockFor("free", "tutor")).toBe("tutor");
+    for (const t of ["mock:maths:sec1", "mock:english", "english-mocks"]) expect(lockFor("free", t), t).toBe("mocks");
+    for (const t of ["gat-home", "gat-mock", "gat-drill:series", "rules"]) expect(lockFor("free", t), t).toBe("gat");
   });
-  it("everything not decided stays open on free (readiness, practice pages, mocks, GAT, words)", () => {
-    for (const t of ["readiness", "plan", "practise", "checkpoint", "lesson", "gat-home", "mock:maths:sec1", "words", "review", "english-practice:E4", "parent-view:first"]) expect(lockFor("free", t), t).toBeNull();
+  it("everything else stays open on free (readiness, practice pages, words, review)", () => {
+    for (const t of ["readiness", "plan", "practise", "checkpoint", "lesson", "words", "review", "parent-view:first"]) expect(lockFor("free", t), t).toBeNull();
   });
   it("every lock has a title and a line, and the student note never names a price", () => {
     for (const c of Object.values(LOCK_COPY)) { expect(c.title.length).toBeGreaterThan(3); expect(c.line).not.toMatch(/Rp|price|pay/i); }
-    expect(LOCK_NOTE).toBe("Your parent can turn this on.");
+    expect(`${LOCK_HEADLINE} ${LOCK_NOTE}`).toBe("This is part of the full course. Ask your parent to choose a plan.");
+    expect(`${LOCK_HEADLINE_ID} ${LOCK_NOTE_ID}`).toBe("Ini bagian dari kursus lengkap. Minta orang tuamu memilih paket.");
+    expect(PLANS_HREF).toBe("/plans");
     expect(SHOW_PARENT.en).toBe("Show my parent");
-    for (const t of [LOCK_NOTE, LOCK_NOTE_ID, SHOW_PARENT.en, SHOW_PARENT.id]) expect(t).not.toMatch(/Rp|price|pay|bayar|harga|ask|minta/i);
+    for (const t of [LOCK_HEADLINE, LOCK_HEADLINE_ID, LOCK_NOTE, LOCK_NOTE_ID, SEE_PLANS.en, SEE_PLANS.id]) expect(t).not.toMatch(/Rp|price|pay|bayar|harga/i);
   });
   it("while the price is not set, parents see the beta line (U-15)", () => {
     expect(priceSet(null)).toBe(false);
@@ -59,7 +66,8 @@ describe("worked solutions: 5 a week, refill on Monday", () => {
     expect(solutionsLeft("beta", 99)).toBe(Infinity);
   });
   it("the line", () => {
-    expect(solutionsLine(3)).toBe("3 of 5 worked solutions left this week, more on Monday");
+    expect(solutionsLine(3)).toBe("3 worked solutions left this week");
+    expect(solutionsLine(1)).toBe("1 worked solution left this week");
     expect(solutionsLine(0)).toMatch(/No worked solutions left this week\. More on Monday\. Hints are still free\./);
     expect(solutionsLine(Infinity)).toBe("");
   });
@@ -83,6 +91,18 @@ describe("worked solutions: 5 a week, refill on Monday", () => {
     for (let i = 0; i < 5; i++) expect(planStore.useSolution(TUE)).toBe(true);
     expect(planStore.useSolution(TUE)).toBe(false);
     expect(planStore.useSolution(new Date(2026, 10, 9))).toBe(true); // Monday: refilled
+    planStore.reset();
+  });
+  it("in the app, the count starts from the server's number", () => {
+    planStore.fromServer({ plan: "free", source: "none", worked_solutions_left: 2 });
+    expect(planStore.get().kind).toBe("free");
+    expect(planStore.useSolution(TUE)).toBe(true);
+    expect(planStore.useSolution(TUE)).toBe(true);
+    expect(planStore.useSolution(TUE)).toBe(false);
+    planStore.fromServer({ plan: "practice", source: "paid", worked_solutions_left: null });
+    expect(planStore.get()).toMatchObject({ kind: "full", serverLeft: null });
+    planStore.fromServer({ plan: "practice_tutor", source: "free_beta" });
+    expect(planStore.get().kind).toBe("beta");
     planStore.reset();
   });
 });

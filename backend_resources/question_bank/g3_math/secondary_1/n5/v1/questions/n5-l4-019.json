@@ -1,0 +1,241 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 2,
+  "stable_key": "n5-l4-019",
+  "bank_key": "g3-sec1-n5-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_1",
+  "topic_code": "N5",
+  "primary_outcome": "5.3",
+  "title": "Dots inside a triangle",
+  "difficulty": 3,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [],
+  "parts": [
+    {
+      "position": 1,
+      "label": null,
+      "prompt": [
+        {
+          "type": "text",
+          "text": "On a grid of dots 1 cm apart, a triangle is drawn with its corners at the dots "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(0,\\,0)"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(12,\\,0)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(0,\\,8)"
+        },
+        {
+          "type": "text",
+          "text": ". For any shape like this, with straight sides and its corners on dots, Pick's formula says"
+        },
+        {
+          "type": "display_math",
+          "latex": "A=I+\\frac{B}{2}-1,"
+        },
+        {
+          "type": "text",
+          "text": "where "
+        },
+        {
+          "type": "inline_math",
+          "latex": "A"
+        },
+        {
+          "type": "text",
+          "text": " is the area in cm², "
+        },
+        {
+          "type": "inline_math",
+          "latex": "B"
+        },
+        {
+          "type": "text",
+          "text": " is the number of dots on the edges of the shape (corners included) and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "I"
+        },
+        {
+          "type": "text",
+          "text": " is the number of dots inside it. Use the formula to find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "I"
+        },
+        {
+          "type": "text",
+          "text": " for this triangle."
+        }
+      ],
+      "marks": 4,
+      "primary_outcome": "5.3",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "37",
+        "canonical_latex": "37",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "A"
+            },
+            {
+              "type": "text",
+              "text": " is easy to find. The hard part is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "B"
+            },
+            {
+              "type": "text",
+              "text": ": which dots lie exactly on the sloping side?"
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Along the sloping side, "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " goes up by 12 while "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": " goes down by 8. What are the smallest whole-number steps that keep you on the line?"
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "A=\\frac{1}{2}\\times12\\times8=48"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "The sloping side moves in steps of 3 across and 2 down ("
+            },
+            {
+              "type": "inline_math",
+              "latex": "12:8=3:2"
+            },
+            {
+              "type": "text",
+              "text": "), so it passes through 5 dots including its two ends."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "B=13+8+3=24"
+            },
+            {
+              "type": "text",
+              "text": ": 13 dots along the bottom, 8 more up the left side and 3 more between the ends of the slope."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "48=I+12-1"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "I=37"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_marks": 4,
+  "assets": [],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "Approved December maths pilot",
+      "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+    ],
+    "created_at": "2026-12-15T00:00:00Z",
+    "authored_by": "Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Rewritten on 21 Dec 2026 (stage 3, round 4) to be a genuine hard question; needs re-approval before publishing."
+  }
+}

@@ -56,6 +56,7 @@ def test_every_check_has_a_failing_and_a_passing_fixture():
         "content_prompt_without_question": "prompt-without-question",
         "content_hint_reveals_answer": "hint-reveals-answer",
         "content_answer_solution_mismatch": "answer-solution-mismatch",
+        "content_calculator_required": "calculator-required",
     }
     assert set(expected_prefix) == set(CHECKS)
     for prefix in expected_prefix.values():
@@ -86,6 +87,7 @@ def test_clean_fixtures_produce_no_findings():
         ("answer-solution-mismatch-substitution-fail", "content_answer_solution_mismatch"),
         ("answer-solution-mismatch-decision-fail", "content_answer_solution_mismatch"),
         ("answer-solution-mismatch-arithmetic-fail", "content_answer_solution_mismatch"),
+        ("calculator-required-fail", "content_calculator_required"),
     ],
 )
 def test_failing_question_fixture_is_reported(fixture, code):
@@ -100,6 +102,7 @@ def test_failing_question_fixture_is_reported(fixture, code):
         "prompt-without-question-pass",
         "hint-reveals-answer-pass",
         "answer-solution-mismatch-pass",
+        "calculator-required-pass",
         "math-duplicate-latex",
     ],
 )
@@ -113,6 +116,41 @@ def test_plain_text_duplicate_fixtures_only_report_their_plain_text_fraction(fix
     (finding,) = lint_question(_question(fixture))
     assert finding.code == "content_plain_text_math"
     assert "slash fraction" in finding.message
+
+
+def test_calculator_check_names_the_flag_the_instruction_and_pi_as_3_14():
+    (finding,) = lint_question(_question("calculator-required-fail"))
+    assert finding.message.startswith("3 occurrence(s)")
+    assert "calculator_allowed is true" in finding.message
+    assert "Use a calculator where appropriate" in finding.message
+    assert "takes pi as 3.14" in finding.message
+
+
+def test_calculator_check_applies_only_to_g3_mathematics():
+    question = _question("calculator-required-fail").model_copy(
+        update={"bank_key": "gat-math-v1"}
+    )
+    assert "content_calculator_required" not in _codes(lint_question(question))
+
+
+def test_lesson_calculator_instruction_is_reported():
+    lesson = _lesson("clean")
+    payload = lesson.model_dump(mode="json")
+    for section in payload["sections"]:
+        if section["type"] in {"explanation", "summary"}:
+            section["blocks"].append(
+                {"type": "text", "text": " Keep the full calculator display until the end."}
+            )
+            break
+    findings = lint_lesson(Lesson.model_validate(payload))
+    assert "content_calculator_required" in _codes(findings)
+    assert "content_calculator_required" not in _codes(lint_lesson(lesson))
+
+
+def test_committed_policy_makes_the_calculator_check_an_error(monkeypatch):
+    monkeypatch.delenv("QUESTION_BANK_CONTENT_LINT_POLICY", raising=False)
+    policy = load_policy()
+    assert policy.severity("content_calculator_required", ["g3-sec2-g4-v1"]) == "error"
 
 
 def test_tab_message_names_the_swallowed_command():

@@ -44,7 +44,7 @@ export function AskHornbillButton({
     <>
       <HornbillAvatar size={32} mood="happy" />
       Ask the hornbill
-      {locked ? <Lock size={16} aria-label="Season pass" /> : null}
+      {locked ? <Lock size={16} aria-label="Practice + AI Tutor plan" /> : null}
     </>
   );
   return href ? (

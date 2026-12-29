@@ -16,6 +16,7 @@ from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 
 from .admin_repository import BetaOperationsError
+from .db import connect
 from .gat_admin import deletion_fingerprint
 from .identity import AuthenticatedLearner
 
@@ -61,7 +62,7 @@ class PostgresAccountDeletionRepository:
         self.secret = signing_secret.encode("utf-8")
 
     def _connect(self):
-        return psycopg.connect(
+        return connect(
             self.database_url,
             connect_timeout=10,
             prepare_threshold=None,
@@ -229,6 +230,8 @@ class PostgresAccountDeletionRepository:
         # Foundations are optional at the core API's schema floor. Include their
         # records in preview freshness without requiring a migration on old hosts.
         owned_tables = (
+            "maths_mock_sessions",
+            "maths_mock_start_keys",
             "gat_sessions",
             "gat_session_keys",
             "gat_test_sessions",
@@ -245,6 +248,15 @@ class PostgresAccountDeletionRepository:
             "payment_test_orders",
             "payment_test_entitlements",
             "learner_preferences",
+            "learner_saved_questions",
+            "english_word_progress",
+            "guardian_link_codes",
+            "guest_lesson_attempts",
+            "push_subscriptions",
+            "study_reminders",
+            "guardian_links",
+            "guardian_consent_events",
+            "guardian_deletion_requests",
         )
         for table in owned_tables:
             exists = connection.execute(
@@ -282,6 +294,25 @@ class PostgresAccountDeletionRepository:
                     (learner_id,),
                 ).fetchone()["count"]
             )
+        # Manual QRIS payments follow the child's account or, before sign-up, the child's email.
+        if connection.execute("select to_regclass('public.payment_requests') as name").fetchone()["name"]:
+            for table in ("payment_requests", "payment_access_grants"):
+                counts[table] = connection.execute(
+                    sql.SQL(
+                        """select count(*) as count from {} where student_id = %(id)s
+                           or child_email = (select lower(btrim(email)) from profiles where id = %(id)s)"""
+                    ).format(sql.Identifier(table)),
+                    {"id": learner_id},
+                ).fetchone()["count"]
+            counts["payment_screenshots"] = connection.execute(
+                """select count(*) as count from payment_screenshots s
+                   join payment_requests r on r.id = s.payment_request_id
+                   where r.student_id = %(id)s
+                      or r.child_email = (select lower(btrim(email)) from profiles where id = %(id)s)""",
+                {"id": learner_id},
+            ).fetchone()["count"]
+        else:
+            counts.update(payment_requests=0, payment_access_grants=0, payment_screenshots=0)
         payments_exist = connection.execute(
             "select to_regclass('public.payment_test_orders') as name"
         ).fetchone()["name"]
@@ -461,11 +492,12 @@ class PostgresAccountDeletionRepository:
             connection.execute(
                 "select pg_advisory_xact_lock(hashtextextended(%s,55))", (str(learner_id),)
             )
+            connection.execute("select pg_advisory_xact_lock(hashtextextended(%s,73))", (str(learner_id),))
             student = self._student(connection, str(learner_id), lock=True)
             connection.execute(
                 "select id from auth.users where id=%s for update", (str(learner_id),)
             )
-            for table in ("gat_sessions", "gat_test_sessions", "gat_practice_sessions"):
+            for table in ("gat_sessions", "gat_test_sessions", "gat_practice_sessions", "maths_mock_sessions"):
                 if connection.execute(
                     "select to_regclass(%s) as name", (f"public.{table}",)
                 ).fetchone()["name"]:
@@ -502,6 +534,21 @@ class PostgresAccountDeletionRepository:
             target_reference = self._reference("learner", str(learner_id))
             email_reference = self._reference("email", email)
             completed_at = datetime.now(UTC)
+            # A parent's open request is done once the account is gone. The request itself is kept;
+            # migration 91 clears its student reference instead of deleting it with the account, and
+            # closing it drops the note and the guardian link (security review L7).
+            closed_requests = 0
+            if connection.execute(
+                "select to_regclass('public.guardian_deletion_requests') as name"
+            ).fetchone()["name"]:
+                closed_requests = len(
+                    connection.execute(
+                        """update guardian_deletion_requests
+                           set status = 'done', closed_at = now(), note = null, guardian_id = null
+                           where student_id = %s and status = 'open' returning id""",
+                        (learner_id,),
+                    ).fetchall()
+                )
             connection.execute(
                 """
                 insert into account_deletion_records (
@@ -534,6 +581,7 @@ class PostgresAccountDeletionRepository:
                         {
                             "target_reference": target_reference,
                             "record_categories": sorted(counts),
+                            "deletion_requests_closed": closed_requests,
                         }
                     ),
                 ),
@@ -542,6 +590,49 @@ class PostgresAccountDeletionRepository:
                 "select set_config('app.account_deletion_target', %s, true)",
                 (str(learner_id),),
             )
+            # Invitations outlive the account, so they must not keep the address or birth month.
+            # Erasure also runs on a database that has not had migration 65 yet.
+            if connection.execute(
+                """
+                select 1 from information_schema.columns
+                where table_schema = 'public' and table_name = 'beta_invitations'
+                  and column_name = 'birth_month'
+                """
+            ).fetchone():
+                connection.execute(
+                    """
+                    update beta_invitations
+                    set birth_month = null, parent_agreed_on = null, parent_notice_version = null
+                    where lower(btrim(email)) = %s
+                    """,
+                    (email,),
+                )
+            connection.execute(
+                """
+                update beta_invitations
+                set email = 'deleted-' || id::text, revoked_at = coalesce(revoked_at, now())
+                where lower(btrim(email)) = %s
+                """,
+                (email,),
+            )
+            # A parent's payment stays on record for accounting, without the child's email or birth month.
+            # Their access grants and the payment screenshots go.
+            if connection.execute("select to_regclass('public.payment_requests') as name").fetchone()["name"]:
+                connection.execute(
+                    """delete from payment_screenshots where payment_request_id in (
+                           select id from payment_requests where student_id = %(id)s or child_email = %(email)s)""",
+                    {"id": learner_id, "email": email},
+                )
+                connection.execute(
+                    "delete from payment_access_grants where student_id = %(id)s or child_email = %(email)s",
+                    {"id": learner_id, "email": email},
+                )
+                connection.execute(
+                    """update payment_requests set child_email = 'deleted-' || id::text, birth_month = null,
+                           parent_email = null, student_id = null, updated_at = now()
+                       where student_id = %(id)s or child_email = %(email)s""",
+                    {"id": learner_id, "email": email},
+                )
             for table in ORDERED_DELETIONS:
                 connection.execute(
                     sql.SQL("delete from {} where student_id = %s").format(sql.Identifier(table)),

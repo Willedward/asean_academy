@@ -15,7 +15,7 @@ from psycopg.conninfo import make_conninfo
 from psycopg.types.json import Jsonb
 from question_bank.catalogue_repository import CatalogueImporter
 from question_bank.course_repository import CourseImporter
-from question_bank.models import Question
+from question_bank.models import NumericResponse, Question
 from question_bank.repository import QuestionImporter
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -71,9 +71,36 @@ def predecessor_database():
             admin.execute(sql.SQL("drop database {} with (force)").format(sql.Identifier(name)))
 
 
+def _uses_exact_surd(question):
+    return any(getattr(part.response, "comparison_mode", None) == "exact_surd" for part in question.parts)
+
+
+def _without_questions(pools, keys):
+    """The predecessor's pools, without questions written after it."""
+    if not keys:
+        return pools
+    trimmed = []
+    for unit in pools.manifests:
+        unit_pools = []
+        for pool in unit.pools:
+            items = [item for item in pool.items if item.question_key not in keys]
+            if items:
+                unit_pools.append(
+                    pool.model_copy(update={"items": items, "expected_question_count": len(items)})
+                )
+        trimmed.append(unit.model_copy(update={"pools": unit_pools}))
+    return pools.model_copy(update={"manifests": trimmed})
+
+
 def _previous_question(question):
     previous = question.model_copy(deep=True)
-    previous.revision = 1
+    previous.revision = question.revision - 1 if question.stable_key not in UPGRADE_KEYS else 1
+    # The predecessor schema predates exact_surd (migration 69), so its synthetic copy answers in a plain number.
+    for part in previous.parts:
+        if getattr(part.response, "comparison_mode", None) == "exact_surd":
+            part.response = NumericResponse(
+                type="numeric", comparison_mode="exact_numeric", canonical_answer="1", canonical_latex="1"
+            )
     previous.title = "Synthetic predecessor: " + previous.title
     for asset in previous.assets:
         asset.path = asset.path.replace(f"-r{question.revision}.", ".")
@@ -112,7 +139,8 @@ def _learner_snapshot(connection, learner):
             (learner,),
         ).fetchall()
     snapshot["session_questions"] = connection.execute(
-        """select to_jsonb(q) from session_questions q
+        # solution_shown (202612170083) is added by the upgrade with default true; it is checked separately.
+        """select to_jsonb(q) - 'solution_shown' from session_questions q
            join practice_sessions s on s.id=q.practice_session_id
            where s.student_id=%s order by q.id""",
         (learner,),
@@ -194,6 +222,7 @@ def test_bootstrap_upgrades_populated_predecessor_and_preserves_learner_pins(pre
     reports = catalogue.reports
     bank_report = catalogue.review_catalogue_report
     prior_questions = {}
+    new_since_predecessor = set()
     banks = []
     for bank in bank_report.banks:
         questions = []
@@ -201,6 +230,11 @@ def test_bootstrap_upgrades_populated_predecessor_and_preserves_learner_pins(pre
             if question.stable_key in UPGRADE_KEYS:
                 question = _previous_question(question)
                 prior_questions[question.stable_key] = question
+            elif _uses_exact_surd(question):
+                if question.revision == 1:
+                    new_since_predecessor.add(question.stable_key)
+                    continue  # new since the predecessor, so it was not there to upgrade
+                question = _previous_question(question)
             questions.append(question)
         banks.append((bank.blueprint, questions))
     assert set(prior_questions) == UPGRADE_KEYS
@@ -218,9 +252,18 @@ def test_bootstrap_upgrades_populated_predecessor_and_preserves_learner_pins(pre
         )
     with psycopg.connect(target) as connection:
         CatalogueImporter(connection).import_all(bank_report.syllabus, banks)
-        CourseImporter(connection).import_all(old_course, old_lessons, sec1.pools)
+        CourseImporter(connection).import_all(
+            old_course, old_lessons, _without_questions(sec1.pools, new_since_predecessor)
+        )
         sec2 = reports["g3-sec2-math"]
-        CourseImporter(connection).import_all(sec2.course, sec2.lessons, sec2.pools)
+        sec2_course = sec2.course
+        if new_since_predecessor:
+            # Trimmed pools are a different snapshot, so they need an earlier course revision.
+            sec2_course = sec2.course.model_copy(deep=True)
+            sec2_course.revision -= 1
+        CourseImporter(connection).import_all(
+            sec2_course, sec2.lessons, _without_questions(sec2.pools, new_since_predecessor)
+        )
         learner = _seed_learner(
             connection, "g5-l2-011", old_course.stable_key, old_lesson.stable_key
         )
@@ -251,6 +294,12 @@ def test_bootstrap_upgrades_populated_predecessor_and_preserves_learner_pins(pre
     assert result["status"] == "current"
     with psycopg.connect(target) as connection:
         assert _learner_snapshot(connection, learner) == before
+        # Questions given up before the free plan existed showed their solution.
+        assert connection.execute(
+            """select bool_and(q.solution_shown) from session_questions q
+               join practice_sessions s on s.id=q.practice_session_id where s.student_id=%s""",
+            (learner,),
+        ).fetchone()[0] is not False
         for key in UPGRADE_KEYS:
             history = _question_history(connection, key)
             current = next(

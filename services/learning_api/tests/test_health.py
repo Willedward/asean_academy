@@ -36,7 +36,7 @@ def test_health_uses_versioned_contract_and_request_id():
         "release": {
             "sha": "local",
             "deployment_id": None,
-            "required_schema_revision": "202612040064",
+            "required_schema_revision": "202612140081",
         },
         "dependencies": {
             "course_content": "versioned_catalogue",
@@ -100,7 +100,7 @@ def test_readiness_uses_local_dependencies_without_postgres():
         "release": {
             "sha": "local",
             "deployment_id": None,
-            "required_schema_revision": "202612040064",
+            "required_schema_revision": "202612140081",
         },
         "dependencies": {"database": "local", "schema_status": "local", "content_status": "local"},
     }
@@ -116,7 +116,7 @@ def test_readiness_reports_content_and_connection_failures(monkeypatch):
 
     connection = MagicMock()
     connection.__enter__.return_value.execute.return_value.fetchone.return_value = {"schema_ready": True}
-    monkeypatch.setattr(main.psycopg, "connect", lambda *args, **kwargs: connection)
+    monkeypatch.setattr(main, "connect", lambda *args, **kwargs: connection)
     configured = create_app(Settings(environment="test", cors_origins=("http://localhost:3000",),
                                      log_level="INFO", database_url="postgresql://unused"))
     async def request():
@@ -143,7 +143,7 @@ def test_readiness_requires_checkpoint_form_review_constraints(monkeypatch):
     connection = MagicMock()
     execute = connection.__enter__.return_value.execute
     execute.return_value.fetchone.return_value = {"schema_ready": False}
-    monkeypatch.setattr(main.psycopg, "connect", lambda *args, **kwargs: connection)
+    monkeypatch.setattr(main, "connect", lambda *args, **kwargs: connection)
     configured = create_app(
         Settings(
             environment="test",

@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "revision": 3,
+  "revision": 4,
   "stable_key": "g5-lesson-04",
   "course_key": "g3-sec1-math",
   "unit_key": "g3-sec1-g5",
   "position": 4,
   "status": "draft",
   "title": "Conversion between square and cubic metric units",
-  "summary": "Apply squared and cubed conversion factors to areas and volumes.",
+  "summary": "Convert areas between mm², cm² and m², and volumes between mm³, cm³, m³ and litres, using squared and cubed conversion factors, and use them in problems with mixed units.",
   "outcomes": [
     "5.4"
   ],
@@ -16,37 +16,73 @@
   ],
   "estimated_minutes": 55,
   "objectives": [
-    "Distinguish linear, square and cubic conversion factors.",
-    "Convert reliably between cm² and m².",
-    "Convert reliably between cm³ and m³."
+    "Explain why 1 m = 100 cm gives 1 m² = 10000 cm² and 1 m³ = 1000000 cm³, and tell linear, square and cubic conversion factors apart.",
+    "Convert areas between mm², cm² and m², and volumes between mm³, cm³, m³ and litres, in both directions.",
+    "Solve area and volume problems with lengths in mixed units, by changing the lengths to one unit first, and check by converting the answer another way."
   ],
   "mastery_policy_key": "g5-default-v1",
   "sections": [
     {
-      "stable_key": "g5-54-method",
+      "stable_key": "g5-04-key-ideas",
       "position": 1,
       "type": "explanation",
-      "title": "Core method",
+      "title": "Key ideas: lengths, then squares",
       "blocks": [
         {
           "type": "text",
-          "text": "Apply squared and cubed conversion factors to areas and volumes. Keep every measurement in compatible units before substituting."
+          "text": "The length units:"
         },
         {
           "type": "display_math",
-          "latex": "1\\text{ m}^2=10\\,000\\text{ cm}^2,\\qquad1\\text{ m}^3=1\\,000\\,000\\text{ cm}^3"
+          "latex": "1 \\text{ cm} = 10 \\text{ mm}, \\qquad 1 \\text{ m} = 100 \\text{ cm}, \\qquad 1 \\text{ km} = 1000 \\text{ m}"
+        },
+        {
+          "type": "text",
+          "text": "Area units are squares. A square 1 m by 1 m is also 100 cm by 100 cm. It holds 100 rows of 100 squares of 1 cm², so"
+        },
+        {
+          "type": "display_math",
+          "latex": "1 \\text{ m}^2 = 100 \\times 100 \\text{ cm}^2 = 10000 \\text{ cm}^2"
+        },
+        {
+          "type": "text",
+          "text": "In the same way, a square 1 cm by 1 cm is 10 mm by 10 mm:"
+        },
+        {
+          "type": "display_math",
+          "latex": "1 \\text{ cm}^2 = 10 \\times 10 \\text{ mm}^2 = 100 \\text{ mm}^2"
+        },
+        {
+          "type": "text",
+          "text": "Rule: the area factor is the length factor squared. The length factor 100 becomes "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100^2 = 10000"
+        },
+        {
+          "type": "text",
+          "text": " for areas.\nWhy it is not 100: each of the two lengths of the square is multiplied by 100, so the area is multiplied by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100 \\times 100"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ]
     },
     {
-      "stable_key": "g5-lesson-04-visual",
+      "stable_key": "g5-04-volume",
       "position": 2,
       "type": "explanation",
-      "title": "Read the diagram",
+      "title": "Cubes, and litres",
       "blocks": [
         {
           "type": "text",
-          "text": "The diagram shows a cube with edges of 1 m, written as 100 cm. For lengths, apply the factor once: 1 m = 100 cm. For areas, apply it twice (square it): one face is 100 cm by 100 cm, so 1 m² = 100² = 10 000 cm². For volumes, apply it three times (cube it): the cube holds 100 × 100 × 100 = 1 000 000 cm³, so 1 m³ = 1 000 000 cm³."
+          "text": "Volume units are cubes. The cube below has edges of 1 m, which is 100 cm.\n"
         },
         {
           "type": "asset_ref",
@@ -54,68 +90,91 @@
         },
         {
           "type": "text",
-          "text": "The same idea works for millimetres. Since 1 cm = 10 mm, 1 cm² = 10² = 100 mm² and 1 cm³ = 10³ = 1 000 mm³. For capacity, 1 litre = 1 000 cm³ and 1 millilitre = 1 cm³."
+          "text": "It holds 100 layers, each of 100 rows of 100 cubes of 1 cm³:"
+        },
+        {
+          "type": "display_math",
+          "latex": "1 \\text{ m}^3 = 100 \\times 100 \\times 100 \\text{ cm}^3 = 1000000 \\text{ cm}^3"
+        },
+        {
+          "type": "display_math",
+          "latex": "1 \\text{ cm}^3 = 10 \\times 10 \\times 10 \\text{ mm}^3 = 1000 \\text{ mm}^3"
+        },
+        {
+          "type": "text",
+          "text": "Rule: the volume factor is the length factor cubed.\nCapacity is measured in litres (l) and millilitres (ml):"
+        },
+        {
+          "type": "display_math",
+          "latex": "1 \\text{ l} = 1000 \\text{ ml} = 1000 \\text{ cm}^3, \\qquad 1 \\text{ m}^3 = 1000000 \\text{ cm}^3 = 1000 \\text{ l}"
+        },
+        {
+          "type": "text",
+          "text": "So 1 ml is the same as 1 cm³."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{l|c|c|c} \\text{from} \\to \\text{to} & \\text{length} & \\text{area} & \\text{volume} \\\\ \\hline \\text{cm} \\to \\text{mm} & \\times 10 & \\times 100 & \\times 1000 \\\\ \\text{m} \\to \\text{cm} & \\times 100 & \\times 10000 & \\times 1000000 \\end{array}"
         }
       ]
     },
     {
-      "stable_key": "g5-lesson-04-reasoning",
+      "stable_key": "g5-04-direction",
       "position": 3,
       "type": "explanation",
-      "title": "Reasoning method",
+      "title": "Multiply or divide?",
       "blocks": [
         {
           "type": "text",
-          "text": "Write the conversion as a power before multiplying. Moving to a smaller unit increases the numerical value; moving to a larger unit decreases it. Convert all dimensions before using an area or volume formula, rather than converting the final result inconsistently."
+          "text": "Big unit to small unit: multiply. You need more of the small units.\nSmall unit to big unit: divide. You need fewer of the big units.\nExample: 3 m² is a lot of cm², so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 \\text{ m}^2 = 3 \\times 10000 = 30000 \\text{ cm}^2"
+        },
+        {
+          "type": "text",
+          "text": ". And 2500 cm² is less than one m², so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2500 \\text{ cm}^2 = 2500 \\div 10000 = 0.25 \\text{ m}^2"
+        },
+        {
+          "type": "text",
+          "text": ".\nDoing it by hand: to multiply by 10000, move the decimal point 4 places to the right. To divide by 10000, move it 4 places to the left. For 1000000 it is 6 places."
+        },
+        {
+          "type": "display_math",
+          "latex": "0.4 \\times 1000000 = 400000, \\qquad 45000 \\div 1000000 = 0.045"
+        },
+        {
+          "type": "text",
+          "text": "A sense check: the answer in the smaller unit is always the bigger number."
         }
       ]
     },
     {
-      "stable_key": "g5-54-example",
+      "stable_key": "g5-04-method",
       "position": 4,
-      "type": "worked_example",
-      "title": "Worked example: square metres to square centimetres",
-      "prompt": [
+      "type": "explanation",
+      "title": "A method that works every time",
+      "blocks": [
         {
           "type": "text",
-          "text": "Convert 2.5 m² to cm²."
+          "text": "Step 1. Look at the units. Is it a length, an area (², two lengths) or a volume (³, three lengths)?\nStep 2. Find the length factor: 10 for cm and mm, 100 for m and cm, 1000 for km and m.\nStep 3. Square it for an area, or cube it for a volume.\nStep 4. Big to small: multiply. Small to big: divide.\nStep 5. When a question mixes units, change every length to one unit before you multiply. This is usually the safest way.\nStep 6. Check by converting the answer back, or by working the problem in the other unit."
         }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Square the length factor: 1 m² = 100² cm² = 10 000 cm²."
-            },
-            {
-              "type": "display_math",
-              "latex": "2.5\\times10\\,000=25\\,000"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "2.5\\text{ m}^2=25\\,000\\text{ cm}^2"
-            }
-          ]
-        }
-      ],
-      "verification_note": "Changing to a smaller unit gives a larger number. Using the length factor 100 alone would give 250, which is 100 times too small."
+      ]
     },
     {
-      "stable_key": "g5-lesson-04-example-2",
+      "stable_key": "g5-04-example-1",
       "position": 5,
       "type": "worked_example",
-      "title": "Worked example: cubic metres to litres",
+      "title": "Example 1 (basic): big unit to small unit",
       "prompt": [
         {
           "type": "text",
-          "text": "Convert 0.024 m³ to cm³ and then to litres."
+          "text": "Convert each one. Answer each part.\n(a) 3 m² to cm².\n(b) 4.5 cm² to mm².\n(c) 0.7 m³ to cm³.\n(d) 2 cm³ to mm³."
         }
       ],
       "steps": [
@@ -124,11 +183,19 @@
           "content": [
             {
               "type": "text",
-              "text": "Cube the length factor: 1 m³ = 1 000 000 cm³."
+              "text": "(a) For areas, m to cm is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\times 10000"
+            },
+            {
+              "type": "text",
+              "text": "."
             },
             {
               "type": "display_math",
-              "latex": "0.024\\times1\\,000\\,000=24\\,000\\text{ cm}^3"
+              "latex": "3 \\times 10000 = 30000 \\text{ cm}^2"
             }
           ]
         },
@@ -137,38 +204,76 @@
           "content": [
             {
               "type": "text",
-              "text": "Since 1 litre = 1 000 cm³, divide by 1 000."
+              "text": "(b) For areas, cm to mm is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\times 100"
+            },
+            {
+              "type": "text",
+              "text": "."
             },
             {
               "type": "display_math",
-              "latex": "24\\,000\\div1\\,000=24\\text{ litres}"
+              "latex": "4.5 \\times 100 = 450 \\text{ mm}^2"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) For volumes, m to cm is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\times 1000000"
+            },
+            {
+              "type": "text",
+              "text": ". Move the point 6 places right."
+            },
+            {
+              "type": "display_math",
+              "latex": "0.7 \\times 1000000 = 700000 \\text{ cm}^3"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(d) For volumes, cm to mm is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\times 1000"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "2 \\times 1000 = 2000 \\text{ mm}^3"
             }
           ]
         }
       ],
-      "verification_note": "0.024 m³ is 24 dm³, and each dm³ (a 10 cm cube) is one litre."
-    },
-    {
-      "stable_key": "g5-lesson-04-pitfalls",
-      "position": 6,
-      "type": "explanation",
-      "title": "Common errors and checks",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "Do not use the linear factor 100 for area or volume. Attach the exponent to the conversion factor. A quick direction check catches many errors: the number of square centimetres in one square metre must be much greater than one."
-        }
-      ]
+      "verification_note": "Check each one by going back: 30000 ÷ 10000 = 3; 450 ÷ 100 = 4.5; 700000 ÷ 1000000 = 0.7; 2000 ÷ 1000 = 2. Each answer is bigger than the number we started with, as it must be when the unit gets smaller."
     },
     {
       "stable_key": "g5-54-recall",
-      "position": 7,
+      "position": 6,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: cubic metres to cubic centimetres",
       "prompt": [
         {
           "type": "text",
-          "text": "Convert 0.4 m³ to cm³."
+          "text": "Convert 0.4 m³ to cm³. Type the number only, without spaces or commas inside it."
         }
       ],
       "response": {
@@ -183,20 +288,103 @@
       },
       "feedback": [
         {
+          "type": "inline_math",
+          "latex": "1 \\text{ m}^3 = 100 \\times 100 \\times 100 = 1000000 \\text{ cm}^3"
+        },
+        {
           "type": "text",
-          "text": "Multiply by 1 000 000: 0.4 m³ = 400 000 cm³."
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.4 \\text{ m}^3 = 0.4 \\times 1000000 = 400000 \\text{ cm}^3"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 40, which uses the length factor 100. Another is 4000, which uses the area factor 10000."
         }
       ]
+    },
+    {
+      "stable_key": "g5-04-example-2",
+      "position": 7,
+      "type": "worked_example",
+      "title": "Example 2: small unit to big unit",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Convert each one. Answer each part.\n(a) 2500 cm² to m².\n(b) 350 mm² to cm².\n(c) 45000 cm³ to m³.\n(d) 2400 cm³ to litres."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Divide by 10000. Move the point 4 places left."
+            },
+            {
+              "type": "display_math",
+              "latex": "2500 \\div 10000 = 0.25 \\text{ m}^2"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Divide by 100."
+            },
+            {
+              "type": "display_math",
+              "latex": "350 \\div 100 = 3.5 \\text{ cm}^2"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Divide by 1000000. Move the point 6 places left."
+            },
+            {
+              "type": "display_math",
+              "latex": "45000 \\div 1000000 = 0.045 \\text{ m}^3"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(d) 1 litre is 1000 cm³."
+            },
+            {
+              "type": "display_math",
+              "latex": "2400 \\div 1000 = 2.4 \\text{ litres}"
+            },
+            {
+              "type": "text",
+              "text": "Why it is 1000 and not 1000000: a litre is much smaller than a cubic metre. A cubic metre holds 1000 litres."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check by going back: 0.25 × 10000 = 2500; 3.5 × 100 = 350; 0.045 × 1000000 = 45000; 2.4 × 1000 = 2400. Each answer is smaller than the number we started with, because the unit got bigger."
     },
     {
       "stable_key": "g5-54-recall-mm",
       "position": 8,
       "type": "active_recall",
-      "title": "Check your understanding: millimetres",
+      "title": "Quick check: square millimetres to square centimetres",
       "prompt": [
         {
           "type": "text",
-          "text": "Convert 350 mm² to cm²."
+          "text": "Convert 350 mm² to cm². Type the number only, without spaces or commas inside it."
         }
       ],
       "response": {
@@ -211,24 +399,665 @@
       },
       "feedback": [
         {
+          "type": "inline_math",
+          "latex": "1 \\text{ cm}^2 = 10 \\times 10 = 100 \\text{ mm}^2"
+        },
+        {
           "type": "text",
-          "text": "1 cm² = 10² mm² = 100 mm², so divide by 100: 350 mm² = 3.5 cm²."
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "350 \\text{ mm}^2 = 350 \\div 100 = 3.5 \\text{ cm}^2"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 35, which divides by the length factor 10. Another is 35000, which multiplies instead of dividing."
         }
       ]
     },
     {
-      "stable_key": "g5-lesson-04-summary",
+      "stable_key": "g5-04-example-3",
       "position": 9,
-      "type": "summary",
-      "title": "Method checklist",
-      "blocks": [
+      "type": "worked_example",
+      "title": "Example 3: mixed units in an area",
+      "prompt": [
         {
           "type": "text",
-          "text": "Length: × 100 for m to cm. Area: × 100² = 10 000. Volume: × 100³ = 1 000 000. For cm to mm, use 10, 10² = 100 and 10³ = 1 000."
+          "text": "A table top is a rectangle 2.5 m long and 40 cm wide. Answer each part.\n(a) Find its area in cm².\n(b) Find its area in m².\n(c) Show that the two answers agree."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Change the length to cm first: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2.5 \\text{ m} = 250 \\text{ cm}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "250 \\times 40 = 10000 \\text{ cm}^2"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Change the width to m first: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "40 \\text{ cm} = 0.4 \\text{ m}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "2.5 \\times 0.4 = 1 \\text{ m}^2"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1 \\text{ m}^2 = 10000 \\text{ cm}^2"
+            },
+            {
+              "type": "text",
+              "text": ", so the two answers are the same area.\nWhy we cannot work out "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2.5 \\times 40 = 100"
+            },
+            {
+              "type": "text",
+              "text": ": one length is in m and the other in cm. The answer 100 is in no proper unit."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check (b) by hand: 2.5 × 0.4 = 25 × 4 ÷ 100 = 100 ÷ 100 = 1."
+    },
+    {
+      "stable_key": "g5-04-check-area",
+      "position": 10,
+      "type": "active_recall",
+      "title": "Quick check: mixed units",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A rectangle is 1.2 m long and 50 cm wide. Find its area in m². Type the number only, without spaces or commas inside it."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "0.6",
+        "canonical_latex": "0.6",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Change 50 cm to 0.5 m. The area is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1.2 \\times 0.5 = 0.6"
         },
         {
           "type": "text",
-          "text": "Multiply when changing to a smaller unit and divide when changing to a larger one, then check that the direction makes sense. 1 litre = 1 000 cm³."
+          "text": " m². Check in cm: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "120 \\times 50 = 6000"
+        },
+        {
+          "type": "text",
+          "text": " cm², and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6000 \\div 10000 = 0.6"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 60, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1.2 \\times 50"
+        },
+        {
+          "type": "text",
+          "text": ", which mixes the units. Another is 6000, which is the area in cm²."
+        }
+      ]
+    },
+    {
+      "stable_key": "g5-04-example-4",
+      "position": 11,
+      "type": "worked_example",
+      "title": "Example 4: filling a tank",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A tank is a cuboid 2 m long, 1.5 m wide and 40 cm deep. There is no diagram. Answer each part.\n(a) Find its volume in m³.\n(b) How many litres does it hold?\n(c) Water flows in at 20 litres per minute. How long does it take to fill the empty tank?"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Change 40 cm to 0.4 m."
+            },
+            {
+              "type": "display_math",
+              "latex": "V = 2 \\times 1.5 \\times 0.4 = 3 \\times 0.4 = 1.2 \\text{ m}^3"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) 1 m³ = 1000 litres."
+            },
+            {
+              "type": "display_math",
+              "latex": "1.2 \\times 1000 = 1200 \\text{ litres}"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c)"
+            },
+            {
+              "type": "display_math",
+              "latex": "1200 \\div 20 = 60 \\text{ minutes}"
+            },
+            {
+              "type": "text",
+              "text": "That is 1 hour."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check (b) in cm: 200 × 150 × 40 = 1200000 cm³, and 1200000 ÷ 1000 = 1200 litres. The two ways agree."
+    },
+    {
+      "stable_key": "g5-04-check-litres",
+      "position": 12,
+      "type": "active_recall",
+      "title": "Quick check: cubic metres to litres",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A water tank holds 0.25 m³. How many litres is that? Type the number only, without spaces or commas inside it."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "250",
+        "canonical_latex": "250",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "1 m³ = 1000 litres, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.25 \\times 1000 = 250"
+        },
+        {
+          "type": "text",
+          "text": " litres. A common wrong answer is 250000, which is the volume in cm³, not litres. Another is 2.5, from multiplying by 10."
+        }
+      ]
+    },
+    {
+      "stable_key": "g5-04-example-5",
+      "position": 13,
+      "type": "worked_example",
+      "title": "Example 5: tiling a floor",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A floor is 3 m by 2.4 m. It is covered with square tiles of side 20 cm. There is no diagram. Answer each part.\n(a) Find the area of one tile in m².\n(b) How many tiles are needed?\n(c) Each tile costs $2.50. Find the total cost."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) One tile is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "20 \\times 20 = 400"
+            },
+            {
+              "type": "text",
+              "text": " cm². Divide by 10000:"
+            },
+            {
+              "type": "display_math",
+              "latex": "400 \\div 10000 = 0.04 \\text{ m}^2"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The floor is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3 \\times 2.4 = 7.2"
+            },
+            {
+              "type": "text",
+              "text": " m²."
+            },
+            {
+              "type": "display_math",
+              "latex": "7.2 \\div 0.04 = 720 \\div 4 = 180 \\text{ tiles}"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "180 \\times 2.50 = 450"
+            },
+            {
+              "type": "text",
+              "text": ", so the cost is $450.\nWhy the units must match: dividing 7.2 m² by 400 cm² would give a wrong number, because the units are different."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check (b) with lengths: 300 cm ÷ 20 cm = 15 tiles along, and 240 cm ÷ 20 cm = 12 tiles across, so 15 × 12 = 180 tiles."
+    },
+    {
+      "stable_key": "g5-04-example-6",
+      "position": 14,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): a box of cubes",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The box in the diagram is a cuboid 1.2 m long, 80 cm wide and 50 cm tall. Small cubes of side 10 cm are packed into it, as the one in the corner shows.\n(a) Find the volume of the box in cm³.\n(b) Find the volume of the box in m³.\n(c) How many litres does the box hold?\n(d) How many small cubes are needed to fill 75% of the box?\n"
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "g5-lesson-04-box"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Change 1.2 m to 120 cm."
+            },
+            {
+              "type": "display_math",
+              "latex": "120 \\times 80 \\times 50 = 480000 \\text{ cm}^3"
+            },
+            {
+              "type": "text",
+              "text": "By hand: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "12 \\times 8 \\times 5 = 480"
+            },
+            {
+              "type": "text",
+              "text": ". The lengths 120, 80 and 50 have one zero each, so put three zeros on the end: 480000."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Divide by 1000000, or change every length to m: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1.2 \\times 0.8 \\times 0.5 = 0.48"
+            },
+            {
+              "type": "text",
+              "text": " m³."
+            },
+            {
+              "type": "display_math",
+              "latex": "480000 \\div 1000000 = 0.48 \\text{ m}^3"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "480000 \\div 1000 = 480"
+            },
+            {
+              "type": "text",
+              "text": " litres. Or: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "0.48 \\times 1000 = 480"
+            },
+            {
+              "type": "text",
+              "text": " litres."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(d) One cube is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "10 \\times 10 \\times 10 = 1000"
+            },
+            {
+              "type": "text",
+              "text": " cm³. The whole box holds "
+            },
+            {
+              "type": "inline_math",
+              "latex": "480000 \\div 1000 = 480"
+            },
+            {
+              "type": "text",
+              "text": " cubes. Check with lengths: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "120 \\div 10 = 12"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "80 \\div 10 = 8"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "50 \\div 10 = 5"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "12 \\times 8 \\times 5 = 480"
+            },
+            {
+              "type": "text",
+              "text": " cubes fit exactly."
+            },
+            {
+              "type": "display_math",
+              "latex": "75\\% \\text{ of } 480 = \\frac{3}{4} \\times 480 = 360 \\text{ cubes}"
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check (b) and (c): 0.48 m³ × 1000 = 480 litres, the same as (c). Check (d): 360 cubes × 1000 cm³ = 360000 cm³, and 360000 ÷ 480000 = 3/4 = 75%."
+    },
+    {
+      "stable_key": "g5-04-mistakes",
+      "position": 15,
+      "type": "explanation",
+      "title": "Common mistakes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: using the length factor for an area.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 \\text{ m}^2 = 300 \\text{ cm}^2"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: a 1 m square is 100 cm by 100 cm, so 1 m² is 10000 cm².\nHow to spot it: look for the little ² and square the factor.\n\nMistake 2: using the area factor for a volume.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.4 \\text{ m}^3 = 4000 \\text{ cm}^3"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: for volume the factor is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "100^3 = 1000000"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.4 \\text{ m}^3 = 400000 \\text{ cm}^3"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: a ³ means three lengths, so three factors of 100.\n\nMistake 3: multiplying when you should divide.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "350 \\text{ mm}^2 = 35000 \\text{ cm}^2"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: cm² is the bigger unit, so you need fewer of them. Divide: 3.5 cm².\nHow to spot it: the answer in the bigger unit must be the smaller number.\n\nMistake 4: multiplying lengths in different units.\nWrong working: \"Area "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 2.5 \\times 40 = 100"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: 2.5 is in m and 40 is in cm.\nHow to spot it: write the unit next to every length before you multiply.\n\nMistake 5: mixing up litres and cubic metres.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "1.2 \\text{ m}^3 = 1.2 \\text{ litres}"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: 1 m³ holds 1000 litres.\nHow to spot it: a litre bottle is small. A cubic metre is a box you could sit in.\n\nMistake 6: thinking 1 litre is 1000000 cm³.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "2400 \\text{ cm}^3 = 2400 \\div 1000000 \\text{ litres}"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: 1 litre is 1000 cm³. The factor 1000000 is for m³.\nHow to spot it: 1 ml = 1 cm³, and 1 litre = 1000 ml.\n\nMistake 7: moving the decimal point the wrong number of places.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "0.4 \\times 1000000 = 40000"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: 1000000 has six zeros, so the point moves 6 places: 400000.\nHow to spot it: count the zeros in the factor, and count the places you moved.\n\nMistake 8: dividing areas in different units.\nWrong working: \"Number of tiles "
+        },
+        {
+          "type": "inline_math",
+          "latex": "= 7.2 \\div 400"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: 7.2 is in m² and 400 is in cm².\nHow to spot it: change both areas to the same unit first, or count the tiles along each side."
+        }
+      ]
+    },
+    {
+      "stable_key": "g5-04-exam-tips",
+      "position": 16,
+      "type": "explanation",
+      "title": "Exam tips: wording, typing and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• m², cm² and mm² are areas: square the length factor.\n• m³, cm³ and mm³ are volumes: cube the length factor.\n• \"Capacity\" or \"litres\" means a volume: 1 litre = 1000 cm³, and 1 m³ = 1000 litres.\n• \"Give your answer in m²\" means the final unit is m², even if the lengths are in cm.\n\nCheck your answer by hand:\n1. Big unit to small unit gives a bigger number. Small to big gives a smaller number.\n2. Convert your answer back. You should get the number you started with.\n3. Work a mixed-unit problem in both units. The answers must agree after converting.\n4. Count the zeros: 100 has 2, 10000 has 4, 1000000 has 6.\n\nTyping answers. Type the number only, for example 400000. Do not put spaces or commas inside a large number. For a decimal, use a decimal point, for example 3.5."
+        }
+      ]
+    },
+    {
+      "stable_key": "g5-04-check-challenge",
+      "position": 17,
+      "type": "active_recall",
+      "title": "Challenge check: the depth of a tank",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "A cuboid tank has a base 1.5 m by 80 cm. It holds 600 litres when full. Find its depth in cm. Type the number only, without spaces or commas inside it."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "50",
+        "canonical_latex": "50\\text{ cm}",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "cm",
+          "accepted": [
+            "cm",
+            "centimetres",
+            "centimeters"
+          ],
+          "required": false
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Work in cm. The base is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "150 \\times 80 = 12000"
+        },
+        {
+          "type": "text",
+          "text": " cm². The volume is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "600 \\times 1000 = 600000"
+        },
+        {
+          "type": "text",
+          "text": " cm³. So the depth is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "600000 \\div 12000 = 600 \\div 12 = 50"
+        },
+        {
+          "type": "text",
+          "text": " cm. Check in m: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1.5 \\times 0.8 \\times 0.5 = 0.6"
+        },
+        {
+          "type": "text",
+          "text": " m³, which is 600 litres. A common wrong answer is 0.5, the depth in m, not cm. Another is 5, from using 600 litres as 60000 cm³."
+        }
+      ]
+    },
+    {
+      "stable_key": "g5-04-summary",
+      "position": 18,
+      "type": "summary",
+      "title": "Summary: converting units on one screen",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Length: 1 cm = 10 mm, 1 m = 100 cm, 1 km = 1000 m.\n\nArea: square the length factor. 1 cm² = 100 mm², 1 m² = 10000 cm².\n\nVolume: cube the length factor. 1 cm³ = 1000 mm³, 1 m³ = 1000000 cm³.\n\nCapacity: 1 litre = 1000 cm³ = 1000 ml, 1 ml = 1 cm³, 1 m³ = 1000 litres.\n\nDirection: big unit to small unit, multiply. Small unit to big unit, divide.\n\nMixed units: change every length to one unit before multiplying. Check by working in the other unit, or by converting back."
         }
       ]
     }
@@ -238,7 +1067,7 @@
       "asset_key": "g5-lesson-04-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g5-lesson-04-conversion-r3.svg",
+      "path": "assets/g5-lesson-04-conversion-r4.svg",
       "alt_text": "A cuboid with edges 100 cm, 100 cm and 100 cm. Hidden edges are dashed. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-sec1-mensuration-svg-v1",
@@ -481,14 +1310,405 @@
       "sha256": "fda9720565236a72cc7d0ea4a482555f99b019fd34b8cd925e2ff236ba587673",
       "width": 600,
       "height": 398
+    },
+    {
+      "asset_key": "g5-lesson-04-box",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g5-lesson-04-box-r4.svg",
+      "alt_text": "A cuboid box with edges 1.2 m, 80 cm and 50 cm, and hidden edges dashed. One small cube of side 10 cm sits in the front bottom corner. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-sec1-mensuration-svg-v1",
+        "diagram_kind": "cuboid",
+        "lesson_key": "g5-lesson-04",
+        "template": "box_with_cube",
+        "inputs": {
+          "length": {
+            "value": 1.2,
+            "unit": "m"
+          },
+          "depth": {
+            "value": 80,
+            "unit": "cm"
+          },
+          "height": {
+            "value": 50,
+            "unit": "cm"
+          },
+          "cube": {
+            "value": 10,
+            "unit": "cm"
+          },
+          "percent": 75.0
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "length": {
+            "value": 1.2,
+            "unit": "m"
+          },
+          "depth": {
+            "value": 80,
+            "unit": "cm"
+          },
+          "height": {
+            "value": 50,
+            "unit": "cm"
+          },
+          "cube": {
+            "value": 10,
+            "unit": "cm"
+          }
+        },
+        "forbidden_visible_labels": [
+          "360",
+          "480000",
+          "360000",
+          "1000",
+          "120",
+          "12",
+          "8",
+          "5",
+          "480"
+        ],
+        "unknowns": [],
+        "drawn_scale": 2.3992,
+        "depth_factor": 0.5,
+        "figures": [
+          {
+            "type": "cuboid",
+            "vertices": {
+              "F1": "F1",
+              "F2": "F2",
+              "F3": "F3",
+              "F4": "F4",
+              "B1": "B1",
+              "B2": "B2",
+              "B3": "B3",
+              "B4": "B4"
+            },
+            "hidden_vertex": "B1",
+            "segments": [
+              "B1B2",
+              "B1B4",
+              "F1B1",
+              "F1F2",
+              "F2F3",
+              "F3F4",
+              "F4F1",
+              "F2B2",
+              "B2B3",
+              "F3B3",
+              "B3B4",
+              "F4B4"
+            ]
+          },
+          {
+            "type": "cuboid",
+            "vertices": {
+              "F1": "cF1",
+              "F2": "cF2",
+              "F3": "cF3",
+              "F4": "cF4",
+              "B2": "cB2",
+              "B3": "cB3",
+              "B4": "cB4"
+            },
+            "hidden_vertex": null,
+            "cube": true,
+            "segments": [
+              "cF2cF3",
+              "cF3cF4",
+              "cF2cB2",
+              "cB2cB3",
+              "cF3cB3",
+              "cB3cB4",
+              "cF4cB4"
+            ]
+          }
+        ],
+        "measures": [
+          {
+            "segment": "F1F2",
+            "label": "1.2 m",
+            "factor": 1.0,
+            "value": 120.0
+          },
+          {
+            "segment": "F4F1",
+            "label": "50 cm",
+            "factor": 1.0,
+            "value": 50.0
+          },
+          {
+            "segment": "F2B2",
+            "label": "80 cm",
+            "factor": 0.5,
+            "value": 80.0
+          },
+          {
+            "segment": "cF2cF3",
+            "label": "10 cm",
+            "factor": 1.0,
+            "value": 10.0
+          }
+        ],
+        "captions": [],
+        "shades": [
+          "right-face",
+          "top-face",
+          "front-face",
+          "cright-face",
+          "ctop-face",
+          "cfront-face"
+        ],
+        "viewbox": [
+          600.0,
+          300.0
+        ],
+        "points": {
+          "F1": [
+            116.74,
+            205.01
+          ],
+          "F2": [
+            404.65,
+            205.01
+          ],
+          "F3": [
+            404.65,
+            85.05
+          ],
+          "F4": [
+            116.74,
+            85.05
+          ],
+          "B2": [
+            483.26,
+            149.96
+          ],
+          "B3": [
+            483.26,
+            30.0
+          ],
+          "B4": [
+            195.35,
+            30.0
+          ],
+          "B1": [
+            195.35,
+            149.96
+          ],
+          "cF1": [
+            116.74,
+            205.01
+          ],
+          "cF2": [
+            140.73,
+            205.01
+          ],
+          "cF3": [
+            140.73,
+            181.01
+          ],
+          "cF4": [
+            116.74,
+            181.01
+          ],
+          "cB2": [
+            150.56,
+            198.13
+          ],
+          "cB3": [
+            150.56,
+            174.13
+          ],
+          "cB4": [
+            126.57,
+            174.13
+          ]
+        },
+        "segments": [
+          {
+            "key": "B1B2",
+            "from": "B1",
+            "to": "B2",
+            "hidden": true,
+            "role": "edge"
+          },
+          {
+            "key": "B1B4",
+            "from": "B1",
+            "to": "B4",
+            "hidden": true,
+            "role": "edge"
+          },
+          {
+            "key": "F1B1",
+            "from": "F1",
+            "to": "B1",
+            "hidden": true,
+            "role": "edge"
+          },
+          {
+            "key": "F1F2",
+            "from": "F1",
+            "to": "F2",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "F2F3",
+            "from": "F2",
+            "to": "F3",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "F3F4",
+            "from": "F3",
+            "to": "F4",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "F4F1",
+            "from": "F4",
+            "to": "F1",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "F2B2",
+            "from": "F2",
+            "to": "B2",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "B2B3",
+            "from": "B2",
+            "to": "B3",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "F3B3",
+            "from": "F3",
+            "to": "B3",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "B3B4",
+            "from": "B3",
+            "to": "B4",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "F4B4",
+            "from": "F4",
+            "to": "B4",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "cF2cF3",
+            "from": "cF2",
+            "to": "cF3",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "cF3cF4",
+            "from": "cF3",
+            "to": "cF4",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "cF2cB2",
+            "from": "cF2",
+            "to": "cB2",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "cB2cB3",
+            "from": "cB2",
+            "to": "cB3",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "cF3cB3",
+            "from": "cF3",
+            "to": "cB3",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "cB3cB4",
+            "from": "cB3",
+            "to": "cB4",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "cF4cB4",
+            "from": "cF4",
+            "to": "cB4",
+            "hidden": false,
+            "role": "edge"
+          }
+        ],
+        "right_angles": [],
+        "leaders": [
+          {
+            "target": "segment:cF2cF3",
+            "from": [
+              140.73,
+              193.01
+            ],
+            "to": [
+              185.78,
+              186.25
+            ]
+          }
+        ],
+        "labels": [
+          {
+            "text": "1.2 m",
+            "target": "segment:F1F2"
+          },
+          {
+            "text": "50 cm",
+            "target": "segment:F4F1"
+          },
+          {
+            "text": "80 cm",
+            "target": "segment:F2B2"
+          },
+          {
+            "text": "10 cm",
+            "target": "segment:cF2cF3"
+          }
+        ],
+        "relationships": [],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "d9a42760b7323ebdfd742f1d737a2f106cee980237a4ba3abd02cc3f427cc794",
+      "width": 600,
+      "height": 300
     }
   ],
   "provenance": {
     "authoring_method": "original_authored",
-    "created_at": "2026-10-13T11:30:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "created_at": "2026-10-13T10:30:00+08:00",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Diagram regenerated from the content data with nextscholar-sec1-mensuration-svg-v1; awaiting Mathematics and editorial review."
+    "review_notes": "Revision 4: full lesson notes rewritten to the pilot standard (December 2026). Uses G5 Lessons 1 to 3 (areas, prisms and cuboids), primary-school length units and 1 litre = 1000 cm³, and N1 (multiplying and dividing decimals by powers of 10). Numbers are written without digit grouping, for example 1000000. Costs are in dollars. Two checked mensuration diagrams: a cube with edges of 100 cm (kept, drawn again) and a box 1.2 m by 80 cm by 50 cm with a 10 cm cube in one corner (box_with_cube, new). The checks g5-54-recall and g5-54-recall-mm keep their stable keys and questions. Awaiting founder approval and Mathematics and editorial review."
   }
 }

@@ -97,9 +97,13 @@ export const TOPIC_STATUS: Record<TopicStatus, string> = { not_yet: "Not yet", c
 /** Same cut-offs as the bands: under 50% not yet, under 80% close, else ready. */
 export const statusOf = (pct: number): TopicStatus => (pct < 50 ? "not_yet" : pct < 80 ? "close" : "ready");
 
+/** Every topic is Ready: the report has no weak spot to name (glitch maths #8). */
+export const noWeakSpot = (r: { groups: GroupScore[] }) => r.groups.length > 0 && r.groups.every((g) => statusOf(g.pct) === "ready");
+
 /** The tutor's read: 2 to 3 plain sentences on where the student stands and what to do first. */
 export function tutorsRead(r: ReadinessResult): string {
   const start = r.start ?? r.recs[0], pct = Math.round(r.pct);
+  if (noWeakSpot(r)) return `You're ahead: ${pct}% of the marks, and every topic is ready. There is no weak spot to fix first, so keep your marks fresh with practice. This shows where to start; it doesn't predict the scholarship result.`;
   const one = r.band === "ahead"
     ? `You're ahead: ${pct}% of the marks. Level 1 is mostly secure, so the Level 2 topics are where your next marks are.`
     : r.band === "on_track"

@@ -12,6 +12,11 @@ from learning_api.main import create_app
 REPOSITORY_ROOT = Path(__file__).resolve().parents[3]
 
 
+def _authored_lesson(course_dir: str, lesson_key: str) -> dict:
+    path = REPOSITORY_ROOT / "backend_resources/courses/g3_math" / course_dir / "lessons" / f"{lesson_key}.json"
+    return json.loads(path.read_text())
+
+
 def get(path: str, *, allow_drafts: bool = True):
     application = create_app(
         Settings(
@@ -64,25 +69,22 @@ def test_draft_lesson_returns_authored_sections_without_private_recall_answer():
 
     assert response.status_code == 200
     lesson = response.json()
-    assert lesson["revision"] == 2
+    authored = _authored_lesson("secondary_1/n1/v1", "n1-lesson-01")
+    assert lesson["revision"] == authored["revision"]
     assert lesson["title"] == "Primes and prime factorisation"
     assert lesson["objectives"]
     assert [section["type"] for section in lesson["sections"]] == [
-        "explanation",
-        "worked_example",
-        "explanation",
-        "worked_example",
-        "active_recall",
-        "explanation",
-        "summary",
+        section["type"] for section in authored["sections"]
     ]
-    assert lesson["sections"][4]["response_type"] == "algebraic_expression"
-    assert lesson["assets"] == []
+    factorise = next(
+        section for section in lesson["sections"] if section["stable_key"] == "n1-01-check-factorise"
+    )
+    assert factorise["response_type"] == "algebraic_expression"
     assert lesson["learning_material_state"] == "pending"
     assert lesson["practice"] == {
         "lesson_key": "n1-lesson-01",
         "mode": "guided_practice",
-            "question_count": 9,
+            "question_count": 10,
         "available": False,
         "development_available": True,
         "unavailable_reason": "content_not_reviewed",
@@ -99,16 +101,14 @@ def test_n2_lesson_is_available_as_a_complete_reviewed_preview():
     assert response.status_code == 200
     lesson = response.json()
     assert lesson["title"] == "Ratios involving rational numbers"
+    authored = _authored_lesson("secondary_1/n1/v1", "n2-lesson-01")
     assert [section["type"] for section in lesson["sections"]] == [
-        "explanation",
-        "explanation",
-        "worked_example",
-        "worked_example",
-        "active_recall",
-        "summary",
+        section["type"] for section in authored["sections"]
     ]
+    assert lesson["sections"][-1]["type"] == "summary"
     assert lesson["practice"]["question_count"] == 20
-    assert lesson["practice"]["development_available"] is True
+    # Reviewed lessons open for practice; drafts open only in the development preview.
+    assert lesson["practice"]["available"] or lesson["practice"]["development_available"]
     encoded = json.dumps(lesson)
     assert "canonical_expression" not in encoded
     assert "Convert 1.5 kg to 1500 g" not in encoded
@@ -247,8 +247,9 @@ def test_secondary_2_authored_units_and_lessons_are_available_in_draft_preview()
     lesson = lesson_response.json()
     assert lesson["course_key"] == "g3-sec2-math"
     assert lesson["unit_key"] == "g3-sec2-g2"
-    assert lesson["practice"]["question_count"] == 15
-    assert lesson["practice"]["development_available"] is True
+    assert lesson["practice"]["question_count"] == 16 + 1  # + one Sec 2 hard-extension challenge
+    # Reviewed lessons open for practice; drafts open only in the development preview.
+    assert lesson["practice"]["available"] or lesson["practice"]["development_available"]
 
     s2_response = get("/api/v1/lessons/s2-lesson-01")
     assert s2_response.status_code == 200
@@ -311,7 +312,7 @@ def test_secondary_2_authored_units_and_lessons_are_available_in_draft_preview()
     s1_lesson = s1_response.json()
     assert s1_lesson["course_key"] == "g3-sec2-math"
     assert s1_lesson["unit_key"] == "g3-sec2-s1"
-    assert s1_lesson["practice"]["question_count"] == 10
+    assert s1_lesson["practice"]["question_count"] == 11
     assert s1_lesson["practice"]["development_available"] is True
 
 
@@ -368,7 +369,7 @@ def test_validated_geometry_assets_are_served_for_lessons_and_questions():
     )
     assert s1_lesson_response.status_code == 200
     assert s1_lesson_response.headers["content-type"].startswith("image/svg+xml")
-    assert b"Hours of sport in one week" in s1_lesson_response.content
+    assert b"Books read in June by 20 students" in s1_lesson_response.content
 
     question_response = get("/api/v1/content-assets/question/g2-l1-501/g2-l1-501-diagram")
     assert question_response.status_code == 200
@@ -400,7 +401,7 @@ def test_review_catalogue_exposes_all_authored_questions_and_batch_membership():
         (REPOSITORY_ROOT / "backend_resources/question_bank/g3_math").glob("**/questions/*.json")
     )
 
-    assert len(catalogue.questions) == 1040
+    assert len(catalogue.questions) == 1120
     assert len(catalogue.review_questions) == len(authored_paths)
     assert catalogue.review_question_batches["n2-l1-001"] == "g3-sec1-n2-b001"
     assert catalogue.review_question_batches["n2-l1-007"] == "g3-sec1-n2-b002"

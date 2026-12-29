@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 
-import { planGate, planStore } from "./plan-store";
+import { lockFromApiError, planGate, planStore } from "./plan-store";
 import type { LockReason, PlanKind } from "./plan-rules";
 
 /* audit F-19: the one gate every button goes through */
@@ -25,7 +25,10 @@ describe("planGate", () => {
   const locked: [string, LockReason][] = [
     ["tutor", "tutor"],
     ["checkpoint:n1", "checkpoint"],
-    ["english-checkpoint:E1", "checkpoint"],
+    ["english-checkpoint:E1", "english"],
+    ["english-lesson:E1:1", "english"],
+    ["english-mocks", "mocks"],
+    ["gat-home", "gat"],
     ["lesson:n1:1", "lesson"],
     ["practise:n3:4", "lesson"],
     ["retry:n2:2", "lesson"],
@@ -58,5 +61,21 @@ describe("planGate", () => {
     planGate("tutor");
     planStore.setKind("full");
     expect(planStore.get().lock).toBeNull();
+  });
+});
+
+describe("lockFromApiError", () => {
+  it("opens the sheet for the server's plan errors, and leaves other errors alone", () => {
+    planStore.setKind("free");
+    expect(lockFromApiError({ code: "plan_upgrade_required", details: { feature: "gat" } })).toBe(true);
+    expect(planStore.get().lock?.reason).toBe("gat");
+    expect(lockFromApiError({ code: "plan_upgrade_required", details: { feature: "all_lessons" } })).toBe(true);
+    expect(planStore.get().lock?.reason).toBe("lesson");
+    expect(lockFromApiError({ code: "worked_solution_limit_reached", details: { resets_at: "2026-12-20T17:00:00Z" } })).toBe(true);
+    expect(planStore.get().lock?.reason).toBe("solutions");
+    expect(planStore.get().serverLeft).toBe(0);
+    expect(lockFromApiError({ code: "question_not_current" })).toBe(false);
+    expect(lockFromApiError(new Error("network"))).toBe(false);
+    expect(lockFromApiError(null)).toBe(false);
   });
 });

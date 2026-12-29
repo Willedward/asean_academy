@@ -500,10 +500,32 @@ class SvgText:
     y: float
     font_size: float
     anchor: str
+    transform: str = ""
 
     @property
     def box(self) -> Box:
-        return text_box(self.x, self.y, self.text, self.font_size, self.anchor)
+        box = text_box(self.x, self.y, self.text, self.font_size, self.anchor)
+        match = _ROTATE.fullmatch(self.transform.strip())
+        if match is None:
+            return box
+        # rotate(angle cx cy), as used for a y-axis title: the box of the rotated corners.
+        angle = math.radians(float(match.group(1)))
+        cx = float(match.group(2) or 0)
+        cy = float(match.group(3) or 0)
+        corners = [(box.x0, box.y0), (box.x1, box.y0), (box.x0, box.y1), (box.x1, box.y1)]
+        turned = [
+            (
+                cx + (x - cx) * math.cos(angle) - (y - cy) * math.sin(angle),
+                cy + (x - cx) * math.sin(angle) + (y - cy) * math.cos(angle),
+            )
+            for x, y in corners
+        ]
+        xs, ys = [x for x, _ in turned], [y for _, y in turned]
+        return Box(min(xs), min(ys), max(xs), max(ys))
+
+
+_NUMBER = r"[-+]?(?:\d+(?:\.\d*)?|\.\d+)"
+_ROTATE = re.compile(rf"rotate\(\s*({_NUMBER})(?:[\s,]+({_NUMBER})[\s,]+({_NUMBER}))?\s*\)")
 
 
 _CSS_RULE = re.compile(r"([^{}]+)\{([^}]*)\}")
@@ -545,6 +567,7 @@ def iter_texts(root: ET.Element) -> Iterator[SvgText]:
             y=_float(element.attrib.get("y")),
             font_size=font_size,
             anchor=values.get("text-anchor", "start"),
+            transform=element.attrib.get("transform", ""),
         )
 
 

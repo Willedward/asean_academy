@@ -1,0 +1,43 @@
+name: Purge payment screenshots
+
+# Daily: delete payment screenshots 90 days after a decision and expire rejections nobody answered.
+# The API also does this when staff open Admin > Payments; this covers quiet periods.
+# One-time setup: add the repository secret REVIEW_DATABASE_URL (see docs/plan/operations/MANUAL_QRIS_PAYMENTS.md).
+
+on:
+  schedule:
+    - cron: "17 19 * * *" # 02:17 in Jakarta
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: purge-payment-screenshots
+  cancel-in-progress: false
+
+jobs:
+  purge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      HAS_DATABASE_URL: ${{ secrets.REVIEW_DATABASE_URL != '' }}
+    steps:
+      - name: Skip without the database secret
+        if: env.HAS_DATABASE_URL != 'true'
+        run: echo "::notice title=Payment screenshot purge skipped::Add the repository secret REVIEW_DATABASE_URL to run the daily purge."
+      - uses: actions/checkout@v4
+        if: env.HAS_DATABASE_URL == 'true'
+      - uses: astral-sh/setup-uv@v6
+        if: env.HAS_DATABASE_URL == 'true'
+        with:
+          version: "0.12.5"
+          enable-cache: true
+      - name: Purge screenshots and expire stale rejections
+        if: env.HAS_DATABASE_URL == 'true'
+        working-directory: services/learning_api
+        env:
+          ASEAN_ACADEMY_ENV: development
+          ASEAN_ACADEMY_DATABASE_URL: ${{ secrets.REVIEW_DATABASE_URL }}
+        # The script prints counts only, never the database address.
+        run: uv run --locked python scripts/purge_payment_screenshots.py

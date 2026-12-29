@@ -1,9 +1,13 @@
 import { MathContent } from "@/components/math-content";
 
 export type TutorBlock = {
-  type: "text" | "inline_math" | "display_math" | "bullets";
+  type: "text" | "inline_math" | "display_math" | "bullets" | "diagram";
   content: string;
+  alt?: string | null;
 };
+
+/* The server only sends diagrams the learner can already see, as "question|lesson/<key>/<asset>". */
+const DIAGRAM = /^(question|lesson)\/([a-z0-9-]+)\/([a-z0-9-]+)$/;
 
 function groupTutorBlocks(blocks: TutorBlock[]) {
   const groups: TutorBlock[][] = [];
@@ -36,6 +40,19 @@ export function TutorContent({ blocks }: { blocks: TutorBlock[] }) {
     <div className="space-y-2">
       {groupTutorBlocks(blocks).map((group, index) => {
         const block = group[0]!;
+        if (block.type === "diagram") {
+          const match = DIAGRAM.exec(block.content);
+          if (!match) return null;
+          return (
+            // eslint-disable-next-line @next/next/no-img-element -- authenticated SVG, no optimiser
+            <img
+              key={index}
+              alt={block.alt ?? "A diagram from your question"}
+              className="max-h-72 w-full rounded-xl border border-[#e4e1d8] bg-white object-contain p-2"
+              src={`/api/v1/content-assets/${match[1]}/${match[2]}/${match[3]}`}
+            />
+          );
+        }
         if (block.type === "display_math") {
           return (
             <MathContent

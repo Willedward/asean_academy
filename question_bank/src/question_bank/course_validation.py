@@ -9,6 +9,11 @@ from pathlib import Path
 
 from pydantic import ValidationError
 
+from .authoring import (
+    challenge_question_keys,
+    mixed_batch_question_keys,
+    mock_reserve_question_keys,
+)
 from .catalogue import load_blueprint
 from .content_lint import (
     ContentLintPolicy,
@@ -53,10 +58,20 @@ class CourseValidationReport:
     pools: QuestionPoolCollection | None = None
     bank_reports: dict[str, ValidationReport] = field(default_factory=dict)
     issues: list[CourseIssue] = field(default_factory=list)
+    # Bank questions kept for content review only (mixed-topic pilot batches). They are not
+    # learner questions of the course, so ``questions`` leaves them out.
+    review_only_keys: set[str] = field(default_factory=set)
+    # The review-only questions of -mock-b batches: hard questions held back for mock papers.
+    mock_reserve_keys: set[str] = field(default_factory=set)
 
     @property
     def questions(self):
-        return [question for bank in self.bank_reports.values() for question in bank.questions]
+        return [
+            question
+            for bank in self.bank_reports.values()
+            for question in bank.questions
+            if question.stable_key not in self.review_only_keys
+        ]
 
     @property
     def errors(self):
@@ -470,6 +485,10 @@ def validate_course(
             continue
         bank_report = validate_bank(bank_root, publish=publish, strict_geometry=strict_geometry)
         report.bank_reports[manifest.bank_key] = bank_report
+        mock_reserve_keys = mock_reserve_question_keys(bank_root)
+        review_only_keys = mixed_batch_question_keys(bank_root) | mock_reserve_keys
+        report.review_only_keys |= review_only_keys
+        report.mock_reserve_keys |= mock_reserve_keys
         for issue in bank_report.errors:
             _issue(report, "error", f"question_bank_{issue.code}", issue.path, issue.message)
         blueprint = bank_report.blueprint
@@ -580,7 +599,59 @@ def validate_course(
                         f"{item.question_key} is difficulty {question.difficulty}; "
                         f"{item.stage} allows {sorted(allowed_difficulties)}",
                     )
-        question_keys = set(question_by_key)
+        pooled_review_only = sorted(allocated_keys & (review_only_keys - mock_reserve_keys))
+        if pooled_review_only:
+            _issue(
+                report,
+                "error",
+                "pool_contains_review_only_question",
+                path,
+                f"Mixed-topic pilot questions must not be pooled: {pooled_review_only}",
+            )
+        # Challenge-batch questions are hard extras that every learner meets once, after the
+        # rest of a lesson: the last items of a lesson practice pool, at the challenge stage.
+        challenge_keys = challenge_question_keys(bank_root)
+        for pool in manifest.pools:
+            items = sorted(pool.items, key=lambda item: item.position)
+            seen_challenge = False
+            for item in items:
+                if item.question_key not in challenge_keys:
+                    if seen_challenge:
+                        _issue(
+                            report,
+                            "error",
+                            "challenge_question_not_last",
+                            pool.stable_key,
+                            f"{item.question_key} follows a challenge-batch question; "
+                            "challenge-batch questions must end the lesson pool",
+                        )
+                    continue
+                seen_challenge = True
+                # A challenge-batch question re-rated below the challenge range keeps its place
+                # at the end of the pool, at the stage its difficulty field allows.
+                question = question_by_key.get(item.question_key)
+                re_rated = question is not None and question.difficulty not in (
+                    PRACTICE_STAGE_DIFFICULTIES["challenge"]
+                )
+                if pool.type != "lesson_practice" or (item.stage != "challenge" and not re_rated):
+                    _issue(
+                        report,
+                        "error",
+                        "challenge_question_placement",
+                        pool.stable_key,
+                        f"{item.question_key} must be a challenge-stage lesson practice item",
+                    )
+        pooled_mock_reserve = sorted(allocated_keys & mock_reserve_keys)
+        if pooled_mock_reserve:
+            _issue(
+                report,
+                "error",
+                "pool_contains_mock_reserve_question",
+                path,
+                f"Mock-reserve questions must stay out of practice pools: {pooled_mock_reserve}",
+            )
+        question_keys = set(question_by_key) - review_only_keys
+        allocated_keys -= review_only_keys
         if allocated_keys != question_keys:
             _issue(
                 report,

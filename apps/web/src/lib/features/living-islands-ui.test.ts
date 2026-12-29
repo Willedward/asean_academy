@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { livingIslandsUiEnabled } from "./living-islands-ui";
+import { livingIslandsUiEnabled, newLearnerPath } from "./living-islands-ui";
 
 describe("livingIslandsUiEnabled", () => {
   it("is off unless a deployment opts in", () => {
@@ -14,10 +14,37 @@ describe("livingIslandsUiEnabled", () => {
   });
 
   it("accepts an explicit opt-in", () => {
-    for (const value of ["1", "true", "YES", " on "]) {
+    for (const value of ["1", "true", "YES", " on ", "default"]) {
       expect(
         livingIslandsUiEnabled({ ASEAN_ACADEMY_LIVING_ISLANDS_UI: value }),
       ).toBe(true);
     }
+  });
+});
+
+describe("newLearnerPath", () => {
+  const go = (path: string, value = "default") =>
+    newLearnerPath(path, { ASEAN_ACADEMY_LIVING_ISLANDS_UI: value });
+
+  it("forwards old learner pages to the same thing in the new design", () => {
+    expect(go("/learn")).toBe("/home");
+    expect(go("/courses/g3-sec1-math")).toBe("/home");
+    expect(go("/diagnostics")).toBe("/home/readiness");
+    expect(go("/diagnostics/abc/result")).toBe("/home/readiness/abc");
+    expect(go("/lessons/n1-lesson-01")).toBe("/home/lessons/n1-lesson-01");
+    expect(go("/practice/abc")).toBe("/home/practice/abc");
+    expect(go("/english/diagnostics/abc")).toBe("/home/english/readiness/abc");
+    expect(go("/english/essays/abc")).toBe("/home/english/essays/abc");
+  });
+
+  it("leaves staff, sign-in, API and new pages alone", () => {
+    for (const path of ["/", "/login", "/onboarding", "/admin/content", "/home", "/home/gat", "/api/v1/learn", "/learning"])
+      expect(go(path)).toBeNull();
+  });
+
+  it("does nothing unless the new design is the default", () => {
+    expect(go("/learn", "true")).toBeNull();
+    expect(go("/learn", "false")).toBeNull();
+    expect(newLearnerPath("/learn", {})).toBeNull();
   });
 });

@@ -1,0 +1,351 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 2,
+  "stable_key": "n1-l5-714",
+  "bank_key": "g3-sec1-n1-v1",
+  "curriculum_version": "g3_math_v1_draft",
+  "school_level": "secondary_1",
+  "topic_code": "N1",
+  "primary_outcome": "1.7",
+  "title": "A rectangle from its roundings",
+  "difficulty": 4,
+  "calculator_allowed": false,
+  "question_type": "structured",
+  "status": "draft",
+  "stem": [
+    {
+      "type": "text",
+      "text": "A rectangle has sides that are whole numbers of centimetres. Its length, rounded to the nearest 10 cm, is 40 cm. Its width, rounded to the nearest 10 cm, is 30 cm. Its area, rounded to the nearest 100 cm², is 1000 cm². A digit 5 is always rounded up."
+    }
+  ],
+  "parts": [
+    {
+      "position": 1,
+      "label": "a",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Ignoring the fact about the area, find the smallest area the rectangle could have."
+        }
+      ],
+      "marks": 1,
+      "primary_outcome": "1.7",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "875",
+        "canonical_latex": "875",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "cm²",
+          "accepted": [
+            "cm²"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "What is the smallest whole-number length that rounds to 40?"
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Do the same for the width."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "35\\times25=875"
+            },
+            {
+              "type": "text",
+              "text": " cm²"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "label": "b",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the greatest possible length of the rectangle."
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "1.7",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "41",
+        "canonical_latex": "41",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "cm",
+          "accepted": [
+            "cm"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Write down the possible lengths, widths and areas. Take care with an area of exactly 1050 cm²."
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "A long rectangle needs the shortest possible width to keep its area small enough."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Length 35 to 44 cm, width 25 to 34 cm, area 950 to 1049 cm²."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Use the smallest width, 25 cm: the length must satisfy "
+            },
+            {
+              "type": "inline_math",
+              "latex": "25L\\le1049"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "42\\times25=1050"
+            },
+            {
+              "type": "text",
+              "text": " rounds to 1100, but "
+            },
+            {
+              "type": "inline_math",
+              "latex": "41\\times25=1025"
+            },
+            {
+              "type": "text",
+              "text": ": greatest length 41 cm."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "label": "c",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Find the greatest possible perimeter of the rectangle."
+        }
+      ],
+      "marks": 3,
+      "primary_outcome": "1.7",
+      "secondary_outcomes": [],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "132",
+        "canonical_latex": "132",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "cm",
+          "accepted": [
+            "cm"
+          ],
+          "required": false
+        }
+      },
+      "hints": [
+        {
+          "stage": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "For each possible length, how wide can the rectangle be?"
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "Make a short table of each length, its largest width, and their sum."
+            }
+          ]
+        }
+      ],
+      "solution": [
+        {
+          "position": 1,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "For each length take the largest width keeping the area at most 1049 cm²."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "mark_type": "M",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "inline_math",
+              "latex": "41\\times25"
+            },
+            {
+              "type": "text",
+              "text": " (sum 66), "
+            },
+            {
+              "type": "inline_math",
+              "latex": "40\\times26"
+            },
+            {
+              "type": "text",
+              "text": " (66), "
+            },
+            {
+              "type": "inline_math",
+              "latex": "39\\times26"
+            },
+            {
+              "type": "text",
+              "text": " (65), "
+            },
+            {
+              "type": "inline_math",
+              "latex": "38\\times27"
+            },
+            {
+              "type": "text",
+              "text": " (65), "
+            },
+            {
+              "type": "inline_math",
+              "latex": "37\\times28"
+            },
+            {
+              "type": "text",
+              "text": " (65), "
+            },
+            {
+              "type": "inline_math",
+              "latex": "36\\times29"
+            },
+            {
+              "type": "text",
+              "text": " (65), "
+            },
+            {
+              "type": "inline_math",
+              "latex": "35\\times29"
+            },
+            {
+              "type": "text",
+              "text": " (64)."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "mark_type": "A",
+          "mark_value": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "Greatest perimeter "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2\\times66=132"
+            },
+            {
+              "type": "text",
+              "text": " cm."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_marks": 7,
+  "assets": [],
+  "provenance": {
+    "authoring_method": "original_generated",
+    "style_references": [
+      "Approved December maths pilot",
+      "Singapore Sec 2 Express end-of-year paper style (structure only; no items copied)"
+    ],
+    "created_at": "2026-12-15T00:00:00Z",
+    "authored_by": "Claude",
+    "reviewed_at": null,
+    "reviewed_by": null,
+    "review_notes": "Rewritten on 20 Dec 2026 (stage 3) and relabelled after an independent audit; needs re-approval before publishing."
+  }
+}

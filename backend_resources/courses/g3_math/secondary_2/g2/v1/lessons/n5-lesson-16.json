@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 3,
+  "revision": 4,
   "course_key": "g3-sec2-math",
   "unit_key": "g3-sec2-n5",
   "status": "draft",
@@ -8,97 +8,608 @@
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-14T21:30:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Awaiting Mathematics and editorial review."
+    "review_notes": "Revision 4: full lesson notes rewritten to the pilot standard (December 2026). No diagram. Awaiting founder approval and Mathematics and editorial review."
   },
   "stable_key": "n5-lesson-16",
   "position": 8,
   "title": "Adding and subtracting algebraic fractions",
-  "summary": "Build the least common denominator from factored forms, combine adjusted numerators, and simplify without losing restrictions.",
+  "summary": "Add and subtract algebraic fractions by factorising the bottoms and finding the lowest common denominator, keep subtracted tops in brackets, simplify the answer, and use these skills in speed problems and long sums, checking every answer by hand.",
   "outcomes": [
     "5.16"
   ],
   "prerequisite_lessons": [
     "n5-lesson-15"
   ],
-  "estimated_minutes": 65,
+  "estimated_minutes": 75,
   "objectives": [
-    "Factor denominators and identify their least common denominator.",
-    "Add or subtract fractions with linear, quadratic or repeated denominators.",
-    "Simplify the resulting numerator and state excluded values."
+    "Factorise the denominators and find the lowest common denominator, including repeated factors such as x and x².",
+    "Add and subtract fractions with number, linear, quadratic and repeated denominators, keeping every subtracted numerator in a bracket.",
+    "Simplify the result, keep the values that are not allowed, and use the method in word problems and long sums, checking answers by hand."
   ],
   "sections": [
     {
       "stable_key": "n5-16-explanation-1",
       "position": 1,
       "type": "explanation",
-      "title": "Factor denominators before choosing the LCD",
+      "title": "Key ideas: the same rules as number fractions",
       "blocks": [
         {
           "type": "text",
-          "text": "Fractions can be added or subtracted only after their denominators match. Factor every denominator first. The least common denominator contains each distinct factor at its highest required power."
+          "text": "Algebraic fractions are added and subtracted in the same way as number fractions. So first look at a number example."
         },
         {
           "type": "display_math",
-          "latex": "x^2-9=(x-3)(x+3)"
+          "latex": "\\frac{1}{4} + \\frac{1}{6} = \\frac{3}{12} + \\frac{2}{12} = \\frac{5}{12}"
         },
         {
           "type": "text",
-          "text": "For x²-9 and x-3, factor x²-9=(x-3)(x+3). The LCD is therefore (x-3)(x+3), not the product of both original denominators, because x-3 is already included."
+          "text": "Why we need the same bottom: a fraction counts pieces of one size. Quarters and sixths are different sizes, so we cannot add them yet. We change both into twelfths, which are the same size, and then we add the tops."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy 12: it is the lowest common denominator (LCD), the smallest number that both 4 and 6 divide into. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 \\times 6 = 24"
+        },
+        {
+          "type": "text",
+          "text": " also works, but then the numbers are bigger and you must cancel at the end."
+        },
+        {
+          "type": "text",
+          "text": "\n\nLetters work the same way. When the bottoms are already the same, add or subtract the tops and keep the bottom:"
+        },
+        {
+          "type": "display_math",
+          "latex": "\\frac{2}{x - 3} + \\frac{4}{x - 3} = \\frac{6}{x - 3} \\qquad\\qquad \\frac{1}{x} + \\frac{1}{y} = \\frac{y}{xy} + \\frac{x}{xy} = \\frac{x + y}{xy}"
+        },
+        {
+          "type": "text",
+          "text": "Never add the bottoms. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2} + \\frac{1}{2} = 1"
+        },
+        {
+          "type": "text",
+          "text": ", but \"add the tops and add the bottoms\" would give "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2}{4}"
+        },
+        {
+          "type": "text",
+          "text": ", which is wrong."
+        },
+        {
+          "type": "text",
+          "text": "\n\nAs in the last lesson, a bottom can never be 0. So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{6}{x - 3}"
+        },
+        {
+          "type": "text",
+          "text": " needs "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x \\ne 3"
+        },
+        {
+          "type": "text",
+          "text": ". These are the values that are not allowed."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-16-lcd",
+      "position": 2,
+      "type": "explanation",
+      "title": "Finding the lowest common denominator",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "To find the LCD of algebraic fractions, factorise every bottom first. Then take each different factor, using the highest power that appears in any bottom."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{l|l} \\text{bottoms} & \\text{LCD} \\\\ \\hline 3 \\text{ and } 4 & 12 \\\\ x \\text{ and } x^2 & x^2 \\\\ 6x \\text{ and } 4x^2 & 12x^2 \\\\ (x - 2) \\text{ and } (x - 3) & (x - 2)(x - 3) \\\\ x^2 - 9 = (x - 3)(x + 3) \\text{ and } (x - 3) & (x - 3)(x + 3) \\\\ (x - 3) \\text{ and } (x - 3)^2 & (x - 3)^2 \\end{array}"
+        },
+        {
+          "type": "text",
+          "text": "Why the highest power: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x - 3)^2 = (x - 3)(x - 3)"
+        },
+        {
+          "type": "text",
+          "text": " already contains "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x - 3)"
+        },
+        {
+          "type": "text",
+          "text": ". So both bottoms divide into "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x - 3)^2"
+        },
+        {
+          "type": "text",
+          "text": ", and we do not need "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x - 3)^3"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy factorise first: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - 9"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x - 3"
+        },
+        {
+          "type": "text",
+          "text": " do not look alike. But "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - 9 = (x - 3)(x + 3)"
+        },
+        {
+          "type": "text",
+          "text": ", so the factor "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x - 3)"
+        },
+        {
+          "type": "text",
+          "text": " is shared. If you multiply the two bottoms instead, you get "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x - 3)^2(x + 3)"
+        },
+        {
+          "type": "text",
+          "text": ", which works but makes the top harder to simplify."
+        },
+        {
+          "type": "text",
+          "text": "\n\nLeave the LCD in factorised form. Do not expand it. You will need the factors to see what cancels at the end."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-16-method",
+      "position": 3,
+      "type": "explanation",
+      "title": "A method that works every time",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Use these steps for every sum or difference of algebraic fractions."
+        },
+        {
+          "type": "text",
+          "text": "\n\nStep 1. Factorise every bottom completely (common factor, difference of two squares, quadratic).\nStep 2. Write the LCD: each different factor, at its highest power.\nStep 3. For each fraction, find the factors that are missing from its bottom. Multiply the top and the bottom by them. Put the whole top in a bracket.\nStep 4. Write one fraction over the LCD. If there is a minus sign, keep the bracket after it.\nStep 5. Expand and collect the top only. Then factorise the top, if you can, and cancel any factor it shares with the bottom.\nStep 6. Check by putting an allowed number into the question and into your answer."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWhy we multiply the top and the bottom by the same thing: it is the same as multiplying by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{x + 3}{x + 3} = 1"
+        },
+        {
+          "type": "text",
+          "text": ", so the value of the fraction does not change. Only its form changes."
+        },
+        {
+          "type": "text",
+          "text": "\n\nTyping an answer in a check. Use brackets: type "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3x - 7}{(x - 2)(x - 3)}"
+        },
+        {
+          "type": "text",
+          "text": " as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3x-7)/((x-2)(x-3))"
+        },
+        {
+          "type": "text",
+          "text": ". You may leave the bottom factorised or expand it."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-16-same-example",
+      "position": 4,
+      "type": "worked_example",
+      "title": "Example 1 (basic): the same bottom, and number bottoms",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Write each as a single fraction in its simplest form.\n(a) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{5}{x + 2} - \\frac{3}{x + 2}"
+        },
+        {
+          "type": "text",
+          "text": "\n(b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{x}{3} + \\frac{x}{4}"
+        },
+        {
+          "type": "text",
+          "text": "\n(c) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{x + 1}{2} - \\frac{x - 3}{5}"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The bottoms are the same, so subtract the tops and keep the bottom."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{5 - 3}{x + 2} = \\frac{2}{x + 2}, \\qquad x \\ne -2"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) The LCD of 3 and 4 is 12. Multiply the first fraction by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{4}{4}"
+            },
+            {
+              "type": "text",
+              "text": " and the second by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{3}{3}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{4x}{12} + \\frac{3x}{12} = \\frac{7x}{12}"
+            },
+            {
+              "type": "text",
+              "text": "Why not "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{2x}{7}"
+            },
+            {
+              "type": "text",
+              "text": ": that adds the tops and the bottoms. With "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 12"
+            },
+            {
+              "type": "text",
+              "text": ", the question gives "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4 + 3 = 7"
+            },
+            {
+              "type": "text",
+              "text": ", and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{7 \\times 12}{12} = 7"
+            },
+            {
+              "type": "text",
+              "text": " as well, but "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{2 \\times 12}{7} = \\frac{24}{7}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) The LCD of 2 and 5 is 10. Put each top in a bracket before you multiply."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{5(x + 1)}{10} - \\frac{2(x - 3)}{10} = \\frac{5(x + 1) - 2(x - 3)}{10}"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "Expand the top. The minus sign multiplies both terms of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2(x - 3)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{5x + 5 - 2x + 6}{10} = \\frac{3x + 11}{10}"
+            },
+            {
+              "type": "text",
+              "text": "Why "
+            },
+            {
+              "type": "inline_math",
+              "latex": "+6"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-2 \\times (-3) = +6"
+            },
+            {
+              "type": "text",
+              "text": ". This is where the bracket matters."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Put x = 3. (a) 5/5 − 3/5 = 2/5, and 2/(3 + 2) = 2/5. (b) 1 + 0.75 = 1.75, and 21/12 = 1.75. (c) 4/2 − 0/5 = 2, and (9 + 11)/10 = 2."
+    },
+    {
+      "stable_key": "n5-16-recall-number",
+      "position": 5,
+      "type": "active_recall",
+      "title": "Quick check: number bottoms",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Write "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{x + 2}{3} - \\frac{x - 1}{4}"
+        },
+        {
+          "type": "text",
+          "text": " as a single fraction. Enter your answer in terms of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "(x+11)/12",
+        "canonical_latex": "\\frac{x+11}{12}",
+        "variables": [
+          "x"
+        ],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "simplified_fraction"
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The LCD is 12: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{4(x + 2) - 3(x - 1)}{12} = \\frac{4x + 8 - 3x + 3}{12} = \\frac{x + 11}{12}"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{x + 5}{12}"
+        },
+        {
+          "type": "text",
+          "text": ", which forgets that "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3 \\times (-1) = +3"
+        },
+        {
+          "type": "text",
+          "text": ". Check with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 1"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 - 0 = 1"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{12}{12} = 1"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ]
     },
     {
       "stable_key": "n5-16-explanation-2",
-      "position": 2,
+      "position": 6,
       "type": "explanation",
-      "title": "Adjust every numerator and preserve subtraction",
+      "title": "Subtracting: keep the second top in a bracket",
       "blocks": [
         {
           "type": "text",
-          "text": "Multiply each fraction by the factors missing from its denominator. Whatever multiplies the denominator must multiply the entire numerator. Use brackets around a numerator when subtracting so that the minus sign changes every term inside."
+          "text": "When you subtract a fraction, you subtract its whole top, not only the first term. A bracket keeps the whole top together."
         },
         {
           "type": "text",
-          "text": "Once denominators match, combine numerators over the common denominator. Expand and collect the numerator only as far as helpful. The denominator should usually remain factored because common factors and restrictions are then easier to see."
-        }
-      ]
-    },
-    {
-      "stable_key": "n5-16-explanation-3",
-      "position": 3,
-      "type": "explanation",
-      "title": "Simplify and keep original restrictions",
-      "blocks": [
+          "text": "\n\nA number model: "
+        },
         {
-          "type": "text",
-          "text": "After combining, factor the numerator and cancel any common factor with the denominator. Cancellation is allowed only for factors, and the original excluded values remain excluded even if their factor cancels."
+          "type": "inline_math",
+          "latex": "10 - (4 + 2) = 10 - 6 = 4"
         },
         {
           "type": "text",
-          "text": "Check by substituting an allowed number into both the original and simplified expressions. Avoid values that make any original denominator zero. A numerical check is particularly useful after subtraction, where one missing bracket can reverse several signs."
+          "text": ". Without the bracket, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "10 - 4 + 2 = 8"
+        },
+        {
+          "type": "text",
+          "text": ", which is wrong. In the same way:"
+        },
+        {
+          "type": "display_math",
+          "latex": "\\frac{x}{x + 1} - \\frac{x - 2}{x + 1} = \\frac{x - (x - 2)}{x + 1} = \\frac{x - x + 2}{x + 1} = \\frac{2}{x + 1}"
+        },
+        {
+          "type": "text",
+          "text": "Why the 2 is positive: the minus sign in front of the bracket changes every sign inside it, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-(x - 2) = -x + 2"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nAlways write the bracket first, then expand on the next line. Do not try to change the signs in your head in one step."
         }
       ]
     },
     {
       "stable_key": "n5-16-example-1",
-      "position": 4,
+      "position": 7,
       "type": "worked_example",
-      "title": "Add fractions with different linear denominators",
+      "title": "Example 2: two different linear bottoms",
       "prompt": [
         {
           "type": "text",
-          "text": "Simplify "
+          "text": "Write each as a single fraction in its simplest form.\n(a) "
         },
         {
           "type": "inline_math",
-          "latex": "\\frac{1}{x-2}+\\frac{2}{x-3}"
+          "latex": "\\frac{1}{x - 2} + \\frac{2}{x - 3}"
         },
         {
           "type": "text",
-          "text": "."
+          "text": "\n(b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{4}{x + 1} - \\frac{3}{x - 2}"
+        },
+        {
+          "type": "text",
+          "text": "\n(c) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{x} + \\frac{2}{x + 5}"
         }
       ],
       "steps": [
@@ -107,11 +618,55 @@
           "content": [
             {
               "type": "text",
-              "text": "Use the LCD (x-2)(x-3) and adjust both numerators."
+              "text": "(a) The bottoms have no common factor, so the LCD is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(x - 2)(x - 3)"
+            },
+            {
+              "type": "text",
+              "text": ". The first fraction is missing "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(x - 3)"
+            },
+            {
+              "type": "text",
+              "text": ", and the second is missing "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(x - 2)"
+            },
+            {
+              "type": "text",
+              "text": "."
             },
             {
               "type": "display_math",
-              "latex": "\\frac{x-3+2(x-2)}{(x-2)(x-3)}"
+              "latex": "\\frac{1(x - 3) + 2(x - 2)}{(x - 2)(x - 3)} = \\frac{x - 3 + 2x - 4}{(x - 2)(x - 3)} = \\frac{3x - 7}{(x - 2)(x - 3)}"
+            },
+            {
+              "type": "text",
+              "text": "The values not allowed are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x \\ne 2"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x \\ne 3"
+            },
+            {
+              "type": "text",
+              "text": "."
             }
           ]
         },
@@ -120,34 +675,235 @@
           "content": [
             {
               "type": "text",
-              "text": "Expand and collect the numerator."
+              "text": "(b) The LCD is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(x + 1)(x - 2)"
+            },
+            {
+              "type": "text",
+              "text": ". Keep the second top in a bracket, because it is subtracted."
             },
             {
               "type": "display_math",
-              "latex": "\\frac{3x-7}{(x-2)(x-3)},\\quad x\\ne2,3"
+              "latex": "\\frac{4(x - 2) - 3(x + 1)}{(x + 1)(x - 2)} = \\frac{4x - 8 - 3x - 3}{(x + 1)(x - 2)} = \\frac{x - 11}{(x + 1)(x - 2)}"
+            },
+            {
+              "type": "text",
+              "text": "Why "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-3"
+            },
+            {
+              "type": "text",
+              "text": ": "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-3 \\times (+1) = -3"
+            },
+            {
+              "type": "text",
+              "text": ". Both terms of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3(x + 1)"
+            },
+            {
+              "type": "text",
+              "text": " are subtracted."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) The LCD is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x(x + 5)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{3(x + 5) + 2x}{x(x + 5)} = \\frac{5x + 15}{x(x + 5)} = \\frac{5(x + 3)}{x(x + 5)}"
+            },
+            {
+              "type": "text",
+              "text": "Why factorise the top: to see if a factor cancels. Here "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(x + 3)"
+            },
+            {
+              "type": "text",
+              "text": " is not on the bottom, so nothing cancels, and the answer is finished."
             }
           ]
         }
       ],
-      "verification_note": "At x=4, the original is 1/2+2=5/2 and the simplified expression is 5/(2×1)=5/2."
+      "verification_note": "Put x = 4. (a) 1/2 + 2/1 = 2.5, and 5/(2 × 1) = 2.5. (b) 4/5 − 3/2 = −0.7, and −7/(5 × 2) = −0.7. (c) 3/4 + 2/9 = 35/36, and 5 × 7/(4 × 9) = 35/36."
+    },
+    {
+      "stable_key": "n5-16-recall-linear",
+      "position": 8,
+      "type": "active_recall",
+      "title": "Quick check: subtract with two linear bottoms",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Write "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{x + 2} - \\frac{1}{x - 4}"
+        },
+        {
+          "type": "text",
+          "text": " as a single fraction. Enter your answer in terms of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "(2*x-14)/((x+2)*(x-4))",
+        "canonical_latex": "\\frac{2x-14}{(x+2)(x-4)}",
+        "variables": [
+          "x"
+        ],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "simplified_fraction"
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "The LCD is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + 2)(x - 4)"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3(x - 4) - (x + 2)}{(x + 2)(x - 4)} = \\frac{3x - 12 - x - 2}{(x + 2)(x - 4)} = \\frac{2x - 14}{(x + 2)(x - 4)}"
+        },
+        {
+          "type": "text",
+          "text": ", which is also "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2(x - 7)}{(x + 2)(x - 4)}"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2x - 10}{(x + 2)(x - 4)}"
+        },
+        {
+          "type": "text",
+          "text": ", which writes "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-x + 2"
+        },
+        {
+          "type": "text",
+          "text": " instead of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-x - 2"
+        },
+        {
+          "type": "text",
+          "text": ". Check with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 5"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{7} - 1 = -\\frac{4}{7}"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{-4}{7 \\times 1} = -\\frac{4}{7}"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
     },
     {
       "stable_key": "n5-16-example-2",
-      "position": 5,
+      "position": 9,
       "type": "worked_example",
-      "title": "Use a factored quadratic denominator",
+      "title": "Example 3: factorise a bottom first",
       "prompt": [
         {
           "type": "text",
-          "text": "Simplify "
+          "text": "Write each as a single fraction in its simplest form.\n(a) "
         },
         {
           "type": "inline_math",
-          "latex": "\\frac{1}{x^2-9}+\\frac{2}{x-3}"
+          "latex": "\\frac{1}{x^2 - 9} + \\frac{2}{x - 3}"
         },
         {
           "type": "text",
-          "text": "."
+          "text": "\n(b) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{x}{x^2 - x - 6} - \\frac{1}{x - 3}"
+        },
+        {
+          "type": "text",
+          "text": "\n(c) "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2}{x^2 - 1} + \\frac{1}{x + 1}"
         }
       ],
       "steps": [
@@ -156,11 +912,35 @@
           "content": [
             {
               "type": "text",
-              "text": "Factor x²-9 and use the shared LCD."
+              "text": "(a) Factorise: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x^2 - 9 = (x - 3)(x + 3)"
+            },
+            {
+              "type": "text",
+              "text": ". So the LCD is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(x - 3)(x + 3)"
+            },
+            {
+              "type": "text",
+              "text": ". Only the second fraction needs a change: multiply it by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{x + 3}{x + 3}"
+            },
+            {
+              "type": "text",
+              "text": "."
             },
             {
               "type": "display_math",
-              "latex": "\\frac{1}{(x-3)(x+3)}+\\frac{2(x+3)}{(x-3)(x+3)}"
+              "latex": "\\frac{1 + 2(x + 3)}{(x - 3)(x + 3)} = \\frac{2x + 7}{(x - 3)(x + 3)}, \\qquad x \\ne 3,\\ x \\ne -3"
             }
           ]
         },
@@ -169,30 +949,436 @@
           "content": [
             {
               "type": "text",
-              "text": "Combine the numerators."
+              "text": "(b) Factorise: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x^2 - x - 6 = (x - 3)(x + 2)"
+            },
+            {
+              "type": "text",
+              "text": ", because "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-3 \\times 2 = -6"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-3 + 2 = -1"
+            },
+            {
+              "type": "text",
+              "text": ". The LCD is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(x - 3)(x + 2)"
+            },
+            {
+              "type": "text",
+              "text": "."
             },
             {
               "type": "display_math",
-              "latex": "\\frac{2x+7}{(x-3)(x+3)},\\quad x\\ne-3,3"
+              "latex": "\\frac{x - (x + 2)}{(x - 3)(x + 2)} = \\frac{x - x - 2}{(x - 3)(x + 2)} = \\frac{-2}{(x - 3)(x + 2)}"
+            },
+            {
+              "type": "text",
+              "text": "Why the "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " terms go: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x - x = 0"
+            },
+            {
+              "type": "text",
+              "text": ". The answer can be written "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-\\frac{2}{(x - 3)(x + 2)}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) Factorise: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x^2 - 1 = (x - 1)(x + 1)"
+            },
+            {
+              "type": "text",
+              "text": ". The LCD is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(x - 1)(x + 1)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{2 + (x - 1)}{(x - 1)(x + 1)} = \\frac{x + 1}{(x - 1)(x + 1)}"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "Now the top is a factor of the bottom. Cancel "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(x + 1)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{1}{x - 1}, \\qquad x \\ne 1,\\ x \\ne -1"
+            },
+            {
+              "type": "text",
+              "text": "Why "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x \\ne -1"
+            },
+            {
+              "type": "text",
+              "text": " stays: the question has "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{x + 1}"
+            },
+            {
+              "type": "text",
+              "text": ", which has no value when "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = -1"
+            },
+            {
+              "type": "text",
+              "text": ". Cancelling does not change the question."
             }
           ]
         }
       ],
-      "verification_note": "At x=5, the original is 1/16+1=17/16 and the simplified form is 17/(2×8)=17/16."
+      "verification_note": "Put x = 5. (a) 1/16 + 2/2 = 17/16, and 17/(2 × 8) = 17/16. (b) 5/14 − 1/2 = −2/14, and −2/(2 × 7) = −2/14. (c) 2/24 + 1/6 = 6/24 = 1/4, and 1/(5 − 1) = 1/4."
     },
     {
-      "stable_key": "n5-16-recall",
-      "position": 6,
+      "stable_key": "n5-16-recall-factorise",
+      "position": 10,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: a difference of two squares on the bottom",
       "prompt": [
         {
           "type": "text",
-          "text": "Simplify "
+          "text": "Write "
         },
         {
           "type": "inline_math",
-          "latex": "\\frac{1}{x-3}-\\frac{2}{(x-3)^2}"
+          "latex": "\\frac{3}{x^2 - 16} + \\frac{1}{x + 4}"
+        },
+        {
+          "type": "text",
+          "text": " as a single fraction in its simplest form. Enter your answer in terms of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "response": {
+        "type": "algebraic_expression",
+        "comparison_mode": "symbolic_equivalence",
+        "canonical_expression": "(x-1)/((x-4)*(x+4))",
+        "canonical_latex": "\\frac{x-1}{(x-4)(x+4)}",
+        "variables": [
+          "x"
+        ],
+        "domain_constraints": [],
+        "accepted_equivalents": [],
+        "checker_config": {
+          "form": "simplified_fraction"
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Factorise: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - 16 = (x - 4)(x + 4)"
+        },
+        {
+          "type": "text",
+          "text": ". The LCD is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x - 4)(x + 4)"
+        },
+        {
+          "type": "text",
+          "text": ", and the second fraction is missing "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x - 4)"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3 + (x - 4)}{(x - 4)(x + 4)} = \\frac{x - 1}{(x - 4)(x + 4)}"
+        },
+        {
+          "type": "text",
+          "text": ". Check with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 5"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{9} + \\frac{1}{9} = \\frac{4}{9}"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{4}{1 \\times 9} = \\frac{4}{9}"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-16-explanation-3",
+      "position": 11,
+      "type": "explanation",
+      "title": "Repeated factors: use the highest power",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "When a factor appears more than once, the LCD needs it only as many times as the bottom that has it most often."
+        },
+        {
+          "type": "display_math",
+          "latex": "\\frac{3}{x} + \\frac{5}{x^2} = \\frac{3x}{x^2} + \\frac{5}{x^2} = \\frac{3x + 5}{x^2}"
+        },
+        {
+          "type": "text",
+          "text": "Here the first fraction is missing one "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ", so we multiply its top and bottom by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nNumbers and letters together. For "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6x"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4x^2"
+        },
+        {
+          "type": "text",
+          "text": ", the LCD of 6 and 4 is 12, and the highest power of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2"
+        },
+        {
+          "type": "text",
+          "text": ". So the LCD is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "12x^2"
+        },
+        {
+          "type": "text",
+          "text": ":"
+        },
+        {
+          "type": "display_math",
+          "latex": "\\frac{1}{6x} + \\frac{3}{4x^2} = \\frac{2x}{12x^2} + \\frac{9}{12x^2} = \\frac{2x + 9}{12x^2}"
+        },
+        {
+          "type": "text",
+          "text": "Why "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x"
+        },
+        {
+          "type": "text",
+          "text": " and 9: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6x \\times 2x = 12x^2"
+        },
+        {
+          "type": "text",
+          "text": ", so the first top is multiplied by "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4x^2 \\times 3 = 12x^2"
+        },
+        {
+          "type": "text",
+          "text": ", so the second top is multiplied by 3."
+        },
+        {
+          "type": "text",
+          "text": "\n\nBrackets work the same way: the LCD of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + 1)^2"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + 1)"
+        },
+        {
+          "type": "text",
+          "text": " is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + 1)^2"
+        },
+        {
+          "type": "text",
+          "text": ". For example, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{x}{(x + 1)^2} - \\frac{1}{x + 1} = \\frac{x - (x + 1)}{(x + 1)^2} = \\frac{-1}{(x + 1)^2}"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-16-recall",
+      "position": 12,
+      "type": "active_recall",
+      "title": "Quick check: a repeated factor",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Write "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{x - 3} - \\frac{2}{(x - 3)^2}"
+        },
+        {
+          "type": "text",
+          "text": " as a single fraction. Enter your answer in terms of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
         },
         {
           "type": "text",
@@ -216,23 +1402,1235 @@
       "feedback": [
         {
           "type": "text",
-          "text": "The LCD is (x-3)². The numerator becomes (x-3)-2=x-5, with x≠3."
+          "text": "The LCD is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x - 3)^2"
+        },
+        {
+          "type": "text",
+          "text": ". The first fraction is missing one "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x - 3)"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{(x - 3) - 2}{(x - 3)^2} = \\frac{x - 5}{(x - 3)^2}"
+        },
+        {
+          "type": "text",
+          "text": ", with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x \\ne 3"
+        },
+        {
+          "type": "text",
+          "text": ". Check with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 4"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "1 - 2 = -1"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{-1}{1} = -1"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-16-mistakes-1",
+      "position": 13,
+      "type": "explanation",
+      "title": "Common mistakes (1): tops, bottoms and signs",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: adding the tops and adding the bottoms.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{x} + \\frac{1}{y} = \\frac{2}{x + y}"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: you can only add tops when the bottoms are the same. The answer is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{y + x}{xy}"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: put numbers in. With "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = y = 2"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2} + \\frac{1}{2} = 1"
+        },
+        {
+          "type": "text",
+          "text": ", but "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2}{4} = \\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 2: changing the bottom but not the top.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{x - 2} + \\frac{2}{x - 3} = \\frac{1 + 2}{(x - 2)(x - 3)}"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: each top must be multiplied by the factor that was added to its bottom: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1(x - 3) + 2(x - 2)}{(x - 2)(x - 3)}"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: for each fraction, say \"I multiplied the bottom by ___, so I multiply the top by ___\"."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 3: subtracting only the first term of the second top.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{4(x - 2) - 3(x + 1)}{(x + 1)(x - 2)} = \\frac{4x - 8 - 3x + 3}{(x + 1)(x - 2)}"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: the minus sign multiplies the whole of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3(x + 1) = 3x + 3"
+        },
+        {
+          "type": "text",
+          "text": ", so it is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-3x - 3"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: always keep the subtracted top in a bracket, and expand it on its own line."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 4: cancelling terms.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{x + 3}{x + 5} = \\frac{3}{5}"
+        },
+        {
+          "type": "text",
+          "text": "\", by crossing out the "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ".\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " is a term, joined by +, not a factor. Only factors that multiply the whole top and the whole bottom cancel.\nHow to spot it: put "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 1"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{4}{6} = \\frac{2}{3}"
+        },
+        {
+          "type": "text",
+          "text": ", not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{5}"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-16-word-example",
+      "position": 14,
+      "type": "worked_example",
+      "title": "Example 4 (word problem): time for a bike ride",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Budi cycles 12 km to his uncle's house at a steady speed of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " km/h. Then he cycles 10 km further, to the market, at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x + 2)"
+        },
+        {
+          "type": "text",
+          "text": " km/h.\n(a) Write the total time, in hours, as a single fraction in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) Use your answer to find the total time when "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 4"
+        },
+        {
+          "type": "text",
+          "text": ". Give it in hours and minutes."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) Time = distance ÷ speed. So the two parts take "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{12}{x}"
+            },
+            {
+              "type": "text",
+              "text": " hours and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{10}{x + 2}"
+            },
+            {
+              "type": "text",
+              "text": " hours."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\text{total time} = \\frac{12}{x} + \\frac{10}{x + 2}"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "The LCD is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x(x + 2)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{12(x + 2) + 10x}{x(x + 2)} = \\frac{12x + 24 + 10x}{x(x + 2)} = \\frac{22x + 24}{x(x + 2)}"
+            },
+            {
+              "type": "text",
+              "text": "This is also "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{2(11x + 12)}{x(x + 2)}"
+            },
+            {
+              "type": "text",
+              "text": ". Nothing cancels."
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Put "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x = 4"
+            },
+            {
+              "type": "text",
+              "text": " into the single fraction."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{22 \\times 4 + 24}{4 \\times 6} = \\frac{112}{24} = \\frac{14}{3} = 4\\tfrac{2}{3}\\text{ hours}"
+            },
+            {
+              "type": "text",
+              "text": "Change the fraction of an hour into minutes: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{2}{3} \\times 60 = 40"
+            },
+            {
+              "type": "text",
+              "text": " minutes. So the total time is 4 hours 40 minutes."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Work out the two parts directly: 12 ÷ 4 = 3 hours and 10 ÷ 6 = 1 2/3 hours, so 4 2/3 hours in total, the same as the single fraction. Size check: about 22 km at about 5 km/h is between 4 and 5 hours."
+    },
+    {
+      "stable_key": "n5-16-scholarship-example",
+      "position": 15,
+      "type": "worked_example",
+      "title": "Example 5 (scholarship level): a long sum that collapses",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) Show that "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{n} - \\frac{1}{n + 1} = \\frac{1}{n(n + 1)}"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) Hence find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{1 \\times 2} + \\frac{1}{2 \\times 3} + \\frac{1}{3 \\times 4} + \\cdots + \\frac{1}{9 \\times 10}"
+        },
+        {
+          "type": "text",
+          "text": " without a calculator.\n(c) The same sum, but ending with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{n(n + 1)}"
+        },
+        {
+          "type": "text",
+          "text": ", is equal to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{24}{25}"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The LCD is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "n(n + 1)"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{1}{n} - \\frac{1}{n + 1} = \\frac{(n + 1) - n}{n(n + 1)} = \\frac{1}{n(n + 1)}"
+            },
+            {
+              "type": "text",
+              "text": "A number check: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{2} - \\frac{1}{3} = \\frac{3 - 2}{6} = \\frac{1}{6} = \\frac{1}{2 \\times 3}"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) \"Hence\" means use (a). Write every term as a difference."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\left(\\frac{1}{1} - \\frac{1}{2}\\right) + \\left(\\frac{1}{2} - \\frac{1}{3}\\right) + \\left(\\frac{1}{3} - \\frac{1}{4}\\right) + \\cdots + \\left(\\frac{1}{9} - \\frac{1}{10}\\right)"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Each "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-\\frac{1}{2}"
+            },
+            {
+              "type": "text",
+              "text": " cancels with the next "
+            },
+            {
+              "type": "inline_math",
+              "latex": "+\\frac{1}{2}"
+            },
+            {
+              "type": "text",
+              "text": ", each "
+            },
+            {
+              "type": "inline_math",
+              "latex": "-\\frac{1}{3}"
+            },
+            {
+              "type": "text",
+              "text": " with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "+\\frac{1}{3}"
+            },
+            {
+              "type": "text",
+              "text": ", and so on. Only the first and the last parts are left."
+            },
+            {
+              "type": "display_math",
+              "latex": "1 - \\frac{1}{10} = \\frac{9}{10}"
+            },
+            {
+              "type": "text",
+              "text": "Why this helps: nine fractions with different bottoms would take a long time to add. After the change, almost everything cancels."
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) In the same way, the sum up to "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{1}{n(n + 1)}"
+            },
+            {
+              "type": "text",
+              "text": " is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "1 - \\frac{1}{n + 1}"
+            },
+            {
+              "type": "text",
+              "text": ". Work back from the total."
+            },
+            {
+              "type": "display_math",
+              "latex": "1 - \\frac{1}{n + 1} = \\frac{24}{25} \\quad\\Rightarrow\\quad \\frac{1}{n + 1} = \\frac{1}{25} \\quad\\Rightarrow\\quad n + 1 = 25 \\quad\\Rightarrow\\quad n = 24"
+            }
+          ]
+        }
+      ],
+      "verification_note": "(b) Long way for the first three terms: 1/2 + 1/6 + 1/12 = 6/12 + 2/12 + 1/12 = 9/12 = 3/4, and the rule gives 1 − 1/4 = 3/4. (c) With n = 24 the sum is 1 − 1/25 = 24/25."
+    },
+    {
+      "stable_key": "n5-16-mistakes-2",
+      "position": 16,
+      "type": "explanation",
+      "title": "Common mistakes (2): the LCD and values that are not allowed",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 5: expanding the bottom too early.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2}{x^2 - 1} + \\frac{1}{x + 1} = \\frac{x + 1}{x^2 - 1}"
+        },
+        {
+          "type": "text",
+          "text": "\", and the answer stops there.\nWhy it is wrong: the top "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x + 1"
+        },
+        {
+          "type": "text",
+          "text": " is a factor of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2 - 1 = (x - 1)(x + 1)"
+        },
+        {
+          "type": "text",
+          "text": ", so it cancels to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{x - 1}"
+        },
+        {
+          "type": "text",
+          "text": ". With the bottom expanded, the factor is hidden.\nHow to spot it: keep the bottom factorised until the end. Then factorise the top and look for a factor that is on both."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 6: losing a value that is not allowed.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2}{x^2 - 1} + \\frac{1}{x + 1} = \\frac{1}{x - 1}"
+        },
+        {
+          "type": "text",
+          "text": ", so only "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x \\ne 1"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: the question has "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{x + 1}"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = -1"
+        },
+        {
+          "type": "text",
+          "text": " is still not allowed, even after the factor cancels.\nHow to spot it: write the values that are not allowed from the question, before you start cancelling."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 7: a bigger common denominator than needed.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3}{x} + \\frac{5}{x^2} = \\frac{3x^2 + 5x}{x^3}"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: this is equal, but it is not in its simplest form: the top and the bottom still share the factor "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ". The LCD is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^2"
+        },
+        {
+          "type": "text",
+          "text": ", which gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{3x + 5}{x^2}"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: use the highest power of each factor, not the product of all the bottoms. If you used a bigger one, cancel at the end."
+        },
+        {
+          "type": "text",
+          "text": "\n\nMistake 8: treating "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3 - x)"
+        },
+        {
+          "type": "text",
+          "text": " as a new factor.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{x - 3} + \\frac{2}{3 - x}"
+        },
+        {
+          "type": "text",
+          "text": " has the LCD "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x - 3)(3 - x)"
+        },
+        {
+          "type": "text",
+          "text": "\".\nWhy it is wrong: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 - x = -(x - 3)"
+        },
+        {
+          "type": "text",
+          "text": ". So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2}{3 - x} = -\\frac{2}{x - 3}"
+        },
+        {
+          "type": "text",
+          "text": ", and the sum is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1 - 2}{x - 3} = -\\frac{1}{x - 3}"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: if two brackets have the same terms with opposite signs, take out "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-1"
+        },
+        {
+          "type": "text",
+          "text": " first. Check with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 5"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2} + \\frac{2}{-2} = -\\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-16-ratio-example",
+      "position": 17,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): equal fractions",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) Show that if "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{a}{b} = \\frac{c}{d} = k"
+        },
+        {
+          "type": "text",
+          "text": ", then "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{a + c}{b + d} = k"
+        },
+        {
+          "type": "text",
+          "text": ", as long as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b + d \\ne 0"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) The numbers "
+        },
+        {
+          "type": "inline_math",
+          "latex": "p"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "q"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "r"
+        },
+        {
+          "type": "text",
+          "text": " are not zero, and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{p + q}{r} = \\frac{q + r}{p} = \\frac{r + p}{q} = k"
+        },
+        {
+          "type": "text",
+          "text": ". Find all the possible values of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "k"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) First a number model: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{2}{3} = \\frac{4}{6}"
+            },
+            {
+              "type": "text",
+              "text": ", and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{2 + 4}{3 + 6} = \\frac{6}{9} = \\frac{2}{3}"
+            },
+            {
+              "type": "text",
+              "text": ". Now with letters: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{a}{b} = k"
+            },
+            {
+              "type": "text",
+              "text": " means "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a = kb"
+            },
+            {
+              "type": "text",
+              "text": ", and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\frac{c}{d} = k"
+            },
+            {
+              "type": "text",
+              "text": " means "
+            },
+            {
+              "type": "inline_math",
+              "latex": "c = kd"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\frac{a + c}{b + d} = \\frac{kb + kd}{b + d} = \\frac{k(b + d)}{b + d} = k"
+            },
+            {
+              "type": "text",
+              "text": "Why we need "
+            },
+            {
+              "type": "inline_math",
+              "latex": "b + d \\ne 0"
+            },
+            {
+              "type": "text",
+              "text": ": we cancel the factor "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(b + d)"
+            },
+            {
+              "type": "text",
+              "text": ", and we cannot divide by 0."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Write each fraction as \"top = "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k"
+            },
+            {
+              "type": "text",
+              "text": " × bottom\"."
+            },
+            {
+              "type": "display_math",
+              "latex": "p + q = kr, \\qquad q + r = kp, \\qquad r + p = kq"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "Add the three lines. The left side has each letter twice."
+            },
+            {
+              "type": "display_math",
+              "latex": "2(p + q + r) = k(p + q + r)"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "Case 1: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "p + q + r \\ne 0"
+            },
+            {
+              "type": "text",
+              "text": ". Divide both sides by "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(p + q + r)"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k = 2"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "text",
+              "text": "\n\nCase 2: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "p + q + r = 0"
+            },
+            {
+              "type": "text",
+              "text": ". We cannot divide by 0. But then "
+            },
+            {
+              "type": "inline_math",
+              "latex": "p + q = -r"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k = \\frac{p + q}{r} = \\frac{-r}{r} = -1"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "text",
+              "text": "\n\nSo "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k = -1"
+            },
+            {
+              "type": "text",
+              "text": " or "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k = 2"
+            },
+            {
+              "type": "text",
+              "text": ". Why two cases: dividing by an expression is only allowed when it is not 0, so we must also look at the case when it is 0."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Test both answers with numbers. p = q = r = 1: each fraction is 2/1 = 2. p = 1, q = 2, r = −3 (sum 0): (1 + 2)/(−3) = −1, (2 − 3)/1 = −1 and (−3 + 1)/2 = −1."
+    },
+    {
+      "stable_key": "n5-16-exam-tips",
+      "position": 18,
+      "type": "explanation",
+      "title": "Exam tips: wording, layout and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"Express as a single fraction\" or \"write as one fraction\" means one top over one bottom.\n• \"In its simplest form\" means factorise the top and cancel any common factor.\n• \"Hence\" means use the result you have just shown, as in Example 5.\n• A word problem with distance and speed often gives two times to add, as in Example 4."
+        },
+        {
+          "type": "text",
+          "text": "\n\nLayout. Write the factorised bottoms and the LCD on the first line. Write the brackets for each top on the next line. Expand the top on its own line, then factorise and cancel."
+        },
+        {
+          "type": "text",
+          "text": "\n\nCheck your answer by hand:\n1. Put an allowed number, such as "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 4"
+        },
+        {
+          "type": "text",
+          "text": " or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 5"
+        },
+        {
+          "type": "text",
+          "text": ", into the question and into your answer. Avoid 0 and 1, and avoid any value that makes a bottom 0.\n2. Look at the top: if it factorises, check that no factor is also on the bottom.\n3. After a subtraction, check the sign of every term from the second top."
+        },
+        {
+          "type": "text",
+          "text": "\n\nTyping an answer. Use brackets to show what is divided: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(x+11)/12"
+        },
+        {
+          "type": "text",
+          "text": ", not "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x+11/12"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "n5-16-recall-challenge",
+      "position": 19,
+      "type": "active_recall",
+      "title": "Challenge check: a sum that collapses",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The sum "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2 \\times 3} + \\frac{1}{3 \\times 4} + \\frac{1}{4 \\times 5} + \\cdots + \\frac{1}{n(n + 1)}"
+        },
+        {
+          "type": "text",
+          "text": " is equal to "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{2}{5}"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n"
+        },
+        {
+          "type": "text",
+          "text": ". Enter the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "9",
+        "canonical_latex": "9",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": null
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{n(n + 1)} = \\frac{1}{n} - \\frac{1}{n + 1}"
+        },
+        {
+          "type": "text",
+          "text": ". The sum is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\left(\\frac{1}{2} - \\frac{1}{3}\\right) + \\left(\\frac{1}{3} - \\frac{1}{4}\\right) + \\cdots + \\left(\\frac{1}{n} - \\frac{1}{n + 1}\\right) = \\frac{1}{2} - \\frac{1}{n + 1}"
+        },
+        {
+          "type": "text",
+          "text": ". So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2} - \\frac{1}{n + 1} = \\frac{2}{5}"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{n + 1} = \\frac{1}{2} - \\frac{2}{5} = \\frac{1}{10}"
+        },
+        {
+          "type": "text",
+          "text": ". So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n + 1 = 10"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "n = 9"
+        },
+        {
+          "type": "text",
+          "text": ". The sum starts at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2 \\times 3}"
+        },
+        {
+          "type": "text",
+          "text": ", not at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{1 \\times 2}"
+        },
+        {
+          "type": "text",
+          "text": ", so the first part is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\frac{1}{2}"
+        },
+        {
+          "type": "text",
+          "text": ", not 1."
         }
       ]
     },
     {
       "stable_key": "n5-16-summary",
-      "position": 7,
+      "position": 20,
       "type": "summary",
-      "title": "Method checklist",
+      "title": "Summary: adding and subtracting algebraic fractions on one screen",
       "blocks": [
         {
           "type": "text",
-          "text": "Factor every denominator and form the LCD using each factor at its highest power. Multiply each complete numerator by its missing factors."
+          "text": "Same rules as number fractions: make the bottoms the same, then add or subtract the tops. Never add the bottoms."
         },
         {
           "type": "text",
-          "text": "Use brackets for subtraction, combine and factor the numerator, cancel only factors, and retain all restrictions from the original expression."
+          "text": "\n\nLCD: factorise every bottom, then take each different factor at its highest power. Keep the LCD factorised."
+        },
+        {
+          "type": "text",
+          "text": "\n\nChange each fraction: multiply its top and its bottom by the factors that are missing. Put each top in a bracket."
+        },
+        {
+          "type": "text",
+          "text": "\n\nSubtracting: the minus sign changes every term of the second top. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "-(x - 2) = -x + 2"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nFinish: expand and collect the top, factorise it, and cancel any factor that is also on the bottom. The values that are not allowed come from the question. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3 - x) = -(x - 3)"
+        },
+        {
+          "type": "text",
+          "text": "."
+        },
+        {
+          "type": "text",
+          "text": "\n\nCheck: put an allowed number into the question and into your answer."
+        },
+        {
+          "type": "text",
+          "text": "\n\nWatch out for: adding the bottoms, changing the bottom but not the top, losing a minus sign, cancelling terms, and losing a value that is not allowed."
         }
       ]
     }

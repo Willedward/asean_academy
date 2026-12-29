@@ -18,10 +18,10 @@ const STAGE_NAME: Record<string, string> = { orientation: "Orientation", toolkit
 const CARD = "flex flex-col gap-2 rounded-[20px] border-[3px] border-b-[6px] border-ns-dark bg-[#fffaf0] px-4 py-4";
 
 /** The scrolling page all three screens sit on. */
-function Page({ label, children }: { label: string; children: ReactNode }) {
+function Page({ label, calm, children }: { label: string; calm?: boolean; children: ReactNode }) {
   const e = useE(), compact = useCompact();
   return (
-    <div className={e.harbour} role="region" aria-label={label} data-li-learn={compact || undefined}>
+    <div className={e.harbour} role="region" aria-label={label} data-li-learn={compact || undefined} data-ui={calm ? "study" : undefined} data-calm={calm || undefined}>
       <div className={compact ? "mx-auto box-border flex w-full max-w-[760px] flex-col gap-4 px-3 pb-8 pt-3" : "absolute inset-0 box-border flex flex-col gap-4 overflow-y-auto px-8 pb-8 pt-5"}>{children}</div>
     </div>
   );
@@ -39,7 +39,7 @@ export function EnglishModuleLive({ module: m, onBack, onLesson, checkpointHref 
   const next = m.lessons.find((l) => l.ready && !l.done);
   const done = m.lessons.filter((l) => l.done).length;
   return (
-    <Page label={`${m.code} ${m.title}`}>
+    <Page label={`${m.code} ${m.title}`} calm>
       <div className="flex flex-wrap items-center gap-3">
         <button type="button" className={GAME_BACK} onClick={onBack}>‹ Back to harbour</button>
         <span className={E.pill()}>{m.code}</span>
@@ -75,7 +75,7 @@ export function EnglishModuleLive({ module: m, onBack, onLesson, checkpointHref 
           {m.checkpoint && (
             <div className={CARD}>
               <b className={`${TITLE_FONT} text-[20px]`}>Checkpoint</b>
-              <span className={E.small}>{m.checkpoint.questions} questions, no hints. Pass mark {m.checkpoint.passMark}%.</span>
+              <span className={E.small}>{m.checkpoint.questions} {m.checkpoint.questions === 1 ? "question" : "questions"}, no hints. Pass mark {m.checkpoint.passMark}%.</span>
               {m.checkpoint.state === "passed" ? <b className="text-[#17796f]">Passed</b>
                 : m.checkpoint.state === "locked" ? <span className={E.small}>Opens when the lessons are learned.</span>
                 : <a className={kb("", true)} href={checkpointHref}>{m.checkpoint.state === "in_progress" ? "Continue the checkpoint" : "Take the checkpoint"}</a>}
@@ -157,10 +157,35 @@ export interface PaperQuestion {
   title: string;
   question_type: string;
   instructions: string;
-  passage?: { title: string; paragraphs: string[]; attribution: string } | null;
+  passage?: { title: string; paragraphs: string[]; attribution: string; further_reading?: FurtherReading | null } | null;
   word_bank?: { key: string; text: string }[] | null;
   parts: { position: number; prompt: string; response_type: "single_choice" | "multiple_response" | "short_text"; options: { key: string; text: string }[] }[];
 }
+/** A free text to read next, from the passage's content ("idea 1"): encouragement only, never assessed. */
+export interface FurtherReading { title: string; source: string; url?: string | null; note: string }
+
+const READ_MORE = { en: ["Liked this? Read more:", "opens in a new tab"], id: ["Suka teks ini? Baca lebih lanjut:", "terbuka di tab baru"] } as const;
+
+/** The quiet "Liked this? Read more" line. Only https links open, in a new tab that can't reach this page. */
+export function ReadMore({ reading, lang = "en" }: { reading: FurtherReading; lang?: "en" | "id" }) {
+  const [lead, newTab] = READ_MORE[lang];
+  const label = `${reading.title} (${reading.source})`;
+  const href = reading.url && /^https:\/\/[^\s]+$/.test(reading.url) ? reading.url : null;
+  return (
+    <p className="m-0 flex flex-col gap-0.5 border-t border-[#efe4cc] pt-3 text-[15px] leading-snug text-[#4e6667]" data-read-more="">
+      <span>
+        {lead}{" "}
+        {href ? (
+          <a className="font-bold text-[#17796f] underline underline-offset-2" href={href} target="_blank" rel="noopener noreferrer">
+            {label}<span className="sr-only"> ({newTab})</span>
+          </a>
+        ) : <b>{label}</b>}
+      </span>
+      <span className="text-[13px]">{reading.note}</span>
+    </p>
+  );
+}
+
 export interface PaperVerdict { right: boolean; got: number; total: number; classify: boolean; comesBack: boolean; parts: { position: number; right: boolean; text: string }[] }
 
 /** A checkpoint, check or mock: answers are final and nothing is marked until the end. */
@@ -168,6 +193,8 @@ export interface TestMode { name: string; leave: string; clock?: string }
 
 export interface EnglishPaperLiveProps<C extends string> {
   test?: TestMode;
+  /** The language of the "Read more" line; the rest of the paper is in English. */
+  lang?: "en" | "id";
   question: PaperQuestion;
   /** "3 of 12". */
   place: string;
@@ -260,11 +287,11 @@ export function EnglishPaperLive<C extends string>(props: EnglishPaperLiveProps<
   };
   return (
     <Page label={test?.name ?? "English practice"}>
-      <div className="flex flex-wrap items-center gap-3">
+      <div className={`flex flex-wrap items-center gap-3 ${test?.clock ? "sticky top-0 z-10 bg-white py-2" : ""}`}>
         <button type="button" className={GAME_BACK} onClick={props.onBack}>‹ {test?.leave ?? "Leave practice"}</button>
         {test && <span className={E.pill()}>{test.name}</span>}
         <span className={E.pill(false)}>Question {props.place}</span>
-        {test?.clock && <span className={E.pill(false)}>{test.clock}</span>}
+        {test?.clock && <span role="timer" className={E.pill(false)}>{test.clock}</span>}
       </div>
       <h1 ref={heading} tabIndex={-1} className={`${E.qtitle} outline-none`}>{q.title}</h1>
       <p className={`${E.instr} whitespace-pre-line`}>{q.instructions}</p>
@@ -311,6 +338,8 @@ export function EnglishPaperLive<C extends string>(props: EnglishPaperLiveProps<
               </>
             ) : <button type="button" className={kb("", true)} disabled={!props.canContinue || props.busy} onClick={props.onNext}>Next</button>}
           </div>
+          {/* only once the passage's questions are checked, so it never pulls attention from the reading; never in a test */}
+          {verdict && !test && q.passage?.further_reading && <ReadMore reading={q.passage.further_reading} lang={props.lang} />}
         </div>
       </div>
     </Page>
@@ -321,7 +350,7 @@ export function EnglishPaperDone({ right, total, onLesson, onHarbour }: { right:
   return (
     <Page label="Practice finished">
       <div className={`${CARD} m-auto max-w-[520px] items-center px-8 py-8 text-center`}>
-        <h1 className={`m-0 ${TITLE_FONT} text-[28px]`}>Practice finished</h1>
+        <h1 className="m-0 li-display text-[28px] leading-tight">Practice finished</h1>
         <p className="m-0 text-[20px]">{right} of {total} right</p>
         <p className={E.small}>{right < total ? "Read the feedback again in the lesson, then have another go." : "Every question right."}</p>
         <div className="flex flex-wrap justify-center gap-2">
@@ -356,7 +385,7 @@ export function EnglishCheckpointDone({ passed, right, total, moduleCode, onHarb
   return (
     <Page label="Checkpoint result">
       <div className={`${CARD} m-auto max-w-[520px] items-center px-8 py-8 text-center`}>
-        <h1 className={`m-0 ${TITLE_FONT} text-[28px]`}>{passed ? "Checkpoint passed" : "Not passed yet"}</h1>
+        <h1 className="m-0 li-display text-[28px] leading-tight">{passed ? "Checkpoint passed" : "Not passed yet"}</h1>
         <p className="m-0 text-[20px]">{right} of {total} parts right</p>
         <p className={E.small}>{passed ? `${moduleCode} is done.` : "Your lessons stay learned. The next try has different questions."}</p>
         <div className="flex flex-wrap justify-center gap-2">
@@ -386,7 +415,7 @@ export function EnglishCheckIntro({ title, message, facts, canStart, busy, error
     <Page label={title}>
       <div><button type="button" className={GAME_BACK} onClick={onBack}>‹ Back to harbour</button></div>
       <div className={`${CARD} m-auto max-w-[620px] px-8 py-7`}>
-        <h1 className={`m-0 ${TITLE_FONT} text-[28px]`}>{title}</h1>
+        <h1 className="m-0 li-display text-[28px] leading-tight">{title}</h1>
         <p className="m-0 text-[17px] leading-[1.5]">{message}</p>
         {canStart && (
           <ul className="m-0 flex flex-col gap-1 pl-5 text-[16px]">
@@ -408,12 +437,13 @@ export function EnglishCheckIntro({ title, message, facts, canStart, busy, error
 
 export interface EnglishSkillScore { name: string; right: number; total: number; pct: number; lessonKey: string; lessonTitle: string }
 
-export function EnglishTestResult({ name, right, total, pct, band, skills, homeLabel = "Back to harbour", onLesson, onHarbour }: {
+export function EnglishTestResult({ composition, name, right, total, pct, band, skills, homeLabel = "Back to harbour", onLesson, onHarbour }: {
   name: string;
   right: number;
   total: number;
   pct: number | null;
   band: string | null;
+  composition?: ReactNode;
   skills: EnglishSkillScore[];
   homeLabel?: string;
   onLesson: (lessonKey: string) => void;
@@ -422,9 +452,10 @@ export function EnglishTestResult({ name, right, total, pct, band, skills, homeL
   const compact = useCompact();
   return (
     <Page label={`${name} result`}>
+      {composition}
       <div className={`${CARD} items-center px-6 py-6 text-center`}>
         <span className={E.eye}>{name} finished</span>
-        <h1 className={`m-0 ${TITLE_FONT} text-[28px]`}>{right} of {total} parts right</h1>
+        <h1 className="m-0 li-display text-[28px] leading-tight">{right} of {total} parts right</h1>
         {pct !== null && <p className="m-0 text-[18px]">{Math.round(pct)}%{band ? ` · ${band[0]!.toUpperCase()}${band.slice(1)}` : ""}</p>}
         <p className={E.small}>This is a NextScholar skill profile, not an official ASEAN Scholarship score.</p>
       </div>

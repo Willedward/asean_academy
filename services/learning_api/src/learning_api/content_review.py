@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -42,8 +43,8 @@ TUTOR_GROUNDING_ROOT = Path("backend_resources/tutor_evaluations")
 ENGLISH_SPRINT_ROUTE_KEY = "english-sprint-route-v3b-review"
 ENGLISH_SPRINT_EXPECTED_COUNTS = {
     "english_lesson": 16,
-    "english_checkpoint_form": 20,
-    "english_question": 65,
+    "english_checkpoint_form": 16,
+    "english_question": 73,
     "english_passage": 20,
 }
 
@@ -287,7 +288,8 @@ def catalogue_review_items(catalogue: CourseCatalogue) -> list[CatalogueReviewIt
 
 def build_catalogue_review_items(catalogue: CourseCatalogue) -> list[CatalogueReviewItem]:
     items = []
-    for report in catalogue.reports.values():
+    source_catalogue = CourseCatalogue(catalogue.repository_root, allow_drafts=True) if catalogue.mixed_islands_enabled else catalogue
+    for report in source_catalogue.reports.values():
         course = report.course
         items.append(
             CatalogueReviewItem(
@@ -333,6 +335,41 @@ def build_catalogue_review_items(catalogue: CourseCatalogue) -> list[CatalogueRe
         )
         for question in catalogue.review_questions
     )
+    from question_bank.course_models import Lesson
+    from question_bank.mixed_islands import MixedEdition
+    for path in sorted((catalogue.repository_root / "backend_resources/courses/g3_math").glob("**/mixed/edition.json")):
+        edition = MixedEdition.model_validate_json(path.read_bytes())
+        lesson_path = next(path.parent.glob("*-lesson-01.json"))
+        lesson = Lesson.model_validate_json(lesson_path.read_bytes())
+        question_items = {item.stable_key: item for item in items if item.kind == "question"}
+        dependencies = [{"kind": "lesson", "stable_key": lesson.stable_key,
+                         "fingerprint": review_fingerprint(lesson), "content": lesson.model_dump(mode="json")}]
+        for selected in edition.practice + edition.checkpoint + edition.mock:
+            question = question_items[selected.key]
+            dependencies.append({"kind": "question", "stable_key": selected.key,
+                                 "fingerprint": question.fingerprint, "content": question.model.model_dump(mode="json")})
+        items.append(CatalogueReviewItem(
+            "mixed_island", edition.stable_key, edition.revision,
+            review_fingerprint(edition), review_fingerprint(edition, lesson),
+            edition.title, edition.status, edition, unit_key=edition.stable_key,
+            review_dependencies=tuple(dependencies),
+        ))
+        if not any(item.kind == "lesson" and item.stable_key == lesson.stable_key for item in items):
+            items.append(CatalogueReviewItem(
+                "lesson", lesson.stable_key, lesson.revision, lesson_content_hash(lesson),
+                review_fingerprint(lesson), lesson.title, lesson.status, lesson,
+                position=lesson.position, unit_key=lesson.unit_key,
+            ))
+    from question_bank.maths_mocks import load_forms, resolve_form
+    # Each paper is reviewed and published on its own, pinned to its exact question revisions.
+    for form in load_forms(catalogue.repository_root):
+        questions = resolve_form(form, catalogue, published=False)
+        dependencies = tuple({"kind": "question", "stable_key": q.stable_key,
+                              "fingerprint": review_fingerprint(q), "content": q.model_dump(mode="json")}
+                             for q in questions)
+        items.append(CatalogueReviewItem("maths_mock", form.stable_key, form.revision,
+            review_fingerprint(form), review_fingerprint(form), form.title, form.status, form,
+            review_dependencies=dependencies))
     items.extend(_tutor_grounding_review_items(catalogue.repository_root))
     items.extend(_english_review_items(catalogue))
     items.extend(_gat_review_items(catalogue.gat_bank_source))
@@ -586,7 +623,7 @@ def _serialize_item(item: CatalogueReviewItem, reviews: dict, lifecycle: dict) -
     # A GAT set is released with its questions, so each one counts at its exact revision.
     question_reviews = [
         reviews.get((dependency["kind"], dependency["stable_key"], dependency["fingerprint"], name))
-        for dependency in (item.review_dependencies if item.kind == SET_KIND else ())
+        for dependency in (item.review_dependencies if item.kind in {SET_KIND, "mixed_island", "maths_mock"} else ())
         for name in (subject_dimension, "editorial")
     ]
     waiting = sum(
@@ -604,7 +641,10 @@ def _serialize_item(item: CatalogueReviewItem, reviews: dict, lifecycle: dict) -
                 for row in (subject_review, editorial, *question_reviews)
                 if row is not None
             )
-            if latest_request["created_at"] < latest_review_at:
+            # A later review of a draft needs a fresh request. Content that is already
+            # published keeps its request: re-approving it at the same fingerprint must not
+            # strand it, because the bulk tool only requests drafts.
+            if latest_request["created_at"] < latest_review_at and item.source_status != "published":
                 active_request = None
     blockers = []
     if subject_review is None or subject_review["decision"] != "approved":
@@ -614,7 +654,7 @@ def _serialize_item(item: CatalogueReviewItem, reviews: dict, lifecycle: dict) -
         blockers.append("Editorial approval is required.")
     if waiting:
         blockers.append(
-            f"{waiting} of {len(question_reviews) // 2} questions still need GAT or editorial approval."
+            f"{waiting} of {len(question_reviews) // 2} dependencies still need {_subject_label(subject_dimension)} or editorial approval."
         )
     if item.kind == QUESTION_KIND and not blockers:
         blockers.append(f"Questions are released with their set, {item.batch_id}.")
@@ -690,6 +730,7 @@ def list_review_queue(
     batch_id: str | None = None,
     unit_key: str | None = None,
     route_key: str | None = None,
+    batch_progress: str | None = None,
 ) -> dict:
     with repository._connect() as connection:
         reviews, lifecycle = _snapshot(connection)
@@ -697,6 +738,7 @@ def list_review_queue(
         _serialize_item(item, reviews, lifecycle) for item in catalogue_review_items(catalogue)
     ]
     batch_ids = sorted({item["batch_id"] for item in items if item["batch_id"] is not None})
+    progress = batch_review_progress(items)
     unit_keys = sorted({item["unit_key"] for item in items if item["unit_key"] is not None})
     route_keys = sorted({key for item in items for key in item["route_keys"]})
     if kind:
@@ -707,6 +749,9 @@ def list_review_queue(
         items = [item for item in items if item["review_state"] == review_state]
     if batch_id:
         items = [item for item in items if item["batch_id"] == batch_id]
+    if batch_progress:
+        wanted = {key for key, value in progress.items() if value["progress"] == batch_progress}
+        items = [item for item in items if item["batch_id"] in wanted]
     if unit_key:
         items = [item for item in items if item["unit_key"] == unit_key]
     if route_key:
@@ -732,6 +777,8 @@ def list_review_queue(
         "english_essay_rubric": 10,
         "gat_set": 11,
         "gat_question": 12,
+        "mixed_island": 13,
+        "maths_mock": 14,
     }
     items.sort(
         key=lambda item: (
@@ -743,12 +790,44 @@ def list_review_queue(
     return {
         "items": items[offset : offset + limit],
         "batch_ids": batch_ids,
+        "batch_progress": [{"batch_id": key, **value} for key, value in sorted(progress.items())],
         "unit_keys": unit_keys,
         "route_keys": route_keys,
         "total": len(items),
         "limit": limit,
         "offset": offset,
     }
+
+
+ACCEPTED_REVIEW_STATES = frozenset({"approved", "publication_requested", "published"})
+
+
+def batch_review_progress(items: list[dict]) -> dict[str, dict]:
+    """Summarise each authoring batch: how many items are accepted, how many touched.
+
+    "complete" means every item is accepted (approved, publication requested or
+    published); "none" means no item has any review decision yet; anything in
+    between, including requested changes, is "partial".
+    """
+    summary: dict[str, dict] = {}
+    for item in items:
+        key = item["batch_id"]
+        if key is None:
+            continue
+        entry = summary.setdefault(key, {"total": 0, "accepted": 0, "reviewed": 0})
+        entry["total"] += 1
+        if item["review_state"] in ACCEPTED_REVIEW_STATES:
+            entry["accepted"] += 1
+        if item["review_state"] != "unreviewed":
+            entry["reviewed"] += 1
+    for entry in summary.values():
+        if entry["accepted"] == entry["total"]:
+            entry["progress"] = "complete"
+        elif entry["reviewed"] == 0:
+            entry["progress"] = "none"
+        else:
+            entry["progress"] = "partial"
+    return summary
 
 
 def _canonical_sha256(value: Any) -> str:
@@ -1021,6 +1100,8 @@ def student_preview(catalogue: CourseCatalogue, kind: str, stable_key: str) -> d
             "paragraphs": passage.paragraphs,
             "attribution": passage.attribution,
         }
+        if passage.further_reading is not None:
+            content["further_reading"] = passage.further_reading.model_dump(mode="json")
     elif kind == "question":
         content = public_question(item.model)
     elif kind == "lesson":
@@ -1035,6 +1116,10 @@ def student_preview(catalogue: CourseCatalogue, kind: str, stable_key: str) -> d
             "sections": [public_lesson_section(section) for section in lesson.sections],
             "assets": [asset.model_dump(mode="json") for asset in lesson.assets],
         }
+    elif kind == "maths_mock":
+        content = item.model.model_dump(mode="json")
+    elif kind == "mixed_island":
+        content = item.model.model_dump(mode="json", exclude={"practice", "checkpoint", "mock"})
     elif kind == "course":
         course = item.model
         content = {
@@ -1405,6 +1490,61 @@ def request_lifecycle(repository, catalogue, administrator, kind, stable_key, bo
     }
 
 
+def request_bulk_publication(repository, catalogue, administrator, body, request_id) -> dict:
+    """Request publication of everything both reviewers approved. Without expected_count, only count."""
+
+    with repository._connect() as connection:
+        connection.execute("select pg_advisory_xact_lock(hashtextextended('content:bulk-publish', 0))")
+        reviews, lifecycle = _snapshot(connection)
+        items = [
+            item
+            for item in catalogue_review_items(catalogue)
+            if item.kind != "tutor_grounding"
+            and _serialize_item(item, reviews, lifecycle)["can_request_publication"]
+        ]
+        counts = dict(sorted(Counter(item.kind for item in items).items()))
+        if body.expected_count is None:
+            return {"recorded": False, "total": len(items), "counts": counts}
+        if body.expected_count != len(items) or not items:
+            raise BetaOperationsError(
+                "bulk_publication_stale",
+                "The approved content changed. Check the new total and confirm again.",
+                409,
+            )
+        with connection.cursor() as cursor:
+            cursor.executemany(
+                """
+                insert into content_lifecycle_requests (
+                    item_kind, stable_key, source_revision, source_content_sha256,
+                    review_fingerprint, action, requested_by, reason, request_id
+                ) values (%s, %s, %s, %s, %s, 'publish', %s, %s, %s)
+                """,
+                [
+                    (item.kind, item.stable_key, item.revision, item.source_hash, item.fingerprint,
+                     administrator.learner_id, body.reason.strip(), request_id)
+                    for item in items
+                ],
+            )
+            cursor.executemany(
+                """
+                insert into beta_audit_events(event_type, actor_user_id, request_id, metadata)
+                values ('content_publication_requested', %s, %s, %s)
+                """,
+                [
+                    (administrator.learner_id, request_id, Jsonb({
+                        "content_kind": item.kind,
+                        "stable_key": item.stable_key,
+                        "source_revision": item.revision,
+                        "review_fingerprint": item.fingerprint,
+                        "action": "publish",
+                        "bulk_size": len(items),
+                    }))
+                    for item in items
+                ],
+            )
+    return {"recorded": True, "total": len(items), "counts": counts}
+
+
 def verify_release_workflow(connection, catalogue: CourseCatalogue, *, items=None) -> dict:
     reviews, lifecycle = _snapshot(connection)
     failures = []
@@ -1412,8 +1552,18 @@ def verify_release_workflow(connection, catalogue: CourseCatalogue, *, items=Non
     for item in catalogue_review_items(catalogue) if items is None else items:
         if item.source_status == "draft":
             continue
-        checked += 1
         serialized = _serialize_item(item, reviews, lifecycle)
+        # A retired item that never had a publication request was never released to students
+        # (for example the old E6/E7/E9 drafts the Essay Writing island replaced), so there is
+        # nothing to approve or withdraw. Maths questions have no lifecycle requests, so they keep
+        # the full check.
+        if (
+            item.source_status == "retired"
+            and item.kind != QUESTION_KIND
+            and serialized["lifecycle_request"] is None
+        ):
+            continue
+        checked += 1
         subject = _subject_dimension(item.kind)
         subject_review = serialized[f"{subject}_review"]
         if subject_review is None or subject_review["decision"] != "approved":

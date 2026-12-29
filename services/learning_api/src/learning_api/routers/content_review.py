@@ -11,16 +11,20 @@ from ..content_review import (
     list_review_queue,
     record_bulk_reviews,
     record_review,
+    request_bulk_publication,
     request_lifecycle,
     reviewer_preview,
     route_release_manifest,
     student_preview,
 )
 from ..content_review_contracts import (
+    BatchProgress,
     BulkContentReviewerPreviewResponse,
     BulkContentReviewPreviewRequest,
     BulkContentReviewRequest,
     BulkContentReviewResponse,
+    BulkPublicationRequest,
+    BulkPublicationResponse,
     ContentKind,
     ContentLifecycleRequestResponse,
     ContentReviewerPreviewResponse,
@@ -64,6 +68,7 @@ def review_queue(
     batch_id: str | None = Query(default=None, pattern=r"^[a-z0-9-]+$"),
     unit_key: str | None = Query(default=None, pattern=r"^[a-z0-9-]+$"),
     route_key: str | None = Query(default=None, pattern=r"^[a-z0-9-]+$"),
+    batch_progress: BatchProgress | None = None,
     limit: int = Query(default=25, ge=1, le=250),
     offset: int = Query(default=0, ge=0),
 ) -> ContentReviewQueueResponse:
@@ -81,6 +86,7 @@ def review_queue(
             batch_id=batch_id,
             unit_key=unit_key,
             route_key=route_key,
+            batch_progress=batch_progress,
         )
     )
 
@@ -193,6 +199,39 @@ def review_bulk_content(
             "recorded_count": result["recorded_count"],
             "dimension": body.dimension,
             "decision": body.decision,
+        },
+    )
+    return result
+
+
+@router.post(
+    "/bulk-publication-requests",
+    operation_id="requestBulkContentPublication",
+    response_model=BulkPublicationResponse,
+    summary="Count, then request publication of, everything both reviewers approved",
+)
+def bulk_publication_request(
+    body: BulkPublicationRequest,
+    request: Request,
+    administrator: AcademicAdminLearnerDependency,
+    repository: AdminAnalyticsRepositoryDependency,
+    _rate_limit: AdminWriteRateLimitDependency,
+) -> BulkPublicationResponse:
+    result = _safe(
+        lambda: request_bulk_publication(
+            repository,
+            request.app.state.course_catalogue,
+            administrator,
+            body,
+            current_request_id(request),
+        )
+    )
+    LOGGER.info(
+        "bulk_content_publication_requested",
+        extra={
+            "request_id": current_request_id(request),
+            "recorded": result["recorded"],
+            "total": result["total"],
         },
     )
     return result

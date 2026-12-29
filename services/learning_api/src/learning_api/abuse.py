@@ -12,8 +12,9 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Protocol
 
-import psycopg
 from psycopg.rows import dict_row
+
+from .db import connect
 
 
 @dataclass(frozen=True, slots=True)
@@ -44,7 +45,11 @@ POLICIES = {
     "onboarding_ip": RateLimitPolicy("onboarding_ip", 60, 15 * 60, "ip"),
     "practice_session_write": RateLimitPolicy("practice_session_write", 30, 10 * 60),
     "practice_attempt": RateLimitPolicy("practice_attempt", 120, 10 * 60),
+    # Hints, give-ups and mistake reasons: the actions worth protecting from abuse.
     "practice_support": RateLimitPolicy("practice_support", 60, 10 * 60),
+    # Reads that every map or page load makes (league, points, GAT lists, essay status).
+    # Their own bucket, so moving around the map never uses up the practice budget.
+    "learner_page_read": RateLimitPolicy("learner_page_read", 600, 10 * 60),
     "learner_progress_write": RateLimitPolicy("learner_progress_write", 120, 10 * 60),
     "learner_preferences_write": RateLimitPolicy("learner_preferences_write", 30, 10 * 60),
     # A 100-question test saves and re-reads each answer; pictures are not counted.
@@ -80,10 +85,32 @@ def client_address_signature(secret: str, address: str) -> str:
     return opaque_subject(secret, "client-address", address)
 
 
-def client_ip(request, *, trust_proxy_headers: bool, proxy_secret: str | None = None) -> str:
+def forwarded_client_address(header: str, trusted_proxy_hops: int = 1) -> str:
+    """Return the address the nearest trusted proxy saw, or "" when there is none.
+
+    Proxies append to X-Forwarded-For, so the client controls every entry before the
+    ones our own proxies added. With N trusted hops the client is the N-th from the right.
+    """
+
+    entries = [entry.strip() for entry in header.split(",") if entry.strip()]
+    if not entries:
+        return ""
+    hops = max(1, trusted_proxy_hops)
+    return entries[-hops] if len(entries) >= hops else entries[0]
+
+
+def client_ip(
+    request,
+    *,
+    trust_proxy_headers: bool,
+    proxy_secret: str | None = None,
+    trusted_proxy_hops: int = 1,
+) -> str:
     value = request.client.host if request.client else "unknown"
     if trust_proxy_headers:
-        forwarded = request.headers.get("x-forwarded-for", "").split(",", 1)[0].strip()
+        forwarded = forwarded_client_address(
+            request.headers.get("x-forwarded-for", ""), trusted_proxy_hops
+        )
         if forwarded:
             value = forwarded
     # The web proxy calls this API from one address, so it signs the learner's address.
@@ -150,7 +177,7 @@ class PostgresRateLimiter:
         request_id: str,
         path: str,
     ) -> RateLimitDecision:
-        with psycopg.connect(
+        with connect(
             self.database_url,
             connect_timeout=5,
             prepare_threshold=None,

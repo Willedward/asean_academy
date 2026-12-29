@@ -5,16 +5,20 @@ from __future__ import annotations
 from typing import Annotated
 from uuid import UUID
 
-from fastapi import APIRouter, Header, HTTPException, Path
+from fastapi import APIRouter, Header, HTTPException, Path, Request
 from question_bank.models import QUESTION_KEY_PATTERN
 from question_bank.practice import PracticeError
 
 from ..course_catalogue import CatalogueError
 from ..dependencies import (
+    EnrolledLearnerDependency,
     PracticeAttemptRateLimitDependency,
     PracticeServiceDependency,
     PracticeSessionRateLimitDependency,
     PracticeSupportRateLimitDependency,
+    require_lesson,
+    require_plan,
+    worked_solution_limit,
 )
 from ..practice_contracts import (
     AttemptResponse,
@@ -59,7 +63,14 @@ async def create_session(
     idempotency_key: IdempotencyHeader,
     service: PracticeServiceDependency,
     _rate_limit: PracticeSessionRateLimitDependency,
+    request: Request,
+    learner: EnrolledLearnerDependency,
 ) -> PracticeSessionResponse:
+    # The free plan: practice on the first lesson of each unit; no checkpoints.
+    if body.mode == "checkpoint":
+        require_plan(request, learner, "checkpoints")
+    elif body.lesson_key is not None:
+        require_lesson(request, learner, body.lesson_key)
     return _safe(
         lambda: service.create_session(
             lesson_key=body.lesson_key,
@@ -153,10 +164,16 @@ async def give_up(
     question_key: Annotated[str, Path(pattern=QUESTION_KEY_PATTERN)],
     service: PracticeServiceDependency,
     _rate_limit: PracticeSupportRateLimitDependency,
+    request: Request,
+    learner: EnrolledLearnerDependency,
 ) -> GiveUpResponse:
+    # The free plan: 5 worked solutions a week, counted in the give-up's own transaction. At the limit the
+    # question is still skipped, without its solution (solution is None, solution_withheld_until set).
+    limit = worked_solution_limit(request, learner)
     return _safe(
         lambda: service.give_up(
             session_id=str(session_id),
             question_key=question_key,
+            solution_limit=limit,
         )
     )

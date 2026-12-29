@@ -1,0 +1,70 @@
+/*
+ * The staff pages in the learners' "Calm islands" look (5 Dec 2026): cream page, deep teal ink, white cards with a
+ * hairline, Fraunces page titles, gold for the current place. The panels keep their own markup: inside .ns-admin-calm
+ * the Tailwind slate and teal colours they use are mapped onto the learner palette, so nothing per screen changes.
+ */
+.ns-admin-calm {
+  --color-slate-50: #faf6ec;
+  --color-slate-100: #f3eee2;
+  --color-slate-200: #e4e1d8;
+  --color-slate-300: #cfc9bb;
+  --color-slate-500: #5f716f;
+  --color-slate-600: #4e6667;
+  --color-slate-700: #2e4f51;
+  --color-slate-900: #0f3d40;
+  --color-slate-950: #0b2e30;
+  --color-teal-50: #e6f0ef;
+  --color-teal-100: #d4e8e5;
+  --color-teal-200: #bfdcd8;
+  --color-teal-500: #1b7f88;
+  --color-teal-600: #17796f;
+  --color-teal-700: #0f3d40;
+  --color-teal-800: #0b2e30;
+  --color-teal-900: #082426;
+  color: #0f3d40;
+  background: linear-gradient(#e6f4ef, #fffaf0 340px) no-repeat, #fffaf0;
+}
+
+@layer base {
+  .ns-admin-calm *,
+  .ns-admin-calm ::before,
+  .ns-admin-calm ::after {
+    border-color: #e4e1d8;
+  }
+  .ns-admin-content h1 {
+    font-family: var(--font-display), Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(30px, 3.2vw, 38px);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .ns-admin-content h2 {
+    letter-spacing: -0.01em;
+  }
+  .ns-admin-content table {
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #fff;
+  }
+  .ns-admin-content thead th {
+    background: #f6f1e4;
+    color: #4e6667;
+  }
+  .ns-admin-content tbody tr:hover {
+    background: #fdfaf2;
+  }
+  .ns-admin-content input:not([type="checkbox"], [type="radio"]),
+  .ns-admin-content select,
+  .ns-admin-content textarea {
+    border-radius: 12px;
+    background-color: #fff;
+  }
+  .ns-admin-content :focus-visible {
+    outline: 3px solid #0f3d40;
+    outline-offset: 2px;
+  }
+  .ns-admin-content a {
+    text-underline-offset: 2px;
+  }
+}

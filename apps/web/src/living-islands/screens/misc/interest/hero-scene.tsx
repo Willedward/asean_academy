@@ -272,7 +272,7 @@ export function HeroScene({ label, children }: { label: string; children: ReactN
 export function ThanksScene({ t }: { t?: (en: string, id: string) => string } = {}) {
   const tag = t ? t("Test day", "Hari tes") : "Test day";
   return (
-    <div aria-hidden="true" className="relative flex w-max max-w-full -rotate-2 items-end gap-2 self-start rounded-[20px] bg-[#e6f0ef] px-4 pt-3 pb-2 [backface-visibility:hidden]">
+    <div aria-hidden="true" className="ns-art relative flex w-max max-w-full -rotate-2 items-end gap-2 self-start rounded-[20px] bg-[#e6f0ef] px-4 pt-3 pb-2 [backface-visibility:hidden]">
       <HornbillFlag size={132} />
       <span className="mb-3 rounded-full bg-white px-3 py-1 font-[Figtree,sans-serif] text-[13px] font-bold whitespace-nowrap text-[#0f3d40]">{tag}</span>
     </div>

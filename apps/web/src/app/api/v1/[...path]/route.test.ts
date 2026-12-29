@@ -10,6 +10,8 @@ vi.mock("@/lib/server/learning-api-readiness", () => ({
   ensureLearningApiReady: vi.fn().mockResolvedValue(undefined),
 }));
 
+import { forwardedClientAddress } from "@/lib/server/client-address";
+
 import { GET } from "./route";
 
 describe("learning API proxy", () => {
@@ -38,6 +40,45 @@ describe("learning API proxy", () => {
     expect(response.headers.get("cache-control")).toBe("private, no-store");
     expect(response.headers.get("content-type")).toBe("image/svg+xml");
     await expect(response.text()).resolves.toBe("<svg></svg>");
+  });
+
+  it("passes staff CSV downloads through with their file name", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        new Response("section,period_start\n", {
+          headers: {
+            "content-type": "text/csv; charset=utf-8",
+            "content-disposition": 'attachment; filename="ai-usage.csv"',
+          },
+        }),
+      ),
+    );
+    const response = await GET(
+      new NextRequest("http://localhost/api/v1/admin/ai-usage/csv"),
+      { params: Promise.resolve({ path: ["admin", "ai-usage", "csv"] }) },
+    );
+    expect(response.status).toBe(200);
+    expect(response.headers.get("content-disposition")).toContain("ai-usage.csv");
+    expect(response.headers.get("cache-control")).toBe("private, no-store");
+    await expect(response.text()).resolves.toBe("section,period_start\n");
+  });
+
+  it("passes an empty 204 reply through instead of calling it a timeout", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(new Response(null, { status: 204 })),
+    );
+    const response = await GET(
+      new NextRequest("http://localhost/api/v1/admin/deletion-requests/r1"),
+      {
+        params: Promise.resolve({
+          path: ["admin", "deletion-requests", "r1"],
+        }),
+      },
+    );
+    expect(response.status).toBe(204);
+    await expect(response.text()).resolves.toBe("");
   });
 
   afterEach(() => {
@@ -77,7 +118,7 @@ describe("learning API proxy", () => {
     const send = async () => {
       await GET(
         new NextRequest("http://localhost/api/v1/admin/content", {
-          headers: { "x-forwarded-for": "203.0.113.7, 10.0.0.1" },
+          headers: { "x-forwarded-for": "1.2.3.4, 203.0.113.7" },
         }),
         { params: Promise.resolve({ path: ["admin", "content"] }) },
       );
@@ -94,5 +135,16 @@ describe("learning API proxy", () => {
     expect(headers.get("x-academy-client-address-signature")).toBe(
       "2122bc91ce2ddbe6a40a41de2babfb9bb875f51ac727e452281448662dca27f5",
     );
+  });
+
+  it("ignores client-supplied leading X-Forwarded-For entries", () => {
+    expect(forwardedClientAddress("1.2.3.4, 203.0.113.7")).toBe("203.0.113.7");
+    expect(forwardedClientAddress("203.0.113.7")).toBe("203.0.113.7");
+    expect(forwardedClientAddress("1.2.3.4, 203.0.113.7, 10.0.0.2", 2)).toBe(
+      "203.0.113.7",
+    );
+    expect(forwardedClientAddress("203.0.113.7", 3)).toBe("203.0.113.7");
+    expect(forwardedClientAddress(" , ")).toBeUndefined();
+    expect(forwardedClientAddress(null)).toBeUndefined();
   });
 });

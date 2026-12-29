@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 5,
   "stable_key": "g4-l2-514",
   "bank_key": "g3-sec2-g4-v1",
   "curriculum_version": "g3_math_v1_draft",
@@ -9,7 +9,7 @@
   "primary_outcome": "4.3",
   "title": "Find the vertical height",
   "difficulty": 2,
-  "calculator_allowed": true,
+  "calculator_allowed": false,
   "question_type": "structured",
   "status": "draft",
   "stem": [
@@ -29,7 +29,31 @@
       "prompt": [
         {
           "type": "text",
-          "text": "A drone camera resting on the ground is aimed at the top of a water tower. Its sight line makes an angle of 50° with level ground. The horizontal distance is 16 m. Find the vertical height x of the water tower in metres, correct to 1 decimal place."
+          "text": "A drone camera resting on the ground is aimed at the top of a water tower. Its sight line makes an angle of 50° with level ground. The horizontal distance is 20 m. Find the vertical height x of the water tower in metres, correct to 1 decimal place. Use "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\sin 50^\\circ\\approx 0.77"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\cos 50^\\circ\\approx 0.64"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\tan 50^\\circ\\approx 1.19"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ],
       "marks": 2,
@@ -38,8 +62,8 @@
       "response": {
         "type": "numeric",
         "comparison_mode": "rounded_dp",
-        "canonical_answer": "19.1",
-        "canonical_latex": "19.1",
+        "canonical_answer": "23.8",
+        "canonical_latex": "23.8",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": 1,
@@ -51,7 +75,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Relative to the given angle, identify the vertical side as opposite and the horizontal side as adjacent."
+              "text": "Relative to the given angle, identify the vertical side as opposite and the horizontal side as adjacent. Only one of the three values is needed."
             }
           ]
         },
@@ -64,11 +88,19 @@
             },
             {
               "type": "inline_math",
-              "latex": "\\tan 50^{\\circ}=\\frac{x}{16}"
+              "latex": "\\tan 50^{\\circ}=\\frac{x}{20}"
             },
             {
               "type": "text",
-              "text": " and round only the final answer."
+              "text": " with "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\tan 50^{\\circ}\\approx 1.19"
+            },
+            {
+              "type": "text",
+              "text": ", and round only the final answer."
             }
           ]
         }
@@ -79,11 +111,11 @@
           "content": [
             {
               "type": "text",
-              "text": "Relative to the 50° angle, x is opposite and the 16 m distance is adjacent, so use the tangent ratio."
+              "text": "Relative to the 50° angle, x is opposite and the 20 m distance is adjacent, so use the tangent ratio."
             },
             {
               "type": "display_math",
-              "latex": "\\tan 50^\\circ=\\frac{x}{16}"
+              "latex": "\\tan 50^\\circ=\\frac{x}{20}"
             }
           ],
           "mark_type": "M",
@@ -94,7 +126,7 @@
           "content": [
             {
               "type": "display_math",
-              "latex": "x=16\\tan 50^\\circ=19.068\\ldots=19.1"
+              "latex": "x=20\\tan 50^\\circ\\approx 20\\times 1.19=23.8=23.8"
             }
           ],
           "mark_type": "A",
@@ -109,8 +141,8 @@
       "asset_key": "g4-l2-514-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g4-l2-514-diagram-r4.svg",
-      "alt_text": "Right-angled triangle on level ground. The sight line makes 50° with the ground, the horizontal distance is 16 m and the vertical height is labelled x. Not drawn to scale.",
+      "path": "assets/g4-l2-514-diagram-r5.svg",
+      "alt_text": "Right-angled triangle on level ground. The sight line makes 50° with the ground, the horizontal distance is 20 m and the vertical height is labelled x. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-right-triangle-svg-v2",
         "diagram_kind": "right_triangle",
@@ -120,7 +152,7 @@
         "inputs": {
           "angle": 50,
           "adjacent": {
-            "value": 16,
+            "value": 20,
             "unit": "m"
           }
         },
@@ -128,13 +160,13 @@
         "dimensions": {
           "angle_degrees": 50.0,
           "adjacent": {
-            "value": 16,
+            "value": 20,
             "unit": "m"
           }
         },
         "forbidden_visible_labels": [
-          "19.1",
-          "19.07"
+          "23.8",
+          "23.84"
         ],
         "unknowns": [
           {
@@ -237,7 +269,7 @@
             "target": "segment:AB"
           },
           {
-            "text": "16 m",
+            "text": "20 m",
             "target": "segment:AC"
           },
           {
@@ -258,7 +290,7 @@
         ],
         "min_phone_font_px": 13.13
       },
-      "sha256": "35dc767286585ff6b02ea6300edcb6d629ff289ef8c1658698b2cd2c88388437",
+      "sha256": "f69aaaa8f5406f220671af9446d60bbeae4499121b2cfb1f7221c6e5a497aaad",
       "width": 600,
       "height": 466
     }
@@ -276,6 +308,6 @@
     "authored_by": "OpenAI Codex",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Pre-review cleanup: context rewritten, worked steps split by mark, duplicate numbers varied where listed; awaiting Mathematics and editorial review."
+    "review_notes": "Diagram regenerated from the content data with nextscholar-right-triangle-svg-v2; awaiting Mathematics and editorial review."
   }
 }

@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "revision": 3,
+  "revision": 4,
   "stable_key": "g1-lesson-02",
   "course_key": "g3-sec1-math",
   "unit_key": "g3-sec1-g1",
   "position": 2,
   "status": "draft",
   "title": "Vertically opposite angles, straight lines and angles at a point",
-  "summary": "Apply the three core angle facts at intersections and around a point.",
+  "summary": "Use the three angle facts at a point: adjacent angles on a straight line add up to 180°, angles at a point add up to 360°, and vertically opposite angles are equal, with a reason for each step, expressions in x, ratios and bisectors.",
   "outcomes": [
     "1.2"
   ],
@@ -16,65 +16,157 @@
   ],
   "estimated_minutes": 55,
   "objectives": [
-    "Apply vertically opposite, straight-line and angles-at-a-point facts.",
-    "Form equations from angle expressions at intersections.",
-    "Check that calculated angles satisfy the relevant 180° or 360° total."
+    "Explain why adjacent angles on a straight line add up to 180°, angles at a point add up to 360° and vertically opposite angles are equal, and name the fact as the reason for each step.",
+    "Find unknown angles where two or more straight lines meet, including angles written in x or given in a ratio.",
+    "Solve multi-step problems with crossing lines and bisectors, and prove a general result such as \"the bisectors of two adjacent angles on a straight line are perpendicular\"."
   ],
   "mastery_policy_key": "g1-default-v1",
   "sections": [
     {
-      "stable_key": "g1-12-method",
+      "stable_key": "g1-02-key-ideas",
       "position": 1,
       "type": "explanation",
-      "title": "Three local angle facts",
+      "title": "Key ideas: three facts about angles at a point",
       "blocks": [
         {
           "type": "text",
-          "text": "Vertically opposite angles are equal, adjacent angles on a straight line total 180°, and angles around a point total 360°."
+          "text": "Fact 1. Adjacent angles on a straight line add up to 180°.\nAdjacent means the angles are next to each other: they share a vertex and one arm. If their other arms make one straight line, the angles together make a half turn."
         },
         {
           "type": "display_math",
-          "latex": "\\text{opposite: equal}\\qquad\\text{line: }180^\\circ\\qquad\\text{point: }360^\\circ"
-        }
-      ]
-    },
-    {
-      "stable_key": "g1-lesson-02-visual",
-      "position": 2,
-      "type": "explanation",
-      "title": "Read the diagram",
-      "blocks": [
+          "latex": "a + b = 180^\\circ \\quad \\text{(adj. } \\angle\\text{s on a str. line)}"
+        },
         {
           "type": "text",
-          "text": "The diagram shows two straight lines crossing, with each obtuse angle marked 124° and the acute angles marked a and b. Vertically opposite angles are the pair across the vertex from each other, and they are equal. Adjacent angles on a straight line total 180°, and all four angles around the point total 360°."
+          "text": "Fact 2. Angles at a point add up to 360°.\nAngles that go all the way round one point, with no gaps and no overlaps, make one complete turn."
+        },
+        {
+          "type": "display_math",
+          "latex": "a + b + c + d = 360^\\circ \\quad \\text{(}\\angle\\text{s at a pt)}"
+        },
+        {
+          "type": "text",
+          "text": "Fact 3. Vertically opposite angles are equal.\nWhen two straight lines cross, they make four angles. The angles opposite each other at the crossing are vertically opposite.\n"
         },
         {
           "type": "asset_ref",
           "asset_key": "g1-lesson-02-diagram"
+        },
+        {
+          "type": "text",
+          "text": "Why Fact 3 is true. In the diagram, the angle marked "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " and the 124° angle at the top, next to it, lie on one straight line. So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a = 180^\\circ - 124^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". The angle marked "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": " and the same 124° angle lie on the other straight line. So "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b = 180^\\circ - 124^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " too. Both are 180° minus the same angle, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a = b"
+        },
+        {
+          "type": "text",
+          "text": ". The same reason shows that the two 124° angles are equal."
+        },
+        {
+          "type": "display_math",
+          "latex": "a = b \\quad \\text{(vert. opp. } \\angle\\text{s)}"
+        },
+        {
+          "type": "text",
+          "text": "\"Vertically\" here means \"at the vertex\". It has nothing to do with up and down."
         }
       ]
     },
     {
-      "stable_key": "g1-lesson-02-reasoning",
-      "position": 3,
+      "stable_key": "g1-02-method",
+      "position": 2,
       "type": "explanation",
-      "title": "Reasoning method",
+      "title": "A method that works every time: a reason for every step",
       "blocks": [
         {
           "type": "text",
-          "text": "When algebraic expressions label vertically opposite angles, equate them. When expressions label an adjacent linear pair, add them and set the sum to 180°. A reliable check is to alternate the two angle sizes around a two-line intersection and verify that all four total 360°."
+          "text": "Step 1. Look at the vertex where the unknown angle is. Find a straight line through it, or the full turn round it, or the angle opposite it.\nStep 2. Choose the fact: 180° (straight line), 360° (at a point) or equal (vertically opposite).\nStep 3. Write one line of working with the reason in brackets, for example"
+        },
+        {
+          "type": "display_math",
+          "latex": "\\angle BOD = 180^\\circ - 68^\\circ = 112^\\circ \\quad \\text{(adj. } \\angle\\text{s on a str. line)}"
+        },
+        {
+          "type": "text",
+          "text": "Step 4. If the angles are written in "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ", write the equation, solve it (N7), then put "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " back to find the angles.\nStep 5. Check: the angles on each straight line add up to 180°, and the four angles at a crossing add up to 360°.\n\nWhy we write reasons: in a scholarship test, marks are given for the reasons as well as the numbers. A reason also shows you which fact you used, so a wrong fact is easy to spot.\n\nBe careful: Fact 1 needs a straight line. Two angles that just sit next to each other, with no straight line, need not add up to 180°."
         }
       ]
     },
     {
-      "stable_key": "g1-12-example",
-      "position": 4,
+      "stable_key": "g1-02-example-1",
+      "position": 3,
       "type": "worked_example",
-      "title": "Worked example: angles at an intersection",
+      "title": "Example 1 (basic): angles at two crossing lines",
       "prompt": [
         {
           "type": "text",
-          "text": "In the diagram, two straight lines cross and each obtuse angle is 124°. Find the acute angles a and b."
+          "text": "Use the diagram in Key ideas: two straight lines cross, and each obtuse angle is 124°.\n(a) Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "b"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) Find the sum of the two acute angles.\n(c) Check that the four angles add up to 360°."
         }
       ],
       "steps": [
@@ -83,11 +175,39 @@
           "content": [
             {
               "type": "text",
-              "text": "Angle a and a 124° angle are adjacent on a straight line, so they total 180°."
+              "text": "(a) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a"
+            },
+            {
+              "type": "text",
+              "text": " and the 124° angle at the top, next to it, lie on a straight line."
             },
             {
               "type": "display_math",
-              "latex": "a=180^\\circ-124^\\circ=56^\\circ"
+              "latex": "a = 180^\\circ - 124^\\circ = 56^\\circ \\quad \\text{(adj. } \\angle\\text{s on a str. line)}"
+            },
+            {
+              "type": "inline_math",
+              "latex": "b"
+            },
+            {
+              "type": "text",
+              "text": " is opposite "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "b = a = 56^\\circ \\quad \\text{(vert. opp. } \\angle\\text{s)}"
             }
           ]
         },
@@ -96,52 +216,15 @@
           "content": [
             {
               "type": "text",
-              "text": "Angle b is vertically opposite angle a, so they are equal."
+              "text": "(b) "
             },
             {
-              "type": "display_math",
-              "latex": "b=56^\\circ"
-            }
-          ]
-        }
-      ],
-      "verification_note": "Going round the point: 124° + 56° + 124° + 56° = 360°."
-    },
-    {
-      "stable_key": "g1-lesson-02-example-2",
-      "position": 5,
-      "type": "worked_example",
-      "title": "Worked example: vertically opposite expressions",
-      "prompt": [
-        {
-          "type": "text",
-          "text": "Vertically opposite angles are (5x + 7)° and (8x − 38)°. Find every angle at the intersection."
-        }
-      ],
-      "steps": [
-        {
-          "position": 1,
-          "content": [
-            {
-              "type": "text",
-              "text": "Vertically opposite angles are equal."
-            },
-            {
-              "type": "display_math",
-              "latex": "5x+7=8x-38"
-            }
-          ]
-        },
-        {
-          "position": 2,
-          "content": [
-            {
-              "type": "display_math",
-              "latex": "45=3x\\quad\\Rightarrow\\quad x=15"
+              "type": "inline_math",
+              "latex": "a + b = 56^\\circ + 56^\\circ = 112^\\circ"
             },
             {
               "type": "text",
-              "text": "Each angle of that pair is 5(15) + 7 = 82°."
+              "text": "."
             }
           ]
         },
@@ -150,41 +233,283 @@
           "content": [
             {
               "type": "text",
-              "text": "Each adjacent angle is 180° − 82° = 98°, so the four angles are 82°, 98°, 82° and 98°."
+              "text": "(c) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "124^\\circ + 56^\\circ + 124^\\circ + 56^\\circ = 360^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ", as Fact 2 says (∠s at a pt)."
             }
           ]
         }
       ],
-      "verification_note": "Both expressions give 82° when x = 15, and 82 + 98 + 82 + 98 = 360."
-    },
-    {
-      "stable_key": "g1-lesson-02-pitfalls",
-      "position": 6,
-      "type": "explanation",
-      "title": "Common errors and checks",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "Do not equate adjacent angles unless another fact says they are equal. A straight line gives a total of 180°, while angles around a point give 360°. State the angle fact before writing the equation so the correct total is clear."
-        }
-      ]
+      "verification_note": "Each straight line has one obtuse and one acute angle on each side: 124 + 56 = 180. The two acute angles are equal, and so are the two obtuse ones, as vertically opposite angles must be."
     },
     {
       "stable_key": "g1-12-recall",
-      "position": 7,
+      "position": 4,
       "type": "active_recall",
-      "title": "Check your understanding",
+      "title": "Quick check: a straight line",
       "prompt": [
         {
           "type": "text",
-          "text": "One angle on a straight line is 73°. Find the other."
+          "text": "One angle on a straight line is 73°. Find the other. Type the number of degrees only, for example 107."
         }
       ],
       "response": {
         "type": "numeric",
         "comparison_mode": "exact_numeric",
         "canonical_answer": "107",
-        "canonical_latex": "107",
+        "canonical_latex": "107^\\circ",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "°",
+          "accepted": [
+            "°",
+            "degrees",
+            "degree",
+            "deg"
+          ],
+          "required": false
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Adjacent angles on a straight line add up to 180°, so the other angle is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "180^\\circ - 73^\\circ = 107^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "73 + 107 = 180"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 17, which uses 90° instead of 180°. Another is 287, which uses 360°."
+        }
+      ]
+    },
+    {
+      "stable_key": "g1-02-example-2",
+      "position": 5,
+      "type": "worked_example",
+      "title": "Example 2: angles on a straight line, in x and in a ratio",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) Two adjacent angles on a straight line are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2x + 40)^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " and both angles.\n(b) In the diagram, two adjacent angles on a straight line are in the ratio "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 : 7"
+        },
+        {
+          "type": "text",
+          "text": ". Find both angles.\n"
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "g1-lesson-02-ratio"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The angles are on a straight line, so they add up to 180°."
+            },
+            {
+              "type": "display_math",
+              "latex": "3x + 2x + 40 = 180 \\quad \\text{(adj. } \\angle\\text{s on a str. line)}"
+            },
+            {
+              "type": "display_math",
+              "latex": "5x = 140, \\qquad x = 28"
+            },
+            {
+              "type": "text",
+              "text": "The angles are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3 \\times 28^\\circ = 84^\\circ"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2 \\times 28^\\circ + 40^\\circ = 96^\\circ"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Call one part "
+            },
+            {
+              "type": "inline_math",
+              "latex": "k^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ", as in the diagram. The angles are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2k^\\circ"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "7k^\\circ"
+            },
+            {
+              "type": "text",
+              "text": " (N2)."
+            },
+            {
+              "type": "display_math",
+              "latex": "2k + 7k = 180, \\qquad 9k = 180, \\qquad k = 20"
+            },
+            {
+              "type": "text",
+              "text": "The angles are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2 \\times 20^\\circ = 40^\\circ"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "7 \\times 20^\\circ = 140^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ".\nWhy we add the parts: the whole straight angle, 180°, is shared in the ratio "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2 : 7"
+            },
+            {
+              "type": "text",
+              "text": ", so it is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2 + 7 = 9"
+            },
+            {
+              "type": "text",
+              "text": " equal parts."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Add each pair: 84 + 96 = 180 and 40 + 140 = 180. Check the ratio: 40 : 140 = 2 : 7, dividing both by 20."
+    },
+    {
+      "stable_key": "g1-02-check-line",
+      "position": 6,
+      "type": "active_recall",
+      "title": "Quick check: three angles on a straight line",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Three adjacent angles on a straight line are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "54^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2y^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": ". Type the number only."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "42",
+        "canonical_latex": "42",
         "accepted_answers": [],
         "absolute_tolerance": null,
         "rounding_precision": null,
@@ -193,23 +518,1640 @@
       "feedback": [
         {
           "type": "text",
-          "text": "Angles on a straight line total 180°, so 180 - 73 = 107."
+          "text": "The three angles make a straight line: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "54 + 2y + y = 180"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3y = 126"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 42"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "54 + 84 + 42 = 180"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 63, from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2y = 126"
+        },
+        {
+          "type": "text",
+          "text": ", which forgets the angle "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": ". Another is 102, which uses 360° instead of 180°."
         }
       ]
     },
     {
-      "stable_key": "g1-lesson-02-summary",
-      "position": 8,
-      "type": "summary",
-      "title": "Method checklist",
-      "blocks": [
+      "stable_key": "g1-02-example-3",
+      "position": 7,
+      "type": "worked_example",
+      "title": "Example 3: angles at a point",
+      "prompt": [
         {
           "type": "text",
-          "text": "Vertically opposite angles are equal; angles on a straight line total 180°; angles around a point total 360°."
+          "text": "(a) Four angles at a point are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "95^\\circ"
         },
         {
           "type": "text",
-          "text": "Name the fact before writing the equation, and check that the four angles at a crossing total 360°."
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "125^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2x - 10)^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " and the two unknown angles.\n(b) Five angles at a point are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "a^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2a^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3a^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3a^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Find the largest angle."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) The angles go all the way round the point."
+            },
+            {
+              "type": "display_math",
+              "latex": "95 + 125 + x + 2x - 10 = 360 \\quad \\text{(}\\angle\\text{s at a pt)}"
+            },
+            {
+              "type": "display_math",
+              "latex": "3x + 210 = 360, \\qquad 3x = 150, \\qquad x = 50"
+            },
+            {
+              "type": "text",
+              "text": "The unknown angles are 50° and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2 \\times 50^\\circ - 10^\\circ = 90^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ". The 90° angle is a right angle."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a + a + 2a + 3a + 3a = 360"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "10a = 360"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "a = 36"
+            },
+            {
+              "type": "text",
+              "text": ".\nThe largest angle is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3a = 3 \\times 36^\\circ = 108^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ".\nWhy there are two largest angles: two of the five angles are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3a"
+            },
+            {
+              "type": "text",
+              "text": ". They are both 108°."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Add all the angles: (a) 95 + 125 + 50 + 90 = 360. (b) 36 + 36 + 72 + 108 + 108 = 360."
+    },
+    {
+      "stable_key": "g1-02-crossing",
+      "position": 8,
+      "type": "explanation",
+      "title": "Crossing lines with angles in x",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "At two crossing lines there are only two different sizes of angle. Going round the point, they take turns: big, small, big, small.\n• Two angles next to each other lie on a straight line, so they add up to 180°.\n• Two angles opposite each other are equal.\n"
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "g1-lesson-02-expressions"
+        },
+        {
+          "type": "text",
+          "text": "So the first thing to decide is whether two angles are next to each other or opposite each other.\n• Next to each other: write \"add up to 180\" (adj. ∠s on a str. line).\n• Opposite each other: write \"equal\" (vert. opp. ∠s).\n\nWhy both cannot be true at once: two angles that are equal and also add up to 180° must both be 90°. That only happens when the lines are perpendicular."
+        }
+      ]
+    },
+    {
+      "stable_key": "g1-02-example-4",
+      "position": 9,
+      "type": "worked_example",
+      "title": "Example 4: vertically opposite or adjacent?",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "(a) In the diagram, find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ", and find all four angles.\n(b) Two straight lines cross. Two vertically opposite angles are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(4x - 17)^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2x + 25)^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " and the four angles at the crossing."
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(3x + 10)^\\circ"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "(2x + 20)^\\circ"
+            },
+            {
+              "type": "text",
+              "text": " are next to each other, so they lie on a straight line."
+            },
+            {
+              "type": "display_math",
+              "latex": "3x + 10 + 2x + 20 = 180 \\quad \\text{(adj. } \\angle\\text{s on a str. line)}"
+            },
+            {
+              "type": "display_math",
+              "latex": "5x + 30 = 180, \\qquad 5x = 150, \\qquad x = 30"
+            },
+            {
+              "type": "text",
+              "text": "The angles are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "3 \\times 30^\\circ + 10^\\circ = 100^\\circ"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "2 \\times 30^\\circ + 20^\\circ = 80^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ". Going round: 100°, 80°, 100°, 80°."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) Vertically opposite angles are equal."
+            },
+            {
+              "type": "display_math",
+              "latex": "4x - 17 = 2x + 25 \\quad \\text{(vert. opp. } \\angle\\text{s)}"
+            },
+            {
+              "type": "display_math",
+              "latex": "2x = 42, \\qquad x = 21"
+            },
+            {
+              "type": "text",
+              "text": "Each of these angles is "
+            },
+            {
+              "type": "inline_math",
+              "latex": "4 \\times 21^\\circ - 17^\\circ = 67^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ". The other two angles are "
+            },
+            {
+              "type": "inline_math",
+              "latex": "180^\\circ - 67^\\circ = 113^\\circ"
+            },
+            {
+              "type": "text",
+              "text": " each.\nWhy we do not add them to 180: these two angles are opposite each other, not next to each other."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check (a): 100 + 80 = 180, and the four angles add up to 360. Check (b): 2 × 21 + 25 = 67 as well, and 67 + 113 + 67 + 113 = 360."
+    },
+    {
+      "stable_key": "g1-02-check-opposite",
+      "position": 10,
+      "type": "active_recall",
+      "title": "Quick check: vertically opposite angles",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Two straight lines cross. Two vertically opposite angles are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(7y - 20)^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(4y + 16)^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Find the size of one of these angles. Type the number of degrees only, for example 107."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "64",
+        "canonical_latex": "64^\\circ",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "°",
+          "accepted": [
+            "°",
+            "degrees",
+            "degree",
+            "deg"
+          ],
+          "required": false
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Vertically opposite angles are equal: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7y - 20 = 4y + 16"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3y = 36"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y = 12"
+        },
+        {
+          "type": "text",
+          "text": ". The angle is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7 \\times 12 - 20 = 64^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "4 \\times 12 + 16 = 64"
+        },
+        {
+          "type": "text",
+          "text": " too. A common wrong answer is 12, the value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": ". Another is 116, the angle next to it. Adding the two expressions to 180 gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "11y = 184"
+        },
+        {
+          "type": "text",
+          "text": ", which is not a whole number: a sign that the wrong fact was used."
+        }
+      ]
+    },
+    {
+      "stable_key": "g1-02-more-lines",
+      "position": 11,
+      "type": "explanation",
+      "title": "More than two lines through a point",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "When three straight lines pass through one point, they make six angles. The same three facts still work.\n• Each straight line splits the full turn into two halves of 180°. So three angles next to each other, between the two halves of one line, add up to 180°.\n• Each angle has a vertically opposite angle of the same size. So the six angles come in three equal pairs.\n\nPerpendicular lines. Two lines are perpendicular when they cross at a right angle. Then all four angles are 90°, because one of them is 90° and each angle next to it is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "180^\\circ - 90^\\circ = 90^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ".\n\nReflex angles at a point. A reflex angle is the rest of the full turn: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "360^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " minus the other angles at the point (G1 Lesson 1)."
+        }
+      ]
+    },
+    {
+      "stable_key": "g1-02-example-5",
+      "position": 12,
+      "type": "worked_example",
+      "title": "Example 5: three lines through a point",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Three straight lines "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AD"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "BE"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "CF"
+        },
+        {
+          "type": "text",
+          "text": " cross at the point "
+        },
+        {
+          "type": "inline_math",
+          "latex": "O"
+        },
+        {
+          "type": "text",
+          "text": " and make six angles, as in the diagram. Going round "
+        },
+        {
+          "type": "inline_math",
+          "latex": "O"
+        },
+        {
+          "type": "text",
+          "text": " from "
+        },
+        {
+          "type": "inline_math",
+          "latex": "OA"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle AOB = 40^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle BOC = 75^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ".\n(a) Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " and the other three angles.\n(b) In another figure, three lines through "
+        },
+        {
+          "type": "inline_math",
+          "latex": "O"
+        },
+        {
+          "type": "text",
+          "text": " make three adjacent angles "
+        },
+        {
+          "type": "inline_math",
+          "latex": "p^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "q^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "r^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " between the two halves of one line, with "
+        },
+        {
+          "type": "inline_math",
+          "latex": "p = 2q"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "r = q + 20"
+        },
+        {
+          "type": "text",
+          "text": ". Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "p"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "q"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "r"
+        },
+        {
+          "type": "text",
+          "text": ".\n"
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "g1-lesson-02-three-lines"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "OA"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "OD"
+            },
+            {
+              "type": "text",
+              "text": " are the two halves of the straight line "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AD"
+            },
+            {
+              "type": "text",
+              "text": ". The angles "
+            },
+            {
+              "type": "inline_math",
+              "latex": "40^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "75^\\circ"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "x"
+            },
+            {
+              "type": "text",
+              "text": " fill the space between them, so they add up to 180°."
+            },
+            {
+              "type": "display_math",
+              "latex": "x = 180^\\circ - 40^\\circ - 75^\\circ = 65^\\circ \\quad \\text{(adj. } \\angle\\text{s on a str. line)}"
+            },
+            {
+              "type": "text",
+              "text": "Each of these three angles is vertically opposite one of the other three. So going round "
+            },
+            {
+              "type": "inline_math",
+              "latex": "O"
+            },
+            {
+              "type": "text",
+              "text": " the six angles are"
+            },
+            {
+              "type": "display_math",
+              "latex": "40^\\circ, \\; 75^\\circ, \\; 65^\\circ, \\; 40^\\circ, \\; 75^\\circ, \\; 65^\\circ \\quad \\text{(vert. opp. } \\angle\\text{s)}"
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "p"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "q"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "r"
+            },
+            {
+              "type": "text",
+              "text": " fill one side of a straight line."
+            },
+            {
+              "type": "display_math",
+              "latex": "2q + q + q + 20 = 180, \\qquad 4q = 160, \\qquad q = 40"
+            },
+            {
+              "type": "text",
+              "text": "So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "p = 80"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "q = 40"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "r = 60"
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check (a): the six angles add up to 2 × (40 + 75 + 65) = 2 × 180 = 360, as angles at a point must. Check (b): 80 + 40 + 60 = 180, 80 = 2 × 40 and 60 = 40 + 20."
+    },
+    {
+      "stable_key": "g1-02-check-ratio",
+      "position": 13,
+      "type": "active_recall",
+      "title": "Quick check: a ratio at a point",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Four angles at a point are in the ratio "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 : 3 : 4 : 6"
+        },
+        {
+          "type": "text",
+          "text": ". Find the largest angle. Type the number of degrees only, for example 107."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "144",
+        "canonical_latex": "144^\\circ",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "°",
+          "accepted": [
+            "°",
+            "degrees",
+            "degree",
+            "deg"
+          ],
+          "required": false
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "There are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 + 3 + 4 + 6 = 15"
+        },
+        {
+          "type": "text",
+          "text": " parts, and the four angles make 360°. One part is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "360^\\circ \\div 15 = 24^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ", so the largest angle is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "6 \\times 24^\\circ = 144^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "48 + 72 + 96 + 144 = 360"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 72, which shares 180° instead of 360°. Another is 24, which is only one part."
+        }
+      ]
+    },
+    {
+      "stable_key": "g1-02-example-6",
+      "position": 14,
+      "type": "worked_example",
+      "title": "Example 6 (scholarship level): bisectors at crossing lines",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "The straight lines "
+        },
+        {
+          "type": "inline_math",
+          "latex": "AB"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "CD"
+        },
+        {
+          "type": "text",
+          "text": " cross at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "O"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle AOC = 68^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "inline_math",
+          "latex": "OF"
+        },
+        {
+          "type": "text",
+          "text": " bisects "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle AOC"
+        },
+        {
+          "type": "text",
+          "text": ", and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "OE"
+        },
+        {
+          "type": "text",
+          "text": " bisects "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle COB"
+        },
+        {
+          "type": "text",
+          "text": ", as in the diagram. Answer each part, with a reason for each step.\n(a) Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle COB"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle BOD"
+        },
+        {
+          "type": "text",
+          "text": ".\n(b) Find "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle EOD"
+        },
+        {
+          "type": "text",
+          "text": ".\n(c) Show that "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle FOE = 90^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ".\n(d) Prove that "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle FOE = 90^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " whatever the size of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle AOC"
+        },
+        {
+          "type": "text",
+          "text": ".\n"
+        },
+        {
+          "type": "asset_ref",
+          "asset_key": "g1-lesson-02-bisectors"
+        }
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "content": [
+            {
+              "type": "text",
+              "text": "(a) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle COB = 180^\\circ - 68^\\circ = 112^\\circ"
+            },
+            {
+              "type": "text",
+              "text": " (adj. ∠s on a str. line).\n"
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle BOD = \\angle AOC = 68^\\circ"
+            },
+            {
+              "type": "text",
+              "text": " (vert. opp. ∠s)."
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "content": [
+            {
+              "type": "text",
+              "text": "(b) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "OE"
+            },
+            {
+              "type": "text",
+              "text": " bisects "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle COB"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y = 112^\\circ \\div 2 = 56^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ". "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle EOD"
+            },
+            {
+              "type": "text",
+              "text": " is made of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle EOB"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle BOD"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\angle EOD = 56^\\circ + 68^\\circ = 124^\\circ"
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "content": [
+            {
+              "type": "text",
+              "text": "(c) "
+            },
+            {
+              "type": "inline_math",
+              "latex": "OF"
+            },
+            {
+              "type": "text",
+              "text": " bisects "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle AOC"
+            },
+            {
+              "type": "text",
+              "text": ", so "
+            },
+            {
+              "type": "inline_math",
+              "latex": "z = 68^\\circ \\div 2 = 34^\\circ"
+            },
+            {
+              "type": "text",
+              "text": ". "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle FOE"
+            },
+            {
+              "type": "text",
+              "text": " is made of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle FOC"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle COE"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "\\angle FOE = z + y = 34^\\circ + 56^\\circ = 90^\\circ"
+            }
+          ]
+        },
+        {
+          "position": 4,
+          "content": [
+            {
+              "type": "text",
+              "text": "(d) The four angles "
+            },
+            {
+              "type": "inline_math",
+              "latex": "z"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "z"
+            },
+            {
+              "type": "text",
+              "text": ", "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": " and "
+            },
+            {
+              "type": "inline_math",
+              "latex": "y"
+            },
+            {
+              "type": "text",
+              "text": " fill one side of the straight line "
+            },
+            {
+              "type": "inline_math",
+              "latex": "AB"
+            },
+            {
+              "type": "text",
+              "text": "."
+            },
+            {
+              "type": "display_math",
+              "latex": "2z + 2y = 180 \\quad \\text{(adj. } \\angle\\text{s on a str. line)}"
+            },
+            {
+              "type": "text",
+              "text": "Divide by 2: "
+            },
+            {
+              "type": "inline_math",
+              "latex": "z + y = 90"
+            },
+            {
+              "type": "text",
+              "text": ". And "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle FOE = z + y"
+            },
+            {
+              "type": "text",
+              "text": ". So "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle FOE = 90^\\circ"
+            },
+            {
+              "type": "text",
+              "text": " for any size of "
+            },
+            {
+              "type": "inline_math",
+              "latex": "\\angle AOC"
+            },
+            {
+              "type": "text",
+              "text": ".\nWhy this is a proof and (c) is not: (c) works for 68° only. In (d) the letters stand for any sizes, so the result is true every time. In words: the bisectors of two adjacent angles on a straight line are perpendicular."
+            }
+          ]
+        }
+      ],
+      "verification_note": "Check with numbers: 2 × 34 + 2 × 56 = 68 + 112 = 180. Try another size, ∠AOC = 50°: then z = 25, ∠COB = 130 and y = 65, and z + y = 90 again. In the diagram, drawn to scale, OF and OE meet at a right angle."
+    },
+    {
+      "stable_key": "g1-02-mistakes",
+      "position": 15,
+      "type": "explanation",
+      "title": "Common mistakes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mistake 1: adding vertically opposite angles to 180°.\nWrong working: \"Vertically opposite angles "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(7y - 20)^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(4y + 16)^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "11y - 4 = 180"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: vertically opposite angles are equal. Write "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7y - 20 = 4y + 16"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: check whether the two angles are opposite each other or next to each other.\n\nMistake 2: making two adjacent angles equal.\nWrong working: \""
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3x + 10)^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(2x + 20)^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " are next to each other, so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x + 10 = 2x + 20"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: next to each other on a straight line means they add up to 180°. The equation gives "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 10"
+        },
+        {
+          "type": "text",
+          "text": ", angles 40° and 40°, which add up to 80°, not 180°.\nHow to spot it: put your angles back. Do they make a straight line?\n\nMistake 3: using 180° for the angles at a point.\nWrong working: \"Four angles at a point, "
+        },
+        {
+          "type": "inline_math",
+          "latex": "95 + 125 + x + 2x - 10 = 180"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: angles all the way round a point add up to 360°.\nHow to spot it: 95 + 125 is already more than 180.\n\nMistake 4: using \"straight line\" when there is no straight line.\nWrong working: \"Two angles share an arm, so they add up to 180°.\"\nWhy it is wrong: they add up to 180° only if their outer arms make one straight line.\nHow to spot it: find the straight line in the diagram, from one end through the vertex to the other end.\n\nMistake 5: reading \"vertically\" as \"up and down\".\nWrong working: \"The angles above and below the crossing are vertically opposite, but the ones on the left and right are not.\"\nWhy it is wrong: vertically opposite means opposite at the vertex. Both pairs are vertically opposite.\nHow to spot it: opposite angles share only the vertex, not an arm.\n\nMistake 6: sharing the wrong total in a ratio.\nWrong working: \"Four angles at a point in the ratio "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2 : 3 : 4 : 6"
+        },
+        {
+          "type": "text",
+          "text": ": "
+        },
+        {
+          "type": "inline_math",
+          "latex": "180 \\div 15 = 12"
+        },
+        {
+          "type": "text",
+          "text": ".\"\nWhy it is wrong: angles at a point share 360°. One part is 24°.\nHow to spot it: add your four answers: they must make 360.\n\nMistake 7: stopping at "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ".\nWrong working: \"Find the angle. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3y = 36"
+        },
+        {
+          "type": "text",
+          "text": ", so the answer is 12.\"\nWhy it is wrong: 12 is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": ". The angle is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7 \\times 12 - 20 = 64^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ".\nHow to spot it: put "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": " back into the expression for the angle. "
+        },
+        {
+          "type": "inline_math",
+          "latex": "7 \\times 12 - 20 = 64"
+        },
+        {
+          "type": "text",
+          "text": ", so the angle is 64°, not 12.\n\nMistake 8: proving from one example.\nWrong working: \"With "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle AOC = 68^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "inline_math",
+          "latex": "\\angle FOE = 90^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ", so it is always 90°.\"\nWhy it is wrong: one example does not show it is true for every angle.\nHow to spot it: a proof uses letters for the angles, like "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2z + 2y = 180"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "g1-02-exam-tips",
+      "position": 16,
+      "type": "explanation",
+      "title": "Exam tips: wording, typing and checking by hand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Read the wording carefully:\n• \"Adjacent\" means next to each other, sharing an arm.\n• \"Straight line\" means you may use 180°. Look for the line in the diagram.\n• \"At a point\" or \"about a point\" means all the way round: 360°.\n• \"Vertically opposite\" means opposite each other where two lines cross: equal.\n• \"Show that\" or \"prove\" means give every step with its reason.\n\nReasons in short form:"
+        },
+        {
+          "type": "display_math",
+          "latex": "\\begin{array}{l|l} \\text{fact} & \\text{reason to write} \\\\ \\hline a + b = 180^\\circ & \\text{adj. } \\angle\\text{s on a str. line} \\\\ a + b + c + d = 360^\\circ & \\angle\\text{s at a pt} \\\\ a = b & \\text{vert. opp. } \\angle\\text{s} \\end{array}"
+        },
+        {
+          "type": "text",
+          "text": "Check your answer by hand:\n1. Every straight line through the vertex has 180° on each side.\n2. The angles round the vertex add up to 360°.\n3. Opposite angles are equal.\n4. If a diagram is drawn to scale, your answer should look about right. An answer of 30° for an angle that looks obtuse is a warning.\n\nTyping answers. Type the number only, for example 64. For an angle you may add the ° sign. Do not type "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y ="
+        },
+        {
+          "type": "text",
+          "text": ". Give the angle the question asks for, not the value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": " or "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y"
+        },
+        {
+          "type": "text",
+          "text": ", unless it asks for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "g1-02-check-challenge",
+      "position": 17,
+      "type": "active_recall",
+      "title": "Challenge check: one angle from another",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Two straight lines cross. Two vertically opposite angles are "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(3x + 15)^\\circ"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "(5x - 25)^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Find the size of an angle next to one of them. Type the number of degrees only, for example 107."
+        }
+      ],
+      "response": {
+        "type": "numeric",
+        "comparison_mode": "exact_numeric",
+        "canonical_answer": "105",
+        "canonical_latex": "105^\\circ",
+        "accepted_answers": [],
+        "absolute_tolerance": null,
+        "rounding_precision": null,
+        "unit": {
+          "canonical": "°",
+          "accepted": [
+            "°",
+            "degrees",
+            "degree",
+            "deg"
+          ],
+          "required": false
+        }
+      },
+      "feedback": [
+        {
+          "type": "text",
+          "text": "Vertically opposite angles are equal: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3x + 15 = 5x - 25"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2x = 40"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x = 20"
+        },
+        {
+          "type": "text",
+          "text": ". Each of these angles is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "3 \\times 20 + 15 = 75^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". An angle next to one of them is on a straight line with it, so it is "
+        },
+        {
+          "type": "inline_math",
+          "latex": "180^\\circ - 75^\\circ = 105^\\circ"
+        },
+        {
+          "type": "text",
+          "text": ". Check: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "75 + 105 = 180"
+        },
+        {
+          "type": "text",
+          "text": ". A common wrong answer is 75, which is the angle itself, not the one next to it. Another is 20, the value of "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "stable_key": "g1-02-summary",
+      "position": 18,
+      "type": "summary",
+      "title": "Summary: angles at a point on one screen",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Three facts, each with its reason:\n• adjacent angles on a straight line add up to 180° (adj. ∠s on a str. line);\n• angles at a point add up to 360° (∠s at a pt);\n• vertically opposite angles are equal (vert. opp. ∠s).\n\nWhy vertically opposite angles are equal: each is 180° minus the same angle between them.\n\nAt two crossing lines the angles go big, small, big, small. Next to each other: add to 180. Opposite: equal.\n\nThree lines through a point make six angles in three equal pairs, and three angles next to each other add up to 180°.\n\nRatio at a point: share 360° in the ratio. Ratio on a straight line: share 180°.\n\nMethod: find the vertex, choose the fact, write one step with its reason, solve for "
+        },
+        {
+          "type": "inline_math",
+          "latex": "x"
+        },
+        {
+          "type": "text",
+          "text": ", put it back, then check 180° and 360°.\n\nThe bisectors of two adjacent angles on a straight line are perpendicular: "
+        },
+        {
+          "type": "inline_math",
+          "latex": "2y + 2z = 180"
+        },
+        {
+          "type": "text",
+          "text": ", so "
+        },
+        {
+          "type": "inline_math",
+          "latex": "y + z = 90"
+        },
+        {
+          "type": "text",
+          "text": "."
         }
       ]
     }
@@ -219,7 +2161,7 @@
       "asset_key": "g1-lesson-02-diagram",
       "kind": "geometry",
       "format": "svg",
-      "path": "assets/g1-lesson-02-intersection-r3.svg",
+      "path": "assets/g1-lesson-02-intersection-r4.svg",
       "alt_text": "Two straight lines crossing at a point. Each of the two obtuse angles is marked 124°. The two acute angles are marked a and b. Not drawn to scale.",
       "generation_spec": {
         "renderer": "nextscholar-plane-geometry-svg-v1",
@@ -457,14 +2399,1268 @@
       "sha256": "7a85aceb3c5e9c6d49e71bb6020f4dd0cd3c5219feda3d747acfebc2369ce878",
       "width": 600,
       "height": 412
+    },
+    {
+      "asset_key": "g1-lesson-02-ratio",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g1-lesson-02-ratio-r4.svg",
+      "alt_text": "A straight line with one ray from a point on it. The two adjacent angles are marked 2k and 7k, where k is the size of one ratio part. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-plane-geometry-svg-v1",
+        "diagram_kind": "angles_on_line",
+        "lesson_key": "g1-lesson-02",
+        "template": "straight_line_ratio",
+        "inputs": {
+          "ratio": [
+            2,
+            7
+          ]
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "ratio": [
+            2,
+            7
+          ],
+          "angle_sum": 180
+        },
+        "forbidden_visible_labels": [
+          "40",
+          "140",
+          "20"
+        ],
+        "unknowns": [],
+        "viewbox": [
+          600.0,
+          300.0
+        ],
+        "points": {
+          "L": [
+            60.0,
+            182.4
+          ],
+          "O": [
+            300.0,
+            182.4
+          ],
+          "R": [
+            540.0,
+            182.4
+          ],
+          "T": [
+            469.71,
+            40.0
+          ]
+        },
+        "segments": [
+          {
+            "key": "LR",
+            "from": "L",
+            "to": "R",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "OT",
+            "from": "O",
+            "to": "T",
+            "hidden": false,
+            "role": "edge"
+          }
+        ],
+        "right_angles": [],
+        "angles": [
+          {
+            "vertex": "O",
+            "arms": [
+              "R",
+              "T"
+            ],
+            "marker_key": "angle-first",
+            "drawn_degrees": 40.0,
+            "degrees": 40.0
+          },
+          {
+            "vertex": "O",
+            "arms": [
+              "T",
+              "L"
+            ],
+            "marker_key": "angle-second",
+            "drawn_degrees": 140.0,
+            "degrees": 140.0
+          }
+        ],
+        "angle_markers": [
+          {
+            "marker_key": "angle-first",
+            "center": [
+              300.0,
+              182.4
+            ],
+            "radius": 56.0,
+            "start_ray_point": [
+              540.0,
+              182.4
+            ],
+            "end_ray_point": [
+              469.71,
+              40.0
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          },
+          {
+            "marker_key": "angle-second",
+            "center": [
+              300.0,
+              182.4
+            ],
+            "radius": 40.0,
+            "start_ray_point": [
+              469.71,
+              40.0
+            ],
+            "end_ray_point": [
+              60.0,
+              182.4
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          }
+        ],
+        "labels": [
+          {
+            "text": "2k",
+            "target": "angle:angle-first"
+          },
+          {
+            "text": "7k",
+            "target": "angle:angle-second"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "collinear",
+            "points": [
+              "L",
+              "O",
+              "R"
+            ]
+          },
+          {
+            "type": "angle_sum",
+            "angles": [
+              "angle-first",
+              "angle-second"
+            ],
+            "value": 180
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "b6723d4c0003b1477866b21b596df57d29df8b5e2a022cb7c8e29ac921ab40b9",
+      "width": 600,
+      "height": 300
+    },
+    {
+      "asset_key": "g1-lesson-02-expressions",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g1-lesson-02-expressions-r4.svg",
+      "alt_text": "Two straight lines crossing at a point, with an arc in each of the four angles. Going round the point, the angles are marked (3x + 10)°, (2x + 20)°, (3x + 10)° and (2x + 20)°. Not drawn to scale.",
+      "generation_spec": {
+        "renderer": "nextscholar-plane-geometry-svg-v1",
+        "diagram_kind": "intersecting_lines",
+        "lesson_key": "g1-lesson-02",
+        "template": "intersection_expressions",
+        "inputs": {
+          "first": {
+            "coefficient": 3,
+            "constant": 10
+          },
+          "second": {
+            "coefficient": 2,
+            "constant": 20
+          }
+        },
+        "not_to_scale": true,
+        "dimensions": {
+          "expressions": [
+            "(3x + 10)°",
+            "(2x + 20)°"
+          ]
+        },
+        "forbidden_visible_labels": [
+          "2a + 2b",
+          "a + b",
+          "360",
+          "30",
+          "100",
+          "80"
+        ],
+        "unknowns": [],
+        "viewbox": [
+          600.0,
+          412.0
+        ],
+        "points": {
+          "W": [
+            152.76,
+            193.0
+          ],
+          "E": [
+            447.24,
+            193.0
+          ],
+          "O": [
+            300.0,
+            193.0
+          ],
+          "P": [
+            274.43,
+            48.0
+          ],
+          "Q": [
+            325.57,
+            338.0
+          ]
+        },
+        "segments": [
+          {
+            "key": "WE",
+            "from": "W",
+            "to": "E",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "QP",
+            "from": "Q",
+            "to": "P",
+            "hidden": false,
+            "role": "edge"
+          }
+        ],
+        "right_angles": [],
+        "angles": [
+          {
+            "vertex": "O",
+            "arms": [
+              "E",
+              "P"
+            ],
+            "marker_key": "angle-1",
+            "drawn_degrees": 100.0,
+            "degrees": 100.0
+          },
+          {
+            "vertex": "O",
+            "arms": [
+              "P",
+              "W"
+            ],
+            "marker_key": "angle-2",
+            "drawn_degrees": 80.0,
+            "degrees": 80.0
+          },
+          {
+            "vertex": "O",
+            "arms": [
+              "W",
+              "Q"
+            ],
+            "marker_key": "angle-3",
+            "drawn_degrees": 100.0,
+            "degrees": 100.0
+          },
+          {
+            "vertex": "O",
+            "arms": [
+              "Q",
+              "E"
+            ],
+            "marker_key": "angle-4",
+            "drawn_degrees": 80.0,
+            "degrees": 80.0
+          }
+        ],
+        "angle_markers": [
+          {
+            "marker_key": "angle-1",
+            "center": [
+              300.0,
+              193.0
+            ],
+            "radius": 40.0,
+            "start_ray_point": [
+              447.24,
+              193.0
+            ],
+            "end_ray_point": [
+              274.43,
+              48.0
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          },
+          {
+            "marker_key": "angle-2",
+            "center": [
+              300.0,
+              193.0
+            ],
+            "radius": 52.0,
+            "start_ray_point": [
+              274.43,
+              48.0
+            ],
+            "end_ray_point": [
+              152.76,
+              193.0
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          },
+          {
+            "marker_key": "angle-3",
+            "center": [
+              300.0,
+              193.0
+            ],
+            "radius": 40.0,
+            "start_ray_point": [
+              152.76,
+              193.0
+            ],
+            "end_ray_point": [
+              325.57,
+              338.0
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          },
+          {
+            "marker_key": "angle-4",
+            "center": [
+              300.0,
+              193.0
+            ],
+            "radius": 52.0,
+            "start_ray_point": [
+              325.57,
+              338.0
+            ],
+            "end_ray_point": [
+              447.24,
+              193.0
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          }
+        ],
+        "labels": [
+          {
+            "text": "(3x + 10)°",
+            "target": "angle:angle-1"
+          },
+          {
+            "text": "(2x + 20)°",
+            "target": "angle:angle-2"
+          },
+          {
+            "text": "(3x + 10)°",
+            "target": "angle:angle-3"
+          },
+          {
+            "text": "(2x + 20)°",
+            "target": "angle:angle-4"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "collinear",
+            "points": [
+              "W",
+              "O",
+              "E"
+            ]
+          },
+          {
+            "type": "collinear",
+            "points": [
+              "Q",
+              "O",
+              "P"
+            ]
+          },
+          {
+            "type": "angle_sum",
+            "angles": [
+              "angle-1",
+              "angle-2"
+            ],
+            "value": 180
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "fac5a66de454b59eb865dce7a6a56fdab03961e2f61bbe431530cb69a82a53d1",
+      "width": 600,
+      "height": 412
+    },
+    {
+      "asset_key": "g1-lesson-02-bisectors",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g1-lesson-02-bisectors-r4.svg",
+      "alt_text": "Two straight lines AB and CD cross at O. Ray OF bisects angle AOC, so angles AOF and FOC are each marked z. Ray OE bisects angle COB, so angles COE and EOB are each marked y.",
+      "generation_spec": {
+        "renderer": "nextscholar-plane-geometry-svg-v1",
+        "diagram_kind": "intersecting_lines",
+        "lesson_key": "g1-lesson-02",
+        "template": "lesson_figure",
+        "inputs": {
+          "kind": "intersecting_lines",
+          "title": "Two bisectors at crossing lines",
+          "alt_text": "Two straight lines AB and CD cross at O. Ray OF bisects angle AOC, so angles AOF and FOC are each marked z. Ray OE bisects angle COB, so angles COE and EOB are each marked y.",
+          "points": {
+            "A": [
+              -1.25,
+              0.0
+            ],
+            "B": [
+              1.25,
+              0.0
+            ],
+            "O": [
+              0.0,
+              0.0
+            ],
+            "C": [
+              -0.4308,
+              1.0663
+            ],
+            "D": [
+              0.4308,
+              -1.0663
+            ],
+            "F": [
+              -0.8705,
+              0.5872
+            ],
+            "E": [
+              0.5872,
+              0.8705
+            ]
+          },
+          "segments": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "C",
+              "D"
+            ],
+            [
+              "O",
+              "E"
+            ],
+            [
+              "O",
+              "F"
+            ]
+          ],
+          "angles": [
+            {
+              "key": "angle-z1",
+              "vertex": "O",
+              "from": "F",
+              "to": "A",
+              "label": "z",
+              "degrees": 34,
+              "radius": 62
+            },
+            {
+              "key": "angle-z2",
+              "vertex": "O",
+              "from": "C",
+              "to": "F",
+              "label": "z",
+              "degrees": 34,
+              "radius": 62
+            },
+            {
+              "key": "angle-y1",
+              "vertex": "O",
+              "from": "E",
+              "to": "C",
+              "label": "y",
+              "degrees": 56,
+              "radius": 44
+            },
+            {
+              "key": "angle-y2",
+              "vertex": "O",
+              "from": "B",
+              "to": "E",
+              "label": "y",
+              "degrees": 56,
+              "radius": 44
+            }
+          ],
+          "relationships": [
+            {
+              "type": "collinear",
+              "points": [
+                "A",
+                "O",
+                "B"
+              ]
+            },
+            {
+              "type": "collinear",
+              "points": [
+                "C",
+                "O",
+                "D"
+              ]
+            },
+            {
+              "type": "angle_sum",
+              "angles": [
+                "angle-z1",
+                "angle-z2",
+                "angle-y1",
+                "angle-y2"
+              ],
+              "value": 180
+            }
+          ],
+          "vertex_labels": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "O"
+          ],
+          "label_away": {
+            "O": "C"
+          },
+          "max_width": 440,
+          "max_height": 300
+        },
+        "not_to_scale": false,
+        "dimensions": {
+          "points": {
+            "A": [
+              -1.25,
+              0.0
+            ],
+            "B": [
+              1.25,
+              0.0
+            ],
+            "O": [
+              0.0,
+              0.0
+            ],
+            "C": [
+              -0.4308,
+              1.0663
+            ],
+            "D": [
+              0.4308,
+              -1.0663
+            ],
+            "F": [
+              -0.8705,
+              0.5872
+            ],
+            "E": [
+              0.5872,
+              0.8705
+            ]
+          }
+        },
+        "forbidden_visible_labels": [],
+        "unknowns": [],
+        "task": "teaching",
+        "drawn_to_scale": true,
+        "viewbox": [
+          600.0,
+          388.0
+        ],
+        "points": {
+          "A": [
+            124.16,
+            198.0
+          ],
+          "B": [
+            475.84,
+            198.0
+          ],
+          "O": [
+            300.0,
+            198.0
+          ],
+          "C": [
+            239.4,
+            48.0
+          ],
+          "D": [
+            360.6,
+            348.0
+          ],
+          "F": [
+            177.54,
+            115.4
+          ],
+          "E": [
+            382.6,
+            75.54
+          ]
+        },
+        "segments": [
+          {
+            "key": "AB",
+            "from": "A",
+            "to": "B",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "CD",
+            "from": "C",
+            "to": "D",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "OE",
+            "from": "O",
+            "to": "E",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "OF",
+            "from": "O",
+            "to": "F",
+            "hidden": false,
+            "role": "edge"
+          }
+        ],
+        "right_angles": [],
+        "angles": [
+          {
+            "vertex": "O",
+            "arms": [
+              "F",
+              "A"
+            ],
+            "marker_key": "angle-z1",
+            "drawn_degrees": 34.0,
+            "degrees": 34
+          },
+          {
+            "vertex": "O",
+            "arms": [
+              "C",
+              "F"
+            ],
+            "marker_key": "angle-z2",
+            "drawn_degrees": 34.0,
+            "degrees": 34
+          },
+          {
+            "vertex": "O",
+            "arms": [
+              "E",
+              "C"
+            ],
+            "marker_key": "angle-y1",
+            "drawn_degrees": 56.0,
+            "degrees": 56
+          },
+          {
+            "vertex": "O",
+            "arms": [
+              "B",
+              "E"
+            ],
+            "marker_key": "angle-y2",
+            "drawn_degrees": 56.0,
+            "degrees": 56
+          }
+        ],
+        "angle_markers": [
+          {
+            "marker_key": "angle-z1",
+            "center": [
+              300.0,
+              198.0
+            ],
+            "radius": 62.0,
+            "start_ray_point": [
+              177.54,
+              115.4
+            ],
+            "end_ray_point": [
+              124.16,
+              198.0
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          },
+          {
+            "marker_key": "angle-z2",
+            "center": [
+              300.0,
+              198.0
+            ],
+            "radius": 62.0,
+            "start_ray_point": [
+              239.4,
+              48.0
+            ],
+            "end_ray_point": [
+              177.54,
+              115.4
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          },
+          {
+            "marker_key": "angle-y1",
+            "center": [
+              300.0,
+              198.0
+            ],
+            "radius": 44.0,
+            "start_ray_point": [
+              382.6,
+              75.54
+            ],
+            "end_ray_point": [
+              239.4,
+              48.0
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          },
+          {
+            "marker_key": "angle-y2",
+            "center": [
+              300.0,
+              198.0
+            ],
+            "radius": 44.0,
+            "start_ray_point": [
+              475.84,
+              198.0
+            ],
+            "end_ray_point": [
+              382.6,
+              75.54
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          }
+        ],
+        "labels": [
+          {
+            "text": "z",
+            "target": "angle:angle-z1"
+          },
+          {
+            "text": "z",
+            "target": "angle:angle-z2"
+          },
+          {
+            "text": "y",
+            "target": "angle:angle-y1"
+          },
+          {
+            "text": "y",
+            "target": "angle:angle-y2"
+          },
+          {
+            "text": "A",
+            "target": "point:A"
+          },
+          {
+            "text": "B",
+            "target": "point:B"
+          },
+          {
+            "text": "C",
+            "target": "point:C"
+          },
+          {
+            "text": "D",
+            "target": "point:D"
+          },
+          {
+            "text": "E",
+            "target": "point:E"
+          },
+          {
+            "text": "F",
+            "target": "point:F"
+          },
+          {
+            "text": "O",
+            "target": "point:O"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "collinear",
+            "points": [
+              "A",
+              "O",
+              "B"
+            ]
+          },
+          {
+            "type": "collinear",
+            "points": [
+              "C",
+              "O",
+              "D"
+            ]
+          },
+          {
+            "type": "angle_sum",
+            "angles": [
+              "angle-z1",
+              "angle-z2",
+              "angle-y1",
+              "angle-y2"
+            ],
+            "value": 180
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "6a19fe4dccfc8e9234d424bb82cd475ab96eb9f70c6f187078da4eb541955322",
+      "width": 600,
+      "height": 388
+    },
+    {
+      "asset_key": "g1-lesson-02-three-lines",
+      "kind": "geometry",
+      "format": "svg",
+      "path": "assets/g1-lesson-02-three-lines-r4.svg",
+      "alt_text": "Three straight lines AD, BE and CF cross at one point, O (not labelled). Going round O from OA, angle AOB is marked 40°, angle BOC is marked 75° and angle COD is marked x. OA and OD are the two halves of the straight line AD.",
+      "generation_spec": {
+        "renderer": "nextscholar-plane-geometry-svg-v1",
+        "diagram_kind": "intersecting_lines",
+        "lesson_key": "g1-lesson-02",
+        "template": "lesson_figure",
+        "inputs": {
+          "kind": "intersecting_lines",
+          "title": "Three straight lines through one point",
+          "alt_text": "Three straight lines AD, BE and CF cross at one point, O (not labelled). Going round O from OA, angle AOB is marked 40°, angle BOC is marked 75° and angle COD is marked x. OA and OD are the two halves of the straight line AD.",
+          "points": {
+            "O": [
+              0.0,
+              0.0
+            ],
+            "A": [
+              1.1,
+              0.0
+            ],
+            "B": [
+              0.8426,
+              0.7071
+            ],
+            "C": [
+              -0.4649,
+              0.9969
+            ],
+            "D": [
+              -1.1,
+              0.0
+            ],
+            "E": [
+              -0.8426,
+              -0.7071
+            ],
+            "F": [
+              0.4649,
+              -0.9969
+            ]
+          },
+          "segments": [
+            [
+              "A",
+              "D"
+            ],
+            [
+              "B",
+              "E"
+            ],
+            [
+              "C",
+              "F"
+            ]
+          ],
+          "angles": [
+            {
+              "key": "angle-1",
+              "vertex": "O",
+              "from": "A",
+              "to": "B",
+              "label": "40°",
+              "degrees": 40,
+              "radius": 60
+            },
+            {
+              "key": "angle-2",
+              "vertex": "O",
+              "from": "B",
+              "to": "C",
+              "label": "75°",
+              "degrees": 75,
+              "radius": 44
+            },
+            {
+              "key": "angle-3",
+              "vertex": "O",
+              "from": "C",
+              "to": "D",
+              "label": "x",
+              "degrees": 65,
+              "radius": 44,
+              "unknown": true
+            }
+          ],
+          "relationships": [
+            {
+              "type": "collinear",
+              "points": [
+                "A",
+                "O",
+                "D"
+              ]
+            },
+            {
+              "type": "collinear",
+              "points": [
+                "B",
+                "O",
+                "E"
+              ]
+            },
+            {
+              "type": "collinear",
+              "points": [
+                "C",
+                "O",
+                "F"
+              ]
+            },
+            {
+              "type": "angle_sum",
+              "angles": [
+                "angle-1",
+                "angle-2",
+                "angle-3"
+              ],
+              "value": 180
+            }
+          ],
+          "vertex_labels": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "max_width": 360,
+          "max_height": 300
+        },
+        "not_to_scale": false,
+        "dimensions": {
+          "points": {
+            "O": [
+              0.0,
+              0.0
+            ],
+            "A": [
+              1.1,
+              0.0
+            ],
+            "B": [
+              0.8426,
+              0.7071
+            ],
+            "C": [
+              -0.4649,
+              0.9969
+            ],
+            "D": [
+              -1.1,
+              0.0
+            ],
+            "E": [
+              -0.8426,
+              -0.7071
+            ],
+            "F": [
+              0.4649,
+              -0.9969
+            ]
+          }
+        },
+        "forbidden_visible_labels": [],
+        "unknowns": [
+          {
+            "target": "angle:angle-3",
+            "label": "x"
+          }
+        ],
+        "task": "teaching",
+        "drawn_to_scale": true,
+        "viewbox": [
+          600.0,
+          388.0
+        ],
+        "points": {
+          "O": [
+            300.0,
+            198.0
+          ],
+          "A": [
+            465.51,
+            198.0
+          ],
+          "B": [
+            426.78,
+            91.61
+          ],
+          "C": [
+            230.05,
+            48.0
+          ],
+          "D": [
+            134.49,
+            198.0
+          ],
+          "E": [
+            173.22,
+            304.39
+          ],
+          "F": [
+            369.95,
+            348.0
+          ]
+        },
+        "segments": [
+          {
+            "key": "AD",
+            "from": "A",
+            "to": "D",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "BE",
+            "from": "B",
+            "to": "E",
+            "hidden": false,
+            "role": "edge"
+          },
+          {
+            "key": "CF",
+            "from": "C",
+            "to": "F",
+            "hidden": false,
+            "role": "edge"
+          }
+        ],
+        "right_angles": [],
+        "angles": [
+          {
+            "vertex": "O",
+            "arms": [
+              "A",
+              "B"
+            ],
+            "marker_key": "angle-1",
+            "drawn_degrees": 40.0,
+            "degrees": 40
+          },
+          {
+            "vertex": "O",
+            "arms": [
+              "B",
+              "C"
+            ],
+            "marker_key": "angle-2",
+            "drawn_degrees": 75.0,
+            "degrees": 75
+          },
+          {
+            "vertex": "O",
+            "arms": [
+              "C",
+              "D"
+            ],
+            "marker_key": "angle-3",
+            "drawn_degrees": 65.0,
+            "degrees": 65
+          }
+        ],
+        "angle_markers": [
+          {
+            "marker_key": "angle-1",
+            "center": [
+              300.0,
+              198.0
+            ],
+            "radius": 60.0,
+            "start_ray_point": [
+              465.51,
+              198.0
+            ],
+            "end_ray_point": [
+              426.78,
+              91.61
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          },
+          {
+            "marker_key": "angle-2",
+            "center": [
+              300.0,
+              198.0
+            ],
+            "radius": 44.0,
+            "start_ray_point": [
+              426.78,
+              91.61
+            ],
+            "end_ray_point": [
+              230.05,
+              48.0
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          },
+          {
+            "marker_key": "angle-3",
+            "center": [
+              300.0,
+              198.0
+            ],
+            "radius": 44.0,
+            "start_ray_point": [
+              230.05,
+              48.0
+            ],
+            "end_ray_point": [
+              134.49,
+              198.0
+            ],
+            "large_arc": 0,
+            "sweep": 0
+          }
+        ],
+        "labels": [
+          {
+            "text": "40°",
+            "target": "angle:angle-1"
+          },
+          {
+            "text": "75°",
+            "target": "angle:angle-2"
+          },
+          {
+            "text": "x",
+            "target": "angle:angle-3"
+          },
+          {
+            "text": "A",
+            "target": "point:A"
+          },
+          {
+            "text": "B",
+            "target": "point:B"
+          },
+          {
+            "text": "C",
+            "target": "point:C"
+          },
+          {
+            "text": "D",
+            "target": "point:D"
+          },
+          {
+            "text": "E",
+            "target": "point:E"
+          },
+          {
+            "text": "F",
+            "target": "point:F"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "collinear",
+            "points": [
+              "A",
+              "O",
+              "D"
+            ]
+          },
+          {
+            "type": "collinear",
+            "points": [
+              "B",
+              "O",
+              "E"
+            ]
+          },
+          {
+            "type": "collinear",
+            "points": [
+              "C",
+              "O",
+              "F"
+            ]
+          },
+          {
+            "type": "angle_sum",
+            "angles": [
+              "angle-1",
+              "angle-2",
+              "angle-3"
+            ],
+            "value": 180
+          }
+        ],
+        "min_phone_font_px": 13.13
+      },
+      "sha256": "db51c5027b3d017b3a9156dfebfe371861a28f23dac1c73090e9e45a56f74453",
+      "width": 600,
+      "height": 388
     }
   ],
   "provenance": {
     "authoring_method": "original_authored",
     "created_at": "2026-10-13T10:30:00+08:00",
-    "authored_by": "ASEAN Academy content team with OpenAI Codex",
+    "authored_by": "ASEAN Academy content team with OpenAI Codex; notes rewritten with Claude",
     "reviewed_at": null,
     "reviewed_by": null,
-    "review_notes": "Diagram regenerated from the content data with nextscholar-plane-geometry-svg-v1; awaiting Mathematics and editorial review."
+    "review_notes": "Revision 4: full lesson notes rewritten to the pilot standard (December 2026). Uses N2 (ratio), N7 (linear equations) and G1 Lesson 1 (angle types, complements, supplements, bisectors). Reasons are written in the short Singapore form (adj. ∠s on a str. line, ∠s at a pt, vert. opp. ∠s). Four checked plane-geometry diagrams: crossing lines with 124° (kept, drawn again), a straight line split in the ratio 2 : 7 (straight_line_ratio, new), crossing lines with (3x + 10)° and (2x + 20)° (intersection_expressions, new) and two bisectors at crossing lines (lesson_figure, new, drawn to scale). The check g1-12-recall keeps its stable key and question. Awaiting founder approval and Mathematics and editorial review."
   }
 }

@@ -69,6 +69,36 @@ def test_question_contract_accepts_extended_difficulty_levels(bank_root, difficu
     assert Question.model_validate(source).difficulty == difficulty
 
 
+@pytest.mark.parametrize(("key_level", "difficulty"), [(4, 2), (5, 3), (3, 4), (1, 5)])
+def test_difficulty_is_authoritative_and_may_differ_from_the_key_level(
+    bank_root, key_level, difficulty
+):
+    # William, December 2026 (option B): a re-rated question keeps its stable key.
+    source = json.loads(next((bank_root / "questions").glob("*.json")).read_text())
+    source.update(
+        stable_key=f"n2-l{key_level}-505",
+        bank_key="g3-sec1-n2-v1",
+        topic_code="N2",
+        primary_outcome="2.1",
+        difficulty=difficulty,
+    )
+    for part in source["parts"]:
+        part["primary_outcome"] = "2.1"
+        part["secondary_outcomes"] = []
+
+    question = Question.model_validate(source)
+
+    assert (question.stable_key, question.difficulty) == (f"n2-l{key_level}-505", difficulty)
+
+
+def test_question_contract_still_checks_the_key_topic(bank_root):
+    source = json.loads(next((bank_root / "questions").glob("*.json")).read_text())
+    source.update(stable_key="n2-l2-001")
+
+    with pytest.raises(ValidationError, match="topic"):
+        Question.model_validate(source)
+
+
 def test_question_contract_rejects_difficulty_above_five(bank_root):
     source = json.loads(next((bank_root / "questions").glob("*.json")).read_text())
     source.update(stable_key="n1-l6-001", difficulty=6)

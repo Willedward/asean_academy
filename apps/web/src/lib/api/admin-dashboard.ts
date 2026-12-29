@@ -1,5 +1,5 @@
 import type { components } from "./schema";
-import { ApiRequestError, apiRequestError } from "./errors";
+import { ApiRequestError, apiRequestError, fetchOrOffline } from "./errors";
 
 export type Overview = components["schemas"]["AdminAnalyticsOverviewResponse"];
 export type Students = components["schemas"]["AdminStudentListResponse"];
@@ -33,6 +33,8 @@ export type BulkReviewPreview =
 export type BulkReviewInput = components["schemas"]["BulkContentReviewRequest"];
 export type BulkReviewResponse =
   components["schemas"]["BulkContentReviewResponse"];
+export type BulkPublicationResponse =
+  components["schemas"]["BulkPublicationResponse"];
 export type RouteReleaseManifest =
   components["schemas"]["RouteReleaseManifestResponse"];
 export type EssayFeedbackReleaseEvidence =
@@ -50,6 +52,21 @@ export type ReleaseDecision =
 export type ConsentDecisionInput =
   components["schemas"]["ConsentDecisionRequest"];
 export type ConsentDecision = components["schemas"]["ConsentDecisionResponse"];
+export type EssayMarkingSampleList =
+  components["schemas"]["EssayMarkingSampleListResponse"];
+export type EssayMarkingSampleSummary =
+  components["schemas"]["EssayMarkingSampleSummary"];
+export type EssayMarkingSample =
+  components["schemas"]["EssayMarkingSampleResponse"];
+export type EssayMark = components["schemas"]["EssayMark"];
+export type SaveEssayMarkInput = components["schemas"]["SaveEssayMarkRequest"];
+export type EssayMarkComparison =
+  components["schemas"]["EssayMarkComparisonResponse"];
+export type FeedbackRunList = components["schemas"]["FeedbackRunListResponse"];
+export type FeedbackRun = components["schemas"]["FeedbackRunResponse"];
+export type FeedbackJudgement = components["schemas"]["FeedbackJudgement"];
+export type SaveFeedbackJudgementInput =
+  components["schemas"]["SaveFeedbackJudgementRequest"];
 
 const INVALID_RESPONSE_MESSAGE =
   "The learning service timed out or restarted. Please try again.";
@@ -59,7 +76,7 @@ export async function adminRequest<T>(
   body?: unknown,
   method = "POST",
 ): Promise<T> {
-  const response = await fetch(`/api/v1/admin/${path}`, {
+  const response = await fetchOrOffline(`/api/v1/admin/${path}`, {
     method: body === undefined ? "GET" : method,
     cache: "no-store",
     headers: {
@@ -69,6 +86,8 @@ export async function adminRequest<T>(
     },
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
   });
+  // Some staff actions answer 204 with no body when they succeed.
+  if (response.status === 204) return undefined as T;
   let data: unknown;
   try {
     data = await response.json();

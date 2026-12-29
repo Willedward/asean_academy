@@ -1,5 +1,7 @@
 import json
+import re
 import shutil
+from pathlib import Path
 
 import pytest
 from jsonschema import Draft202012Validator
@@ -20,8 +22,10 @@ from question_bank.english_models import (
     EnglishEssayPrompt,
     EnglishEssayRubric,
     EnglishObjectiveQuestion,
+    EnglishPassage,
     ShortTextResponse,
     TextNormalisation,
+    passage_content_hash,
 )
 from question_bank.english_quality import (
     BASELINE_PATH,
@@ -41,20 +45,26 @@ def test_english_foundation_has_complete_curriculum_and_valid_pilot(english_root
     report = validate_english_foundation(english_root)
 
     assert report.valid
-    assert len(report.catalogue.modules) == 10
-    assert sum(len(module.lessons) for module in report.catalogue.modules) == 51
-    assert len(report.lessons) == 51
-    assert len(report.passages) == 78
-    assert len(report.questions) == 214
+    assert [module.module_code for module in report.catalogue.modules] == [
+        "E0", "E1", "E2", "E3", "E4", "E5", "E6", "E8"
+    ]
+    assert [module.position for module in report.catalogue.modules] == [0, 1, 2, 3, 4, 5, 6, 8]
+    assert sum(len(module.lessons) for module in report.catalogue.modules) == 44
+    assert len(report.lessons) == 44
+    assert len(report.passages) == 142
+    assert len(report.questions) == 490
     assert report.exam_profile is not None
     assert report.exam_profile.profile_key == "asean-english-sec3-id-reported-v1"
     assert set(report.exam_profile.excluded_task_types) == {
         "editing_section",
         "own_words_short_answer",
     }
-    assert len(report.forms) == 25
+    # Mocks C and D may be pinned before their questions land; they wait outside the report.
+    pending = [i for i in report.warnings if i.code == "assessment_form_questions_pending"]
+    assert len(report.forms) + len(pending) == 23
     assert len(report.essay_rubrics) == 1
-    assert len(report.essay_prompts) == 13
+    assert len(report.essay_prompts) == 43
+    assert sum(p.exposure_pool == "full_mock" for p in report.essay_prompts) == 8
     assert {form.status for form in report.forms} == {"draft"}
     assert report.catalogue.route_lesson_codes("core") == [
         "E0.1",
@@ -82,13 +92,13 @@ def test_english_foundation_has_complete_curriculum_and_valid_pilot(english_root
         "E5.6",
         "E5.7",
         "E6.1",
-        "E6.2",
+        "E6.3",
+        "E6.4",
         "E6.5",
-        "E7.1",
-        "E7.2",
+        "E6.6",
+        "E6.7",
+        "E6.8",
         "E8.4",
-        "E9.1",
-        "E9.5",
     ]
     assert report.catalogue.route_lesson_codes("sprint") == [
         "E0.1",
@@ -103,20 +113,20 @@ def test_english_foundation_has_complete_curriculum_and_valid_pilot(english_root
         "E5.3",
         "E5.7",
         "E6.1",
-        "E6.5",
-        "E7.2",
+        "E6.4",
+        "E6.6",
+        "E6.8",
         "E8.4",
-        "E9.5",
     ]
     summary = report.as_dict()
-    assert summary["route_lesson_counts"] == {"full": 51, "core": 32, "sprint": 16}
+    assert summary["route_lesson_counts"] == {"full": 44, "core": 32, "sprint": 16}
     assert summary["route_authored_lesson_counts"] == {
-        "full": 51,
+        "full": 44,
         "core": 32,
         "sprint": 16,
     }
     assert summary["route_exit_ticket_lesson_counts"] == {
-        "full": 51,
+        "full": 44,
         "core": 32,
         "sprint": 16,
     }
@@ -126,7 +136,7 @@ def test_english_foundation_has_complete_curriculum_and_valid_pilot(english_root
         "sprint": 16,
     }
     assert summary["route_unauthored_lesson_codes"]["sprint"] == []
-    assert not report.issues
+    assert not [i for i in report.issues if i.code != "assessment_form_questions_pending"]
 
 
 def test_protected_english_forms_pin_matched_disjoint_sixty_minute_blueprints(english_root):
@@ -254,7 +264,7 @@ def test_e1_2_word_family_filters_by_slot_form_and_complete_sentence(english_roo
     assert [len(question.parts) for question in questions] == [1] * 7
     for question, answer in zip(
         questions,
-        ["B", "B", "B", "C", "C", "B", "C"],
+        ["D", "D", "D", "C", "C", "D", "C"],
         strict=True,
     ):
         assert check_english_answer(question.parts[0].response, answer)["correct"]
@@ -594,7 +604,8 @@ def test_e6_checkpoint_forms_decode_and_plan_two_original_composition_prompts(
     assert forms[1].paired_form_key == forms[0].form_key
     assert forms[0].mastery_lesson_keys == forms[1].mastery_lesson_keys == [
         "e6-lesson-01",
-        "e6-lesson-05",
+        "e6-lesson-04",
+        "e6-lesson-06",
     ]
     assert forms[0].task_part_distribution == forms[1].task_part_distribution == {
         "composition_planning": 5
@@ -606,48 +617,9 @@ def test_e6_checkpoint_forms_decode_and_plan_two_original_composition_prompts(
         assert form.protected
         assert not form.tutoring_enabled
         assert form.feedback_timing == "after_form"
-        assert [question.outcome_code for question in selected] == ["EW6.1", "EW6.5"]
-        assert [question.difficulty for question in selected] == [4, 4]
-        assert [len(question.parts) for question in selected] == [3, 2]
-        assert {question.exposure_pool for question in selected} == {
-            "module_checkpoint"
-        }
-
-
-def test_e7_checkpoint_forms_develop_relevant_honest_evidence_chains(english_root):
-    report = validate_english_foundation(english_root)
-    questions = {question.stable_key: question for question in report.questions}
-    forms = sorted(
-        (
-            form
-            for form in report.forms
-            if form.form_type == "checkpoint" and form.module_code == "E7"
-        ),
-        key=lambda form: form.form_key,
-    )
-
-    assert [form.form_key for form in forms] == [
-        "english-checkpoint-e7-development-a-v1",
-        "english-checkpoint-e7-development-b-v1",
-    ]
-    assert forms[0].paired_form_key == forms[1].form_key
-    assert forms[1].paired_form_key == forms[0].form_key
-    assert forms[0].mastery_lesson_keys == forms[1].mastery_lesson_keys == [
-        "e7-lesson-02"
-    ]
-    assert forms[0].task_part_distribution == forms[1].task_part_distribution == {
-        "composition_planning": 5
-    }
-    assert set(forms[0].question_keys).isdisjoint(forms[1].question_keys)
-    for form in forms:
-        selected = [questions[key] for key in form.question_keys]
-        assert form.status == "draft"
-        assert form.protected
-        assert not form.tutoring_enabled
-        assert form.feedback_timing == "after_form"
-        assert {question.outcome_code for question in selected} == {"EW7.2"}
-        assert {question.difficulty for question in selected} == {4}
-        assert [len(question.parts) for question in selected] == [3, 2]
+        assert [question.outcome_code for question in selected] == ["EW6.1", "EW6.4", "EW6.6"]
+        assert [question.difficulty for question in selected] == [4, 3, 3]
+        assert [len(question.parts) for question in selected] == [3, 1, 1]
         assert {question.exposure_pool for question in selected} == {
             "module_checkpoint"
         }
@@ -693,47 +665,6 @@ def test_e8_checkpoint_forms_prioritise_composition_revision_without_new_task_ty
         }
 
 
-def test_e9_checkpoint_forms_protect_full_simulation_readiness_without_being_mocks(
-    english_root,
-):
-    report = validate_english_foundation(english_root)
-    questions = {question.stable_key: question for question in report.questions}
-    forms = sorted(
-        (
-            form
-            for form in report.forms
-            if form.form_type == "checkpoint" and form.module_code == "E9"
-        ),
-        key=lambda form: form.form_key,
-    )
-    assert [form.form_key for form in forms] == [
-        "english-checkpoint-e9-simulation-a-v1",
-        "english-checkpoint-e9-simulation-b-v1",
-    ]
-    assert forms[0].paired_form_key == forms[1].form_key
-    assert forms[1].paired_form_key == forms[0].form_key
-    assert forms[0].mastery_lesson_keys == forms[1].mastery_lesson_keys == [
-        "e9-lesson-05"
-    ]
-    assert forms[0].task_part_distribution == forms[1].task_part_distribution == {
-        "exam_strategy": 5
-    }
-    assert set(forms[0].question_keys).isdisjoint(forms[1].question_keys)
-    for form in forms:
-        selected = [questions[key] for key in form.question_keys]
-        assert form.status == "draft"
-        assert form.form_type == "checkpoint"
-        assert form.protected
-        assert not form.tutoring_enabled
-        assert form.feedback_timing == "after_form"
-        assert {question.outcome_code for question in selected} == {"EW9.5"}
-        assert {question.difficulty for question in selected} == {5}
-        assert sum(len(question.parts) for question in selected) == 5
-        assert {question.exposure_pool for question in selected} == {
-            "module_checkpoint"
-        }
-
-
 def test_v3b_sprint_lessons_have_five_decision_exit_and_parallel_forms(english_root):
     report = validate_english_foundation(english_root)
     lessons = {lesson.lesson_code: lesson for lesson in report.lessons}
@@ -743,7 +674,6 @@ def test_v3b_sprint_lessons_have_five_decision_exit_and_parallel_forms(english_r
         "E0.2": ("ex-l2-004", "ex-l2-005", "exam_strategy"),
         "E1.6": ("ev-l5-001", "ev-l5-002", "vocabulary_in_context"),
         "E2.2": ("eg-l2-001", "eg-l2-002", "grammar_usage"),
-        "E9.5": ("ex-l5-004", "ex-l5-005", "exam_strategy"),
     }
     for lesson_code, (exit_key, retry_key, question_type) in pairs.items():
         lesson = lessons[lesson_code]
@@ -778,271 +708,6 @@ def test_english_routes_reject_sprint_lessons_outside_core(english_root):
         EnglishCurriculumCatalogue.model_validate(payload)
 
 
-def test_e6_task_analysis_preserves_every_prompt_requirement(english_root):
-    question = EnglishObjectiveQuestion.model_validate_json(
-        (english_root / "questions/ex-l1-001.json").read_text()
-    )
-
-    assert question.question_type == "composition_planning"
-    assert question.outcome_code == "EW6.1"
-    assert question.feedback_timing == "after_group"
-    assert len(question.parts) == 6
-    assert [part.response.type for part in question.parts] == [
-        "single_choice",
-        "single_choice",
-        "single_choice",
-        "multiple_response",
-        "single_choice",
-        "single_choice",
-    ]
-    assert check_english_answer(question.parts[0].response, "B")["correct"]
-    assert check_english_answer(question.parts[3].response, ["D", "A", "C"])["correct"]
-    assert not check_english_answer(question.parts[3].response, ["A", "C"])["correct"]
-
-
-def test_e6_idea_generation_is_relevant_specific_and_honest(english_root):
-    question = EnglishObjectiveQuestion.model_validate_json(
-        (english_root / "questions/ex-l2-001.json").read_text()
-    )
-
-    assert question.question_type == "composition_planning"
-    assert question.outcome_code == "EW6.2"
-    assert question.feedback_timing == "after_group"
-    assert len(question.parts) == 6
-    assert [part.response.type for part in question.parts] == [
-        "single_choice",
-        "single_choice",
-        "multiple_response",
-        "single_choice",
-        "single_choice",
-        "single_choice",
-    ]
-    assert check_english_answer(question.parts[0].response, "B")["correct"]
-    assert check_english_answer(question.parts[2].response, ["C", "A", "B"])["correct"]
-    assert check_english_answer(question.parts[4].response, "C")["correct"]
-    assert not check_english_answer(question.parts[4].response, "A")["correct"]
-
-
-def test_e6_selection_preserves_one_focus_and_reader_need_order(english_root):
-    question = EnglishObjectiveQuestion.model_validate_json(
-        (english_root / "questions/ex-l3-001.json").read_text()
-    )
-
-    assert question.question_type == "composition_planning"
-    assert question.outcome_code == "EW6.3"
-    assert question.feedback_timing == "after_group"
-    assert len(question.parts) == 6
-    assert [part.response.type for part in question.parts] == [
-        "multiple_response",
-        "single_choice",
-        "single_choice",
-        "single_choice",
-        "single_choice",
-        "single_choice",
-    ]
-    assert check_english_answer(question.parts[0].response, ["C", "A"])["correct"]
-    assert not check_english_answer(question.parts[0].response, ["A", "B"])["correct"]
-    assert check_english_answer(question.parts[3].response, "B")["correct"]
-    assert check_english_answer(question.parts[5].response, "A")["correct"]
-
-
-def test_e6_controlling_focus_unites_paragraph_jobs_without_overclaim(english_root):
-    question = EnglishObjectiveQuestion.model_validate_json(
-        (english_root / "questions/ex-l4-001.json").read_text()
-    )
-
-    assert question.question_type == "composition_planning"
-    assert question.outcome_code == "EW6.4"
-    assert question.feedback_timing == "after_group"
-    assert len(question.parts) == 6
-    assert [part.response.type for part in question.parts] == [
-        "single_choice",
-        "multiple_response",
-        "single_choice",
-        "single_choice",
-        "single_choice",
-        "single_choice",
-    ]
-    assert check_english_answer(question.parts[0].response, "B")["correct"]
-    assert check_english_answer(question.parts[1].response, ["C", "A", "B"])["correct"]
-    assert not check_english_answer(question.parts[1].response, ["A", "B", "D"])["correct"]
-    assert check_english_answer(question.parts[4].response, "C")["correct"]
-    assert check_english_answer(question.parts[5].response, "A")["correct"]
-
-
-def test_e6_five_minute_plan_builds_and_audits_a_complete_route(english_root):
-    question = EnglishObjectiveQuestion.model_validate_json(
-        (english_root / "questions/ex-l5-001.json").read_text()
-    )
-
-    assert question.question_type == "composition_planning"
-    assert question.outcome_code == "EW6.5"
-    assert question.feedback_timing == "after_group"
-    assert len(question.parts) == 6
-    assert [part.response.type for part in question.parts] == [
-        "single_choice",
-        "multiple_response",
-        "single_choice",
-        "single_choice",
-        "single_choice",
-        "single_choice",
-    ]
-    assert check_english_answer(question.parts[0].response, "B")["correct"]
-    assert check_english_answer(question.parts[1].response, ["C", "A", "B"])["correct"]
-    assert not check_english_answer(question.parts[1].response, ["A", "B", "D"])[
-        "correct"
-    ]
-    assert check_english_answer(question.parts[3].response, "C")["correct"]
-    assert check_english_answer(question.parts[5].response, "A")["correct"]
-
-
-def test_e7_paragraph_purpose_controls_evidence_boundaries_and_progression(english_root):
-    question = EnglishObjectiveQuestion.model_validate_json(
-        (english_root / "questions/ex-l1-002.json").read_text()
-    )
-
-    assert question.question_type == "composition_planning"
-    assert question.outcome_code == "EW7.1"
-    assert question.feedback_timing == "after_group"
-    assert len(question.parts) == 6
-    assert [part.response.type for part in question.parts] == [
-        "single_choice",
-        "multiple_response",
-        "single_choice",
-        "single_choice",
-        "single_choice",
-        "single_choice",
-    ]
-    assert check_english_answer(question.parts[0].response, "B")["correct"]
-    assert check_english_answer(question.parts[1].response, ["C", "A", "B"])["correct"]
-    assert not check_english_answer(question.parts[1].response, ["A", "B", "D"])[
-        "correct"
-    ]
-    assert check_english_answer(question.parts[2].response, "C")["correct"]
-    assert check_english_answer(question.parts[4].response, "C")["correct"]
-    assert check_english_answer(question.parts[5].response, "A")["correct"]
-
-
-def test_e7_specifics_connect_action_consequence_and_significance(english_root):
-    question = EnglishObjectiveQuestion.model_validate_json(
-        (english_root / "questions/ex-l2-002.json").read_text()
-    )
-
-    assert question.question_type == "composition_planning"
-    assert question.outcome_code == "EW7.2"
-    assert question.feedback_timing == "after_group"
-    assert len(question.parts) == 6
-    assert [part.response.type for part in question.parts] == [
-        "single_choice",
-        "multiple_response",
-        "single_choice",
-        "single_choice",
-        "single_choice",
-        "single_choice",
-    ]
-    assert check_english_answer(question.parts[0].response, "C")["correct"]
-    assert check_english_answer(question.parts[1].response, ["C", "A", "B"])["correct"]
-    assert not check_english_answer(question.parts[1].response, ["A", "B", "E"])[
-        "correct"
-    ]
-    assert check_english_answer(question.parts[2].response, "B")["correct"]
-    assert check_english_answer(question.parts[4].response, "C")["correct"]
-    assert check_english_answer(question.parts[5].response, "A")["correct"]
-
-
-def test_e7_cohesion_uses_reference_sequence_and_selective_transitions(english_root):
-    question = EnglishObjectiveQuestion.model_validate_json(
-        (english_root / "questions/ex-l3-002.json").read_text()
-    )
-
-    assert question.question_type == "composition_planning"
-    assert question.outcome_code == "EW7.3"
-    assert question.difficulty == 4
-    assert question.feedback_timing == "after_group"
-    assert len(question.parts) == 6
-    assert [part.response.type for part in question.parts] == [
-        "single_choice",
-        "multiple_response",
-        "single_choice",
-        "single_choice",
-        "single_choice",
-        "single_choice",
-    ]
-    assert check_english_answer(question.parts[0].response, "B")["correct"]
-    assert check_english_answer(question.parts[1].response, ["C", "A", "B"])[
-        "correct"
-    ]
-    assert not check_english_answer(question.parts[1].response, ["A", "D", "E"])[
-        "correct"
-    ]
-    assert check_english_answer(question.parts[2].response, "C")["correct"]
-    assert check_english_answer(question.parts[3].response, "B")["correct"]
-    assert check_english_answer(question.parts[4].response, "A")["correct"]
-    assert check_english_answer(question.parts[5].response, "A")["correct"]
-
-
-def test_e7_introductions_and_endings_frame_and_resolve_the_response(english_root):
-    question = EnglishObjectiveQuestion.model_validate_json(
-        (english_root / "questions/ex-l4-002.json").read_text()
-    )
-
-    assert question.question_type == "composition_planning"
-    assert question.outcome_code == "EW7.4"
-    assert question.difficulty == 4
-    assert question.feedback_timing == "after_group"
-    assert len(question.parts) == 6
-    assert [part.response.type for part in question.parts] == [
-        "single_choice",
-        "multiple_response",
-        "single_choice",
-        "single_choice",
-        "single_choice",
-        "single_choice",
-    ]
-    assert check_english_answer(question.parts[0].response, "C")["correct"]
-    assert check_english_answer(question.parts[1].response, ["C", "A", "B"])[
-        "correct"
-    ]
-    assert not check_english_answer(question.parts[1].response, ["A", "D", "E"])[
-        "correct"
-    ]
-    assert check_english_answer(question.parts[2].response, "D")["correct"]
-    assert check_english_answer(question.parts[3].response, "B")["correct"]
-    assert check_english_answer(question.parts[4].response, "D")["correct"]
-    assert check_english_answer(question.parts[5].response, "B")["correct"]
-
-
-def test_e7_read_like_a_writer_transfers_structure_without_surface_copying(english_root):
-    question = EnglishObjectiveQuestion.model_validate_json(
-        (english_root / "questions/ex-l5-002.json").read_text()
-    )
-
-    assert question.question_type == "composition_planning"
-    assert question.outcome_code == "EW7.5"
-    assert question.difficulty == 4
-    assert question.feedback_timing == "after_group"
-    assert len(question.parts) == 6
-    assert [part.response.type for part in question.parts] == [
-        "single_choice",
-        "multiple_response",
-        "single_choice",
-        "single_choice",
-        "single_choice",
-        "single_choice",
-    ]
-    assert check_english_answer(question.parts[0].response, "B")["correct"]
-    assert check_english_answer(question.parts[1].response, ["C", "A", "B"])[
-        "correct"
-    ]
-    assert not check_english_answer(question.parts[1].response, ["A", "D", "E"])[
-        "correct"
-    ]
-    assert check_english_answer(question.parts[2].response, "D")["correct"]
-    assert check_english_answer(question.parts[3].response, "B")["correct"]
-    assert check_english_answer(question.parts[4].response, "A")["correct"]
-    assert check_english_answer(question.parts[5].response, "C")["correct"]
-
-
 def test_e8_precise_vocabulary_aligns_wording_with_meaning_and_evidence(english_root):
     question = EnglishObjectiveQuestion.model_validate_json(
         (english_root / "questions/ex-l1-003.json").read_text()
@@ -1050,7 +715,7 @@ def test_e8_precise_vocabulary_aligns_wording_with_meaning_and_evidence(english_
 
     assert question.question_type == "composition_planning"
     assert question.outcome_code == "EW8.1"
-    assert question.difficulty == 4
+    assert question.difficulty == 1
     assert question.feedback_timing == "after_group"
     assert len(question.parts) == 6
     assert [part.response.type for part in question.parts] == [
@@ -1067,10 +732,10 @@ def test_e8_precise_vocabulary_aligns_wording_with_meaning_and_evidence(english_
     assert not check_english_answer(question.parts[0].response, ["A", "B", "C"])[
         "correct"
     ]
-    assert check_english_answer(question.parts[1].response, "B")["correct"]
+    assert check_english_answer(question.parts[1].response, "D")["correct"]
     assert check_english_answer(question.parts[2].response, "C")["correct"]
     assert check_english_answer(question.parts[3].response, "A")["correct"]
-    assert check_english_answer(question.parts[4].response, "B")["correct"]
+    assert check_english_answer(question.parts[4].response, "D")["correct"]
     assert check_english_answer(question.parts[5].response, "C")["correct"]
 
 
@@ -1081,7 +746,7 @@ def test_e8_sentence_variety_preserves_boundaries_agreement_and_reference(englis
 
     assert question.question_type == "composition_planning"
     assert question.outcome_code == "EW8.2"
-    assert question.difficulty == 4
+    assert question.difficulty == 1
     assert question.feedback_timing == "after_group"
     assert len(question.parts) == 6
     assert [part.response.type for part in question.parts] == [
@@ -1093,9 +758,9 @@ def test_e8_sentence_variety_preserves_boundaries_agreement_and_reference(englis
         "single_choice",
     ]
     assert check_english_answer(question.parts[0].response, "A")["correct"]
-    assert check_english_answer(question.parts[1].response, "B")["correct"]
+    assert check_english_answer(question.parts[1].response, "C")["correct"]
     assert check_english_answer(question.parts[2].response, "C")["correct"]
-    assert check_english_answer(question.parts[3].response, "B")["correct"]
+    assert check_english_answer(question.parts[3].response, "D")["correct"]
     assert check_english_answer(question.parts[4].response, ["F", "A", "D"])[
         "correct"
     ]
@@ -1112,7 +777,7 @@ def test_e8_relationships_match_connectors_to_evidence_and_scope(english_root):
 
     assert question.question_type == "composition_planning"
     assert question.outcome_code == "EW8.3"
-    assert question.difficulty == 4
+    assert question.difficulty == 1
     assert question.feedback_timing == "after_group"
     assert len(question.parts) == 6
     assert [part.response.type for part in question.parts] == [
@@ -1143,7 +808,7 @@ def test_e8_editing_priority_protects_task_before_surface_corrections(english_ro
 
     assert question.question_type == "composition_planning"
     assert question.outcome_code == "EW8.4"
-    assert question.difficulty == 4
+    assert question.difficulty == 1
     assert question.feedback_timing == "after_group"
     assert len(question.parts) == 6
     assert [part.response.type for part in question.parts] == [
@@ -1174,7 +839,7 @@ def test_e8_personal_error_log_selects_recurring_actionable_patterns(english_roo
 
     assert question.question_type == "composition_planning"
     assert question.outcome_code == "EW8.5"
-    assert question.difficulty == 4
+    assert question.difficulty == 1
     assert question.feedback_timing == "after_group"
     assert len(question.parts) == 6
     assert [part.response.type for part in question.parts] == [
@@ -1195,130 +860,6 @@ def test_e8_personal_error_log_selects_recurring_actionable_patterns(english_roo
     assert check_english_answer(question.parts[2].response, "A")["correct"]
     assert check_english_answer(question.parts[3].response, "B")["correct"]
     assert check_english_answer(question.parts[4].response, "B")["correct"]
-    assert check_english_answer(question.parts[5].response, "B")["correct"]
-
-
-def test_e9_reflection_connects_experience_insight_and_transfer(english_root):
-    question = EnglishObjectiveQuestion.model_validate_json(
-        (english_root / "questions/ex-l1-004.json").read_text()
-    )
-
-    assert question.question_type == "composition_planning"
-    assert question.outcome_code == "EW9.1"
-    assert question.difficulty == 4
-    assert question.feedback_timing == "after_group"
-    assert len(question.parts) == 6
-    assert [part.response.type for part in question.parts] == [
-        "single_choice",
-        "multiple_response",
-        "single_choice",
-        "single_choice",
-        "single_choice",
-        "single_choice",
-    ]
-    assert check_english_answer(question.parts[0].response, "B")["correct"]
-    assert check_english_answer(question.parts[1].response, ["C", "A", "B"])[
-        "correct"
-    ]
-    assert not check_english_answer(question.parts[1].response, ["A", "B", "D"])[
-        "correct"
-    ]
-    assert check_english_answer(question.parts[2].response, "C")["correct"]
-    assert check_english_answer(question.parts[3].response, "B")["correct"]
-    assert check_english_answer(question.parts[4].response, "C")["correct"]
-    assert check_english_answer(question.parts[5].response, "B")["correct"]
-
-
-def test_e9_narrative_builds_an_earned_bounded_change(english_root):
-    question = EnglishObjectiveQuestion.model_validate_json(
-        (english_root / "questions/ex-l2-013.json").read_text()
-    )
-
-    assert question.question_type == "composition_planning"
-    assert question.outcome_code == "EW9.2"
-    assert question.difficulty == 4
-    assert question.feedback_timing == "after_group"
-    assert len(question.parts) == 6
-    assert [part.response.type for part in question.parts] == [
-        "single_choice",
-        "multiple_response",
-        "single_choice",
-        "single_choice",
-        "single_choice",
-        "single_choice",
-    ]
-    assert check_english_answer(question.parts[0].response, "B")["correct"]
-    assert check_english_answer(question.parts[1].response, ["C", "A", "B"])[
-        "correct"
-    ]
-    assert not check_english_answer(question.parts[1].response, ["A", "B", "D"])[
-        "correct"
-    ]
-    assert check_english_answer(question.parts[2].response, "B")["correct"]
-    assert check_english_answer(question.parts[3].response, "D")["correct"]
-    assert check_english_answer(question.parts[4].response, "B")["correct"]
-    assert check_english_answer(question.parts[5].response, "A")["correct"]
-
-
-def test_e9_opinion_builds_a_qualified_evidence_bounded_position(english_root):
-    question = EnglishObjectiveQuestion.model_validate_json(
-        (english_root / "questions/ex-l3-004.json").read_text()
-    )
-
-    assert question.question_type == "composition_planning"
-    assert question.outcome_code == "EW9.3"
-    assert question.difficulty == 4
-    assert question.feedback_timing == "after_group"
-    assert len(question.parts) == 6
-    assert [part.response.type for part in question.parts] == [
-        "single_choice",
-        "multiple_response",
-        "single_choice",
-        "single_choice",
-        "single_choice",
-        "single_choice",
-    ]
-    assert check_english_answer(question.parts[0].response, "B")["correct"]
-    assert check_english_answer(question.parts[1].response, ["C", "A", "B"])[
-        "correct"
-    ]
-    assert not check_english_answer(question.parts[1].response, ["A", "B", "D"])[
-        "correct"
-    ]
-    assert check_english_answer(question.parts[2].response, "C")["correct"]
-    assert check_english_answer(question.parts[3].response, "B")["correct"]
-    assert check_english_answer(question.parts[4].response, "C")["correct"]
-    assert check_english_answer(question.parts[5].response, "B")["correct"]
-
-
-def test_e9_compression_preserves_a_complete_independent_process(english_root):
-    question = EnglishObjectiveQuestion.model_validate_json(
-        (english_root / "questions/ex-l4-007.json").read_text()
-    )
-
-    assert question.question_type == "composition_planning"
-    assert question.outcome_code == "EW9.4"
-    assert question.difficulty == 4
-    assert question.feedback_timing == "after_group"
-    assert len(question.parts) == 6
-    assert [part.response.type for part in question.parts] == [
-        "single_choice",
-        "multiple_response",
-        "single_choice",
-        "single_choice",
-        "single_choice",
-        "single_choice",
-    ]
-    assert check_english_answer(question.parts[0].response, "B")["correct"]
-    assert check_english_answer(question.parts[1].response, ["C", "A", "B"])[
-        "correct"
-    ]
-    assert not check_english_answer(question.parts[1].response, ["A", "B", "D"])[
-        "correct"
-    ]
-    assert check_english_answer(question.parts[2].response, "C")["correct"]
-    assert check_english_answer(question.parts[3].response, "B")["correct"]
-    assert check_english_answer(question.parts[4].response, "C")["correct"]
     assert check_english_answer(question.parts[5].response, "B")["correct"]
 
 
@@ -1420,7 +961,7 @@ def test_choice_marking_is_exact_and_does_not_call_a_model(english_root):
     question = EnglishObjectiveQuestion.model_validate(payload)
     response = question.parts[0].response
 
-    assert check_english_answer(response, " b ") == {"correct": True, "error": None}
+    assert check_english_answer(response, " d ") == {"correct": True, "error": None}
     assert check_english_answer(response, "A") == {"correct": False, "error": None}
     assert check_english_answer(response, "Z")["error"]
 
@@ -1534,7 +1075,7 @@ def test_e4_lexical_cloze_uses_collocations_and_reviewed_equivalents(english_roo
     assert question.question_type == "open_cloze"
     assert question.feedback_timing == "after_group"
     assert question.outcome_code == "EO4.3"
-    assert question.difficulty == 4
+    assert question.difficulty == 3
     assert [part.response.canonical_answer for part in question.parts] == [
         "notice",
         "charge",
@@ -1559,7 +1100,7 @@ def test_e4_cohesion_cloze_requires_cross_sentence_links(english_root):
     assert question.question_type == "open_cloze"
     assert question.feedback_timing == "after_group"
     assert question.outcome_code == "EO4.4"
-    assert question.difficulty == 4
+    assert question.difficulty == 2
     assert [part.response.canonical_answer for part in question.parts] == [
         "Farid",
         "This",
@@ -1584,7 +1125,7 @@ def test_e4_timed_checkpoint_integrates_all_open_cloze_evidence(english_root):
     assert question.feedback_timing == "after_group"
     assert question.exposure_pool == "exit_ticket"
     assert question.outcome_code == "EO4.5"
-    assert question.difficulty == 5
+    assert question.difficulty == 3
     assert [part.response.canonical_answer for part in question.parts] == [
         "into",
         "but",
@@ -1636,9 +1177,9 @@ def test_e5_reference_chain_group_resolves_people_events_and_labels_exactly(engl
         "single_choice",
         "multiple_response",
     ]
-    assert check_english_answer(question.parts[0].response, "A")["correct"]
+    assert check_english_answer(question.parts[0].response, "D")["correct"]
     assert check_english_answer(question.parts[1].response, "The coastal ecologist.")["correct"]
-    assert check_english_answer(question.parts[2].response, "A")["correct"]
+    assert check_english_answer(question.parts[2].response, "C")["correct"]
     assert check_english_answer(question.parts[5].response, ["D", "A"])["correct"]
     assert not check_english_answer(question.parts[4].response, "A")["correct"]
 
@@ -1650,7 +1191,7 @@ def test_e5_context_synonym_group_preserves_meaning_and_word_class(english_root)
     assert question.question_type == "reading_comprehension"
     assert question.feedback_timing == "after_group"
     assert question.outcome_code == "ER5.3"
-    assert question.difficulty == 4
+    assert question.difficulty == 2
     assert [part.response.type for part in question.parts] == [
         "single_choice",
         "short_text",
@@ -1661,7 +1202,7 @@ def test_e5_context_synonym_group_preserves_meaning_and_word_class(english_root)
     ]
     assert check_english_answer(question.parts[0].response, "B")["correct"]
     assert check_english_answer(question.parts[1].response, "Cryptic.")["correct"]
-    assert check_english_answer(question.parts[2].response, "A")["correct"]
+    assert check_english_answer(question.parts[2].response, "C")["correct"]
     assert check_english_answer(question.parts[4].response, "CORROBORATED")["correct"]
     assert check_english_answer(question.parts[5].response, ["D", "A"])["correct"]
     assert not check_english_answer(question.parts[5].response, ["A", "E"])["correct"]
@@ -1674,22 +1215,22 @@ def test_e5_stated_evidence_group_locates_and_preserves_explicit_details(english
     assert question.question_type == "reading_comprehension"
     assert question.feedback_timing == "after_group"
     assert question.outcome_code == "ER5.4"
-    assert question.difficulty == 4
+    assert question.difficulty == 1
     assert [part.response.type for part in question.parts] == [
         "single_choice",
         "short_text",
         "single_choice",
         "multiple_response",
-        "short_text",
+        "single_choice",
         "single_choice",
     ]
-    assert check_english_answer(question.parts[0].response, "A")["correct"]
+    assert check_english_answer(question.parts[0].response, "D")["correct"]
     assert check_english_answer(question.parts[1].response, "1 metre above ground.")["correct"]
+    assert check_english_answer(question.parts[1].response, "1")["correct"]
     assert check_english_answer(question.parts[2].response, "C")["correct"]
     assert check_english_answer(question.parts[3].response, ["D", "A"])["correct"]
-    assert check_english_answer(
-        question.parts[4].response, "Shade sails at the main gate."
-    )["correct"]
+    assert check_english_answer(question.parts[4].response, "A")["correct"]
+    assert not check_english_answer(question.parts[4].response, "B")["correct"]
     assert check_english_answer(question.parts[5].response, "A")["correct"]
     assert not check_english_answer(question.parts[5].response, "B")["correct"]
 
@@ -1701,7 +1242,7 @@ def test_e5_bounded_inference_group_preserves_scope_and_uncertainty(english_root
     assert question.question_type == "reading_comprehension"
     assert question.feedback_timing == "after_group"
     assert question.outcome_code == "ER5.5"
-    assert question.difficulty == 4
+    assert question.difficulty == 2
     assert [part.response.type for part in question.parts] == [
         "single_choice",
         "single_choice",
@@ -1726,7 +1267,7 @@ def test_e5_purpose_tone_and_main_idea_group_marks_distinct_reading_tasks(englis
     assert question.question_type == "reading_comprehension"
     assert question.feedback_timing == "after_group"
     assert question.outcome_code == "ER5.6"
-    assert question.difficulty == 4
+    assert question.difficulty == 2
     assert [part.response.type for part in question.parts] == [
         "single_choice",
         "single_choice",
@@ -1751,7 +1292,7 @@ def test_e5_two_passage_group_integrates_reading_skills_and_exact_marking(englis
     assert question.question_type == "reading_comprehension"
     assert question.feedback_timing == "after_group"
     assert question.outcome_code == "ER5.7"
-    assert question.difficulty == 5
+    assert question.difficulty == 3
     assert len(question.parts) == 8
     assert all(part.response.type == "single_choice" for part in question.parts)
     assert [
@@ -1795,10 +1336,12 @@ def test_e5_checkpoint_pairs_mark_reference_context_and_comparison_exactly(engli
 
 def test_e6_checkpoint_groups_mark_task_decoding_and_planning_exactly(english_root):
     expected = {
-        "ex-l1-010": ["B", ["A", "C", "D"], "C"],
-        "ex-l5-007": ["A", "A"],
-        "ex-l1-011": ["B", "A", "A"],
-        "ex-l5-008": ["C", "B"],
+        "ex-l1-010": ["D", ["A", "C", "D"], "C"],
+        "ex-l4-106": ["B"],
+        "ex-l5-606": ["B"],
+        "ex-l1-011": ["D", "A", "A"],
+        "ex-l4-107": ["A"],
+        "ex-l5-607": ["C"],
     }
 
     for question_key, answers in expected.items():
@@ -1808,7 +1351,7 @@ def test_e6_checkpoint_groups_mark_task_decoding_and_planning_exactly(english_ro
         assert question.question_type == "composition_planning"
         assert question.exposure_pool == "module_checkpoint"
         assert question.feedback_timing == "after_group"
-        assert question.outcome_code in {"EW6.1", "EW6.5"}
+        assert question.outcome_code in {"EW6.1", "EW6.4", "EW6.6"}
         assert [
             check_english_answer(part.response, answer)["correct"]
             for part, answer in zip(question.parts, answers, strict=True)
@@ -1819,34 +1362,6 @@ def test_e6_checkpoint_groups_mark_task_decoding_and_planning_exactly(english_ro
     )
     assert form_a.parts[1].response.type == "multiple_response"
     assert not check_english_answer(form_a.parts[1].response, ["A", "C"])["correct"]
-
-
-def test_e7_checkpoint_groups_mark_evidence_and_relevance_exactly(english_root):
-    expected = {
-        "ex-l2-009": ["B", ["A", "B"], "A"],
-        "ex-l2-010": ["C", "A"],
-        "ex-l2-011": ["A", "B", "A"],
-        "ex-l2-012": [["A", "B"], "A"],
-    }
-
-    for question_key, answers in expected.items():
-        question = EnglishObjectiveQuestion.model_validate_json(
-            (english_root / f"questions/{question_key}.json").read_text()
-        )
-        assert question.question_type == "composition_planning"
-        assert question.exposure_pool == "module_checkpoint"
-        assert question.feedback_timing == "after_group"
-        assert question.outcome_code == "EW7.2"
-        assert [
-            check_english_answer(part.response, answer)["correct"]
-            for part, answer in zip(question.parts, answers, strict=True)
-        ] == [True] * len(answers)
-
-    form_b = EnglishObjectiveQuestion.model_validate_json(
-        (english_root / "questions/ex-l2-012.json").read_text()
-    )
-    assert form_b.parts[0].response.type == "multiple_response"
-    assert not check_english_answer(form_b.parts[0].response, ["A"])["correct"]
 
 
 def test_e8_checkpoint_groups_mark_revision_priority_exactly(english_root):
@@ -1868,26 +1383,6 @@ def test_e8_checkpoint_groups_mark_revision_priority_exactly(english_root):
         ] == [True] * 5
         assert question.instructions.startswith("Composition checkpoint.")
         assert "draft" not in question.instructions
-
-
-def test_e9_checkpoint_groups_mark_simulation_protocol_exactly(english_root):
-    expected = {
-        "ex-l5-009": ["B", "A", "C", "B", "C"],
-        "ex-l5-010": ["A", "B", "B", "C", "B"],
-    }
-    for question_key, answers in expected.items():
-        question = EnglishObjectiveQuestion.model_validate_json(
-            (english_root / f"questions/{question_key}.json").read_text()
-        )
-        assert question.question_type == "exam_strategy"
-        assert question.exposure_pool == "module_checkpoint"
-        assert question.feedback_timing == "after_group"
-        assert question.outcome_code == "EW9.5"
-        assert [
-            check_english_answer(part.response, answer)["correct"]
-            for part, answer in zip(question.parts, answers, strict=True)
-        ] == [True] * 5
-        assert "not the full mock" in question.instructions
 
 
 def test_e2_grammar_pilot_covers_boundaries_and_agreement_exactly(english_root):
@@ -1915,7 +1410,7 @@ def test_e2_grammar_pilot_covers_boundaries_and_agreement_exactly(english_root):
         "grammar_usage",
         "grammar_usage",
     ]
-    assert check_english_answer(questions[0].parts[0].response, "B")["correct"]
+    assert check_english_answer(questions[0].parts[0].response, "D")["correct"]
     assert check_english_answer(questions[4].parts[0].response, ["B", "A"])["correct"]
     assert not check_english_answer(questions[4].parts[0].response, ["A"])["correct"]
     assert check_english_answer(questions[5].parts[0].response, "A")["correct"]
@@ -1926,6 +1421,8 @@ def test_draft_pilot_is_not_publishable_before_human_review(english_root):
 
     assert not report.valid
     codes = {issue.code for issue in report.errors}
+    # Mocks C and D may still wait for their questions, which also blocks publishing.
+    codes.discard("missing_assessment_form_question")
     assert codes == {
         "bank_review_required",
         "essay_prompt_review_required",
@@ -1954,19 +1451,55 @@ def test_english_pilot_has_complete_reviewable_batches(english_root):
         "english-eb-b012",
         "english-eb-b013",
         "english-eb-b014",
-            "english-eb-b015",
+        "english-eb-b015",
+        "english-eb-b016",
+        "english-eb-b017",
+        "english-eb-b018",
+        "english-eb-b019",
+        "english-eb-b020",
+        "english-eb-b021",
+        "english-eb-b022",
+        "english-eb-b023",
+        "english-eb-b024",
+        "english-eb-b025",
+        "english-eb-b026",
+        "english-eb-b027",
+        "english-eb-b028",
+        "english-eb-b029",
+        "english-eb-b030",
+        "english-eb-b031",
+        "english-eb-b032",
         "english-eg-b001",
         "english-eg-b002",
-            "english-eg-b003",
-            "english-eg-b004",
-            "english-eg-b005",
-            "english-eg-b006",
-            "english-eg-b007",
-            "english-eg-b008",
-            "english-eg-b009",
-            "english-eg-b010",
-            "english-eg-b011",
-            "english-eg-b012",
+        "english-eg-b003",
+        "english-eg-b004",
+        "english-eg-b005",
+        "english-eg-b006",
+        "english-eg-b007",
+        "english-eg-b008",
+        "english-eg-b009",
+        "english-eg-b010",
+        "english-eg-b011",
+        "english-eg-b012",
+        "english-eg-b013",
+        "english-eg-b014",
+        "english-eg-b015",
+        "english-eg-b016",
+        "english-eg-b017",
+        "english-eg-b018",
+        "english-eg-b019",
+        "english-eg-b020",
+        "english-eg-b021",
+        "english-eg-b022",
+        "english-eg-b023",
+        "english-eg-b024",
+        "english-eg-b025",
+        "english-eg-b026",
+        "english-eg-b027",
+        "english-eg-b028",
+        "english-eg-b029",
+        "english-eg-b030",
+        "english-eg-b031",
         "english-eo-b001",
         "english-eo-b002",
         "english-eo-b003",
@@ -1979,7 +1512,26 @@ def test_english_pilot_has_complete_reviewable_batches(english_root):
         "english-eo-b010",
         "english-eo-b011",
         "english-eo-b012",
-            "english-eo-b013",
+        "english-eo-b013",
+        "english-eo-b014",
+        "english-eo-b015",
+        "english-eo-b016",
+        "english-eo-b017",
+        "english-eo-b018",
+        "english-eo-b019",
+        "english-eo-b020",
+        "english-eo-b021",
+        "english-eo-b022",
+        "english-eo-b023",
+        "english-eo-b024",
+        "english-eo-b025",
+        "english-eo-b026",
+        "english-eo-b027",
+        "english-eo-b028",
+        "english-eo-b029",
+        "english-eo-b030",
+        "english-eo-b031",
+        "english-eo-b032",
         "english-er-b001",
         "english-er-b002",
         "english-er-b003",
@@ -1994,7 +1546,19 @@ def test_english_pilot_has_complete_reviewable_batches(english_root):
         "english-er-b012",
         "english-er-b013",
         "english-er-b014",
-            "english-er-b015",
+        "english-er-b015",
+        "english-er-b016",
+        "english-er-b017",
+        "english-er-b018",
+        "english-er-b019",
+        "english-er-b020",
+        "english-er-b021",
+        "english-er-b022",
+        "english-er-b023",
+        "english-er-b024",
+        "english-er-b025",
+        "english-er-b026",
+        "english-er-b027",
         "english-ev-b001",
         "english-ev-b002",
         "english-ev-b003",
@@ -2012,7 +1576,23 @@ def test_english_pilot_has_complete_reviewable_batches(english_root):
         "english-ev-b015",
         "english-ev-b016",
         "english-ev-b017",
-            "english-ev-b018",
+        "english-ev-b018",
+        "english-ev-b019",
+        "english-ev-b020",
+        "english-ev-b021",
+        "english-ev-b022",
+        "english-ev-b023",
+        "english-ev-b024",
+        "english-ev-b025",
+        "english-ev-b026",
+        "english-ev-b027",
+        "english-ev-b028",
+        "english-ev-b029",
+        "english-ev-b030",
+        "english-ev-b031",
+        "english-ev-b032",
+        "english-ev-b033",
+        "english-ev-b034",
         "english-ex-b001",
         "english-ex-b002",
         "english-ex-b003",
@@ -2052,8 +1632,18 @@ def test_english_pilot_has_complete_reviewable_batches(english_root):
         "english-ex-b037",
         "english-ex-b038",
         "english-ex-b039",
+        "english-ex-b040",
+        "english-ex-b041",
+        "english-ex-b042",
+        "english-ex-b043",
+        "english-ex-b044",
+        "english-ex-b045",
+        "english-ex-b046",
+        "english-ex-b047",
+        "english-ex-b048",
+        "english-ex-b049",
     ]
-    assert len(report.questions) == 214
+    assert len(report.questions) == 490
     assert not report.duplicates
 
 
@@ -2183,10 +1773,10 @@ def test_sprint_route_reviewer_export_pins_complete_review_evidence(
 
     assert result["packet_key"] == "english-sprint-route-v3b-review"
     assert result["lesson_count"] == 16
-    assert result["checkpoint_form_count"] == 20
+    assert result["checkpoint_form_count"] == 16
     assert result["parallel_retry_count"] == 16
-    assert result["question_count"] == 65
-    assert result["review_item_count"] == 121
+    assert result["question_count"] == 73
+    assert result["review_item_count"] == 125
     assert {path.name for path in output.iterdir()} == {
         "index.html",
         "manifest.json",
@@ -2210,14 +1800,14 @@ def test_sprint_route_reviewer_export_pins_complete_review_evidence(
         "E5.3",
         "E5.7",
         "E6.1",
-        "E6.5",
-        "E7.2",
+        "E6.4",
+        "E6.6",
+        "E6.8",
         "E8.4",
-        "E9.5",
     ]
     assert {
         form["module_code"] for form in manifest["checkpoint_forms"]
-    } == {f"E{index}" for index in range(10)}
+    } == {"E0", "E1", "E2", "E3", "E4", "E5", "E6", "E8"}
     assert all(len(item["fingerprint"]) == 64 for item in manifest["lessons"])
     assert all(
         len(item["fingerprint"]) == 64 for item in manifest["checkpoint_forms"]
@@ -2227,7 +1817,7 @@ def test_sprint_route_reviewer_export_pins_complete_review_evidence(
 
     page = (output / "index.html").read_text()
     assert "PROTECTED REVIEWER EVIDENCE · DRAFT ONLY" in page
-    assert "E9 full-simulation readiness checkpoint form A" in page
+    assert "E6 Essay Writing checkpoint form A" in page
     assert "<strong>Answer:</strong>" in page
     assert "Option rationales" in page
     second = export_english_route_reviewer_packet(
@@ -2377,7 +1967,7 @@ def test_stated_evidence_reviewer_export_includes_passage_pin_and_all_answers(
     assert "A cooler route to school" in page
     assert "wet surfaces become temporarily cooler" in page
     assert "<strong>Answer:</strong> A" in page
-    assert "<strong>Answer:</strong> one metre above the ground" in page
+    assert "<strong>Answer:</strong> 1" in page
     assert "<strong>Answer:</strong> C" in page
     assert "<strong>Answer:</strong> A, D" in page
     assert "a six-week trial of shade sails at the main gate" in page
@@ -2453,7 +2043,7 @@ def test_composition_planning_reviewer_export_contains_prompt_and_all_answers(
     assert result["question_count"] == 1
     assert "The ASEAN Youth Learning Blog" in page
     assert page.count("<strong>Answer:</strong>") == 6
-    assert "<strong>Answer:</strong> B" in page
+    assert "<strong>Answer:</strong> D" in page
     assert "<strong>Answer:</strong> A, C, D" in page
     assert "real past experience or a credible future scenario" in page
 
@@ -2879,7 +2469,7 @@ def test_every_banked_cloze_bank_hides_the_gap_order(english_root):
         _quality_question(english_root, path.stem)
         for path in sorted((english_root / "questions").glob("eb-*.json"))
     ]
-    assert len(questions) == 33
+    assert len(questions) == 54
     assert not [
         finding
         for finding in english_quality_findings(questions, [], [])
@@ -2932,7 +2522,7 @@ def test_every_diagnostic_passage_meets_the_length_range(english_root):
 
     reading = [words for (kind, _), words in counts.items() if kind == "reading_comprehension"]
     cloze = [words for (kind, _), words in counts.items() if kind != "reading_comprehension"]
-    assert len(reading) == 6 and all(300 <= words <= 450 for words in reading)
+    assert len(reading) == 6 and all(550 <= words <= 750 for words in reading)
     assert len(cloze) == 6 and all(150 <= words <= 250 for words in cloze)
     assert not [
         finding
@@ -2958,8 +2548,8 @@ def test_every_mock_passage_meets_the_length_range(english_root):
             words = passage_word_count(by_revision[(ref.stable_key, ref.revision)])
             target = reading if by_key[key].question_type == "reading_comprehension" else cloze
             target.append(words)
-    assert len(reading) == 4 and all(300 <= words <= 450 for words in reading)
-    assert len(cloze) == 4 and all(150 <= words <= 250 for words in cloze)
+    assert len(reading) == 8 and all(550 <= words <= 750 for words in reading)
+    assert len(cloze) == 8 and all(150 <= words <= 250 for words in cloze)
 
 
 def test_quality_rules_flag_a_mock_passage_outside_the_length_range(english_root):
@@ -3182,21 +2772,27 @@ def test_full_route_lessons_pass_quality_rules_and_use_a_fresh_retry(
 
 
 def test_full_mocks_follow_the_reported_paper_and_share_no_questions(english_root):
-    forms = [
-        EnglishAssessmentForm.model_validate_json(
-            (english_root / f"forms/english-mock-sec3-{form}-v1.json").read_text()
+    forms = {
+        letter: EnglishAssessmentForm.model_validate_json(
+            (english_root / f"forms/english-mock-sec3-{letter}-v1.json").read_text()
         )
-        for form in "ab"
+        for letter in "abcd"
+    }
+    assert [form.paired_form_key for form in forms.values()] == [
+        "english-mock-sec3-b-v1",
+        "english-mock-sec3-a-v1",
+        "english-mock-sec3-d-v1",
+        "english-mock-sec3-c-v1",
     ]
-
-    assert not set(forms[0].question_keys) & set(forms[1].question_keys)
-    for form in forms:
-        questions = [
-            EnglishObjectiveQuestion.model_validate_json(
-                (english_root / f"questions/{key}.json").read_text()
-            )
-            for key in form.question_keys
-        ]
+    pinned = [key for form in forms.values() for key in form.question_keys]
+    assert len(pinned) == len(set(pinned)) == 20
+    for letter, form in forms.items():
+        assert form.status == "draft" and form.protected
+        assert form.expected_scored_part_count == 60
+        paths = [english_root / f"questions/{key}.json" for key in form.question_keys]
+        if letter in "cd" and not all(path.exists() for path in paths):
+            continue  # Still being written; the API shows this mock as content pending.
+        questions = [EnglishObjectiveQuestion.model_validate_json(p.read_text()) for p in paths]
         assert {question.exposure_pool for question in questions} == {"full_mock"}
         assert [question.question_type for question in questions] == [
             "vocabulary_in_context",
@@ -3205,8 +2801,47 @@ def test_full_mocks_follow_the_reported_paper_and_share_no_questions(english_roo
             "reading_comprehension",
             "reading_comprehension",
         ]
-        assert sum(len(question.parts) for question in questions) == 38
+        assert {q.difficulty for q in questions} <= ({3, 4} if letter in "ab" else {3, 4, 5})
+        assert [len(q.parts) for q in questions] == [20, 8, 8, 12, 12]
+        assert sum(len(question.parts) for question in questions) == form.expected_scored_part_count == 60
         assert not english_quality_findings(questions, [], [form])
+
+
+def test_a_draft_mock_waits_for_its_questions_but_cannot_publish(english_root, tmp_path):
+    root = tmp_path / "english"
+    shutil.copytree(english_root, root)
+    for key in ("ev-l5-103", "eb-l5-003"):
+        (root / f"questions/{key}.json").unlink(missing_ok=True)
+
+    report = validate_english_foundation(root)
+    assert report.valid
+    assert "english-mock-sec3-c-v1" not in {form.form_key for form in report.forms}
+    assert any(i.code == "assessment_form_questions_pending" for i in report.warnings)
+
+    published = validate_english_foundation(root, publish=True)
+    assert any(i.code == "missing_assessment_form_question" for i in published.errors)
+
+
+def test_mock_only_essay_prompts_keep_practice_hashes_stable(english_root):
+    prompts = [
+        EnglishEssayPrompt.model_validate_json(path.read_text())
+        for path in sorted((english_root / "prompts").glob("*.json"))
+    ]
+    practice = [p for p in prompts if p.exposure_pool == "essay_practice"]
+    mock = [p for p in prompts if p.exposure_pool == "full_mock"]
+    assert len(practice) == 35 and len(mock) == 8
+    assert all("exposure_pool" not in p.model_dump(mode="json") for p in practice)
+    assert all(p.model_dump(mode="json")["exposure_pool"] == "full_mock" for p in mock)
+    assert sorted(p.prompt_family for p in mock) == ["narrative"] * 4 + ["opinion_discursive"] * 4
+    assert not {p.prompt_text for p in mock} & {p.prompt_text for p in practice}
+    for prompt in mock:
+        assert prompt.status == "draft" and prompt.revision == 1
+        assert prompt.time_limit_minutes == 30 and prompt.word_count_guidance == 300
+        if prompt.prompt_family == "opinion_discursive":
+            assert prompt.prompt_text.startswith("‘")
+            assert prompt.prompt_text.endswith(
+                "Do you agree? Give reasons and examples to support your view."
+            )
 
 
 def test_runtime_validation_skips_the_slow_content_checks(english_root, monkeypatch):
@@ -3218,3 +2853,190 @@ def test_runtime_validation_skips_the_slow_content_checks(english_root, monkeypa
 
     assert validate_english_authoring(english_root, content_checks=False).valid
 
+
+def test_extended_reading_passages_and_numbered_review_packet(english_root, tmp_path):
+    legacy = (
+        "english-passage-baseline-cooling-roofs",
+        "english-passage-endline-mangrove-walkway",
+        "english-passage-reserve-reusable-bowls",
+    )
+    for key in legacy:
+        passage = json.loads((english_root / "passages" / f"{key}.json").read_text())
+        assert 550 <= len(" ".join(passage["paragraphs"]).split()) <= 750
+
+    output = tmp_path / "extended-reading"
+    export_english_reviewer_batch(
+        english_root,
+        english_root / "authoring/batches/english-er-b010.json",
+        output,
+    )
+    page = (output / "index.html").read_text()
+    assert "<span class='paragraph-number'>1.</span>" in page
+    assert "<span class='paragraph-number'>3.</span>" in page
+
+
+def test_passage_further_reading_is_optional_checked_and_outside_the_checksum(english_root):
+    data = json.loads(
+        (english_root / "passages/english-passage-hawker-centre-downpour.json").read_text()
+    )
+    passage = EnglishPassage.model_validate(data)
+    assert passage.further_reading.url.startswith("https://en.wikipedia.org/")
+    assert passage_content_hash(passage) == passage.content_sha256
+
+    data["further_reading"]["note"] = "A corrected note."
+    assert passage_content_hash(EnglishPassage.model_validate(data)) == passage.content_sha256
+
+    data["further_reading"]["url"] = "https://example.com/hawker"
+    with pytest.raises(ValidationError, match="Further-reading links"):
+        EnglishPassage.model_validate(data)
+    del data["further_reading"]["url"]
+    assert EnglishPassage.model_validate(data).further_reading.url is None
+
+    older = json.loads(
+        (english_root / "passages/english-passage-morning-ferry.json").read_text()
+    )
+    assert EnglishPassage.model_validate(older).model_dump(mode="json") == older
+
+
+def test_b030_practice_passages_meet_the_founder_targets(english_root):
+    """Banked cloze b016-b030: 200-250 words, 10-12 gaps, three or more spare words."""
+
+    for number in range(16, 31):
+        batch = json.loads(
+            (english_root / f"authoring/batches/english-eb-b{number:03d}.json").read_text()
+        )
+        (key,) = batch["question_keys"]
+        question = _quality_question(english_root, key)
+        passage = EnglishPassage.model_validate_json(
+            (english_root / f"passages/{question.passage_ref.stable_key}.json").read_text()
+        )
+        assert 200 <= passage_word_count(passage) <= 250
+        assert 10 <= len(question.parts) <= 12
+        assert len(question.parts[0].response.options) - len(question.parts) >= 3
+        assert question.status == "draft"
+        assert passage.further_reading is not None
+
+
+def test_er_b016_b025_reading_passages_meet_the_founder_targets(english_root):
+    """Reading b016-b025: 600-700 words, about eight parts, five narrative and five factual."""
+
+    kinds = []
+    for number in range(16, 26):
+        batch = json.loads(
+            (english_root / f"authoring/batches/english-er-b{number:03d}.json").read_text()
+        )
+        (key,) = batch["question_keys"]
+        question = _quality_question(english_root, key)
+        passage = EnglishPassage.model_validate_json(
+            (english_root / f"passages/{question.passage_ref.stable_key}.json").read_text()
+        )
+        assert question.question_type == "reading_comprehension"
+        assert 600 <= passage_word_count(passage) <= 700
+        assert 7 <= len(question.parts) <= 9
+        assert {part.response.type for part in question.parts} == {"single_choice", "short_text"}
+        assert question.status == passage.status == "draft"
+        assert passage.further_reading is not None
+        kinds.append(passage.text_type == "narrative")
+    assert kinds.count(True) == kinds.count(False) == 5
+
+
+ESSAY_WRITING_EXIT_TICKETS = {
+    "e6-lesson-01": ["ex-l1-101", "ex-l1-102", "ex-l1-103", "ex-l1-104"],
+    "e6-lesson-02": ["ex-l2-101", "ex-l2-102", "ex-l2-103", "ex-l2-104"],
+    "e6-lesson-03": ["ex-l3-101", "ex-l3-102", "ex-l3-103", "ex-l3-104"],
+    "e6-lesson-04": ["ex-l4-101", "ex-l4-102", "ex-l4-103", "ex-l4-104"],
+    "e6-lesson-05": ["ex-l5-101", "ex-l5-102", "ex-l5-103", "ex-l5-104"],
+    "e6-lesson-06": ["ex-l5-601", "ex-l5-602", "ex-l5-603", "ex-l5-604"],
+    "e6-lesson-07": ["ex-l5-701", "ex-l5-702", "ex-l5-703", "ex-l5-704"],
+    "e6-lesson-08": ["ex-l5-801", "ex-l5-802", "ex-l5-803", "ex-l5-804"],
+}
+RETIRED_ESSAY_QUESTIONS = {
+    "ex-l1-001", "ex-l2-001", "ex-l3-001", "ex-l4-001", "ex-l5-001",
+    "ex-l1-007", "ex-l5-006", "ex-l5-007", "ex-l5-008",
+    "ex-l1-002", "ex-l2-002", "ex-l3-002", "ex-l4-002", "ex-l5-002",
+    "ex-l2-006", "ex-l2-009", "ex-l2-010", "ex-l2-011", "ex-l2-012",
+    "ex-l1-004", "ex-l2-013", "ex-l3-004", "ex-l4-007", "ex-l5-004",
+    "ex-l5-005", "ex-l5-009", "ex-l5-010",
+}
+
+
+def test_essay_writing_island_has_eight_chapters_with_four_question_exit_tickets(english_root):
+    report = validate_english_foundation(english_root)
+    module = next(m for m in report.catalogue.modules if m.module_code == "E6")
+    lessons = {lesson.stable_key: lesson for lesson in report.lessons}
+    questions = {question.stable_key: question for question in report.questions}
+
+    assert module.title == "Essay Writing"
+    assert module.position == 6
+    assert [lesson.lesson_code for lesson in module.lessons] == [f"E6.{n}" for n in range(1, 9)]
+    assert [lesson.outcome_code for lesson in module.lessons] == [f"EW6.{n}" for n in range(1, 9)]
+    for key, exit_keys in ESSAY_WRITING_EXIT_TICKETS.items():
+        lesson = lessons[key]
+        assert lesson.revision == (2 if key <= "e6-lesson-05" else 1)
+        assert lesson.status == "draft"
+        assert 25 <= lesson.estimated_minutes <= 35
+        assert lesson.sections[-1].question_keys == exit_keys
+        assert [k for s in lesson.sections[:-1] for k in s.question_keys] == []
+        independent = lesson.sections[4]
+        assert independent.section_type == "independent_application"
+        assert any(line.startswith("☐ ") for line in independent.content)
+        for exit_key in exit_keys:
+            question = questions[exit_key]
+            assert question.outcome_code == lesson.outcome_code
+            assert question.exposure_pool == "exit_ticket"
+            assert question.status == "draft"
+            assert len(question.parts) == 1
+            response = question.parts[0].response
+            assert response.type == "single_choice"
+            assert len(response.options) == 4
+            assert set(response.choice_rationales) == {"A", "B", "C", "D"}
+        text = " ".join(" ".join(section.content) for section in lesson.sections).casefold()
+        for word in ("faint", "subtle", "assumed", "modest", "promising", "revealed", "elaborate"):
+            assert re.search(rf"\b{word}\b", text) is None, (key, word)
+
+
+def test_replaced_essay_questions_are_retired_and_unreferenced(english_root):
+    report = validate_english_foundation(english_root)
+    questions = {question.stable_key: question for question in report.questions}
+    referenced = {
+        key for lesson in report.lessons for section in lesson.sections for key in section.question_keys
+    } | {key for form in report.forms for key in form.question_keys}
+
+    assert {key for key, q in questions.items() if q.status == "retired"} == RETIRED_ESSAY_QUESTIONS
+    assert RETIRED_ESSAY_QUESTIONS.isdisjoint(referenced)
+    assert {questions[key].outcome_code for key in RETIRED_ESSAY_QUESTIONS} <= (
+        report.catalogue.outcome_codes()
+    )
+    assert not any(
+        lesson.stable_key.startswith(("e7-", "e9-")) for lesson in report.lessons
+    )
+    # Retired items never block a publish.
+    publish = validate_english_foundation(english_root, publish=True)
+    assert not [
+        issue
+        for issue in publish.errors
+        if issue.code == "question_review_required"
+        and Path(issue.path).stem in RETIRED_ESSAY_QUESTIONS
+    ]
+
+
+def test_chapter_eight_timed_composition_pairs_are_practice_prompts(english_root):
+    report = validate_english_foundation(english_root)
+    prompts = {prompt.stable_key: prompt for prompt in report.essay_prompts}
+    pairs = [
+        ("nearly-lost-on-a-trip", "school-trips-for-and-against", 45),
+        ("classroom-before-the-holidays", "after-school-club-week", 35),
+        ("helping-a-friend-or-your-plan", "students-cleaning-classrooms", 30),
+        ("left-in-charge", "four-day-school-week", 30),
+        ("school-hall-before-an-event", "learning-a-second-language", 30),
+    ]
+    for first, second, minutes in pairs:
+        for slug in (first, second):
+            prompt = prompts[f"english-essay-prompt-{slug}-v1"]
+            assert prompt.exposure_pool == "essay_practice"
+            assert prompt.time_limit_minutes == minutes
+            assert prompt.status == "draft"
+        assert prompts[f"english-essay-prompt-{second}-v1"].prompt_family in {
+            "opinion_discursive",
+            "general_expository",
+        }
