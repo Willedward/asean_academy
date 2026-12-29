@@ -13,6 +13,7 @@ const report: AiUsageReport = {
   students: [{ student_id: "11111111-1111-1111-1111-111111111111", display_name: "Ana", role: "student", last_used_at: "2026-12-06T03:00:00Z", calls: 3, failed_calls: 1, unrecorded_calls: 0, input_tokens: 1200, output_tokens: 300, cost_micros_sgd: 1800 }],
   students_truncated: false,
   academy_caps: [],
+  off_topic: [],
 };
 const cap = (feature: "tutor" | "essay_feedback", spent: number, limit: number, status: "ok" | "warning" | "capped") => ({
   feature, usage_month: "2026-12-01", spent_micros_sgd: spent, limit_micros_sgd: limit, alert_percent: 80,
@@ -66,5 +67,14 @@ describe("AdminAiUsage", () => {
   it("says so when usage cannot be loaded", async () => {
     render(<AdminAiUsage api={{ get: vi.fn().mockRejectedValue(new Error("x")), csv: vi.fn() }} />);
     expect(await screen.findByRole("alert")).toHaveTextContent("Could not load usage");
+  });
+
+  it("shows off-topic tutor counts per student per week, never the messages", async () => {
+    const id = "11111111-1111-1111-1111-111111111111";
+    const get = vi.fn().mockResolvedValue({ ...report, off_topic: [{ student_id: id, display_name: "Ana", week_start: "2026-11-30", off_topic_messages: 4 }] });
+    render(<AdminAiUsage api={{ get, csv: vi.fn() }} />);
+    expect(await screen.findByTestId(`off-topic-${id}-2026-11-30`)).toHaveTextContent("4");
+    expect(screen.getByText("Off-topic tutor messages, by week")).toBeInTheDocument();
+    expect(screen.getAllByRole("link", { name: "Ana" })).toHaveLength(2);
   });
 });

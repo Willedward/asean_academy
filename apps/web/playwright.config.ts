@@ -73,6 +73,8 @@ export default defineConfig({
         // The browser tests use up the allowance; keep it small so they stay quick.
         ASEAN_ACADEMY_TUTOR_DAILY_MESSAGE_LIMIT: "10",
         ASEAN_ACADEMY_TUTOR_ENABLED: "true",
+        // The 5-second spam rule has unit tests; browser tests send faster than a learner.
+        ASEAN_ACADEMY_TUTOR_MIN_SECONDS_BETWEEN_MESSAGES: "0",
         ASEAN_ACADEMY_TUTOR_PROVIDER: "synthetic",
       },
     },

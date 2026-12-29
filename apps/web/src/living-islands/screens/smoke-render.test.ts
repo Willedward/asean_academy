@@ -25,6 +25,20 @@ describe("smoke renders", () => {
     }));
     expect(m).toContain(lesson!.title.replace(/&/g, "&amp;"));
   });
+  it("a lesson with the lesson chat, and no scripted tutor", () => {
+    const lesson = lessonAt(0, 0);
+    const m = renderToString(createElement(LessonScreen, {
+      lesson, position: 1, count: 4, plannedTitle: lesson!.title, islandLabel: "Island 1", stage: 2,
+      onBack: () => {}, onPractice: () => {}, lessonTutor: () => null,
+    }));
+    expect(m).toContain("Ask about this lesson");
+    expect(m).not.toContain(">AI tutor<");
+    const preview = renderToString(createElement(LessonScreen, {
+      lesson, position: 1, count: 4, plannedTitle: lesson!.title, islandLabel: "Island 1", stage: 2,
+      onBack: () => {}, onPractice: () => {},
+    }));
+    expect(preview).not.toContain("Ask about this lesson");
+  });
   it("a lesson that isn't written yet", () => {
     const m = renderToString(createElement(LessonScreen, {
       lesson: null, position: 3, count: 4, plannedTitle: "Ratio tables", islandLabel: "Island 9", stage: 2,

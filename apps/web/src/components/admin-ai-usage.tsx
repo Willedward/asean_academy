@@ -239,6 +239,31 @@ export function AdminAiUsage({ api = defaultApi, studentId }: { api?: Api; stude
               )}
             </section>
           )}
+
+          {report.feature !== "essay_feedback" && (
+            <section aria-labelledby="usage-off-topic-title" className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+              <h2 id="usage-off-topic-title" className="mb-1 text-lg font-bold">Off-topic tutor messages, by week</h2>
+              <p className="mb-3 text-sm text-slate-600">Counts only: the messages themselves are not shown. Three in one chat close it for the day; ten in a day pause the tutor for that student until tomorrow.</p>
+              {report.off_topic.length === 0 ? (
+                <p className="text-sm text-slate-600">No off-topic tutor messages in this period.</p>
+              ) : (
+                <div className="overflow-x-auto">
+                  <table className="w-full text-sm">
+                    <thead><tr className="text-left text-slate-600"><th className="py-1 pr-3">Week of</th><th className="pr-3">Name</th><th>Off-topic messages</th></tr></thead>
+                    <tbody>
+                      {report.off_topic.map((row) => (
+                        <tr key={`${row.week_start}-${row.student_id}`} className="border-t border-slate-100">
+                          <td className="py-1 pr-3">{new Date(`${row.week_start}T00:00:00`).toLocaleDateString("en-SG")}</td>
+                          <td className="pr-3">{studentId ? (row.display_name || "This student") : <Link className="font-semibold text-teal-800 underline" href={`/admin/students/${row.student_id}`}>{row.display_name || "Unnamed student"}</Link>}</td>
+                          <td data-testid={`off-topic-${row.student_id}-${row.week_start}`}>{row.off_topic_messages}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </section>
+          )}
         </>
       )}
     </div>
