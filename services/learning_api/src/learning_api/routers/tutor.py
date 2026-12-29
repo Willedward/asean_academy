@@ -13,11 +13,13 @@ from ..conventions import current_request_id
 from ..dependencies import (
     AcademicAdminLearnerDependency,
     AdminLearnerDependency,
+    LessonChatAllowedDependency,
     TutorMessageRateLimitDependency,
     TutorRepositoryDependency,
     TutorServiceDependency,
 )
 from ..tutor_contracts import (
+    CreateLessonTutorSessionRequest,
     CreateTutorSessionRequest,
     SendTutorMessageRequest,
     TutorMode,
@@ -84,6 +86,21 @@ async def create_session(
     ))
 
 
+@router.post(
+    "/lesson-sessions",
+    operation_id="createLessonTutorSession",
+    response_model=TutorSessionResponse,
+    status_code=status.HTTP_201_CREATED,
+)
+async def create_lesson_session(
+    body: CreateLessonTutorSessionRequest,
+    _plan: LessonChatAllowedDependency,
+    service: TutorServiceDependency,
+) -> TutorSessionResponse:
+    """Start or resume the learner's chat about one lesson (published lessons only for learners)."""
+    return _safe(lambda: service.create_lesson_session(lesson_key=body.lesson_key))
+
+
 @router.get(
     "/sessions/{session_id}",
     operation_id="getTutorSession",
@@ -110,7 +127,11 @@ async def send_message(
 ) -> TutorReplyResponse:
     try:
         return await service.send_message(
-            str(session_id), body.message, request_id=current_request_id(request)
+            str(session_id),
+            body.message,
+            request_id=current_request_id(request),
+            current_section_key=body.current_section_key,
+            revealed_recall_section_keys=tuple(body.revealed_recall_section_keys),
         )
     except TutorError as exc:
         raise HTTPException(

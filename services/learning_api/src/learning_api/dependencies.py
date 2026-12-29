@@ -998,6 +998,8 @@ def tutor_service(
         prompt_version=settings.tutor_prompt_version,
         moderator=getattr(request.app.state, "tutor_moderator", None) or moderator_for(settings),
         moderation_when_down=settings.tutor_moderation_when_down,
+        lesson_max_input_tokens=settings.tutor_lesson_max_input_tokens,
+        min_seconds_between_messages=settings.tutor_min_seconds_between_messages,
     )
 
 
@@ -1061,6 +1063,21 @@ def _tutor_prices(settings, provider_name: str) -> tuple[int, int]:
 
 
 TutorServiceDependency = Annotated[TutorService, Depends(tutor_service)]
+
+
+def lesson_chat_allowed(request: Request, learner: EnrolledLearnerDependency) -> None:
+    """"Ask about this lesson" is an AI feature: the free plan and the Practice plan do not include it."""
+    if not plan_allows(request, learner, "lesson_chat"):
+        raise HTTPException(
+            status_code=403,
+            detail={
+                "code": "tutor_plan_required",
+                "message": "Ask about this lesson comes with the Practice + AI Tutor plan. The lesson itself still works.",
+            },
+        )
+
+
+LessonChatAllowedDependency = Annotated[None, Depends(lesson_chat_allowed)]
 
 
 def rate_limiter(request: Request) -> RateLimiter:

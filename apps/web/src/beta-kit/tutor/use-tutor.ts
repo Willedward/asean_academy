@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Client state for one tutor conversation, pinned to one practice question.
+ * Client state for one tutor conversation, pinned to one practice question or one lesson.
  * Follows docs/plan/platform/AI_TUTOR_FRONTEND_BACKEND_HANDOFF.md:
  * - the server owns the conversation; the browser only remembers the session id
  *   (sessionStorage) so a refresh can restore it with GET;
@@ -15,16 +15,18 @@ import { useCallback, useEffect, useMemo, useReducer, useRef } from "react";
 
 import {
   closeTutorSession,
+  createLessonTutorSession,
   createTutorSession,
   getTutorSession,
   sendTutorMessage,
   type TutorAnswerLockState,
+  type TutorLessonContext,
   type TutorQuotaResponse,
   type TutorReplyResponse,
   type TutorSessionResponse,
 } from "@/lib/api/tutor";
 
-import { errorAction, quotaNotice, toChatMessage } from "./format";
+import { errorAction, offTopicNotice, quotaNotice, toChatMessage } from "./format";
 import type { TutorChatMessage, TutorNotice } from "./types";
 
 export interface TutorIdentity {
@@ -34,6 +36,11 @@ export interface TutorIdentity {
   questionKey: string;
   /** API: PublicQuestionResponse.revision */
   questionRevision: number;
+}
+
+/** A chat about one lesson ("Ask about this lesson"). API: LessonResponse.stable_key */
+export interface LessonTutorIdentity {
+  lessonKey: string;
 }
 
 export interface TutorState {
@@ -97,7 +104,7 @@ export function tutorReducer(state: TutorState, action: Action): TutorState {
           ...state.messages.filter((message) => message.delivery === "sending"),
         ],
         lock: action.session.answer_lock_state,
-        notice: closed ? { kind: "closed" } : state.notice,
+        notice: closed ? { kind: "closed" } : offTopicNotice(action.session.off_topic_state) ?? state.notice,
       };
     }
     case "forget":
@@ -127,7 +134,7 @@ export function tutorReducer(state: TutorState, action: Action): TutorState {
         nextStep: reply.recommended_next_action ?? null,
         lock: reply.answer_lock_state,
         quota: reply.quota,
-        notice: quotaNotice(reply.quota),
+        notice: offTopicNotice(reply.off_topic_state) ?? quotaNotice(reply.quota),
       };
     }
     case "send_failed":
@@ -151,7 +158,8 @@ export function tutorReducer(state: TutorState, action: Action): TutorState {
   }
 }
 
-function storageKey(identity: TutorIdentity) {
+function storageKey(identity: TutorIdentity | LessonTutorIdentity) {
+  if ("lessonKey" in identity) return `ns-tutor:lesson:${identity.lessonKey}`;
   return `ns-tutor:${identity.practiceSessionId}:${identity.questionKey}:${identity.questionRevision}`;
 }
 
@@ -178,18 +186,24 @@ function localId() {
   return `local-${Date.now()}-${localCounter}`;
 }
 
-export interface UseTutorOptions extends TutorIdentity {
+export type UseTutorOptions = (TutorIdentity | LessonTutorIdentity) & {
   accessToken?: string;
   /** 401: send the learner to the existing sign-in flow. */
   onSignIn?: () => void;
-}
+};
 
-export function useTutor({ practiceSessionId, questionKey, questionRevision, accessToken, onSignIn }: UseTutorOptions) {
+export function useTutor(options: UseTutorOptions) {
+  const { accessToken, onSignIn } = options;
+  const lessonKey = "lessonKey" in options ? options.lessonKey : null;
+  const practiceSessionId = "practiceSessionId" in options ? options.practiceSessionId : "";
+  const questionKey = "questionKey" in options ? options.questionKey : "";
+  const questionRevision = "questionRevision" in options ? options.questionRevision : 0;
   const [state, dispatch] = useReducer(tutorReducer, initialTutorState);
   const key = useMemo(
-    () => storageKey({ practiceSessionId, questionKey, questionRevision }),
-    [practiceSessionId, questionKey, questionRevision],
+    () => storageKey(lessonKey ? { lessonKey } : { practiceSessionId, questionKey, questionRevision }),
+    [lessonKey, practiceSessionId, questionKey, questionRevision],
   );
+  const contextRef = useRef<TutorLessonContext | undefined>(undefined);
   const sessionIdRef = useRef<string | null>(null);
   const creatingRef = useRef<Promise<string | null> | null>(null);
   const sendingRef = useRef(false);
@@ -234,7 +248,10 @@ export function useTutor({ practiceSessionId, questionKey, questionRevision, acc
       if (stored) {
         try {
           const restored = await getTutorSession(stored, accessToken);
-          if (restored.status === "active" && restored.question_key === questionKey && restored.question_revision === questionRevision) {
+          const same = lessonKey
+            ? restored.anchor === "lesson" && restored.lesson_key === lessonKey
+            : restored.question_key === questionKey && restored.question_revision === questionRevision;
+          if (restored.status === "active" && same) {
             sessionIdRef.current = restored.session_id;
             dispatch({ type: "loaded", session: restored });
             return restored.session_id;
@@ -245,10 +262,12 @@ export function useTutor({ practiceSessionId, questionKey, questionRevision, acc
         writeStored(key, null);
       }
       try {
-        const created = await createTutorSession(
-          { practice_session_id: practiceSessionId, question_key: questionKey, question_revision: questionRevision },
-          accessToken,
-        );
+        const created = lessonKey
+          ? await createLessonTutorSession(lessonKey, accessToken)
+          : await createTutorSession(
+              { practice_session_id: practiceSessionId, question_key: questionKey, question_revision: questionRevision },
+              accessToken,
+            );
         sessionIdRef.current = created.session_id;
         writeStored(key, created.session_id);
         dispatch({ type: "loaded", session: created });
@@ -264,14 +283,16 @@ export function useTutor({ practiceSessionId, questionKey, questionRevision, acc
       creatingRef.current = null;
     });
     return work;
-  }, [accessToken, handleError, key, practiceSessionId, questionKey, questionRevision]);
+  }, [accessToken, handleError, key, lessonKey, practiceSessionId, questionKey, questionRevision]);
 
-  /** Sends what the learner typed or tapped. Ignored while another send is in flight. */
+  /** Sends what the learner typed or tapped. Ignored while another send is in flight. A lesson chat also
+   *  sends where the learner is on the page. */
   const send = useCallback(
-    async (raw: string) => {
+    async (raw: string, lesson?: TutorLessonContext) => {
       const text = raw.trim();
       if (!text || sendingRef.current) return false;
       sendingRef.current = true;
+      contextRef.current = lesson;
       const id = localId();
       dispatch({
         type: "send_start",
@@ -283,7 +304,9 @@ export function useTutor({ practiceSessionId, questionKey, questionRevision, acc
           dispatch({ type: "send_failed", localId: id, text, notice: null });
           return false;
         }
-        const reply = await sendTutorMessage(sessionId, text, accessToken);
+        const reply = lesson
+          ? await sendTutorMessage(sessionId, text, accessToken, lesson)
+          : await sendTutorMessage(sessionId, text, accessToken);
         dispatch({ type: "send_ok", localId: id, reply });
         return true;
       } catch (error) {
@@ -303,7 +326,7 @@ export function useTutor({ practiceSessionId, questionKey, questionRevision, acc
     const text = state.failedText;
     if (!text) return false;
     if (failed) dispatch({ type: "drop_message", id: failed.id });
-    return send(text);
+    return send(text, contextRef.current);
   }, [send, state.failedText, state.messages]);
 
   /** The learner ends the chat on purpose. */
