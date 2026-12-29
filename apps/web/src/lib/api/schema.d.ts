@@ -9409,6 +9409,8 @@ export interface components {
              */
             plan_id: string;
             screenshot: components["schemas"]["ImageUpload"];
+            /** Turnstile Token */
+            turnstile_token?: string | null;
             /**
              * Website
              * @default
@@ -11710,6 +11712,8 @@ export interface components {
             screenshot: components["schemas"]["ImageUpload"];
             /** Token */
             token: string;
+            /** Turnstile Token */
+            turnstile_token?: string | null;
             /**
              * Website
              * @default
@@ -11855,6 +11859,8 @@ export interface components {
             name: string;
             /** Source */
             source?: string | null;
+            /** Turnstiletoken */
+            turnstileToken?: string | null;
             /**
              * Website
              * @default

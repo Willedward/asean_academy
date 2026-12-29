@@ -80,6 +80,7 @@ from .question_bank_browse import (
 from .question_report_repository import PostgresQuestionReportRepository
 from .review_queue import ReviewQueueService
 from .review_queue_repository import PostgresReviewQueueRepository
+from .tutor_moderation import moderator_for
 from .tutor_provider import provider_for
 from .tutor_repository import PostgresTutorRepository, TutorLimits, TutorRepository
 from .tutor_routing import (
@@ -995,6 +996,8 @@ def tutor_service(
         ),
         model_policy_version=settings.tutor_model_policy_version,
         prompt_version=settings.tutor_prompt_version,
+        moderator=getattr(request.app.state, "tutor_moderator", None) or moderator_for(settings),
+        moderation_when_down=settings.tutor_moderation_when_down,
     )
 
 

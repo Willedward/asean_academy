@@ -19,6 +19,7 @@ from .contracts import ApiModel
 from .conventions import current_request_id
 from .db import connect
 from .dependencies import AdminLearnerDependency, AdminWriteRateLimitDependency, rate_limiter
+from .turnstile import require_human
 
 LOGGER = logging.getLogger("learning_api.waitlist")
 POLICIES["waitlist_ip"] = RateLimitPolicy("waitlist_ip", 20, 60 * 60, "ip")
@@ -40,6 +41,7 @@ class WaitlistRequest(ApiModel):
     lang: Literal["en", "id"]
     website: str = Field(default="", max_length=200)
     source: str | None = Field(default=None, pattern=r"^[a-z0-9-]{1,40}$")
+    turnstileToken: str | None = Field(default=None, max_length=2048)  # noqa: N815
 
     @field_validator("name")
     @classmethod
@@ -135,6 +137,7 @@ def join_waitlist(body: WaitlistRequest, request: Request) -> WaitlistResult:
     _limit(request, "waitlist_ip", address)
     if body.website:  # The honeypot: answer like a person, keep nothing.
         return WaitlistResult(status="joined")
+    require_human(settings, body.turnstileToken, address)
     if body.consentVersion not in NOTICE_VERSIONS:
         raise HTTPException(409, detail={"code": "notice_changed", "message": "The privacy notice changed. Reload the page."})
     _limit(request, "waitlist_number", body.whatsapp)

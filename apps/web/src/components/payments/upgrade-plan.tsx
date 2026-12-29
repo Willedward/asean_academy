@@ -2,6 +2,7 @@
 
 import { type FormEvent, useEffect, useState } from "react";
 
+import { turnstileFailedText, turnstileToken } from "@/lib/turnstile";
 import { B } from "@/living-islands/screens/signup/signup-parts";
 import {
   formatDate,
@@ -72,6 +73,12 @@ export function UpgradePlan({ token, onSubmitted }: { token: string; onSubmitted
     try {
       const screenshot = await readImage(file);
       if (typeof screenshot === "string") throw new Error(screenshot);
+      let botCheck: string | null = null;
+      try {
+        botCheck = await turnstileToken("en");
+      } catch {
+        throw new Error(turnstileFailedText("en"));
+      }
       const result = await paymentCall<SubmissionResult>("payments/upgrade", {
         token,
         plan_id: offer.plan_id,
@@ -80,6 +87,7 @@ export function UpgradePlan({ token, onSubmitted }: { token: string; onSubmitted
         amount_hold_token: hold.hold_token,
         screenshot,
         website: String(form.get("website") ?? ""),
+        ...(botCheck ? { turnstile_token: botCheck } : {}),
       });
       if (onSubmitted) onSubmitted(result);
       else window.location.assign(statusLink(result.status_token));

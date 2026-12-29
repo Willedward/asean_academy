@@ -8,6 +8,15 @@ from time import perf_counter
 
 from .ai_call_receipts import CallEvidence, CallRecorder
 from .tutor_contracts import TutorBlock, TutorMode
+from .tutor_moderation import (
+    CHECK_DOWN,
+    OFF_TOPIC_REPLY,
+    REPLY_WITHHELD,
+    ModerationUnavailable,
+    NoModerator,
+    TutorModerator,
+)
+from .tutor_moderation import LOGGER as MODERATION_LOGGER
 from .tutor_provider import (
     TutorProvider,
     TutorProviderError,
@@ -29,7 +38,9 @@ from .tutor_routing import (
     TutorRoutingMode,
     repeated_confusion_count,
 )
-from .tutor_safety import FixedReplyProvider, fixed_reply
+from .tutor_safety import SELF_HARM_REPLY, UNSAFE_REPLY, FixedReplyProvider, fixed_reply
+
+MODERATION_REPLY_MODEL = "nextscholar-moderation-reply-v1"
 
 
 def select_tutor_mode(
@@ -115,6 +126,8 @@ class TutorService:
         limits: TutorLimits,
         model_policy_version: str,
         prompt_version: str,
+        moderator: TutorModerator | None = None,
+        moderation_when_down: str = "block",
     ):
         self.repository = repository
         self.economy_provider = provider
@@ -125,6 +138,8 @@ class TutorService:
         self.limits = limits
         self.model_policy_version = model_policy_version
         self.prompt_version = prompt_version
+        self.moderator = moderator or NoModerator()
+        self.moderation_when_down = moderation_when_down
 
     def create_session(
         self,
@@ -147,8 +162,45 @@ class TutorService:
     def close(self, session_id: str) -> dict:
         return self.repository.close_session(self.learner_id, session_id)
 
+    async def _check_learner_message(self, message: str) -> tuple[str, ...] | None:
+        """The fixed reply for a message the check flags, or None. Runs before anything is saved or sent."""
+        if not self.moderator.enabled:
+            return None
+        try:
+            verdict = await self.moderator.check((message,))
+        except ModerationUnavailable as exc:
+            MODERATION_LOGGER.warning("tutor_moderation_unavailable", extra={"stage": "learner", "reason": str(exc)})
+            if self.moderation_when_down == "allow":
+                return None
+            raise TutorError("tutor_provider_unavailable", " ".join(CHECK_DOWN[:1]), 503) from None
+        if not verdict.flagged:
+            return None
+        MODERATION_LOGGER.info("tutor_learner_message_flagged",
+                               extra={"kind": verdict.kind, "categories": list(verdict.categories)})
+        return {"self_harm": SELF_HARM_REPLY, "abuse": UNSAFE_REPLY}.get(verdict.kind, OFF_TOPIC_REPLY)
+
+    async def _reply_withheld(self, texts: tuple[str, ...]) -> tuple[str, ...] | None:
+        """What to show instead of the AI's reply, or None when the reply may be shown."""
+        if not self.moderator.enabled:
+            return None
+        try:
+            verdict = await self.moderator.check(texts)
+        except ModerationUnavailable as exc:
+            MODERATION_LOGGER.warning("tutor_moderation_unavailable", extra={"stage": "reply", "reason": str(exc)})
+            return None if self.moderation_when_down == "allow" else CHECK_DOWN
+        if not verdict.flagged:
+            return None
+        MODERATION_LOGGER.warning("tutor_reply_flagged", extra={"categories": list(verdict.categories)})
+        return REPLY_WITHHELD
+
     async def send_message(self, session_id: str, message: str, *, request_id: str) -> dict:
         grounding = self.repository.grounding(self.learner_id, session_id)
+        # The word check is instant and free; the outside check only runs when it found nothing.
+        safe_reply = fixed_reply(message)
+        safe_model = None
+        if not safe_reply:
+            safe_reply = await self._check_learner_message(message)
+            safe_model = MODERATION_REPLY_MODEL if safe_reply else None
         mode = select_tutor_mode(
             message,
             grounding.answer_lock_state.solution_locked,
@@ -213,9 +265,9 @@ class TutorService:
             if execution.tier == "premium"
             else self.economy_provider
         )
-        safe_reply = fixed_reply(message)
         if safe_reply:
-            provider = FixedReplyProvider(safe_reply)
+            provider = (FixedReplyProvider(safe_reply, safe_model) if safe_model
+                        else FixedReplyProvider(safe_reply))
         recorder = CallRecorder(
             self.repository.ai_calls,
             student_id=self.learner_id, tutor_reservation_id=reservation.reservation_id,
@@ -285,7 +337,15 @@ class TutorService:
             TutorBlock(type="text", content=text)
             for text in [*suggested_replies, next_action] if text
         )
-        if grounding.answer_lock_state.answer_locked and self._likely_leakage(
+        withheld = None if safe_reply else await self._reply_withheld(
+            tuple(block.content for block in visible_blocks if block.type == "text")
+        )
+        if withheld:
+            blocks = tuple(TutorBlock(type="text", content=text) for text in withheld)
+            safety_outcome = "provider_fallback"
+            suggested_replies = []
+            next_action = None
+        elif grounding.answer_lock_state.answer_locked and self._likely_leakage(
             visible_blocks, grounding.leakage_answers
         ):
             blocks = (

@@ -67,6 +67,7 @@ from .payment_emails import (
 )
 from .payment_emails import status_link as parent_status_link
 from .plan_upgrades import CurrentPlan, TargetPlan, UpgradeNotAllowed, quote_upgrade
+from .turnstile import require_human
 
 LOGGER = logging.getLogger("learning_api.manual_payments")
 
@@ -189,6 +190,7 @@ class PaymentSubmission(ParentDetails):
     amount_hold_token: str | None = Field(default=None, min_length=20, max_length=200)
     screenshot: ImageUpload
     website: str = Field(default="", max_length=200)  # Honeypot: people leave it empty.
+    turnstile_token: str | None = Field(default=None, max_length=2048)  # The bot check, when it is on.
 
 
 class SubmissionResult(ApiModel):
@@ -407,6 +409,7 @@ class UpgradeSubmission(StatusLookup):
     amount_hold_token: str | None = Field(default=None, min_length=20, max_length=200)
     screenshot: ImageUpload
     website: str = Field(default="", max_length=200)  # Honeypot.
+    turnstile_token: str | None = Field(default=None, max_length=2048)  # The bot check, when it is on.
 
 
 class PaymentSettingsView(ApiModel):
@@ -1654,6 +1657,7 @@ def submit_payment(body: PaymentSubmission, request: Request) -> SubmissionResul
     _limit(request, "payment_submit_ip", _address(request))
     if body.website:  # The honeypot: answer like a person, keep nothing.
         return SubmissionResult(status_token=secrets.token_urlsafe(32), reference=_reference())
+    require_human(request.app.state.settings, body.turnstile_token, _address(request))
     _limit(request, "payment_submit_email", body.child_email)
     image = _safe(lambda: decode_image(body.screenshot))
     result = _safe(lambda: _repository(request).submit(body, image))
@@ -1681,6 +1685,7 @@ def submit_upgrade(body: UpgradeSubmission, request: Request) -> SubmissionResul
     _limit(request, "payment_submit_ip", _address(request))
     if body.website:  # The honeypot.
         return SubmissionResult(status_token=secrets.token_urlsafe(32), reference=_reference())
+    require_human(request.app.state.settings, body.turnstile_token, _address(request))
     image = _safe(lambda: decode_image(body.screenshot))
     result = _safe(lambda: _repository(request).submit_upgrade(body, image))
     LOGGER.info("payment_upgrade_submitted", extra={"request_id": current_request_id(request)})
