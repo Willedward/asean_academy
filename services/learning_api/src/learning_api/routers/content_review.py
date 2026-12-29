@@ -42,6 +42,7 @@ from ..dependencies import (
     AdminAnalyticsRepositoryDependency,
     AdminLearnerDependency,
     AdminWriteRateLimitDependency,
+    ContentReviewWriteRateLimitDependency,
 )
 from .admin import _safe
 
@@ -179,7 +180,7 @@ def review_bulk_content(
     request: Request,
     administrator: AdminLearnerDependency,
     repository: AdminAnalyticsRepositoryDependency,
-    _rate_limit: AdminWriteRateLimitDependency,
+    _rate_limit: ContentReviewWriteRateLimitDependency,
 ) -> BulkContentReviewResponse:
     result = _safe(
         lambda: record_bulk_reviews(
@@ -287,7 +288,7 @@ def review_content(
     request: Request,
     administrator: AdminLearnerDependency,
     repository: AdminAnalyticsRepositoryDependency,
-    _rate_limit: AdminWriteRateLimitDependency,
+    _rate_limit: ContentReviewWriteRateLimitDependency,
 ) -> ContentReviewRecordResponse:
     result = _safe(
         lambda: record_review(

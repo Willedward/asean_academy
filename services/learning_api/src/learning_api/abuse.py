@@ -57,6 +57,8 @@ POLICIES = {
     "gat_write": RateLimitPolicy("gat_write", 300, 10 * 60),
     "tutor_message": RateLimitPolicy("tutor_message", 20, 10 * 60),
     "admin_write": RateLimitPolicy("admin_write", 30, 10 * 60),
+    # Reviewers record whole batches at speed; still per staff account.
+    "content_review_write": RateLimitPolicy("content_review_write", 120, 10 * 60),
     # A parent types a child's link code: a few tries per account, more per network (a school).
     "parent_link_guardian": RateLimitPolicy("parent_link_guardian", 10, 60 * 60),
     "parent_link_ip": RateLimitPolicy("parent_link_ip", 30, 60 * 60, "ip"),

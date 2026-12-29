@@ -1210,6 +1210,10 @@ AdminWriteRateLimitDependency = Annotated[
     None,
     Depends(_rate_limit_dependency("admin_write")),
 ]
+ContentReviewWriteRateLimitDependency = Annotated[
+    None,
+    Depends(_rate_limit_dependency("content_review_write")),
+]
 TutorMessageRateLimitDependency = Annotated[
     None,
     Depends(_rate_limit_dependency("tutor_message")),
