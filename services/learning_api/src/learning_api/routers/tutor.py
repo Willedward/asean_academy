@@ -92,7 +92,7 @@ def create_session(
     response_model=TutorSessionResponse,
     status_code=status.HTTP_201_CREATED,
 )
-async def create_lesson_session(
+def create_lesson_session(
     body: CreateLessonTutorSessionRequest,
     _plan: LessonChatAllowedDependency,
     service: TutorServiceDependency,
