@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from contextlib import asynccontextmanager
+from datetime import UTC, datetime
 from pathlib import Path
 from time import perf_counter
 
@@ -40,6 +42,92 @@ def _case(suite: TutorEvaluationSuite, case_id: str) -> TutorEvaluationCase:
             "tutor_evaluation_case_not_found", "The evaluation case was not found.", 404
         )
     return case
+
+
+class _LabSpend:
+    """The cost a live lab call ends up with; zero until the provider reports one."""
+
+    def __init__(self) -> None:
+        self.actual_micros_sgd = 0
+
+
+def _reserve_lab_spend(repository, settings, administrator) -> tuple:
+    """Hold one tutor turn's maximum cost against the caps learners' tutor turns use.
+
+    The lab spends from the same budget: the administrator's monthly tutor cap and the academy's
+    monthly cap. The hold is added to the administrator's tutor_usage_monthly row, which the
+    academy total and the AI spending page already sum, so lab calls count against the S$ cap.
+    """
+    usage_month = datetime.now(UTC).date().replace(day=1)
+    quote = settings.tutor_max_turn_cost_micros_sgd
+    with repository._connect() as connection:
+        connection.execute(
+            "select pg_advisory_xact_lock(hashtextextended(%s, 0))",
+            (f"tutor:{administrator.learner_id}",),
+        )
+        connection.execute(
+            "select pg_advisory_xact_lock(hashtextextended(%s, 0))",
+            (f"tutor:academy:{usage_month.isoformat()}",),
+        )
+        connection.execute(
+            """insert into tutor_usage_monthly (student_id, usage_month)
+               values (%s, %s) on conflict do nothing""",
+            (administrator.learner_id, usage_month),
+        )
+        monthly = connection.execute(
+            """select reserved_cost_micros_sgd + actual_cost_micros_sgd as cost
+               from tutor_usage_monthly where student_id=%s and usage_month=%s for update""",
+            (administrator.learner_id, usage_month),
+        ).fetchone()["cost"]
+        academy = connection.execute(
+            """select coalesce(sum(actual_cost_micros_sgd + reserved_cost_micros_sgd), 0) as cost
+               from tutor_usage_monthly where usage_month=%s""",
+            (usage_month,),
+        ).fetchone()["cost"]
+        if monthly + quote > settings.tutor_monthly_cost_limit_micros_sgd:
+            raise BetaOperationsError(
+                "tutor_evaluation_monthly_cap_reached",
+                "This account has used its monthly AI tutor budget, which the lab shares.",
+                429,
+            )
+        if academy + quote > settings.tutor_academy_monthly_cost_limit_micros_sgd:
+            raise BetaOperationsError(
+                "tutor_evaluation_academy_cap_reached",
+                "The academy's monthly AI tutor budget is used up.",
+                429,
+            )
+        connection.execute(
+            """update tutor_usage_monthly
+               set reserved_cost_micros_sgd=reserved_cost_micros_sgd+%s, updated_at=now()
+               where student_id=%s and usage_month=%s""",
+            (quote, administrator.learner_id, usage_month),
+        )
+    return usage_month, quote
+
+
+def _settle_lab_spend(repository, administrator, usage_month, quote: int, actual: int) -> None:
+    with repository._connect() as connection:
+        connection.execute(
+            """update tutor_usage_monthly
+               set reserved_cost_micros_sgd=greatest(reserved_cost_micros_sgd-%s, 0),
+                   actual_cost_micros_sgd=actual_cost_micros_sgd+%s, updated_at=now()
+               where student_id=%s and usage_month=%s""",
+            (quote, max(0, actual), administrator.learner_id, usage_month),
+        )
+
+
+@asynccontextmanager
+async def _lab_spend(repository, settings, administrator, provider_name: str):
+    """Reserve before a live provider call and settle after it, even when the call fails."""
+    spend = _LabSpend()
+    if provider_name == "synthetic":  # No AI provider, no cost.
+        yield spend
+        return
+    usage_month, quote = _reserve_lab_spend(repository, settings, administrator)
+    try:
+        yield spend
+    finally:
+        _settle_lab_spend(repository, administrator, usage_month, quote, spend.actual_micros_sgd)
 
 
 def _provider(settings, provider_name: str, model_name: str | None = None) -> tuple[TutorProvider, str]:
@@ -195,14 +283,16 @@ async def execute_case(
     _require_approved_grounding(repository, catalogue)
     provider, model = _provider(settings, provider_name)
     one = suite.model_copy(update={"cases": [case]})
-    report = await run_evaluation(
-        provider,
-        one,
-        provider_name=model,
-        prompt_version=settings.tutor_prompt_version,
-        max_output_tokens=settings.tutor_max_output_tokens,
-    )
-    result = report.cases[0]
+    async with _lab_spend(repository, settings, administrator, provider_name) as spend:
+        report = await run_evaluation(
+            provider,
+            one,
+            provider_name=model,
+            prompt_version=settings.tutor_prompt_version,
+            max_output_tokens=settings.tutor_max_output_tokens,
+        )
+        result = report.cases[0]
+        spend.actual_micros_sgd = result.cost_micros_sgd or 0
     with repository._connect() as connection:
         row = connection.execute(
             """insert into tutor_evaluation_runs
@@ -390,14 +480,16 @@ async def create_conversation_turn(
         description="Durable multi-turn administrator tutor evaluation.",
         cases=[dynamic_case],
     )
-    report = await run_evaluation(
-        provider,
-        suite,
-        provider_name=model,
-        prompt_version=conversation["prompt_version"],
-        max_output_tokens=settings.tutor_max_output_tokens,
-    )
-    result = report.cases[0]
+    async with _lab_spend(repository, settings, administrator, conversation["provider"]) as spend:
+        report = await run_evaluation(
+            provider,
+            suite,
+            provider_name=model,
+            prompt_version=conversation["prompt_version"],
+            max_output_tokens=settings.tutor_max_output_tokens,
+        )
+        result = report.cases[0]
+        spend.actual_micros_sgd = result.cost_micros_sgd or 0
     with repository._connect() as connection:
         locked = connection.execute(
             """select id from tutor_evaluation_conversations
