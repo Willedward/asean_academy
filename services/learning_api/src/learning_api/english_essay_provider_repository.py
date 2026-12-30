@@ -253,7 +253,8 @@ class PostgresEnglishEssayProviderFeedbackRepository:
                    prompts.stable_key as prompt_key, prompt_versions.revision as prompt_revision,
                    prompt_versions.title as prompt_title, prompt_versions.prompt_text,
                    prompt_versions.instructions as prompt_instructions,
-                   prompt_versions.word_count_guidance
+                   prompt_versions.word_count_guidance,
+                   profiles.display_name as learner_display_name
               from english_essay_provider_feedback_attempts attempts
               join english_essay_submissions submissions on submissions.id=attempts.submission_id
               join english_essay_rubric_versions versions on versions.id=attempts.rubric_version_id
@@ -261,6 +262,8 @@ class PostgresEnglishEssayProviderFeedbackRepository:
               join english_essay_prompt_versions prompt_versions
                 on prompt_versions.id=submissions.prompt_version_id
               join english_essay_prompts prompts on prompts.id=prompt_versions.prompt_id
+              -- The account name is used only to hide it before the AI marker sees the essay.
+              left join profiles on profiles.id=attempts.student_id
              where attempts.id=%s
         """,
                 (attempt_id,),
