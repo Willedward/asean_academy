@@ -66,3 +66,33 @@ describe("new learner design as the default", () => {
     expect(response.headers.get("cache-control")).toBe("no-store");
   });
 });
+
+describe("old Render address", () => {
+  it("sends GET requests on *.onrender.com to the real domain, keeping the path", async () => {
+    vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://www.nextscholar.app");
+    const response = await proxy(
+      new NextRequest("https://nextscholar-review-web.onrender.com/admin?tab=review"),
+    );
+    expect(response.status).toBe(308);
+    expect(response.headers.get("location")).toBe("https://www.nextscholar.app/admin?tab=review");
+    expect(mocks.updateSession).not.toHaveBeenCalled();
+  });
+
+  it("leaves the real domain, other hosts and form posts alone", async () => {
+    vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://www.nextscholar.app");
+    for (const request of [
+      new NextRequest("https://www.nextscholar.app/admin"),
+      new NextRequest("http://localhost:3000/admin"),
+      new NextRequest("https://nextscholar-review-web.onrender.com/login", { method: "POST" }),
+    ]) {
+      await proxy(request);
+    }
+    expect(mocks.updateSession).toHaveBeenCalledTimes(3);
+  });
+
+  it("does nothing until the site address is set", async () => {
+    vi.stubEnv("NEXT_PUBLIC_SITE_URL", "");
+    await proxy(new NextRequest("https://nextscholar-review-web.onrender.com/admin"));
+    expect(mocks.updateSession).toHaveBeenCalledTimes(1);
+  });
+});
