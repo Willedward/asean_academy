@@ -137,11 +137,11 @@ services:
         sync: false
       - key: SUPABASE_ANON_KEY
         sync: false
+      # The real domain first (payment emails use it), then the apex and the old Render address.
       - key: ASEAN_ACADEMY_CORS_ORIGINS
-        fromService:
-          type: web
-          name: nextscholar-review-web
-          envVarKey: RENDER_EXTERNAL_URL
+        value: https://www.nextscholar.app,https://nextscholar.app,https://nextscholar-review-web.onrender.com
+      - key: ASEAN_ACADEMY_PUBLIC_WEB_URL
+        value: https://www.nextscholar.app
 
   - type: web
     name: nextscholar-review-web
@@ -179,6 +179,9 @@ services:
         sync: false
       # Search engines and AI answer bots. "false" behaves like having no robots.txt (allow all, empty sitemap). Set "true" only on
       # the real domain, with NEXT_PUBLIC_SITE_URL set to it. Training bots stay blocked unless SEO_ALLOW_AI_TRAINING is "true".
+      # The public address. Google sign-in returns here, and the old *.onrender.com address redirects here.
+      - key: NEXT_PUBLIC_SITE_URL
+        value: https://www.nextscholar.app
       - key: SEO_ALLOW_INDEXING
         value: "false"
       - key: SEO_ALLOW_AI_TRAINING
