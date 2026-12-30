@@ -43,6 +43,12 @@ LIVING_ISLANDS_PARENT_CHILD_ID = "30000000-0000-4000-8000-000000000021"
 # A parent has a sign-in but no academy profile until they link (apps/web/e2e/living-islands-parent.spec.ts).
 PARENT_ID = "30000000-0000-4000-8000-000000000022"
 PARENT_EMAIL = "parent.e2e@example.test"
+# Owned by apps/web/e2e/axe-accessibility.spec.ts: a learner and a parent only that spec signs in as.
+AXE_LEARNER_ID = "30000000-0000-4000-8000-000000000023"
+AXE_LEARNER_EMAIL = "axe.e2e@example.test"
+AXE_LEARNER_CODE = "e2e-axe-accessibility-invitation-2026"
+AXE_PARENT_ID = "30000000-0000-4000-8000-000000000024"
+AXE_PARENT_EMAIL = "axe.parent.e2e@example.test"
 
 ACADEMIC_ADMIN_EMAIL = "academic.e2e@example.test"
 CONTENT_ADMIN_EMAIL = "content.e2e@example.test"
@@ -209,6 +215,8 @@ def main() -> None:
         (LIVING_ISLANDS_GAT_LIVE_ID, LIVING_ISLANDS_GAT_LIVE_EMAIL, LIVING_ISLANDS_GAT_LIVE_CODE),
         # Owned by apps/web/e2e/living-islands-parent.spec.ts (parent accounts).
         (LIVING_ISLANDS_PARENT_CHILD_ID, LIVING_ISLANDS_PARENT_CHILD_EMAIL, LIVING_ISLANDS_PARENT_CHILD_CODE),
+        # Owned by apps/web/e2e/axe-accessibility.spec.ts (automatic accessibility check).
+        (AXE_LEARNER_ID, AXE_LEARNER_EMAIL, AXE_LEARNER_CODE),
     )
     with psycopg.connect(database_url) as connection:
         existing = connection.execute(
@@ -291,6 +299,9 @@ def main() -> None:
                 (track_invitation, sec2_version),
             )
         connection.execute("insert into auth.users(id, email) values (%s, %s)", (PARENT_ID, PARENT_EMAIL))
+        connection.execute(
+            "insert into auth.users(id, email) values (%s, %s)", (AXE_PARENT_ID, AXE_PARENT_EMAIL)
+        )
         _publish_diagnostics_for_e2e(connection)
         seeded_review = connection.execute(
             """

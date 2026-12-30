@@ -44,6 +44,35 @@ for matching: it is not counted as money paid towards the plan when working out 
 opened before codes existed have no code and the plain price. If a parent submits after their three days ran out and
 the code went to someone else, Admin flags **Same amount as another pending payment**.
 
+### Optional: the amount inside the QRIS code (off by default)
+
+With this on, `/pay` and the upgrade page draw the QRIS code with the parent's exact amount (unique code included)
+already filled in, so most apps show the amount and the parent only checks it and pays. The amount comes from the
+server's amount hold, never from what the parent types. Matching stays manual and nothing else changes. The merchant
+fields in the code (the merchant account, NMID and name) are copied as they are, so the money goes to the same account.
+
+How it works: the page takes the static QRIS text, checks its checksum, changes tag 01 from 11 (static) to 12
+(dynamic), removes any amount, tip or fee tags (54 to 57), adds tag 54 with the amount and writes a new checksum
+(`apps/web/src/lib/qris-amount.ts`). If anything looks wrong (bad checksum, already dynamic, not rupiah, amount over
+Rp 10.000.000) it shows the uploaded QRIS image instead, exactly as before.
+
+To switch it on, set these on the Render **web** service and redeploy (they are build-time values):
+
+| Variable | Value |
+| --- | --- |
+| `NEXT_PUBLIC_QRIS_AMOUNT_IN_CODE` | `true` (anything else, or unset, means off) |
+| `NEXT_PUBLIC_QRIS_STATIC_PAYLOAD` | the text inside the uploaded QRIS image, starting `000201010211` and ending with tag 63 (`6304` plus 4 characters). Read it with a QR reader that shows the raw text, for example `zbarimg --raw qris.png` on a computer. It is not a secret: anyone who scans the printed code can read it |
+| `NEXT_PUBLIC_QRIS_PAYLOAD_VERSION` | the `qris_version` shown by `GET /api/v1/payments/options` (the first 12 characters of the image's SHA-256, `shasum -a 256 qris.png \| cut -c1-12`) |
+
+The version ties the text to the uploaded image. If someone uploads a new QRIS image, the versions stop matching and
+the page goes back to the static image until both values are updated. To switch off, set
+`NEXT_PUBLIC_QRIS_AMOUNT_IN_CODE` to `false` and redeploy.
+
+Before switching it on for parents, test with real money on a preview deploy: scan the code with at least four apps
+(for example GoPay, DANA, OVO or ShopeePay, and one bank app such as BCA mobile), pay a small plan, and check that
+each app shows the right amount and merchant name and that the money lands in the merchant account. Some apps may let
+the parent change the amount or refuse the code; the page still shows the amount to pay, so the manual check catches it.
+
 ## Approving
 
 Open **Admin › Payments** (content and academic admins). Payments awaiting approval come first.
