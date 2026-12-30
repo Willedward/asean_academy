@@ -5,7 +5,7 @@ from __future__ import annotations
 import logging
 from contextlib import asynccontextmanager
 from datetime import UTC, datetime
-from time import perf_counter
+from time import monotonic, perf_counter
 
 import psycopg
 from fastapi import FastAPI, HTTPException, Request, status
@@ -377,6 +377,12 @@ def create_app(
             ),
         )
 
+    # Render probes /ready every few seconds. The content check sends every content
+    # digest (~0.3 MB) to the database, so a pass is reused for a few minutes; content
+    # only changes when a deploy imports it. Schema and access checks still run every time,
+    # and a failure is never reused.
+    content_check = {"passed_until": 0.0}
+
     @application.get(
         "/api/v1/ready",
         operation_id="getReadiness",
@@ -525,7 +531,14 @@ def create_app(
                     },
                 )
             try:
-                verify_database_content(settings.database_url, application.state.course_catalogue)
+                if monotonic() >= content_check["passed_until"]:
+                    content_check["passed_until"] = 0.0
+                    verify_database_content(
+                        settings.database_url, application.state.course_catalogue
+                    )
+                    content_check["passed_until"] = (
+                        monotonic() + settings.readiness_content_cache_seconds
+                    )
             except ContentSyncError as exc:
                 raise HTTPException(
                     status_code=503,

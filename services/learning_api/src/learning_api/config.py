@@ -75,6 +75,8 @@ class Settings:
     deployment_id: str | None = None
     repository_root: Path = DEFAULT_REPOSITORY_ROOT
     allow_draft_content: bool = False
+    # A passed content check is reused this long; content changes only on deploy. 0 = every probe.
+    readiness_content_cache_seconds: int = 300
     practice_database: Path | None = None
     development_learner_id: str | None = None
     database_url: str | None = None
@@ -314,6 +316,9 @@ class Settings:
             )
             .expanduser()
             .resolve(),
+            readiness_content_cache_seconds=_non_negative_integer(
+                "ASEAN_ACADEMY_READINESS_CONTENT_CACHE_SECONDS", 300
+            ),
             allow_draft_content=_boolean(
                 "ASEAN_ACADEMY_ALLOW_DRAFT_CONTENT",
                 environment in {"development", "test"},

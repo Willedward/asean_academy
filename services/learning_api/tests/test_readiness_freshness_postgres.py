@@ -26,6 +26,7 @@ def test_warm_readiness_checks_database_again_after_each_drift(database, drift):
             log_level="ERROR",
             database_url=database,
             allow_draft_content=True,
+            readiness_content_cache_seconds=0,
         )
     )
 
