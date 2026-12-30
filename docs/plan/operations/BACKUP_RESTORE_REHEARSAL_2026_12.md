@@ -23,7 +23,7 @@ pending migrations and content.
 
 1. Pick a quiet time. The drill fails if anyone writes during it.
 2. Check readiness (no secrets needed). Open
-   `https://<API_HOST>/api/v1/ready` in a browser. You should see `"status":"ready"`,
+   `https://nextscholar-review-api.onrender.com/api/v1/ready` in a browser. You should see `"status":"ready"`,
    `schema_status: "current"` and `content_status: "current"`. Note `release.sha`.
 3. Run the read-only counts check from the repo folder. Type the URL yourself when
    asked; it is not shown on screen:
