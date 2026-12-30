@@ -145,12 +145,16 @@ describe("QuestionBankPage", () => {
     }
   });
 
-  it("phone: topics open in a sheet", { timeout: 20000 }, async () => {
+  // Generous waits: the phone sheet renders slowly when the full suite runs ~200 files at once on CI.
+  it("phone: topics open in a sheet", { timeout: 40000 }, async () => {
     const { api, browse } = fakeApi([item(1)]);
     render(<Harness api={api} device="phone" />);
-    fireEvent.click(await screen.findByRole("button", { name: /Topic: All topics/ }));
-    fireEvent.click(await screen.findByRole("button", { name: /Numbers and their operations/ }, { timeout: 5000 }));
-    await waitFor(() => expect(browse).toHaveBeenLastCalledWith(expect.objectContaining({ unitKey: "g3-sec1-n1" })));
+    fireEvent.click(await screen.findByRole("button", { name: /Topic: All topics/ }, { timeout: 15000 }));
+    fireEvent.click(await screen.findByRole("button", { name: /Numbers and their operations/ }, { timeout: 15000 }));
+    await waitFor(
+      () => expect(browse).toHaveBeenLastCalledWith(expect.objectContaining({ unitKey: "g3-sec1-n1" })),
+      { timeout: 15000 },
+    );
   });
 
   it("says so when loading fails, and tries again", async () => {

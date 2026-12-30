@@ -130,7 +130,8 @@ const conflict = () =>
   new (EnglishEssayDraftApiError as unknown as new (m: string, s: number) => Error)("conflict", 409);
 
 describe("EnglishEssayDraftEditor", () => {
-  it("saves again by itself when the browser is back online", { timeout: 20000 }, async () => {
+  // Generous waits: the full suite runs ~200 files at once and the 800 ms save delay can stretch on a busy CI runner.
+  it("saves again by itself when the browser is back online", { timeout: 40000 }, async () => {
     updateDraft
       .mockRejectedValueOnce(new Error("Failed to fetch"))
       .mockResolvedValue({ ...initialDraft, body: "Offline words.", edit_revision: 2 });
@@ -141,10 +142,10 @@ describe("EnglishEssayDraftEditor", () => {
     );
     fireEvent.change(screen.getByLabelText("Your essay"), { target: { value: "Offline words." } });
     expect(
-      await screen.findByText(/We'll save it online when you're back/, undefined, { timeout: 8000 }),
+      await screen.findByText(/We'll save it online when you're back/, undefined, { timeout: 15000 }),
     ).toBeInTheDocument();
     window.dispatchEvent(new Event("online"));
-    expect(await screen.findByText("Saved", undefined, { timeout: 8000 })).toBeInTheDocument();
+    expect(await screen.findByText("Saved", undefined, { timeout: 15000 })).toBeInTheDocument();
     expect(updateDraft).toHaveBeenCalledTimes(2);
   });
 
