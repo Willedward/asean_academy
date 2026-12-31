@@ -2,7 +2,9 @@ services:
   - type: web
     name: nextscholar-review-api
     runtime: python
-    plan: free
+    # Paid instance: never sleeps. Must match the plan chosen in Render, or each
+    # Blueprint sync moves the API back to free (31 Dec 2026).
+    plan: starter
     region: singapore
     branch: feature/bulk-question-authoring-pipeline
     autoDeployTrigger: checksPass
