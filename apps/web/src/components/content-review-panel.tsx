@@ -200,13 +200,20 @@ type ReviewEnglishCheckpointForm = {
 };
 type ReviewDependency = { kind: string; content: Record<string, unknown> };
 
-function ReviewDependencies({ preview }: { preview: ContentPreview }) {
+function ReviewDependencies({
+  preview,
+  open = false,
+}: {
+  preview: ContentPreview;
+  open?: boolean;
+}) {
   const dependencies = (preview.review_content.review_dependencies ??
     []) as ReviewDependency[];
   return dependencies.map((dependency, index) => (
     <details
       className="rounded-xl border bg-white p-4"
       key={`${dependency.kind}-${index}`}
+      open={open}
     >
       <summary className="cursor-pointer font-semibold">
         Review dependency: {label(dependency.kind)} ·{" "}
@@ -565,7 +572,10 @@ export function ReviewerPreview({
             ))}
           </ol>
         </section>
-        <ReviewDependencies preview={preview} />
+        <ReviewDependencies
+          open={preview.content_kind === "english_checkpoint_form"}
+          preview={preview}
+        />
       </article>
     );
   }

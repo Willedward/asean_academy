@@ -168,3 +168,15 @@ def test_planned_form_cannot_request_publication(catalogue):
     )
     assert "Planned content must be authored before publication." in row.blockers
     assert not row.can_request_publication
+
+
+def test_checkpoint_form_preview_shows_its_questions_without_changing_the_fingerprint(catalogue):
+    from learning_api.content_review import english_review_fingerprint
+
+    item = next(i for i in english(catalogue) if i.kind == "english_checkpoint_form")
+    assert item.fingerprint == english_review_fingerprint(item.model)
+    protected = reviewer_preview(catalogue, item.kind, item.stable_key)["review_content"]
+    shown = [d["content"]["stable_key"] for d in protected["review_dependencies"] if d["kind"] == "english_question"]
+    assert shown == list(item.model.question_keys)
+    public = student_preview(catalogue, item.kind, item.stable_key)["public_content"]
+    assert "review_dependencies" not in public
