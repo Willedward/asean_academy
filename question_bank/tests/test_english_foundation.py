@@ -2960,6 +2960,13 @@ RETIRED_ESSAY_QUESTIONS = {
 }
 
 
+# Chapters 3-7 went up one revision when the "Fix this paragraph" practice tasks were added (31 Dec 2026).
+ESSAY_WRITING_REVISIONS = {
+    "e6-lesson-01": 2, "e6-lesson-02": 2, "e6-lesson-03": 3, "e6-lesson-04": 3,
+    "e6-lesson-05": 3, "e6-lesson-06": 2, "e6-lesson-07": 2, "e6-lesson-08": 1,
+}
+
+
 def test_essay_writing_island_has_eight_chapters_with_four_question_exit_tickets(english_root):
     report = validate_english_foundation(english_root)
     module = next(m for m in report.catalogue.modules if m.module_code == "E6")
@@ -2972,7 +2979,7 @@ def test_essay_writing_island_has_eight_chapters_with_four_question_exit_tickets
     assert [lesson.outcome_code for lesson in module.lessons] == [f"EW6.{n}" for n in range(1, 9)]
     for key, exit_keys in ESSAY_WRITING_EXIT_TICKETS.items():
         lesson = lessons[key]
-        assert lesson.revision == (2 if key <= "e6-lesson-05" else 1)
+        assert lesson.revision == ESSAY_WRITING_REVISIONS[key]
         assert lesson.status == "draft"
         assert 25 <= lesson.estimated_minutes <= 35
         assert lesson.sections[-1].question_keys == exit_keys
