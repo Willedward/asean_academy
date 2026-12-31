@@ -1728,8 +1728,8 @@ def test_synonym_precision_reviewer_export_contains_degree_and_attitude_evidence
     assert result["question_count"] == 6
     assert page.count("<strong>Answer:</strong>") == 6
     assert "comfortable to touch" in page
-    assert "confident core meaning and the respectful attitude" in page
-    assert "responsible attitude of the account" in page
+    assert "state her views confidently without attacking others" in page
+    assert "A witness can speak in a calm, controlled way." in page
 
 
 def test_collocation_register_reviewer_export_contains_partnership_and_audience_evidence(
