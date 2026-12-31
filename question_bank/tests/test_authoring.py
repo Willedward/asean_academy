@@ -200,9 +200,9 @@ def test_repository_authoring_plan_covers_all_topic_groups(repository_root):
         and all(key.split("-")[1] in {"l4", "l5"} for key in batch.manifest.question_keys)
         for batch in extensions
     )
-    assert len(planned) == 94
-    assert {batch.manifest.expected_question_count for batch in planned} == {4, 21, 22, 26}
-    assert sum(batch.manifest.expected_question_count for batch in planned) == 2_012
+    assert len(planned) == 96
+    assert {batch.manifest.expected_question_count for batch in planned} == {4, 20, 21, 22, 26}
+    assert sum(batch.manifest.expected_question_count for batch in planned) == 2_052
     assert len(mixed) == 39
     assert sum(batch.manifest.expected_question_count for batch in mixed) == 200
     assert report.question_count >= 66
