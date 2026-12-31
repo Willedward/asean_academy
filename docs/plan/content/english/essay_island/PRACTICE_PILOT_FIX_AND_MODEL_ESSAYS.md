@@ -177,7 +177,7 @@ The stronger essay is about 300 words, written in 30 minutes, with an opening, t
 | 4 | The ending turns the judgement into a practical rule (nothing due on Monday except a short review) instead of repeating the body. | Organisation and cohesion |
 | All | Ideas are joined by meaning, not only by "Firstly": "because", "since", "yet", "but", "That way". Words like "defeats its own purpose" and "draining" are exact without sounding forced. | Language control and precision |
 
-**Questions for the student after reading** (no marks, just think, then reveal our answers)
+**Questions for the student after reading** (no marks, just think about them)
 1. Both essays argue that students are tired. Find the sentence in the stronger essay that *shows* it. Why is it more convincing than "students are very tired at weekends"?
 2. The weaker essay has three body paragraphs and the stronger one has two. Why is the stronger one still better?
 3. The stronger essay doesn't fully agree with the question. Does that make it weaker or stronger? Why?
