@@ -16,7 +16,36 @@ function betaKitIsDisabled(request: NextRequest): boolean {
   );
 }
 
+/**
+ * The old Render address (*.onrender.com) sends GET and HEAD requests to the real domain, so
+ * Google sign-in always starts and ends on the same address. Off until NEXT_PUBLIC_SITE_URL is set.
+ */
+function realDomainRedirect(request: NextRequest): URL | null {
+  if (request.method !== "GET" && request.method !== "HEAD") return null;
+  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (!configured) return null;
+  let site: URL;
+  try {
+    site = new URL(configured);
+  } catch {
+    return null;
+  }
+  const host = (request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? request.nextUrl.host)
+    .split(",")[0]
+    ?.trim()
+    .toLowerCase() ?? "";
+  if (!host.endsWith(".onrender.com") || host === site.host.toLowerCase()) return null;
+  return new URL(request.nextUrl.pathname + request.nextUrl.search, site.origin);
+}
+
 export async function proxy(request: NextRequest) {
+  const realDomain = realDomainRedirect(request);
+  if (realDomain) {
+    return NextResponse.redirect(realDomain, {
+      status: 308,
+      headers: { "Cache-Control": "no-store" },
+    });
+  }
   if (betaKitIsDisabled(request)) {
     return new NextResponse("Not Found", {
       status: 404,
