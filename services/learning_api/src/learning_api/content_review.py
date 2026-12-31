@@ -156,6 +156,19 @@ def _english_review_items(catalogue: CourseCatalogue) -> list[CatalogueReviewIte
     for form in report.forms:
         if form.form_type != "checkpoint":
             continue
+        # Questions (and passages) ride along for the reviewer preview only; the form's
+        # fingerprint stays its own, so adding them does not reset existing reviews.
+        checkpoint_dependencies = []
+        seen_checkpoint_passages = set()
+        for key in form.question_keys:
+            question = questions[key]
+            checkpoint_dependencies.append(_english_dependency("english_question", question))
+            passage_key = question.passage_ref.stable_key if question.passage_ref else None
+            if passage_key and passage_key not in seen_checkpoint_passages:
+                checkpoint_dependencies.append(
+                    _english_dependency("english_passage", passages[passage_key])
+                )
+                seen_checkpoint_passages.add(passage_key)
         items.append(
             CatalogueReviewItem(
                 kind="english_checkpoint_form",
@@ -168,6 +181,7 @@ def _english_review_items(catalogue: CourseCatalogue) -> list[CatalogueReviewIte
                 model=form,
                 unit_key=f"english-{form.module_code.lower()}",
                 route_keys=sprint_route if form.form_key in sprint_form_keys else (),
+                review_dependencies=tuple(checkpoint_dependencies),
             )
         )
     for form in report.forms:
