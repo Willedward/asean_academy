@@ -415,4 +415,4 @@ def test_review_catalogue_exposes_all_authored_questions_and_batch_membership():
     assert catalogue.review_question_batches["n6-l1-501"] == "g3-sec2-n6-b001"
     assert catalogue.review_question_batches["n7-l1-501"] == "g3-sec2-n7-b001"
     assert catalogue.review_question_batches["s1-l1-501"] == "g3-sec2-s1-b001"
-    assert "n1-l1-01" not in catalogue.review_question_batches
+    assert catalogue.review_question_batches["n1-l1-01"] == "g3-sec1-n1-b004"
