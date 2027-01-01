@@ -1,0 +1,10 @@
+/* PageFrame: the page slides in when it opens (prototype lp-pin). */
+@keyframes li-pin { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* F-088 (2 Dec 2026): the map's idle loops (waves, bobbing boats, flags, the standing hornbill) pause while nobody can
+   see them: when a layer covers the map (the shell sets inert on the map box, and on the subject panels off screen)
+   and when the tab is hidden (the preview page sets .li-hidden on <html> on visibilitychange; do the same in the app). */
+[inert] .li-scene :is(.wave, .bob, .sway, .boat, .flag, .pulse, .puff, .atbeam),
+[inert] .li-rest .li-bob,
+.li-hidden .li-scene :is(.wave, .bob, .sway, .boat, .flag, .pulse, .puff, .atbeam),
+.li-hidden .li-rest .li-bob { animation-play-state: paused; }

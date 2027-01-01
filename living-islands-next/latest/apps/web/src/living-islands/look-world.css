@@ -1,0 +1,96 @@
+/* Phase 35: world-layer drawing rules for the two looks (Explorer: one prop per island; Focus: sea chart). */
+/*
+ * How it works (design/grown-up-look-plan-2026-12.md, sections 4.4 and 5):
+ *
+ *   Explorer  The calmer world is mostly done in the art itself: art/world-look.ts drops the extra props, signs,
+ *             houses, the whale, extra boats and one cloud and fish when the strings load, so both looks start from
+ *             one landmark per island. Explorer keeps palms, one boat, the mist over locked islands and every
+ *             animation. Nothing else changes here for Explorer.
+ *   Focus     A sea chart drawn from the same SVG. art/world-look.ts wraps each piece of the art in a hook class
+ *             (li-sea, li-boat, li-rock, li-palm, li-side, li-top, li-grass, li-prop ...) and the React overlays add
+ *             a few more (li-lip, li-mist, li-label, li-route-ahead, li-stop, li-ferry ...). The rules below hide
+ *             the decorations, flatten the islands, thin the outlines to 1.5px, turn the landmark into a small line
+ *             icon and deepen the sea. Same layout, data and tap targets (the buttons are HTML over the art and are
+ *             not touched).
+ *
+ * Plain CSS outside any cascade layer, so it wins over Tailwind's utilities. Hiding only (display: none) and static
+ * paint changes: no new animation, so reduced motion and Lite mode behave as before.
+ */
+
+/* the small padlock on a locked island stop is a Focus thing; Explorer shows the mist instead */
+.li-scene .li-chart-lock { display: none; }
+
+/* ------------------------------------------------------------------ Focus: a slightly deeper sea */
+[data-look="focus"] {
+  --li-chart-sea: #93d0c6;
+  --li-chart-sea2: #84c7bc;
+  --li-chart-ink: #0f565d;
+  --li-chart-paper: #fbfaf7;
+  --li-chart-line: rgb(10 42 44 / 0.35);
+}
+[data-look="focus"] :is(.li-island, .li-sea-bg) { background-color: var(--li-chart-sea); }
+[data-look="focus"] .li-scene .li-sea > rect,
+[data-look="focus"] .li-scene .li-sea-l2 > g > rect:first-child { fill: var(--li-chart-sea); }
+[data-look="focus"] .li-scene .li-sea > path { fill: var(--li-chart-sea2); }
+[data-look="focus"] .li-scene svg[aria-label="Harbour town of words"] .li-sea > rect { fill: #6cb6cf; }
+[data-look="focus"] .li-scene svg[aria-label="Pattern Atoll"] .li-sea > rect { fill: #7cc9c1; }
+
+/* ------------------------------------------------------------------ Focus: no animals, boats or floating decorations */
+[data-look="focus"] :is(.li-scene, .li-phmap) :is(
+  .li-boat, .li-rock, .li-animal, .li-ambient, .li-palm, .li-bush, .li-foam, .li-wave, .wave, .li-reef,
+  .li-ferry, .fog, .li-mist, .li-flag-done, .li-shadow, .li-lip, .spark, .li-trail-glow, .twinkle
+) { display: none; }
+
+/* ------------------------------------------------------------------ Focus: flat islands */
+[data-look="focus"] :is(.li-scene, .li-phmap) .li-side { display: none; }
+[data-look="focus"] :is(.li-scene, .li-phmap) .li-shallow > * { opacity: 0.5; }
+[data-look="focus"] :is(.li-scene, .li-phmap) .li-top > * { stroke: var(--li-chart-ink); stroke-width: 1.5; }
+[data-look="focus"] :is(.li-scene, .li-phmap) .li-grass > * { stroke: none; opacity: 0.7; }
+[data-look="focus"] :is(.li-scene, .li-phmap) .li-land > * { stroke-width: 1; }
+/* the sandy path on an island becomes a thin dotted line: hide its edge and fill, keep the dashes in ink */
+[data-look="focus"] .li-scene .li-path > path:not([stroke-dasharray]) { display: none; }
+[data-look="focus"] .li-scene .li-path > path[stroke-dasharray] { stroke: var(--li-chart-ink); stroke-opacity: 0.5; stroke-width: 2.5; }
+
+/* ------------------------------------------------------------------ Focus: the landmark as a small line icon */
+/* (the jetty where the sandy path starts stays too, drawn in the same thin line) */
+[data-look="focus"] :is(.li-scene, .li-phmap) .li-prop {
+  transform: scale(0.8);
+  transform-box: fill-box;
+  transform-origin: 50% 85%;
+}
+[data-look="focus"] :is(.li-scene, .li-phmap) :is(.li-prop, .li-dock) :is(path, rect, circle, ellipse, polygon, polyline, line) {
+  stroke: var(--li-chart-ink);
+  stroke-width: 1.5;
+}
+/* on the zoomed-in island the landmark is big: draw it smaller, so it reads as an icon on the chart */
+[data-look="focus"] .li-scene .li-island-art .li-prop { transform: scale(0.62); }
+/* filled shapes become paper; shapes the art left unfilled stay unfilled */
+[data-look="focus"] :is(.li-scene, .li-phmap) :is(.li-prop, .li-dock) :is(path, rect, circle, ellipse, polygon):not([fill="none"])[fill] { fill: var(--li-chart-paper); }
+/* drop shadows and glows under props */
+[data-look="focus"] :is(.li-scene, .li-phmap) .li-prop :is(ellipse[fill="#0a2a2c"], ellipse[fill="#fff"], ellipse[fill="#ffffff"]) { display: none; }
+[data-look="focus"] :is(.li-scene, .li-phmap) .li-prop text { fill: var(--li-chart-ink); stroke: none; }
+
+/* ------------------------------------------------------------------ Focus: thin outlines on badges, labels, flags */
+[data-look="focus"] :is(.li-scene, .li-phmap .li-badge-svg) :is([stroke-width="2"], [stroke-width="2.5"], [stroke-width="3"], [stroke-width="3.5"], [stroke-width="4"]):not(.li-rest-inner *, .li-hb *) {
+  stroke-width: 1.5;
+}
+[data-look="focus"] .li-scene .li-checkpoint path[stroke-width="5"] { stroke-width: 2.5; }
+/* island names in clean labels: white, thin line, small corners */
+[data-look="focus"] .li-scene .li-label:not(.is-cur) rect { fill: #ffffff; stroke: var(--li-chart-line); stroke-width: 1; rx: 4px; }
+[data-look="focus"] .li-scene .li-label.is-cur rect { stroke-width: 1.5; rx: 4px; }
+
+/* ------------------------------------------------------------------ Focus: a thin dotted route */
+[data-look="focus"] .li-scene .li-route-ahead { stroke: var(--li-chart-ink); stroke-width: 2; stroke-dasharray: 2 9; opacity: 0.5; }
+[data-look="focus"] .li-scene .li-route { stroke-width: 3; }
+[data-look="focus"] .li-scene .li-trail { stroke-width: 3; }
+[data-look="focus"] .li-phmap .li-route-ahead { stroke: var(--li-chart-ink); stroke-width: 2; stroke-dasharray: 2 9; opacity: 0.5; }
+[data-look="focus"] .li-phmap .li-route-done { stroke-width: 3.5; }
+
+/* ------------------------------------------------------------------ Focus: locked places faded, with a padlock */
+[data-look="focus"] .li-scene :is(.mini.is-lock .li-isle, .li-isle.is-lock) { opacity: 0.4; }
+[data-look="focus"] .li-phmap .li-place.is-lock { opacity: 0.4; }
+[data-look="focus"] .li-scene .li-stop.is-lock > g:first-child { opacity: 0.55; }
+[data-look="focus"] .li-scene .li-chart-lock { display: inline; }
+
+/* ------------------------------------------------------------------ Focus: the hornbill stays, a little smaller */
+[data-look="focus"] :is(.li-strip, .li-island) .li-rest-inner { scale: 0.85; }
