@@ -188,7 +188,9 @@ export function SettingsTab({ player, act }: { player: Player; act: (target: str
  * only as hashes, so this device remembers the code it was shown and shows it again while it is still the live one. */
 const CODE_KEY = "ns-parent-code";
 type ParentCode = { code: string; expires_at: string };
-type LinkStatus = { code_expires_at: string | null; parents: { display_name: string | null; linked_at: string }[] };
+type LinkedParent = { guardian_id: string; display_name: string | null; linked_at: string };
+type LinkStatus = { code_expires_at: string | null; parents: LinkedParent[] };
+const parentName = (parent: LinkedParent) => parent.display_name ?? "your parent";
 
 const sameMoment = (a: string, b: string) => Math.abs(Date.parse(a) - Date.parse(b)) < 1000;
 const until = (iso: string) => new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeStyle: "short" }).format(new Date(iso));
@@ -204,7 +206,9 @@ export function ParentCodeRow() {
   const [code, setCode] = useState<ParentCode | null>(null);
   // A live code this device can't show (made on another device, or before this change): only its end time is known.
   const [earlier, setEarlier] = useState<string | null>(null);
-  const [parents, setParents] = useState<string[]>([]);
+  const [parents, setParents] = useState<LinkedParent[]>([]);
+  // Removing a parent asks once more first: they stop seeing progress at once.
+  const [removing, setRemoving] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const sending = useRef(false);
@@ -215,7 +219,7 @@ export function ParentCodeRow() {
       .then((response) => (response.ok ? response.json() as Promise<LinkStatus> : null))
       .then((status) => {
         if (gone || !status) return;
-        setParents(status.parents.map((parent) => parent.display_name ?? "your parent"));
+        setParents(status.parents);
         const kept = keptCode();
         if (status.code_expires_at && kept && sameMoment(kept.expires_at, status.code_expires_at)) setCode(kept);
         else {
@@ -243,9 +247,25 @@ export function ParentCodeRow() {
     } catch (caught) { setError(caught instanceof Error ? caught.message : String(caught)); }
     finally { sending.current = false; setBusy(false); }
   };
-  const linked = parents.length ? `Linked to ${parents.join(" and ")}. ` : "";
+  const remove = async (parent: LinkedParent) => {
+    if (sending.current) return;
+    sending.current = true;
+    setBusy(true);
+    setError(null);
+    try {
+      const response = await fetch(`/api/v1/me/parent-links/${encodeURIComponent(parent.guardian_id)}`,
+        { method: "DELETE", cache: "no-store", headers: { Accept: "application/json" } });
+      // 404: already removed (another device); either way they are no longer linked.
+      if (!response.ok && response.status !== 404) throw new Error("Could not remove them right now. Try again in a moment.");
+      setParents((current) => current.filter((item) => item.guardian_id !== parent.guardian_id));
+      setRemoving(null);
+    } catch (caught) { setError(caught instanceof Error ? caught.message : String(caught)); }
+    finally { sending.current = false; setBusy(false); }
+  };
+  const linked = parents.length ? `Linked to ${parents.map(parentName).join(" and ")}. ` : "";
   const replaces = code || earlier ? " A new code ends the one you have now." : "";
   return (
+    <>
     <div className={REP}>
       <div>
         <b className="text-[15px] text-ns-ink">Your parent</b>
@@ -259,5 +279,24 @@ export function ParentCodeRow() {
       </div>
       <button className={kb("g")} type="button" disabled={busy} onClick={() => void share()}>{code || earlier ? "New code" : "Share a code"}</button>
     </div>
+    {parents.map((parent) => (
+      <div className={REP} key={parent.guardian_id}>
+        <div>
+          <b className="text-[15px] text-ns-ink">{parentName(parent)}</b>
+          <span className={small("text-[13px]", "block")}>
+            {removing === parent.guardian_id
+              ? `Remove ${parentName(parent)}? They will stop seeing your progress straight away.`
+              : `Linked ${until(parent.linked_at)}. Don't know them? Remove them.`}
+          </span>
+        </div>
+        {removing === parent.guardian_id
+          ? <span className="flex gap-2">
+              <button className={kb("g")} type="button" disabled={busy} onClick={() => setRemoving(null)}>Keep</button>
+              <button className={kb("dz")} type="button" disabled={busy} onClick={() => void remove(parent)}>Remove {parentName(parent)}</button>
+            </span>
+          : <button className={kb("g")} type="button" disabled={busy} onClick={() => setRemoving(parent.guardian_id)} aria-label={`Remove ${parentName(parent)}`}>Remove</button>}
+      </div>
+    ))}
+    </>
   );
 }

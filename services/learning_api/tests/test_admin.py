@@ -166,15 +166,23 @@ def request(app, method: str, path: str, token: str | None = None, **kwargs):
 
 
 def test_admin_routes_require_database_backed_admin_role():
-    app, _ = application()
+    app, repository = application()
 
     missing = request(app, "GET", "/api/v1/admin/invitations")
     student = request(app, "GET", "/api/v1/admin/invitations", "student-token")
-    administrator = request(app, "GET", "/api/v1/admin/invitations", "admin-token")
+    content = request(app, "GET", "/api/v1/admin/invitations", "admin-token")
 
     assert missing.status_code == 401
     assert student.status_code == 403
     assert student.json()["error"]["code"] == "administrator_required"
+    # Invitations hand out access, so content admins are refused too (security audit M1, Jan 2027).
+    assert content.status_code == 403
+    assert content.json()["error"]["code"] == "academic_administrator_required"
+
+    repository.role_for = lambda learner_id: (
+        "academic_admin" if learner_id == ADMIN_ID else "student"
+    )
+    administrator = request(app, "GET", "/api/v1/admin/invitations", "admin-token")
     assert administrator.status_code == 200
     assert administrator.json()["total"] == 1
     assert "invitation_code" not in administrator.text
@@ -182,6 +190,9 @@ def test_admin_routes_require_database_backed_admin_role():
 
 def test_admin_can_create_and_revoke_invitation_with_raw_code_returned_once():
     app, repository = application()
+    repository.role_for = lambda learner_id: (
+        "academic_admin" if learner_id == ADMIN_ID else "student"
+    )
 
     created = request(
         app,
@@ -215,7 +226,10 @@ def test_admin_can_create_and_revoke_invitation_with_raw_code_returned_once():
 
 
 def test_admin_summary_and_audit_are_privacy_minimal():
-    app, _ = application()
+    app, repository = application()
+    repository.role_for = lambda learner_id: (
+        "academic_admin" if learner_id == ADMIN_ID else "student"
+    )
 
     summary = request(app, "GET", "/api/v1/admin/operations/summary", "admin-token")
     events = request(app, "GET", "/api/v1/admin/audit-events", "admin-token")
@@ -229,6 +243,9 @@ def test_admin_summary_and_audit_are_privacy_minimal():
 
 def test_admin_audit_accepts_tutor_conversation_events():
     app, repository = application()
+    repository.role_for = lambda learner_id: (
+        "academic_admin" if learner_id == ADMIN_ID else "student"
+    )
     original_audit_events = repository.audit_events
 
     def audit_events(*, limit, include_payments=False):
@@ -250,12 +267,13 @@ def test_admin_audit_accepts_tutor_conversation_events():
     ]
 
 
-def test_audit_history_hides_payment_rows_from_content_admins():
+def test_audit_history_is_for_academic_admins_only():
+    # Security audit M1 (Jan 2027): content admins no longer see the audit history at all.
     app, repository = application()
 
     content = request(app, "GET", "/api/v1/admin/audit-events", "admin-token")
-    assert content.status_code == 200
-    assert repository.audit_included_payments is False
+    assert content.status_code == 403
+    assert content.json()["error"]["code"] == "academic_administrator_required"
 
     repository.role_for = lambda learner_id: (
         "academic_admin" if learner_id == ADMIN_ID else "student"
@@ -426,7 +444,10 @@ def test_academic_admin_can_record_safe_release_evidence_but_environment_stays_o
 
 
 def test_admin_invitation_contract_rejects_invalid_email():
-    app, _ = application()
+    app, repository = application()
+    repository.role_for = lambda learner_id: (
+        "academic_admin" if learner_id == ADMIN_ID else "student"
+    )
     response = request(
         app,
         "POST",
@@ -441,7 +462,10 @@ def test_admin_invitation_contract_rejects_invalid_email():
 
 
 def test_admin_invitation_refusal_names_the_age_rule():
-    app, _ = application()
+    app, repository = application()
+    repository.role_for = lambda learner_id: (
+        "academic_admin" if learner_id == ADMIN_ID else "student"
+    )
     response = request(
         app,
         "POST",

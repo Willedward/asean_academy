@@ -177,7 +177,7 @@ class AuditEventResponse(ApiModel):
         "english_essay_privacy_review_recorded",
         "english_essay_feedback_released", "english_essay_feedback_suspended",
         "english_essay_consent_recorded",
-        "deletion_request_closed", "league_switch_changed",
+        "deletion_request_closed", "league_switch_changed", "guardian_unlinked",
         # From payment_admin_events, shown in the same history.
         "payment_approve", "payment_reject", "payment_mark_paid", "payment_manual_payment",
         "payment_refund", "payment_email_correct", "payment_plan_create", "payment_plan_update",

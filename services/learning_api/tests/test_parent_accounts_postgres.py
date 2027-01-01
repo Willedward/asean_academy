@@ -304,3 +304,64 @@ def test_a_parent_name_of_spaces_is_refused(family):
     code = request(app, "POST", "/api/v1/me/parent-link-code").json()["code"]
     as_user("parent")
     assert _link(app, code, name="    ").status_code == 422
+
+
+@pytest.mark.postgres
+def test_child_removes_a_parent_which_ends_their_access(family, monkeypatch):
+    """Security audit M2 (Jan 2027): a code read to the wrong adult must not link them for good."""
+    from learning_api import parent_accounts
+
+    sent = []
+
+    class Sender:
+        def send(self, email):
+            sent.append(email)
+
+    monkeypatch.setattr(parent_accounts, "email_sender_for", lambda settings: Sender())
+    app, users, as_user, url = family
+    child = users["child"]
+    as_user("child")
+    code = request(app, "POST", "/api/v1/me/parent-link-code").json()["code"]
+    as_user("parent")
+    _link(app, code)
+    assert sent == []  # The first parent has no one to tell.
+    as_user("child")
+    code = request(app, "POST", "/api/v1/me/parent-link-code").json()["code"]
+    as_user("other")
+    assert _link(app, code, "Stranger").status_code == 200
+    # The parent already linked is told, by email, that another parent linked.
+    assert [email.to for email in sent] == [f"{users['parent']}@example.test"]
+    assert "Stranger" in sent[0].body and "Dimas" in sent[0].body
+
+    as_user("child")
+    parents = request(app, "GET", "/api/v1/me/parent-link").json()["parents"]
+    assert [p["guardian_id"] for p in parents] == [str(users["parent"]), str(users["other"])]
+    assert request(app, "DELETE", f"/api/v1/me/parent-links/{users['other']}").status_code == 204
+    again = request(app, "DELETE", f"/api/v1/me/parent-links/{users['other']}")
+    assert again.status_code == 404 and again.json()["error"]["code"] == "parent_link_not_found"
+    assert [p["guardian_id"] for p in request(app, "GET", "/api/v1/me/parent-link").json()["parents"]] == [
+        str(users["parent"])]
+
+    as_user("other")
+    base = f"/api/v1/parent/children/{child}"
+    assert request(app, "GET", "/api/v1/parent/children").json()["children"] == []
+    for method, path in (("GET", f"{base}/export"), ("PUT", f"{base}/consents"), ("POST", f"{base}/deletion-request")):
+        response = request(app, method, path, json={"consents": {"aiTutor": True}} if method == "PUT" else {})
+        assert response.status_code == 404, (method, path)
+    with psycopg.connect(url) as connection:
+        audit = connection.execute(
+            """select actor_user_id, target_user_id, metadata from beta_audit_events
+               where event_type = 'guardian_unlinked' and target_user_id = %s""", (child,)).fetchall()
+    assert audit == [(child, child, {"guardian_id": str(users["other"]), "removed_by": "student"})]
+
+    # A child cannot remove a parent of another child: the link must be their own.
+    as_user("parent")
+    assert request(app, "DELETE", f"/api/v1/me/parent-links/{users['parent']}").status_code == 404
+
+    as_user("staff")
+    listed = request(app, "GET", f"/api/v1/admin/students/{child}/parent-links")
+    assert [p["guardian_id"] for p in listed.json()["parents"]] == [str(users["parent"])]
+    assert request(app, "DELETE",
+                   f"/api/v1/admin/students/{child}/parent-links/{users['parent']}").status_code == 204
+    as_user("parent")
+    assert request(app, "GET", f"{base}/export").status_code == 404
