@@ -144,6 +144,78 @@ describe("learning API proxy", () => {
     );
   });
 
+  it("revalidates lessons and the course list with the API's ETag", async () => {
+    const fetchMock = vi.fn(
+      async () =>
+        new Response(null, {
+          status: 304,
+          headers: { etag: '"abc"', "cache-control": "private, no-cache" },
+        }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    for (const path of [["lessons", "n1-lesson-01"], ["courses"]]) {
+      const response = await GET(
+        new NextRequest(`http://localhost/api/v1/${path.join("/")}`, {
+          headers: { "if-none-match": '"abc"' },
+        }),
+        { params: Promise.resolve({ path }) },
+      );
+      const init = fetchMock.mock.lastCall?.at(1) as unknown as RequestInit;
+      expect((init.headers as Headers).get("if-none-match")).toBe('"abc"');
+      expect(response.status).toBe(304);
+      expect(response.headers.get("etag")).toBe('"abc"');
+      expect(response.headers.get("cache-control")).toBe("private, no-cache");
+      await expect(response.text()).resolves.toBe("");
+    }
+  });
+
+  it("keeps every other path private, no-store and drops If-None-Match and ETag", async () => {
+    const fetchMock = vi.fn(
+      async () =>
+        new Response("{}", {
+          headers: { "content-type": "application/json", etag: '"abc"' },
+        }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    for (const path of [
+      ["courses", "g3-sec1-math", "map"],
+      ["lessons", "n1-lesson-01", "history"],
+      ["progress"],
+      ["english", "lessons", "e1-lesson-01"],
+    ]) {
+      const response = await GET(
+        new NextRequest(`http://localhost/api/v1/${path.join("/")}`, {
+          headers: { "if-none-match": '"abc"' },
+        }),
+        { params: Promise.resolve({ path }) },
+      );
+      const init = fetchMock.mock.lastCall?.at(1) as unknown as RequestInit;
+      expect((init.headers as Headers).get("if-none-match")).toBeNull();
+      expect(response.headers.get("etag")).toBeNull();
+      expect(response.headers.get("cache-control")).toBe("private, no-store");
+    }
+  });
+
+  it("keeps no-store on a lesson error even if the API sent an ETag", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(
+        async () =>
+          new Response("{}", {
+            status: 403,
+            headers: { "content-type": "application/json", etag: '"abc"' },
+          }),
+      ),
+    );
+    const response = await GET(
+      new NextRequest("http://localhost/api/v1/lessons/n1-lesson-02"),
+      { params: Promise.resolve({ path: ["lessons", "n1-lesson-02"] }) },
+    );
+    expect(response.status).toBe(403);
+    expect(response.headers.get("etag")).toBeNull();
+    expect(response.headers.get("cache-control")).toBe("private, no-store");
+  });
+
   it("ignores client-supplied leading X-Forwarded-For entries", () => {
     expect(forwardedClientAddress("1.2.3.4, 203.0.113.7")).toBe("203.0.113.7");
     expect(forwardedClientAddress("203.0.113.7")).toBe("203.0.113.7");

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Annotated
 
-from fastapi import APIRouter, HTTPException, Path, Request
+from fastapi import APIRouter, HTTPException, Path, Request, Response
 
 from ..course_catalogue import CatalogueError, CourseCatalogue
 from ..course_contracts import CourseMapResponse, CourseRegistryResponse, LessonResponse
@@ -14,6 +14,7 @@ from ..dependencies import (
     ProgressServiceDependency,
     require_lesson,
 )
+from ..http_cache import content_response
 from ..progress_repository import ProgressError
 
 router = APIRouter(prefix="/api/v1", tags=["courses"])
@@ -42,8 +43,9 @@ def _safe(call):
 def courses(
     request: Request,
     _learner: LearnerDependency,
-) -> CourseRegistryResponse:
-    return _safe(lambda: _catalogue(request).course_registry())
+) -> Response:
+    # The same for every learner: revalidated with an ETag (http_cache.py).
+    return content_response(request, _safe(lambda: _catalogue(request).course_registry()))
 
 
 @router.get(
@@ -73,9 +75,10 @@ def lesson(
     lesson_key: Annotated[str, Path(pattern=r"^[a-z0-9-]+$")],
     progress: ProgressServiceDependency,
     learner: EnrolledLearnerDependency,
-) -> LessonResponse:
+) -> Response:
     # The free plan: only the first lesson of each unit.
     require_lesson(request, learner, lesson_key)
     result = _safe(lambda: _catalogue(request).lesson(lesson_key))
     _safe(lambda: progress.assert_course_access(result.course_key))
-    return result
+    # Access is checked above on every request; the body itself holds no learner data.
+    return content_response(request, result)

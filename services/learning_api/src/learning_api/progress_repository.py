@@ -1190,7 +1190,21 @@ class PostgresProgressRepository:
                 where progress.lesson_id = lessons.id
                   and progress.student_id = %s
                   and lessons.lesson_key = %s
-                returning progress.*
+                returning
+                    progress.lesson_id,
+                    progress.student_id as learner_id,
+                    lessons.lesson_key,
+                    progress.state::text as state,
+                    progress.question_count,
+                    progress.resolved_count,
+                    progress.correct_count,
+                    progress.gave_up_count,
+                    progress.eventual_correct_percentage,
+                    progress.checkpoint_passed,
+                    progress.last_practice_session_id as last_session_id,
+                    progress.started_at,
+                    progress.updated_at,
+                    progress.completed_at
                 """,
                 (
                     state,
@@ -1229,12 +1243,9 @@ class PostgresProgressRepository:
                         ),
                     ),
                 )
-            updated = connection.execute(
-                self._lesson_query()
-                + " where progress.student_id = %s and progress.lesson_id = %s",
-                (learner_id, row["lesson_id"]),
-            ).fetchone()
-            return self._lesson(updated)
+            # The update does not change the lesson version, so the revision read under the
+            # row lock above still holds; no second read of the progress row is needed.
+            return self._lesson({**row, "lesson_revision": current["lesson_revision"]})
 
     def attach_checkpoint_session(
         self,
