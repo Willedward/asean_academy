@@ -112,6 +112,17 @@ EXPORT_TABLES: dict[str, tuple[tuple[str, ...], str]] = {
     # The child's own choices: starred bank questions and the study reminder setting.
     "learner_saved_questions": (("question_key", "saved_at"), ""),
     "study_reminders": (("enabled", "remind_at", "last_sent_on", "updated_at"), ""),
+    # Mentoring: the family's own bookings, sent reports, homework and feedback.
+    "mentoring_packs": (("kind", "sessions_total", "starts_on", "ends_on", "created_at", "revoked_at"), ""),
+    "mentoring_sessions": (("starts_at", "minutes", "kind", "family_note", "status", "outcome_at",
+                            "created_at"), ""),
+    "mentoring_reports": (("language", "did", "went_well", "practise", "next_step", "sent_at"),
+                          "sent_at is not null"),
+    "mentoring_homework": (("kind", "lesson_key", "title", "note", "set_at", "done_at"), ""),
+    "mentoring_ratings": (("skipped", "helpful", "book_again", "uncomfortable", "note", "created_at"),
+                          "guardian_id = %(g)s"),
+    "live_hour_signups": (("questions", "signed_up_at"), ""),
+    "mentor_reviews": (("body", "language", "by_line", "status", "created_at"), "guardian_id = %(g)s"),
 }
 # Tables with a student_id that a download deliberately leaves out: request keys, link codes,
 # internal cost and job records, and admin-only rows. A new table must be put in one list or the other.
@@ -125,6 +136,8 @@ EXPORT_EXCLUDED = frozenset({
     "tutor_usage_monthly", "tutor_usage_reservations",
     # A browser's push keys (auth_secret) and a free lesson's token and claim-code hashes never leave.
     "push_subscriptions", "guest_lesson_attempts",
+    # A mentor's safety notes to the team and the record of which mentor opened a student's page stay internal.
+    "mentor_concerns", "mentor_student_views",
 })
 EXPORT_EXCLUDED_PARTS = ("idempotency", "_keys", "rate_limit")
 
