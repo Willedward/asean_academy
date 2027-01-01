@@ -13,6 +13,7 @@ Usage: check_published_unchanged.py BASE_SHA [HEAD_DIR]
 
 from __future__ import annotations
 
+import importlib.util
 import json
 import os
 import subprocess
@@ -22,6 +23,18 @@ from pathlib import Path
 
 from learning_api.content_review import catalogue_review_items
 from learning_api.course_catalogue import CourseCatalogue
+
+_spec = importlib.util.spec_from_file_location(
+    "check_publication_only", Path(__file__).with_name("check_publication_only.py")
+)
+_publication = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_publication)
+
+
+def _content(document: dict) -> dict:
+    """The file without its revision and without release status and review details,
+    which publishing changes (the same fields check_publication_only.py allows)."""
+    return _publication.strip({k: v for k, v in document.items() if k != "revision"})
 
 
 def fingerprints(root: Path) -> dict[str, tuple[str, str]]:
@@ -76,7 +89,10 @@ def changed_published(base: dict, head: dict) -> list[str]:
 
 
 def changed_without_revision(head_root: Path, base_sha: str) -> list[str]:
-    """Question and lesson files whose content changed but whose revision did not go up."""
+    """Question and lesson files whose content changed but whose revision did not go up.
+
+    Publishing (status, reviewed_at, reviewed_by, review_notes) is not a content change.
+    """
     names = subprocess.run(
         [
             "git",
@@ -111,8 +127,7 @@ def changed_without_revision(head_root: Path, base_sha: str) -> list[str]:
         new = json.loads((head_root / name).read_text())
         if not isinstance(old, dict) or "revision" not in old:
             continue
-        strip = lambda d: {k: v for k, v in d.items() if k != "revision"}
-        if strip(old) != strip(new) and new.get("revision", 0) <= old["revision"]:
+        if _content(old) != _content(new) and new.get("revision", 0) <= old["revision"]:
             stale.append(name)
     return sorted(stale)
 

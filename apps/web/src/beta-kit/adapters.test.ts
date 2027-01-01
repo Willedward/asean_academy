@@ -37,7 +37,7 @@ describe("beta kit adapters", () => {
     expect(unit?.lessons[0]).toMatchObject({
       key: "n1-lesson-01",
       position: 1,
-      state: "in_review",
+      state: "ready",
       href: "/lessons/n1-lesson-01",
     });
     expect(unit?.starsTotal).toBe(21);
