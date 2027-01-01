@@ -27,7 +27,7 @@ PAPER = "maths-sec3-mock-01"
 
 
 def published_papers(catalogue):
-    """Published in-memory copies of every paper; the authored files stay drafts."""
+    """Published in-memory copies of every paper, with synthetic review details."""
     return [publish(form, catalogue) for form in load_forms(ROOT)]
 
 
@@ -53,15 +53,18 @@ def publish(form, catalogue):
     ]
 
 
-def test_forms_are_closed_and_reference_both_years_without_protected_items():
+def test_forms_are_closed_and_reference_both_years_without_protected_items(draft_content):
     papers = load_papers(CATALOGUE)
     assert len(papers) == 4
     # The review site allows drafts, so reviewers can sit the draft papers.
     assert all(questions for _, questions in papers)
     from learning_api.course_catalogue import CourseCatalogue
 
+    # The papers are published, so production (no drafts) shows them; draft papers stay hidden.
     published_only = CourseCatalogue(ROOT, allow_drafts=False)
-    assert not any(questions for _, questions in load_papers(published_only))
+    assert all(questions for _, questions in load_papers(published_only))
+    drafts_hidden = CourseCatalogue(draft_content, allow_drafts=False)
+    assert not any(questions for _, questions in load_papers(drafts_hidden))
     keys = []
     for form, _ in papers:
         selected = resolve_form(form, CATALOGUE, published=False)
@@ -84,7 +87,10 @@ def test_forms_are_closed_and_reference_both_years_without_protected_items():
             CATALOGUE,
         )
     published, _ = published_paper(CATALOGUE)
-    assert not resolve_form(published, CATALOGUE)  # form alone is insufficient
+    assert resolve_form(published, CATALOGUE)
+    # A published form alone is insufficient: its questions must be published too.
+    draft_questions = CourseCatalogue(draft_content, allow_drafts=True)
+    assert not resolve_form(published, draft_questions)
 
 
 def test_snapshot_has_no_answers_hints_identities_or_private_diagrams():
@@ -337,12 +343,15 @@ def test_api_feature_gate_save_validation_and_cache(repo):
     assert request(app, "GET", f"/api/v1/maths-mocks/sessions/{sid}").status_code == 404
 
 
-def test_mock_review_requires_both_dimensions_on_every_pinned_question():
+def test_mock_review_requires_both_dimensions_on_every_pinned_question(draft_content):
     from datetime import UTC, datetime
 
     from learning_api.content_review import _serialize_item, catalogue_review_items
+    from learning_api.course_catalogue import CourseCatalogue
 
-    mocks = [i for i in catalogue_review_items(CATALOGUE) if i.kind == "maths_mock"]
+    # Start from unreviewed drafts: published papers cannot request publication again.
+    drafts = CourseCatalogue(draft_content, allow_drafts=True)
+    mocks = [i for i in catalogue_review_items(drafts) if i.kind == "maths_mock"]
     assert [i.stable_key for i in mocks] == [f"maths-sec3-mock-0{n}" for n in range(1, 5)]
     item = mocks[0]
     assert len(item.review_dependencies) == len(published_paper(CATALOGUE)[1])

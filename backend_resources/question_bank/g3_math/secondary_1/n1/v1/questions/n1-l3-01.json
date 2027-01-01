@@ -11,17 +11,26 @@
   "difficulty": 2,
   "calculator_allowed": false,
   "question_type": "structured",
-  "status": "draft",
+  "status": "published",
   "stem": [
-    {"type": "text", "text": "The number line is divided into equal intervals."},
-    {"type": "asset_ref", "asset_key": "number-line"}
+    {
+      "type": "text",
+      "text": "The number line is divided into equal intervals."
+    },
+    {
+      "type": "asset_ref",
+      "asset_key": "number-line"
+    }
   ],
   "parts": [
     {
       "position": 1,
       "label": "a",
       "prompt": [
-        {"type": "text", "text": "Write the values represented by P, Q, R and S in ascending order."}
+        {
+          "type": "text",
+          "text": "Write the values represented by P, Q, R and S in ascending order."
+        }
       ],
       "marks": 2,
       "primary_outcome": "1.5",
@@ -42,23 +51,43 @@
       "hints": [
         {
           "stage": 1,
-          "content": [{"type": "text", "text": "Find the size of each small interval between two consecutive labelled integers."}]
+          "content": [
+            {
+              "type": "text",
+              "text": "Find the size of each small interval between two consecutive labelled integers."
+            }
+          ]
         },
         {
           "stage": 2,
-          "content": [{"type": "text", "text": "Each small interval represents 0.5. Read the four points from left to right."}]
+          "content": [
+            {
+              "type": "text",
+              "text": "Each small interval represents 0.5. Read the four points from left to right."
+            }
+          ]
         }
       ],
       "solution": [
         {
           "position": 1,
-          "content": [{"type": "text", "text": "Each unlabelled tick lies halfway between two consecutive integers, so P, Q, R and S represent −2.5, −0.5, 1 and 2.5 respectively."}],
+          "content": [
+            {
+              "type": "text",
+              "text": "Each unlabelled tick lies halfway between two consecutive integers, so P, Q, R and S represent −2.5, −0.5, 1 and 2.5 respectively."
+            }
+          ],
           "mark_type": "M",
           "mark_value": 1
         },
         {
           "position": 2,
-          "content": [{"type": "display_math", "latex": "-2.5,\\;-0.5,\\;1,\\;2.5"}],
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "-2.5,\\;-0.5,\\;1,\\;2.5"
+            }
+          ],
           "mark_type": "A",
           "mark_value": 1
         }
@@ -68,11 +97,16 @@
       "position": 2,
       "label": "b",
       "prompt": [
-        {"type": "text", "text": "Using their numerical values, write a true inequality comparing Q and S."}
+        {
+          "type": "text",
+          "text": "Using their numerical values, write a true inequality comparing Q and S."
+        }
       ],
       "marks": 1,
       "primary_outcome": "1.6",
-      "secondary_outcomes": ["1.5"],
+      "secondary_outcomes": [
+        "1.5"
+      ],
       "response": {
         "type": "algebraic_expression",
         "comparison_mode": "exact_relation",
@@ -82,24 +116,42 @@
         "domain_constraints": [],
         "accepted_equivalents": [],
         "checker_config": {
-          "allowed_operators": ["<", ">"],
+          "allowed_operators": [
+            "<",
+            ">"
+          ],
           "allow_reversed_equivalent": true
         }
       },
       "hints": [
         {
           "stage": 1,
-          "content": [{"type": "text", "text": "A value farther to the right on a number line is greater."}]
+          "content": [
+            {
+              "type": "text",
+              "text": "A value farther to the right on a number line is greater."
+            }
+          ]
         },
         {
           "stage": 2,
-          "content": [{"type": "text", "text": "Q represents −0.5 and S represents 2.5. Choose the inequality symbol that points towards the smaller value."}]
+          "content": [
+            {
+              "type": "text",
+              "text": "Q represents −0.5 and S represents 2.5. Choose the inequality symbol that points towards the smaller value."
+            }
+          ]
         }
       ],
       "solution": [
         {
           "position": 1,
-          "content": [{"type": "display_math", "latex": "-0.5<2.5"}],
+          "content": [
+            {
+              "type": "display_math",
+              "latex": "-0.5<2.5"
+            }
+          ],
           "mark_type": "B",
           "mark_value": 1
         }
@@ -118,7 +170,12 @@
         "minimum": -3,
         "maximum": 3,
         "interval": 0.5,
-        "points": {"P": -2.5, "Q": -0.5, "R": 1, "S": 2.5}
+        "points": {
+          "P": -2.5,
+          "Q": -0.5,
+          "R": 1,
+          "S": 2.5
+        }
       },
       "sha256": "3e4e7ad2d0dfcd67cb02dbba7e79854c08f17bd8fde81012c81c746d3d255831",
       "width": 760,
@@ -127,8 +184,14 @@
   ],
   "provenance": {
     "authoring_method": "original_generated",
-    "style_references": ["TMS 2023 1E Math P2 (QP).pdf", "2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf"],
+    "style_references": [
+      "TMS 2023 1E Math P2 (QP).pdf",
+      "2022 Sec 2 Express Math EOY Canberra Secondary with Answers.pdf"
+    ],
     "created_at": "2026-09-20T16:50:00+08:00",
-    "authored_by": "ASEAN Academy content team"
+    "authored_by": "ASEAN Academy content team",
+    "reviewed_at": "2026-12-31T04:38:09.579331+00:00",
+    "reviewed_by": "NextScholar content review",
+    "review_notes": "Subject and editorial approvals are recorded in Content review."
   }
 }

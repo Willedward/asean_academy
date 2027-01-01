@@ -20,13 +20,15 @@ N2_BANK_ROOT = (
 )
 
 
-def application(tmp_path: Path, *, allow_drafts: bool = True):
+def application(
+    tmp_path: Path, *, allow_drafts: bool = True, repository_root: Path = REPOSITORY_ROOT
+):
     return create_app(
         Settings(
             environment="test",
             cors_origins=("http://localhost:3000",),
             log_level="INFO",
-            repository_root=REPOSITORY_ROOT,
+            repository_root=repository_root,
             allow_draft_content=allow_drafts,
             practice_database=tmp_path / "practice.sqlite3",
             development_learner_id="development-learner",
@@ -70,7 +72,8 @@ def test_session_creation_is_idempotent_and_resumable(tmp_path):
     assert replay.status_code == 201
     assert first.json() == replay.json()
     assert first.json()["question_count"] == 10
-    assert first.json()["development_drafts"] is True
+    # The lesson's questions are published, so the session is not a draft preview.
+    assert first.json()["development_drafts"] is False
 
     current = request(
         app,
@@ -265,13 +268,31 @@ def test_wrong_answers_unlock_hints_and_authored_solution(tmp_path, wrong_answer
     assert solution.json()["solution"]["parts"][0]["steps"]
 
 
-def test_draft_practice_fails_closed_outside_preview(tmp_path):
-    app = application(tmp_path, allow_drafts=False)
+def test_draft_practice_fails_closed_outside_preview(tmp_path, draft_content):
+    app = application(tmp_path, allow_drafts=False, repository_root=draft_content)
 
     response = create_session(app, "production-like")
 
     assert response.status_code == 404
     assert response.json()["error"]["code"] == "course_not_found"
+
+
+def test_draft_practice_is_flagged_in_the_development_preview(tmp_path, draft_content):
+    app = application(tmp_path, repository_root=draft_content)
+
+    response = create_session(app, "draft-preview")
+
+    assert response.status_code == 201
+    assert response.json()["development_drafts"] is True
+
+
+def test_published_practice_opens_outside_preview(tmp_path):
+    app = application(tmp_path, allow_drafts=False)
+
+    response = create_session(app, "production-like")
+
+    assert response.status_code == 201
+    assert response.json()["development_drafts"] is False
 
 
 def test_format_errors_do_not_penalise_the_learner(tmp_path, wrong_answers):

@@ -31,6 +31,12 @@ def catalogue():
     return CourseCatalogue(ROOT, allow_drafts=True)
 
 
+@pytest.fixture(scope="module")
+def draft_catalogue(draft_content):
+    """The content as unreviewed drafts, for checks of the review flow from the start."""
+    return CourseCatalogue(draft_content, allow_drafts=True)
+
+
 def english(catalogue):
     return [item for item in catalogue_review_items(catalogue) if item.kind.startswith("english_")]
 
@@ -43,7 +49,8 @@ def changed(catalogue):
     return clone
 
 
-def test_all_743_english_records_are_reviewable_and_still_require_humans(catalogue):
+def test_all_743_english_records_are_reviewable_and_still_require_humans(draft_catalogue):
+    catalogue = draft_catalogue
     items = english(catalogue)
     assert Counter(item.kind for item in items) == {
         "english_lesson": 44,
@@ -103,7 +110,8 @@ def test_protected_form_dependency_or_revision_change_invalidates_targets(catalo
         _assert_expected(current, body)
 
 
-def test_rubric_edit_invalidates_prompt_approval_and_publication_without_rewriting_rows(catalogue):
+def test_rubric_edit_invalidates_prompt_approval_and_publication_without_rewriting_rows(draft_catalogue):
+    catalogue = draft_catalogue
     original = next(i for i in english(catalogue) if i.kind == "english_essay_prompt")
     clone = changed(catalogue)
     clone.english_review_report.essay_rubrics[0].criteria[0].bands[0].descriptor += " changed"
@@ -150,7 +158,8 @@ def test_new_reviewer_previews_show_dependencies_while_public_previews_omit_them
             assert "question_keys" not in public
 
 
-def test_publication_metadata_does_not_invalidate_new_semantic_review(catalogue):
+def test_publication_metadata_does_not_invalidate_new_semantic_review(draft_catalogue):
+    catalogue = draft_catalogue
     original = next(i for i in english(catalogue) if i.kind == "english_essay_prompt")
     clone = changed(catalogue)
     next(

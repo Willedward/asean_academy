@@ -34,10 +34,11 @@ def test_real_inventory_is_not_approval(report):
     by_id = {check["id"]: check for check in report["checks"]}
     assert by_id["english.source.validation"]["status"] == "pass"
     assert by_id["english.source.route"]["status"] == "pass"
+    # One English question (eo-l5-001) is still a draft, so English publication stays blocked.
     assert by_id["english.source.publication"]["status"] == "blocked"
-    assert by_id["maths.source.publication_status"]["status"] == "blocked"
+    assert by_id["maths.source.publication_status"]["status"] == "pass"
     assert by_id["maths.source.all_banks"]["status"] == "pass"
-    assert by_id["maths.source.all_question_publication"]["status"] == "blocked"
+    assert by_id["maths.source.all_question_publication"]["status"] == "pass"
     assert "candidate.clean_commit" in report["blockers"]
     assert "payments.release_evidence" not in by_id
     for check_id in (
@@ -49,6 +50,20 @@ def test_real_inventory_is_not_approval(report):
     ):
         assert by_id[check_id]["status"] == "unverified"
         assert check_id in report["blockers"]
+
+
+def test_draft_content_blocks_publication_checks(draft_content):
+    report = readiness.build_report(
+        draft_content, stage="free_beta", english_route="full", commit="a" * 40, repository_clean=False
+    )
+    by_id = {check["id"]: check for check in report["checks"]}
+    for check_id in (
+        "english.source.publication",
+        "maths.source.publication_status",
+        "maths.source.all_question_publication",
+    ):
+        assert by_id[check_id]["status"] == "blocked", check_id
+    assert report["release_authorized"] is False
 
 
 def test_one_broken_subject_does_not_hide_other_subject_or_paid_requirements(monkeypatch, tmp_path):

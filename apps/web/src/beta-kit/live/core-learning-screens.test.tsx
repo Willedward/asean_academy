@@ -92,14 +92,6 @@ describe("core learning screens", () => {
   });
 
   it("renders all real course units and no invented reward data", () => {
-    const pendingLessonCount = courseMapFixture.units.reduce(
-      (total, unit) =>
-        total +
-        unit.lessons.filter(
-          (lesson) => lesson.availability === "content_pending",
-        ).length,
-      0,
-    );
     render(
       <CoreCourseMapScreen
         learner={learner}
@@ -111,11 +103,40 @@ describe("core learning screens", () => {
     expect(
       screen.getByRole("heading", { name: courseMapFixture.title }),
     ).toBeInTheDocument();
-    expect(screen.getAllByText("Being reviewed")).toHaveLength(
-      pendingLessonCount,
-    );
+    // The generated fixture is published, so no lesson is waiting for review.
+    expect(screen.queryAllByText("Being reviewed")).toHaveLength(0);
     expect(screen.getByText("Ratio and proportion")).toBeInTheDocument();
     expect(screen.queryByText(/reward/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/\bXP\b/i)).not.toBeInTheDocument();
+  });
+
+  it("marks draft lessons as being reviewed", () => {
+    const draftCourse = {
+      ...courseMapFixture,
+      content_status: "draft",
+      development_preview: true,
+      units: courseMapFixture.units.map((unit) => ({
+        ...unit,
+        lessons: unit.lessons.map((lesson) => ({
+          ...lesson,
+          content_status: "draft",
+          learning_material_state: "pending",
+          availability: "content_pending",
+        })),
+      })),
+    } satisfies typeof courseMapFixture;
+    const lessonCount = draftCourse.units.reduce(
+      (total, unit) => total + unit.lessons.length,
+      0,
+    );
+    render(
+      <CoreCourseMapScreen
+        learner={learner}
+        course={draftCourse}
+        progress={progress}
+      />,
+    );
+
+    expect(screen.getAllByText("Being reviewed")).toHaveLength(lessonCount);
   });
 });

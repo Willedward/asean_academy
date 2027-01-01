@@ -125,14 +125,14 @@ class FakeBetaOperationsRepository:
         }
 
 
-def application(*, allow_drafts: bool = True):
+def application(*, allow_drafts: bool = True, repository_root: Path = REPOSITORY_ROOT):
     repository = FakeBetaOperationsRepository()
     app = create_app(
         Settings(
             environment="test",
             cors_origins=("http://localhost:3000",),
             log_level="INFO",
-            repository_root=REPOSITORY_ROOT,
+            repository_root=repository_root,
             allow_draft_content=allow_drafts,
             development_learner_id=None,
             english_essay_provider_name="candidate-provider",
@@ -633,8 +633,8 @@ def test_content_admin_can_inspect_fail_closed_route_release_evidence(monkeypatc
     assert observed["route_key"] == "english-sprint-route-v3b-review"
 
 
-def test_admin_review_remains_available_when_learner_drafts_are_disabled():
-    app, _ = application(allow_drafts=False)
+def test_admin_review_remains_available_when_learner_drafts_are_disabled(draft_content):
+    app, _ = application(allow_drafts=False, repository_root=draft_content)
 
     learner = request(
         app,

@@ -1,4 +1,4 @@
-"""The four draft Sec 3-entry papers follow William's rules and match their generator."""
+"""The four Sec 3-entry papers follow William's rules and match their generator."""
 
 import importlib.util
 import json
@@ -54,7 +54,7 @@ def test_generated_files_are_up_to_date(catalogue):
 def test_each_paper_is_80_marks_in_120_minutes_split_by_level(papers):
     assert len(papers) == 4
     for form, questions in papers:
-        assert form.status == "draft"
+        assert form.status == "published"
         assert form.duration_seconds == 120 * 60
         assert "120 minutes, 80 marks" in form.instructions
         for rule in ("No calculator", "timer keeps running", "Only final answers are marked"):

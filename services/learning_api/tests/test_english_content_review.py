@@ -32,6 +32,12 @@ def catalogue():
     return CourseCatalogue(REPOSITORY_ROOT, allow_drafts=True)
 
 
+@pytest.fixture(scope="module")
+def draft_catalogue(draft_content):
+    """The content as unreviewed drafts, for the fail-closed release checks."""
+    return CourseCatalogue(draft_content, allow_drafts=True)
+
+
 def test_english_lessons_passages_and_questions_enter_admin_review(catalogue):
     items = catalogue_review_items(catalogue)
     english_items = [item for item in items if item.kind.startswith("english_")]
@@ -409,7 +415,7 @@ def test_sprint_route_contains_the_exact_125_fingerprinted_review_records(
         if item.kind == "english_checkpoint_form" and item.model.module_code == "E0"
     )
     assert checkpoint.unit_key == "english-e0"
-    assert checkpoint.source_status == "draft"
+    assert checkpoint.source_status == "published"
     assert len(checkpoint.fingerprint) == 64
 
     targets = [
@@ -640,10 +646,10 @@ def test_english_queue_uses_english_approval_as_its_subject_gate(catalogue):
 
 
 def test_sprint_release_manifest_fails_closed_until_every_revision_is_approved(
-    catalogue,
+    draft_catalogue,
 ):
     manifest = build_route_release_manifest(
-        catalogue,
+        draft_catalogue,
         {},
         {},
         route_key="english-sprint-route-v3b-review",
@@ -699,11 +705,11 @@ def _approved_sprint_reviews(catalogue):
     return sprint_items, reviews, reviewer_id, reviewed_at
 
 
-def test_sprint_release_manifest_contains_only_dual_approved_revisions(catalogue):
-    _, reviews, _, _ = _approved_sprint_reviews(catalogue)
+def test_sprint_release_manifest_contains_only_dual_approved_revisions(draft_catalogue):
+    _, reviews, _, _ = _approved_sprint_reviews(draft_catalogue)
 
     manifest = build_route_release_manifest(
-        catalogue,
+        draft_catalogue,
         reviews,
         {},
         route_key="english-sprint-route-v3b-review",

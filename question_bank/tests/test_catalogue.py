@@ -2,6 +2,7 @@ import json
 import shutil
 
 import pytest
+from conftest import unpublish
 from pydantic import ValidationError
 
 from question_bank.catalogue import load_catalogue
@@ -162,6 +163,21 @@ def test_catalogue_validation_reports_remaining_scope(repository_root):
 
     publish_report = validate_catalogue(
         repository_root / "backend_resources/question_bank/g3_math",
+        repository_root / "backend_resources/syllabi/g3_math/v1/catalogue.json",
+        publish=True,
+    )
+    assert publish_report.valid, publish_report.errors
+
+
+def test_catalogue_publish_check_fails_on_unreviewed_banks(repository_root, tmp_path):
+    source = repository_root / "backend_resources/question_bank"
+    banks = tmp_path / "g3_math"
+    shutil.copytree(source / "g3_math", banks)
+    shutil.copytree(source / "schema", tmp_path / "schema")
+    unpublish(banks)
+
+    publish_report = validate_catalogue(
+        banks,
         repository_root / "backend_resources/syllabi/g3_math/v1/catalogue.json",
         publish=True,
     )

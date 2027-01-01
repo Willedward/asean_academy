@@ -38,6 +38,14 @@ def say(repo, session_id, scope):
 
 def test_lesson_session_grounding_and_resume(database):  # noqa: F811
     student = learner(database)
+    # The real lessons are all published; send every lesson but the first three of N2 back
+    # to draft so the test can prove learners never see drafts.
+    with psycopg.connect(database) as connection:
+        connection.execute(
+            """update lesson_versions set status='draft'
+               where lesson_id in (select id from course_lessons where lesson_key not in
+               ('n2-lesson-01','n2-lesson-02','n2-lesson-03'))"""
+        )
     repo = PostgresTutorRepository(database)
 
     session = repo.create_lesson_session(student, lesson_key="n2-lesson-02", model_policy_version="v1")

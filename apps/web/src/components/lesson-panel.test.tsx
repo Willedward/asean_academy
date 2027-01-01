@@ -25,6 +25,20 @@ vi.mock("next/navigation", () => ({
 
 afterEach(cleanup);
 
+// The generated fixture is published; draft behaviour is tested on a draft copy.
+const draftLessonFixture = {
+  ...lessonFixture,
+  content_status: "draft",
+  development_preview: true,
+  learning_material_state: "pending",
+  practice: {
+    ...lessonFixture.practice,
+    available: false,
+    development_available: true,
+    unavailable_reason: "content_not_reviewed",
+  },
+} satisfies typeof lessonFixture;
+
 describe("LessonPanel", () => {
   it.each(["established", "nextscholar"] as const)(
     "explains a locked lesson and links to learning in %s",
@@ -77,7 +91,7 @@ describe("LessonPanel", () => {
         />,
       );
       fireEvent.click(
-        await screen.findByRole("button", { name: "Start draft practice" }),
+        await screen.findByRole("button", { name: "Start practice" }),
       );
       expect(await screen.findByRole("alert")).toHaveTextContent(
         "Please try again.",
@@ -86,7 +100,7 @@ describe("LessonPanel", () => {
         screen.getByRole("heading", { name: lessonFixture.title }),
       ).toBeInTheDocument();
       expect(
-        screen.getByRole("button", { name: "Start draft practice" }),
+        screen.getByRole("button", { name: "Start practice" }),
       ).toBeEnabled();
     },
   );
@@ -155,7 +169,7 @@ describe("LessonPanel", () => {
     expect(recordStart).toHaveBeenCalledOnce();
   });
   it("renders the draft lesson note and opens development practice", async () => {
-    const loadLesson = vi.fn().mockResolvedValue(lessonFixture);
+    const loadLesson = vi.fn().mockResolvedValue(draftLessonFixture);
     const session: PracticeSessionResponse = {
       session_id: "69284c2d-018f-4ddb-8935-51918af14954",
       status: "active",
@@ -296,7 +310,7 @@ describe("LessonPanel", () => {
       screen.getByRole("heading", { name: "By the end you can" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Start draft practice" }),
+      screen.getByRole("button", { name: "Start practice" }),
     ).toBeEnabled();
     expect(screen.queryByText(/\bXP\b/i)).not.toBeInTheDocument();
   });

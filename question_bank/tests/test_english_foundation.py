@@ -4,6 +4,7 @@ import shutil
 from pathlib import Path
 
 import pytest
+from conftest import unpublish
 from jsonschema import Draft202012Validator
 from pydantic import ValidationError
 
@@ -65,7 +66,7 @@ def test_english_foundation_has_complete_curriculum_and_valid_pilot(english_root
     assert len(report.essay_rubrics) == 1
     assert len(report.essay_prompts) == 43
     assert sum(p.exposure_pool == "full_mock" for p in report.essay_prompts) == 8
-    assert {form.status for form in report.forms} == {"draft"}
+    assert {form.status for form in report.forms} == {"published"}
     assert report.catalogue.route_lesson_codes("core") == [
         "E0.1",
         "E0.2",
@@ -166,7 +167,7 @@ def test_protected_english_forms_pin_matched_disjoint_sixty_minute_blueprints(en
     for form in measurement_forms:
         question_keys, exposure_pool = expected[form.form_type]
         selected = [questions[key] for key in form.question_keys]
-        assert form.status == "draft"
+        assert form.status == "published"
         assert form.protected
         assert not form.tutoring_enabled
         assert form.feedback_timing == "after_form"
@@ -230,7 +231,7 @@ def test_e1_checkpoint_forms_have_reciprocal_disjoint_mastery_scope(english_root
     assert set(forms[0].question_keys).isdisjoint(forms[1].question_keys)
     for form in forms:
         selected = [questions[key] for key in form.question_keys]
-        assert form.status == "draft"
+        assert form.status == "published"
         assert form.protected
         assert not form.tutoring_enabled
         assert form.feedback_timing == "after_form"
@@ -398,7 +399,7 @@ def test_e0_checkpoint_forms_sample_both_orientation_outcomes(english_root):
     assert set(forms[0].question_keys).isdisjoint(forms[1].question_keys)
     for form in forms:
         selected = [questions[key] for key in form.question_keys]
-        assert form.status == "draft"
+        assert form.status == "published"
         assert form.protected
         assert not form.tutoring_enabled
         assert form.feedback_timing == "after_form"
@@ -437,7 +438,7 @@ def test_e2_checkpoint_forms_are_disjoint_and_scope_sprint_grammar(english_root)
     assert set(forms[0].question_keys).isdisjoint(forms[1].question_keys)
     for form in forms:
         selected = [questions[key] for key in form.question_keys]
-        assert form.status == "draft"
+        assert form.status == "published"
         assert form.protected
         assert not form.tutoring_enabled
         assert form.feedback_timing == "after_form"
@@ -475,7 +476,7 @@ def test_e3_checkpoint_forms_are_disjoint_complete_banked_cloze_passages(english
     assert set(forms[0].question_keys).isdisjoint(forms[1].question_keys)
     for form in forms:
         selected = [questions[key] for key in form.question_keys]
-        assert form.status == "draft"
+        assert form.status == "published"
         assert form.protected
         assert not form.tutoring_enabled
         assert form.feedback_timing == "after_form"
@@ -516,7 +517,7 @@ def test_e4_checkpoint_forms_cover_function_words_and_timed_open_cloze(english_r
     assert set(forms[0].question_keys).isdisjoint(forms[1].question_keys)
     for form in forms:
         selected = [questions[key] for key in form.question_keys]
-        assert form.status == "draft"
+        assert form.status == "published"
         assert form.protected
         assert not form.tutoring_enabled
         assert form.feedback_timing == "after_form"
@@ -561,7 +562,7 @@ def test_e5_checkpoint_forms_use_fresh_paired_passages_and_scope_sprint_reading(
     passage_keys = set()
     for form in forms:
         selected = [questions[key] for key in form.question_keys]
-        assert form.status == "draft"
+        assert form.status == "published"
         assert form.protected
         assert not form.tutoring_enabled
         assert form.feedback_timing == "after_form"
@@ -613,7 +614,7 @@ def test_e6_checkpoint_forms_decode_and_plan_two_original_composition_prompts(
     assert set(forms[0].question_keys).isdisjoint(forms[1].question_keys)
     for form in forms:
         selected = [questions[key] for key in form.question_keys]
-        assert form.status == "draft"
+        assert form.status == "published"
         assert form.protected
         assert not form.tutoring_enabled
         assert form.feedback_timing == "after_form"
@@ -653,7 +654,7 @@ def test_e8_checkpoint_forms_prioritise_composition_revision_without_new_task_ty
     assert set(forms[0].question_keys).isdisjoint(forms[1].question_keys)
     for form in forms:
         selected = [questions[key] for key in form.question_keys]
-        assert form.status == "draft"
+        assert form.status == "published"
         assert form.protected
         assert not form.tutoring_enabled
         assert form.feedback_timing == "after_form"
@@ -1416,8 +1417,9 @@ def test_e2_grammar_pilot_covers_boundaries_and_agreement_exactly(english_root):
     assert check_english_answer(questions[5].parts[0].response, "A")["correct"]
 
 
-def test_draft_pilot_is_not_publishable_before_human_review(english_root):
-    report = validate_english_foundation(english_root, publish=True)
+def test_draft_pilot_is_not_publishable_before_human_review(english_root, tmp_path):
+    root = unpublish(shutil.copytree(english_root, tmp_path / "english"))
+    report = validate_english_foundation(root, publish=True)
 
     assert not report.valid
     codes = {issue.code for issue in report.errors}
@@ -2787,7 +2789,7 @@ def test_full_mocks_follow_the_reported_paper_and_share_no_questions(english_roo
     pinned = [key for form in forms.values() for key in form.question_keys]
     assert len(pinned) == len(set(pinned)) == 20
     for letter, form in forms.items():
-        assert form.status == "draft" and form.protected
+        assert form.status == "published" and form.protected
         assert form.expected_scored_part_count == 60
         paths = [english_root / f"questions/{key}.json" for key in form.question_keys]
         if letter in "cd" and not all(path.exists() for path in paths):
@@ -2812,6 +2814,9 @@ def test_a_draft_mock_waits_for_its_questions_but_cannot_publish(english_root, t
     shutil.copytree(english_root, root)
     for key in ("ev-l5-103", "eb-l5-003"):
         (root / f"questions/{key}.json").unlink(missing_ok=True)
+    # Only a draft mock may wait for its questions; a published one fails validation.
+    form_path = root / "forms/english-mock-sec3-c-v1.json"
+    form_path.write_text(form_path.read_text().replace('"status": "published"', '"status": "draft"'))
 
     report = validate_english_foundation(root)
     assert report.valid
@@ -2835,7 +2840,7 @@ def test_mock_only_essay_prompts_keep_practice_hashes_stable(english_root):
     assert sorted(p.prompt_family for p in mock) == ["narrative"] * 4 + ["opinion_discursive"] * 4
     assert not {p.prompt_text for p in mock} & {p.prompt_text for p in practice}
     for prompt in mock:
-        assert prompt.status == "draft" and prompt.revision == 1
+        assert prompt.status == "published" and prompt.revision == 1
         assert prompt.time_limit_minutes == 30 and prompt.word_count_guidance == 300
         if prompt.prompt_family == "opinion_discursive":
             assert prompt.prompt_text.startswith("‘")
@@ -2895,7 +2900,12 @@ def test_passage_further_reading_is_optional_checked_and_outside_the_checksum(en
     older = json.loads(
         (english_root / "passages/english-passage-morning-ferry.json").read_text()
     )
-    assert EnglishPassage.model_validate(older).model_dump(mode="json") == older
+    dumped = EnglishPassage.model_validate(older).model_dump(mode="json")
+    # Publishing wrote reviewed_at as "+00:00"; the model writes the same instant as "Z".
+    reviewed_at = older["provenance"]["reviewed_at"]
+    assert dumped["provenance"]["reviewed_at"] == reviewed_at.replace("+00:00", "Z")
+    dumped["provenance"]["reviewed_at"] = reviewed_at
+    assert dumped == older
 
 
 def test_b030_practice_passages_meet_the_founder_targets(english_root):
@@ -2913,7 +2923,7 @@ def test_b030_practice_passages_meet_the_founder_targets(english_root):
         assert 200 <= passage_word_count(passage) <= 250
         assert 10 <= len(question.parts) <= 12
         assert len(question.parts[0].response.options) - len(question.parts) >= 3
-        assert question.status == "draft"
+        assert question.status == "published"
         assert passage.further_reading is not None
 
 
@@ -2934,7 +2944,7 @@ def test_er_b016_b025_reading_passages_meet_the_founder_targets(english_root):
         assert 600 <= passage_word_count(passage) <= 700
         assert 7 <= len(question.parts) <= 9
         assert {part.response.type for part in question.parts} == {"single_choice", "short_text"}
-        assert question.status == passage.status == "draft"
+        assert question.status == passage.status == "published"
         assert passage.further_reading is not None
         kinds.append(passage.text_type == "narrative")
     assert kinds.count(True) == kinds.count(False) == 5
@@ -2983,7 +2993,7 @@ def test_essay_writing_island_has_eight_chapters_with_four_question_exit_tickets
     for key, exit_keys in ESSAY_WRITING_EXIT_TICKETS.items():
         lesson = lessons[key]
         assert lesson.revision == ESSAY_WRITING_REVISIONS[key]
-        assert lesson.status == "draft"
+        assert lesson.status == "published"
         assert 25 <= lesson.estimated_minutes <= 35
         assert lesson.sections[-1].question_keys == exit_keys
         assert [k for s in lesson.sections[:-1] for k in s.question_keys] == []
@@ -2994,7 +3004,7 @@ def test_essay_writing_island_has_eight_chapters_with_four_question_exit_tickets
             question = questions[exit_key]
             assert question.outcome_code == lesson.outcome_code
             assert question.exposure_pool == "exit_ticket"
-            assert question.status == "draft"
+            assert question.status == "published"
             assert len(question.parts) == 1
             response = question.parts[0].response
             assert response.type == "single_choice"
@@ -3045,7 +3055,7 @@ def test_chapter_eight_timed_composition_pairs_are_practice_prompts(english_root
             prompt = prompts[f"english-essay-prompt-{slug}-v1"]
             assert prompt.exposure_pool == "essay_practice"
             assert prompt.time_limit_minutes == minutes
-            assert prompt.status == "draft"
+            assert prompt.status == "published"
         assert prompts[f"english-essay-prompt-{second}-v1"].prompt_family in {
             "opinion_discursive",
             "general_expository",

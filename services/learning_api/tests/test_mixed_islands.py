@@ -81,11 +81,19 @@ def application(tmp_path, catalogue):
 
 
 @pytest.mark.parametrize("year", [1, 2])
-def test_default_and_draft_editions_are_unavailable(year):
+def test_default_and_draft_editions_are_unavailable(year, draft_content):
     assert CATALOGUE.report_for_unit(f"g3-sec{year}-mixed") is None
     # Without draft content (as in production) a draft edition stays out of the course.
-    published_only = CourseCatalogue(ROOT, allow_drafts=False, mixed_islands_enabled=True)
+    published_only = CourseCatalogue(
+        draft_content, allow_drafts=False, mixed_islands_enabled=True
+    )
     assert published_only.report_for_lesson(f"mixed{year}-lesson-01") is None
+
+
+@pytest.mark.parametrize("year", [1, 2])
+def test_published_editions_are_shown_without_draft_content(year):
+    published_only = CourseCatalogue(ROOT, allow_drafts=False, mixed_islands_enabled=True)
+    assert published_only.report_for_lesson(f"mixed{year}-lesson-01") is not None
 
 
 @pytest.mark.parametrize("year", [1, 2])

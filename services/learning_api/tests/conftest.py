@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import shutil
 from fractions import Fraction
 from pathlib import Path
@@ -76,6 +77,31 @@ def unpublished_content(tmp_path) -> Path:
         if '"status": "published"' in text:
             earlier = "reviewed" if path.parent.name == "lessons" else "draft"
             path.write_text(text.replace('"status": "published"', f'"status": "{earlier}"'), encoding="utf-8")
+    return root
+
+
+@pytest.fixture(scope="session")
+def draft_content(tmp_path_factory) -> Path:
+    """A read-only copy of the content with every published item back to an unreviewed draft.
+
+    Tests of how the API treats drafts (hidden without the preview flag, fails closed, needs
+    review) use it now that the real content is published. Do not change files in it.
+    """
+    source = REPOSITORY_ROOT / "backend_resources"
+    root = tmp_path_factory.mktemp("draft-content")
+    shutil.copytree(
+        source,
+        root / "backend_resources",
+        ignore=shutil.ignore_patterns("review_packets", "sample_papers"),
+    )
+    shutil.copytree(source / "sample_papers", root / "backend_resources/sample_papers")
+    for path in (root / "backend_resources").rglob("*.json"):
+        text = path.read_text(encoding="utf-8")
+        if '"status": "published"' in text:
+            text = text.replace('"status": "published"', '"status": "draft"')
+            for key in ("reviewed_by", "reviewed_at"):
+                text = re.sub(rf'"{key}": "[^"]*"', f'"{key}": null', text)
+            path.write_text(text, encoding="utf-8")
     return root
 
 

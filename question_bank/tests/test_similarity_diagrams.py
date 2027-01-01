@@ -560,11 +560,17 @@ def test_apply_revisions_files_and_records_the_decisions(repository_root, tmp_pa
 
     question = json.loads((bank / "questions" / "g2-l5-505.json").read_text())
     if before["assets"][0]["generation_spec"]["renderer"] != SIMILARITY_RENDERER:
+        # A changed figure sends the question back for review.
         assert question["revision"] == before["revision"] + 1
         assert (bank / before["assets"][0]["path"]).is_file()
+        assert question["status"] == "draft"
+        assert question["provenance"]["reviewed_by"] is None
+    else:
+        # An unchanged figure keeps the question's review, so rerunning never un-publishes it.
+        assert question["revision"] == before["revision"]
+        assert question["status"] == before["status"]
+        assert question["provenance"] == before["provenance"]
     assert question["assets"][0]["path"].endswith(f"-r{question['revision']}.svg")
-    assert question["status"] == "draft"
-    assert question["provenance"]["reviewed_by"] is None
 
     added = json.loads((bank / "questions" / "g2-l3-530.json").read_text())
     assert added["stem"][1] == {"type": "asset_ref", "asset_key": "g2-l3-530-diagram"}
