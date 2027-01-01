@@ -75,7 +75,7 @@ export const P = {
   ghost: "min-h-[44px] cursor-pointer px-1.5 py-0 text-[13px] font-extrabold text-[#4e6667] underline underline-offset-3 disabled:cursor-not-allowed disabled:text-[#5f716f] disabled:no-underline",
   ghostLeft: "min-h-8 cursor-pointer self-start p-0 text-[13px] font-extrabold text-[#4e6667] underline underline-offset-3 disabled:cursor-not-allowed disabled:no-underline disabled:opacity-45",
   reads: "min-h-0 text-[14px] text-[#4e6667] empty:hidden [&_sup]:text-[.6em]",
-  clueCard: "flex items-start gap-2 rounded-[0.75rem] bg-[#e6f0ef] px-3.5 py-2.5 text-[15px] [&>b]:whitespace-nowrap",
+  clueCard: "flex items-start gap-2 rounded-[0.75rem] bg-[#e6f0ef] px-3.5 py-2.5 text-[15px] [&>b]:whitespace-nowrap [&>div]:min-w-0",
   /** the feedback line under the answer: mint or coral text, no loud box */
   msg: (k: "ok" | "no") => cx("rounded-none border-l-[3px] bg-transparent py-1 pl-3 pr-2 text-[15px] font-bold", k === "ok" ? "border-[#17796f] text-[#17796f]" : "border-[#b5462d] text-[#9a3a24]"),
   stamp: "absolute -right-[104px] top-10 z-[3] flex w-[88px] flex-col items-center gap-1",
