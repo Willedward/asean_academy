@@ -386,6 +386,20 @@ def test_cross_year_forms_publish_only_when_approved_and_serve_two_course_learne
             assert set(published["forms"].values()) <= {"published", "restored", "unchanged"}
             repeated = DiagnosticFormImporter(connection).import_plan(approved)
             assert set(repeated["forms"].values()) == {"unchanged"}
+            # Publishing a question changes its stored hash but not its revision; the form
+            # keeps its revision and records the new hash instead of refusing the import.
+            connection.execute(
+                """
+                update math_question_versions versions
+                set content_sha256 = repeat('0', 64)
+                from math_questions questions
+                where questions.id = versions.question_id and versions.is_current
+                  and questions.stable_key = %s
+                """,
+                (approved.forms[0].items[0].stable_key,),
+            )
+            republished = DiagnosticFormImporter(connection).import_plan(approved)
+            assert set(republished["forms"].values()) == {"unchanged"}
             changed = approved.model_copy(deep=True)
             changed.forms[0].title = "A changed title"
             with pytest.raises(ValueError, match="increment its revision"):

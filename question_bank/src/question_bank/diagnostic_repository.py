@@ -102,6 +102,44 @@ class DiagnosticFormImporter:
                 outcomes[item.stable_key] = row[0]
         return outcomes
 
+    def _same_definition(self, form_id, form, questions, outcomes) -> bool:
+        """True when the stored form has the same fields, items and question revisions."""
+
+        row = self.connection.execute(
+            "select purpose, title, estimated_minutes, band_policy_version "
+            "from diagnostic_forms where id = %s",
+            (form_id,),
+        ).fetchone()
+        if tuple(row) != (
+            form.purpose,
+            form.title,
+            form.estimated_minutes,
+            form.band_policy_version,
+        ):
+            return False
+        stored = self.connection.execute(
+            """
+            select items.position, questions.stable_key, versions.revision,
+                   items.outcome_id::text
+            from diagnostic_form_items items
+            join math_question_versions versions on versions.id = items.question_version_id
+            join math_questions questions on questions.id = versions.question_id
+            where items.form_id = %s
+            order by items.position
+            """,
+            (form_id,),
+        ).fetchall()
+        wanted = sorted(
+            (
+                item.position,
+                item.stable_key,
+                questions[item.stable_key]["revision"],
+                str(outcomes[item.stable_key]),
+            )
+            for item in form.items
+        )
+        return [tuple(item) for item in stored] == wanted
+
     def _import_form(self, plan, form, course_version_id, questions, outcomes) -> str:
         digest = _form_hash(plan, form, questions, outcomes)
         existing = self.connection.execute(
@@ -110,10 +148,24 @@ class DiagnosticFormImporter:
             (form.stable_key, form.revision),
         ).fetchone()
         if existing is not None and existing[1] != digest:
-            raise ValueError(
-                f"Diagnostic form {form.stable_key} revision {form.revision} changed; "
-                "increment its revision"
+            if not self._same_definition(existing[0], form, questions, outcomes):
+                raise ValueError(
+                    f"Diagnostic form {form.stable_key} revision {form.revision} changed; "
+                    "increment its revision"
+                )
+            # Same form, same question revisions: only a question's publication metadata
+            # (status, review details) moved its content hash. The question importer already
+            # refuses real content changes without a new revision, so record the new hash.
+            self.connection.execute(
+                "update diagnostic_forms set content_sha256 = %s where id = %s",
+                (digest, existing[0]),
             )
+            for item in form.items:
+                self.connection.execute(
+                    "update diagnostic_form_items set question_version_id = %s "
+                    "where form_id = %s and position = %s",
+                    (questions[item.stable_key]["version_id"], existing[0], item.position),
+                )
         self.connection.execute(
             """
             update diagnostic_forms forms
