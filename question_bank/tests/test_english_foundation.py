@@ -2957,6 +2957,9 @@ RETIRED_ESSAY_QUESTIONS = {
     "ex-l2-006", "ex-l2-009", "ex-l2-010", "ex-l2-011", "ex-l2-012",
     "ex-l1-004", "ex-l2-013", "ex-l3-004", "ex-l4-007", "ex-l5-004",
     "ex-l5-005", "ex-l5-009", "ex-l5-010",
+    # Unused drafts retired on 1 Jan 2027 (no lesson or form used them).
+    "ex-l1-006", "ex-l1-105", "ex-l1-207", "ex-l2-005",
+    "ex-l4-004", "ex-l4-105", "ex-l5-605", "ex-l5-805",
 }
 
 
