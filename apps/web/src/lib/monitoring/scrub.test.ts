@@ -1,7 +1,7 @@
 import type { ErrorEvent } from "@sentry/browser";
 import { describe, expect, it } from "vitest";
 
-import { sampleRate, sentryOptions } from "./sentry-options";
+import { ERROR_REPORTS_OPT_IN_KEY, browserReportsAllowed, sampleRate, sentryOptions } from "./sentry-options";
 import { scrubBreadcrumb, scrubEvent, scrubText, scrubUrl } from "./scrub";
 
 const CHILD_ESSAY = "My name is Budi Santoso and my dream is to study in Singapore";
@@ -158,6 +158,16 @@ describe("sentryOptions", () => {
     const server = sentryOptions("server", { SENTRY_DSN: " https://k@o1.ingest.sentry.io/2 " });
     expect(server.dsn).toBe("https://k@o1.ingest.sentry.io/2");
     expect(server.sampleRate).toBe(1);
+  });
+
+  it("reports from learner pages only after the learner opts in", () => {
+    const store = (value: string | null) => ({ getItem: (key: string) => (key === ERROR_REPORTS_OPT_IN_KEY ? value : null) });
+    expect(browserReportsAllowed("/join", null)).toBe(true);
+    expect(browserReportsAllowed("/home", null)).toBe(false);
+    expect(browserReportsAllowed("/home", store(null))).toBe(false);
+    expect(browserReportsAllowed("/login", store("off"))).toBe(false);
+    expect(browserReportsAllowed("/home", store("on"))).toBe(true);
+    expect(browserReportsAllowed("/home", { getItem: () => { throw new Error("blocked"); } })).toBe(false);
   });
 
   it("accepts only sample rates from 0 to 1", () => {

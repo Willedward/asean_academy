@@ -11,7 +11,33 @@
  */
 import type { Breadcrumb, ErrorEvent } from "@sentry/browser";
 
+import { isParentPublicPath } from "@/lib/analytics/umami";
+
 import { scrubBreadcrumb, scrubEvent } from "./scrub";
+
+/** The browser key a learner's own "send error reports" choice is kept under. Reports are off until it is "on". */
+export const ERROR_REPORTS_OPT_IN_KEY = "ns-error-reports";
+
+/**
+ * Whether the browser may send error reports from this page: always on parent and public pages, and on the
+ * learner side only when the learner opted in. No window (tests, the server) means no learner page to guard.
+ */
+export function browserReportsAllowed(pathname: string, storage: Pick<Storage, "getItem"> | null | undefined): boolean {
+  if (isParentPublicPath(pathname)) return true;
+  try {
+    return storage?.getItem(ERROR_REPORTS_OPT_IN_KEY) === "on";
+  } catch {
+    return false;
+  }
+}
+
+function browserStorageOrNull(): Pick<Storage, "getItem"> | null {
+  try {
+    return typeof window === "undefined" ? null : window.localStorage;
+  } catch {
+    return null;
+  }
+}
 
 /** Noise from browser extensions and old phones that we cannot fix. */
 export const IGNORE_ERRORS = [
@@ -47,6 +73,8 @@ export function sentryOptions(runtime: SentryRuntime, env: Record<string, string
     ignoreErrors: IGNORE_ERRORS,
     beforeSend(event: ErrorEvent): ErrorEvent | null {
       if (browser) {
+        // The learner may have moved from a parent page into the child app after the SDK loaded.
+        if (typeof window !== "undefined" && !browserReportsAllowed(window.location.pathname, browserStorageOrNull())) return null;
         if (sentThisPage >= 5) return null;
         sentThisPage += 1;
       }
