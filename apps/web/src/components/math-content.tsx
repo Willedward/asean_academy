@@ -1,7 +1,7 @@
 import katex from "katex";
 import { Fragment } from "react";
 
-import { DisplayMath } from "@/components/display-math";
+import { DisplayMath, InlineMath } from "@/components/display-math";
 
 export type ContentBlock =
   | { type: "text"; text: string }
@@ -34,13 +34,8 @@ function MathExpression({
     trust: false,
   });
   if (displayMode) return <DisplayMath markup={markup} />;
-  const expression = (
-    <span
-      className="inline-block"
-      dangerouslySetInnerHTML={{ __html: markup }}
-    />
-  );
-  if (!lead && !trail) return expression;
+  if (!lead && !trail) return <InlineMath markup={markup} />;
+  const expression = <InlineMath markup={markup} room />;
   return (
     <span className="whitespace-nowrap">
       {lead}

@@ -19,7 +19,10 @@ import { tidyBlocks } from "../lib/maths-text";
 
 export type AssetResolver = (key: string) => { src: string; alt: string } | null;
 
-const FIG = "mx-0 my-1.5 rounded-[16px] border-2 border-[#efe4cc] bg-white p-2";
+/** never wider than the column, even inside a flex row; diagrams and images included */
+const FIT = "min-w-0 max-w-full [&_img]:max-w-full";
+
+const FIG = "mx-0 my-1.5 max-w-full rounded-[16px] border-2 border-[#efe4cc] bg-white p-2";
 
 export const AssetContext = createContext<AssetResolver>(() => null);
 
@@ -31,8 +34,8 @@ function PlainRun({ blocks }: { blocks: ContentBlock[] }) {
   return <>{blocks.map((b, i) => (
     <Fragment key={i}>
       {b.type === "text" ? b.text : null}
-      {b.type === "inline_math" ? <span className="inline-block">{b.latex}</span> : null}
-      {b.type === "display_math" ? <span className="my-3 block overflow-x-auto py-1">{b.latex}</span> : null}
+      {b.type === "inline_math" ? <span className="inline-block max-w-full [overflow-wrap:anywhere]">{b.latex}</span> : null}
+      {b.type === "display_math" ? <span className="my-3 block max-w-full overflow-x-auto py-1">{b.latex}</span> : null}
     </Fragment>
   ))}</>;
 }
@@ -64,7 +67,7 @@ export function Blocks({ blocks, className, lesson = false, mistakes = false }: 
 }) {
   if (lesson) {
     return (
-      <div className={`li-blocks li-reading ${className ?? ""}`}>
+      <div className={`li-blocks li-reading ${FIT} ${className ?? ""}`}>
         <ReadingBlocks blocks={tidyBlocks(blocks ?? [])} mistakes={mistakes} render={renderRun} />
       </div>
     );
@@ -80,7 +83,7 @@ export function Blocks({ blocks, className, lesson = false, mistakes = false }: 
     }
   }
   return (
-    <div className={`li-blocks whitespace-pre-line ${className ?? ""}`}>
+    <div className={`li-blocks whitespace-pre-line ${FIT} ${className ?? ""}`}>
       {runs.map((r, i) => (Array.isArray(r) ? <Run key={i} blocks={r} /> : <Diagram key={i} k={r.key} />))}
     </div>
   );

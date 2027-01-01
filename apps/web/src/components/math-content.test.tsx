@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
+import { inlineFit } from "./display-math";
 import { MathContent } from "./math-content";
 
 describe("MathContent", () => {
@@ -165,6 +166,57 @@ describe("MathContent", () => {
     expect(line.style.fontSize).toBe("0.84em");
     expect(line).not.toHaveAttribute("role");
     scrollWidth.mockRestore();
+    clientWidth.mockRestore();
+  });
+
+  it("fits, wraps or scrolls an inline expression by its pieces and the line width", () => {
+    expect(inlineFit([40, 30], 300)).toBe("fit");
+    // too wide together, but each piece fits: flows like text and wraps after "=" or "+"
+    expect(inlineFit([180, 176, 45], 324)).toBe("wrap");
+    // one unbreakable piece (a long fraction) is wider than a phone line
+    expect(inlineFit([420], 324)).toBe("scroll");
+  });
+
+  it("caps inline maths at its line and scrolls an over-wide one inside the line", () => {
+    const { container: short } = render(
+      <p>
+        <MathContent blocks={[{ type: "inline_math", latex: "x+1" }]} />
+      </p>,
+    );
+    const box = short.querySelector<HTMLElement>("p > span")!;
+    expect(box).toHaveClass("inline-block", "max-w-full");
+    expect(box).not.toHaveAttribute("role");
+
+    // A 420 px fraction on a 324 px phone line (jsdom has no layout, so sizes are stubbed).
+    const rect = vi
+      .spyOn(HTMLElement.prototype, "getBoundingClientRect")
+      .mockImplementation(function (this: HTMLElement) {
+        const width = this.classList.contains("katex-base") ? 420 : 0;
+        return { width } as DOMRect;
+      });
+    const clientWidth = vi
+      .spyOn(HTMLElement.prototype, "clientWidth", "get")
+      .mockReturnValue(324);
+    render(
+      <p>
+        Share{" "}
+        <MathContent
+          blocks={[
+            {
+              type: "inline_math",
+              latex: "\\frac{\\text{new value}-\\text{original value}}{\\text{original value}}",
+            },
+            { type: "text", text: "." },
+          ]}
+        />
+      </p>,
+    );
+    const region = screen.getByRole("group", {
+      name: "Expression, scrolls sideways",
+    });
+    expect(region).toHaveClass("overflow-x-auto", "max-w-[calc(100%-1em)]");
+    expect(region).toHaveAttribute("tabindex", "0");
+    rect.mockRestore();
     clientWidth.mockRestore();
   });
 
