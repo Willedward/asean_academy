@@ -7,6 +7,7 @@ import re
 from datetime import UTC, date, datetime
 
 import pytest
+from image_fixtures import jpeg, jpeg_segment, png, png_chunk, webp, webp_chunk
 from pydantic import ValidationError
 
 from learning_api.manual_payments import (
@@ -31,19 +32,44 @@ def upload(data: bytes, media_type: str = "image/png") -> ImageUpload:
 
 
 @pytest.mark.parametrize(("data", "media_type"), [
-    (b"\xff\xd8\xff\xe0jpeg", "image/jpeg"),
-    (b"\x89PNG\r\n\x1a\npng", "image/png"),
-    (b"RIFF\x00\x00\x00\x00WEBPVP8 ", "image/webp"),
+    (jpeg(), "image/jpeg"),
+    (png(), "image/png"),
+    (webp(), "image/webp"),
 ])
 def test_accepted_images(data, media_type):
     assert decode_image(upload(data, media_type)) == data
 
 
+def test_uploads_lose_location_and_other_metadata():
+    """Security audit L2 (Jan 2027): phone photos carry GPS and device details."""
+    exif = b"Exif\x00\x00MM\x00*GPS-lat-lon-iPhone"
+    icc = jpeg_segment(0xE2, b"ICC_PROFILE\x00\x01\x01profile")
+    photo = jpeg(b"", jpeg_segment(0xE1, exif), icc, jpeg_segment(0xFE, b"comment"),
+                 jpeg_segment(0xED, b"Photoshop 3.0 IPTC"))
+    assert decode_image(upload(photo, "image/jpeg")) == jpeg(b"", icc)
+    marked = png(b"", png_chunk(b"eXIf", exif), png_chunk(b"tEXt", b"Author\x00Ibu"),
+                 png_chunk(b"iTXt", b"XML:com.adobe.xmp\x00\x00\x00\x00\x00<x/>"))
+    assert decode_image(upload(marked)) == png()
+    vp8x = webp_chunk(b"VP8X", bytes([0x0C, 0, 0, 0, 0, 0, 0, 0, 0, 0]))
+    pixels = webp_chunk(b"VP8L", b"\x2f\x00\x00\x00\x00")
+    tagged = webp(vp8x, pixels, webp_chunk(b"EXIF", exif), webp_chunk(b"XMP ", b"<x/>"))
+    assert decode_image(upload(tagged, "image/webp")) == webp(
+        webp_chunk(b"VP8X", bytes(10)), pixels)
+    # A container that cannot be walked is refused, never stored as it came.
+    for broken, media_type in ((b"\x89PNG\r\n\x1a\nnot-chunks", "image/png"),
+                               (b"\xff\xd8\xff\xe1\xff\xff", "image/jpeg")):
+        with pytest.raises(PaymentError) as refused:
+            decode_image(upload(broken, media_type))
+        assert refused.value.code == "image_invalid"
+
+
 def test_image_limits():
     with pytest.raises(PaymentError) as large:
-        decode_image(upload(b"\x89PNG\r\n\x1a\n" + b"0" * (2 * 1024 * 1024)))
+        decode_image(upload(png(b"0" * (2 * 1024 * 1024))))
     assert large.value.status == 413
-    assert decode_image(upload(b"\x89PNG\r\n\x1a\n" + b"0" * (2 * 1024 * 1024 - 8)))  # Exactly 2 MB.
+    exact = png(b"0" * (2 * 1024 * 1024 - len(png(b"0"))+ 1))
+    assert len(exact) == 2 * 1024 * 1024
+    assert decode_image(upload(exact))  # Exactly 2 MB.
     with pytest.raises(PaymentError) as mismatch:
         decode_image(upload(b"\xff\xd8\xffjpeg", "image/png"))
     assert mismatch.value.code == "image_type_invalid"
