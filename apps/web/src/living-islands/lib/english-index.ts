@@ -12,7 +12,7 @@ const I = index as unknown as EnglishIndex;
 const WRITTEN: ReadonlySet<string> = new Set(I.written);
 
 export const ENGLISH_INDEX_SOURCE = I.source;
-/** The catalogue's modules (E0 to E6 and E8) with their lessons, as in lib/english-course.ts ENGLISH_MODULES. */
+/** The catalogue's modules (E0 to E9) with their lessons, as in lib/english-course.ts ENGLISH_MODULES. */
 export const ENGLISH_MODULES: CatalogueModule[] = I.modules;
 
 export function englishModule(code: string): CatalogueModule | undefined {
@@ -26,5 +26,5 @@ export const lessonWritten = (stableKey: string) => WRITTEN.has(stableKey);
  * tested with students). DRAFT wording by Claude, for William to check (W75). */
 export const MODULE_NICKNAME: Record<string, string> = {
   E0: "Know the Paper", E1: "Word Detective", E2: "Sentence Builder", E3: "Story Gaps", E4: "Missing Words",
-  E5: "Passage Map", E6: "Essay Writing", E8: "Sharpen Language",
+  E5: "Passage Map", E6: "Plan It", E7: "Build Paragraphs", E8: "Sharpen Language", E9: "Write Under Time",
 };

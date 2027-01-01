@@ -387,14 +387,14 @@ def test_english_lessons_passages_and_questions_enter_admin_review(catalogue):
     assert compression.unit_key == "english-e6"
 
 
-def test_sprint_route_contains_the_exact_125_fingerprinted_review_records(
+def test_sprint_route_contains_the_exact_135_fingerprinted_review_records(
     catalogue, tmp_path
 ):
     items = catalogue_review_items(catalogue)
     route_key = "english-sprint-route-v3b-review"
     sprint = [item for item in items if route_key in item.route_keys]
 
-    assert len(sprint) == 125
+    assert len(sprint) == 135
     assert {
         kind: sum(item.kind == kind for item in sprint)
         for kind in {
@@ -405,8 +405,8 @@ def test_sprint_route_contains_the_exact_125_fingerprinted_review_records(
         }
     } == {
         "english_lesson": 16,
-        "english_checkpoint_form": 16,
-        "english_question": 73,
+        "english_checkpoint_form": 20,
+        "english_question": 79,
         "english_passage": 20,
     }
     checkpoint = next(
@@ -437,7 +437,7 @@ def test_sprint_route_contains_the_exact_125_fingerprinted_review_records(
         ),
     )
     assert preview["scope"] == "route"
-    assert len(preview["items"]) == 125
+    assert len(preview["items"]) == 135
 
     output = tmp_path / "sprint-review"
     export_english_route_reviewer_packet(
@@ -657,17 +657,17 @@ def test_sprint_release_manifest_fails_closed_until_every_revision_is_approved(
 
     assert manifest["status"] == "review_pending"
     assert not manifest["release_ready"]
-    assert manifest["expected_item_count"] == 125
+    assert manifest["expected_item_count"] == 135
     assert manifest["item_counts"] == {
         "english_lesson": 16,
-        "english_checkpoint_form": 16,
-        "english_question": 73,
+        "english_checkpoint_form": 20,
+        "english_question": 79,
         "english_passage": 20,
     }
     assert manifest["approved_revision_count"] == 0
     assert manifest["published_revision_count"] == 0
     assert manifest["publication_request_count"] == 0
-    assert manifest["blocked_item_count"] == 125
+    assert manifest["blocked_item_count"] == 135
     assert manifest["approved_revisions"] == []
     assert len(manifest["route_fingerprint"]) == 64
     assert len(manifest["release_manifest_sha256"]) == 64
@@ -717,8 +717,8 @@ def test_sprint_release_manifest_contains_only_dual_approved_revisions(draft_cat
 
     assert manifest["status"] == "publication_pending"
     assert not manifest["release_ready"]
-    assert manifest["approved_revision_count"] == 125
-    assert len(manifest["approved_revisions"]) == 125
+    assert manifest["approved_revision_count"] == 135
+    assert len(manifest["approved_revisions"]) == 135
     assert all(
         row["english_review"]["decision"] == "approved"
         and row["editorial_review"]["decision"] == "approved"
@@ -764,9 +764,9 @@ def test_sprint_release_manifest_becomes_ready_only_after_publication(
 
     assert manifest["status"] == "ready"
     assert manifest["release_ready"]
-    assert manifest["approved_revision_count"] == 125
-    assert manifest["published_revision_count"] == 125
-    assert manifest["publication_request_count"] == 125
+    assert manifest["approved_revision_count"] == 135
+    assert manifest["published_revision_count"] == 135
+    assert manifest["publication_request_count"] == 135
     assert manifest["blocked_item_count"] == 0
     assert manifest["blockers"] == []
 

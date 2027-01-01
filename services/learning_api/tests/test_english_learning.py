@@ -1017,7 +1017,7 @@ def test_e1_1_course_and_lesson_are_learner_safe_in_development_preview():
 
     assert course.status_code == 200, course.text
     assert [module["module_code"] for module in course.json()["modules"]] == [
-        "E0", "E1", "E2", "E3", "E4", "E5", "E6", "E8"
+        "E0", "E1", "E2", "E3", "E4", "E5", "E6", "E7", "E8", "E9"
     ]
     assert course.json()["exam_profile"]["profile_key"] == ("asean-english-sec3-id-reported-v1")
     assert course.json()["exam_profile"]["excluded_task_types"] == [
@@ -1084,7 +1084,9 @@ def test_progress_exposes_checkpoint_readiness_attempts_and_latest_score():
         "E4",
         "E5",
         "E6",
+        "E7",
         "E8",
+        "E9",
     ]
     e0 = checkpoints[0]
     assert e0 == {
@@ -1543,36 +1545,73 @@ def test_failed_e5_checkpoint_retake_uses_a_disjoint_paired_passage():
     assert retry_question["passage"]["stable_key"] != question["passage"]["stable_key"]
 
 
-def test_e6_checkpoint_sequences_three_essay_writing_groups_without_answer_leak():
-    app = application()
-    seed_checkpoint_prerequisites(app, "e6-lesson-01", "e6-lesson-04", "e6-lesson-06")
+# Essay Writing checkpoints after the chapters were spread over E6, E7 and E9 (2 Jan 2027):
+# module -> (mastery lessons, form A groups, form B groups), each group (key, correct answers).
+ESSAY_CHECKPOINTS = {
+    "E6": (
+        ["e6-lesson-01"],
+        [
+            ("ex-l1-010", {"1": "D", "2": ["A", "C", "D"], "3": "C"}),
+            ("ex-l1-106", {"1": "C", "2": "B"}),
+        ],
+        [
+            ("ex-l1-011", {"1": "D", "2": "A", "3": "A"}),
+            ("ex-l1-107", {"1": "D", "2": "B"}),
+        ],
+    ),
+    "E7": (
+        ["e6-lesson-04", "e6-lesson-06"],
+        [
+            ("ex-l4-106", {"1": "B"}),
+            ("ex-l5-606", {"1": "B"}),
+            ("ex-l5-608", {"1": "C", "2": "D", "3": "A"}),
+        ],
+        [
+            ("ex-l4-107", {"1": "A"}),
+            ("ex-l5-607", {"1": "C"}),
+            ("ex-l5-609", {"1": "B", "2": "D", "3": "C"}),
+        ],
+    ),
+    "E9": (
+        ["e6-lesson-08"],
+        [("ex-l5-806", {"1": "B", "2": "D", "3": "A", "4": "C", "5": "B"})],
+        [("ex-l5-807", {"1": "C", "2": "A", "3": "D", "4": "B", "5": "D"})],
+    ),
+}
+FORM_SLUGS = {"E6": "e6-planning", "E7": "e7-development", "E9": "e9-simulation"}
 
-    created = create_checkpoint(app, "e6-checkpoint-pass", module_code="E6")
+
+def _wrong(answer):
+    if isinstance(answer, list):
+        return ["B"] if answer != ["B"] else ["A"]
+    return "A" if answer != "A" else "B"
+
+
+@pytest.mark.parametrize("module_code", sorted(ESSAY_CHECKPOINTS))
+def test_essay_writing_checkpoint_sequences_groups_without_answer_leak(module_code):
+    mastery, groups, _ = ESSAY_CHECKPOINTS[module_code]
+    app = application()
+    seed_checkpoint_prerequisites(app, *mastery)
+
+    created = create_checkpoint(app, f"{module_code}-checkpoint-pass", module_code=module_code)
     assert created.status_code == 201, created.text
-    assert created.json()["form_key"] == "english-checkpoint-e6-planning-a-v1"
-    assert created.json()["mastery_lesson_keys"] == [
-        "e6-lesson-01",
-        "e6-lesson-04",
-        "e6-lesson-06",
-    ]
+    assert created.json()["form_key"] == f"english-checkpoint-{FORM_SLUGS[module_code]}-a-v1"
+    assert created.json()["mastery_lesson_keys"] == mastery
     session_id = created.json()["session_id"]
 
-    groups = [
-        ("ex-l1-010", 3, {"1": "D", "2": ["A", "C", "D"], "3": "C"}),
-        ("ex-l4-106", 1, {"1": "B"}),
-        ("ex-l5-606", 1, {"1": "B"}),
-    ]
-    for index, (key, part_count, answers) in enumerate(groups):
+    for index, (key, answers) in enumerate(groups):
         question = request(
             app, "GET", f"/api/v1/english/checkpoint-sessions/{session_id}/next"
         ).json()["question"]
         assert question["stable_key"] == key
-        assert len(question["parts"]) == part_count
+        assert len(question["parts"]) == len(answers)
         encoded = json.dumps(question)
         assert "correct_key" not in encoded
         assert "correct_keys" not in encoded
         assert "choice_rationales" not in encoded
-        attempt = submit_checkpoint(app, session_id, question, answers, f"e6-checkpoint-{key}")
+        attempt = submit_checkpoint(
+            app, session_id, question, answers, f"{module_code}-checkpoint-{key}"
+        )
         assert attempt.status_code == 200, attempt.text
         last = index == len(groups) - 1
         assert attempt.json()["checkpoint_completed"] is last
@@ -1584,48 +1623,45 @@ def test_e6_checkpoint_sequences_three_essay_writing_groups_without_answer_leak(
 
     progress = request(app, "GET", "/api/v1/english/progress").json()["lessons"]
     by_key = {item["lesson_key"]: item for item in progress}
-    for lesson_key in ("e6-lesson-01", "e6-lesson-04", "e6-lesson-06"):
+    for lesson_key in mastery:
         assert by_key[lesson_key]["state"] == "mastered"
 
 
-def test_failed_e6_checkpoint_retake_uses_three_disjoint_form_b_groups():
+@pytest.mark.parametrize("module_code", sorted(ESSAY_CHECKPOINTS))
+def test_failed_essay_writing_checkpoint_retake_uses_disjoint_form_b(module_code):
+    mastery, groups, retake_groups = ESSAY_CHECKPOINTS[module_code]
     app = application()
-    seed_checkpoint_prerequisites(app, "e6-lesson-01", "e6-lesson-04", "e6-lesson-06")
+    seed_checkpoint_prerequisites(app, *mastery)
 
-    created = create_checkpoint(app, "e6-checkpoint-fail", module_code="E6")
+    created = create_checkpoint(app, f"{module_code}-checkpoint-fail", module_code=module_code)
     session_id = created.json()["session_id"]
-    wrong = [
-        {"1": "B", "2": ["B", "E"], "3": "B"},
-        {"1": "A"},
-        {"1": "A"},
-    ]
     seen = set()
-    for index, answers in enumerate(wrong):
+    for index, (_, answers) in enumerate(groups):
         question = request(
             app, "GET", f"/api/v1/english/checkpoint-sessions/{session_id}/next"
         ).json()["question"]
         seen.add(question["stable_key"])
-        attempt = submit_checkpoint(app, session_id, question, answers, f"e6-checkpoint-fail-{index}")
+        wrong = {part: _wrong(answer) for part, answer in answers.items()}
+        attempt = submit_checkpoint(
+            app, session_id, question, wrong, f"{module_code}-checkpoint-fail-{index}"
+        )
         assert attempt.status_code == 200, attempt.text
     assert attempt.json()["session"]["score"] == 0
     assert attempt.json()["session"]["passed"] is False
 
-    retake = create_checkpoint(app, "e6-checkpoint-retake", module_code="E6")
+    retake = create_checkpoint(app, f"{module_code}-checkpoint-retake", module_code=module_code)
     assert retake.status_code == 201, retake.text
-    assert retake.json()["form_key"] == "english-checkpoint-e6-planning-b-v1"
+    assert retake.json()["form_key"] == f"english-checkpoint-{FORM_SLUGS[module_code]}-b-v1"
     retry_id = retake.json()["session_id"]
-    groups = [
-        ("ex-l1-011", {"1": "D", "2": "A", "3": "A"}),
-        ("ex-l4-107", {"1": "A"}),
-        ("ex-l5-607", {"1": "C"}),
-    ]
-    for key, answers in groups:
+    for key, answers in retake_groups:
         question = request(
             app, "GET", f"/api/v1/english/checkpoint-sessions/{retry_id}/next"
         ).json()["question"]
         assert question["stable_key"] == key
         assert key not in seen
-        attempt = submit_checkpoint(app, retry_id, question, answers, f"e6-checkpoint-retry-{key}")
+        attempt = submit_checkpoint(
+            app, retry_id, question, answers, f"{module_code}-checkpoint-retry-{key}"
+        )
         assert attempt.status_code == 200, attempt.text
     assert attempt.json()["session"]["passed"] is True
 
@@ -3206,14 +3242,14 @@ def test_e5_7_two_passage_group_is_learner_safe_and_marks_exactly():
 
 
 ESSAY_WRITING_LESSONS = [
-    ("e6-lesson-01", "E6.1", "What is the question asking?", 2, ["ex-l1-101", "ex-l1-102", "ex-l1-103", "ex-l1-104"], "CCCB"),
+    ("e6-lesson-01", "E6.1", "What is the question asking?", 3, ["ex-l1-101", "ex-l1-102", "ex-l1-103", "ex-l1-104"], "CCCB"),
     ("e6-lesson-02", "E6.2", "Where do ideas come from?", 2, ["ex-l2-101", "ex-l2-102", "ex-l2-103", "ex-l2-104"], "CBDC"),
     ("e6-lesson-03", "E6.3", "Put your thoughts in order", 4, ["ex-l3-101", "ex-l3-102", "ex-l3-103", "ex-l3-104"], "BCDB"),
-    ("e6-lesson-04", "E6.4", "Explain your point", 4, ["ex-l4-101", "ex-l4-102", "ex-l4-103", "ex-l4-104"], "BBCB"),
-    ("e6-lesson-05", "E6.5", "Weigh two views", 4, ["ex-l5-101", "ex-l5-102", "ex-l5-103", "ex-l5-104"], "CBCB"),
-    ("e6-lesson-06", "E6.6", "Build the whole essay", 3, ["ex-l5-601", "ex-l5-602", "ex-l5-603", "ex-l5-604"], "CCCB"),
-    ("e6-lesson-07", "E6.7", "Make a moment come alive", 3, ["ex-l5-701", "ex-l5-702", "ex-l5-703", "ex-l5-704"], "CBCB"),
-    ("e6-lesson-08", "E6.8", "Revise and write independently", 1, ["ex-l5-801", "ex-l5-802", "ex-l5-803", "ex-l5-804"], "BCCB"),
+    ("e6-lesson-04", "E7.1", "Explain your point", 5, ["ex-l4-101", "ex-l4-102", "ex-l4-103", "ex-l4-104"], "BBCB"),
+    ("e6-lesson-05", "E7.2", "Weigh two views", 5, ["ex-l5-101", "ex-l5-102", "ex-l5-103", "ex-l5-104"], "CBCB"),
+    ("e6-lesson-06", "E7.3", "Build the whole essay", 4, ["ex-l5-601", "ex-l5-602", "ex-l5-603", "ex-l5-604"], "CCCB"),
+    ("e6-lesson-07", "E9.1", "Make a moment come alive", 4, ["ex-l5-701", "ex-l5-702", "ex-l5-703", "ex-l5-704"], "CBCB"),
+    ("e6-lesson-08", "E9.2", "Revise and write independently", 2, ["ex-l5-801", "ex-l5-802", "ex-l5-803", "ex-l5-804"], "BCCB"),
 ]
 
 
@@ -3229,7 +3265,8 @@ def test_essay_writing_lessons_are_learner_safe_and_mark_exactly(
 
     assert lesson.status_code == 200, lesson.text
     assert lesson.json()["lesson_code"] == lesson_code
-    assert lesson.json()["outcome_code"] == "EW" + lesson_code[1:]
+    # The chapters kept their EW6 outcomes when they moved to E7 and E9 (2 Jan 2027).
+    assert lesson.json()["outcome_code"] == f"EW6.{int(lesson_key[-2:])}"
     assert lesson.json()["title"] == title
     assert lesson.json()["revision"] == revision
     assert len(lesson.json()["sections"]) == 7
