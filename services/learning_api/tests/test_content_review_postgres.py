@@ -67,7 +67,7 @@ def _bulk_target(item: dict):
 
 @pytest.mark.postgres
 def test_reviews_are_separated_safe_append_only_and_invalidate_old_release_requests(
-    unpublished_content,
+    draft_content,
 ):
     url = os.getenv("TEST_DATABASE_URL")
     if not url:
@@ -83,7 +83,8 @@ def test_reviews_are_separated_safe_append_only_and_invalidate_old_release_reque
         str(academic_admin_id), "academic_admin", academic_email
     )
     repository = PostgresBetaOperationsRepository(url)
-    catalogue = CourseCatalogue(unpublished_content, allow_drafts=True)
+    # The real content is published; this walks review and publication from unreviewed drafts.
+    catalogue = CourseCatalogue(draft_content, allow_drafts=True)
 
     with psycopg.connect(url) as connection:
         connection.execute("truncate content_lifecycle_requests, content_review_records")
@@ -362,8 +363,7 @@ def test_reviews_are_separated_safe_append_only_and_invalidate_old_release_reque
         limit=100,
         offset=0,
     )["items"]
-    # No lesson is authored as "reviewed" any more: the three Sec 1 ratio lessons were
-    # rewritten in December 2026 and went back to draft for re-approval.
+    # Every item in the draft copy is an unreviewed draft, so nothing is authored as "reviewed".
     assert reviewed_source == []
     for reviewed_item in reviewed_source:
         record_review(

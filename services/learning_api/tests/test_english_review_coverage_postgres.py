@@ -19,17 +19,25 @@ from learning_api.content_review import (
     verify_release_workflow,
 )
 from learning_api.content_review_contracts import CreateLifecycleRequest, RecordContentReviewRequest
+from learning_api.course_catalogue import CourseCatalogue
 from learning_api.identity import AuthenticatedLearner
 
 pytestmark = pytest.mark.postgres
+
+
+@pytest.fixture(scope="module")
+def draft_catalogue(draft_content):
+    """The real English content is published; review and publication start from drafts."""
+    return CourseCatalogue(draft_content, allow_drafts=True)
 
 
 @pytest.mark.parametrize(
     "kind", ["english_assessment_form", "english_essay_prompt", "english_essay_rubric"]
 )
 def test_new_kinds_require_both_reviews_and_stale_dependencies_invalidate_requests(
-    database, catalogue, kind
+    database, draft_catalogue, kind
 ):
+    catalogue = draft_catalogue
     admins = {}
     with psycopg.connect(database) as connection:
         for role in ("academic_admin", "content_admin"):

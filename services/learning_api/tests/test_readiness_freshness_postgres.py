@@ -42,7 +42,7 @@ def test_warm_readiness_checks_database_again_after_each_drift(database, drift):
     assert get().status_code == 200
     mutations = {
         "math_hash": "update math_question_versions set content_sha256=repeat('0',64) where question_id=(select id from math_questions where stable_key='n1-l1-01')",
-        "english_status": "update english_objective_questions set status='published' where stable_key='ev-l1-001'",
+        "english_status": "update english_objective_questions set status='draft' where stable_key='ev-l1-001'",
         "passage_revision": "update english_passage_versions set revision=revision+100 where id=(select id from english_passage_versions order by id limit 1)",
         "review_constraint": "alter table content_review_records drop constraint content_review_records_item_kind_check",
         "answer_acl": "grant select on english_diagnostic_attempts to authenticated",

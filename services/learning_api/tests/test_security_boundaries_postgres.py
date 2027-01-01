@@ -166,6 +166,9 @@ def test_question_diagram_requires_publication_owned_assignment_and_matching_rev
     app, owner, other, reviewer = application(security_db, catalogue)
     key, asset_key = "g2-l1-501", "g2-l1-501-diagram"
     path = f"/api/v1/content-assets/question/{key}/{asset_key}"
+    # The real question is published; this proves a draft stays hidden until it is.
+    with psycopg.connect(security_db) as connection:
+        connection.execute("update math_questions set status='draft' where stable_key=%s", (key,))
     assert request(app, path, None).status_code == 401
     assert request(app, path).status_code == 404
     assert request(app, path, "reviewer").status_code == 200
@@ -349,6 +352,17 @@ def test_diagnostic_diagram_only_visible_in_owners_active_form(security_db, cata
 def test_lesson_diagram_needs_published_pinned_enrolment_and_matching_asset(security_db, catalogue):
     app, owner, other, reviewer = application(security_db, catalogue)
     path = "/api/v1/content-assets/lesson/g2-lesson-01/g2-lesson-01-diagram"
+    # The real course and lesson are published; start from drafts to prove both are needed.
+    with psycopg.connect(security_db) as connection:
+        connection.execute(
+            "update course_versions set status='draft' "
+            "where id in(select course_version_id from course_enrolments where student_id=%s)",
+            (owner,),
+        )
+        connection.execute(
+            "update lesson_versions set status='draft' "
+            "where lesson_id=(select id from course_lessons where lesson_key='g2-lesson-01')",
+        )
     assert request(app, path).status_code == 404
     with psycopg.connect(security_db) as connection:
         connection.execute(
