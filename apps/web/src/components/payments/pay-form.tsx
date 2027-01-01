@@ -23,6 +23,11 @@ import {
 
 import { QrisSvg, useQrisDrawing } from "./qris-code";
 
+/** The first campaign link this family came from, if campaign tags are on. */
+function firstTouch() {
+  return campaignTagsEnabled() ? readFirstTouch(browserStorage(), Date.now()) : null;
+}
+
 /** Where the parent's private status link points. The token stays in the fragment, so no server logs it. */
 export function statusLink(token: string): string {
   return `/pay/status#t=${encodeURIComponent(token)}`;
@@ -251,7 +256,7 @@ export function PayForm({ onSubmitted, choice, lang: initialLang = "en" }: {
       trackEvent(
         "payment_started",
         { plan: plan.kind, method: options?.overseas_details && overseas ? "overseas_transfer" : (options?.payment_method ?? "qris") },
-        campaignTagsEnabled() ? readFirstTouch(browserStorage(), Date.now()) : null,
+        firstTouch(),
       );
       if (onSubmitted) onSubmitted(result);
       else window.location.assign(statusLink(result.status_token));
