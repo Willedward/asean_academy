@@ -1,5 +1,6 @@
 import { spawnSync } from "node:child_process";
 import { expect, test, type Page, type TestInfo } from "@playwright/test";
+import { waitForOnboardingForm } from "./support/onboarding";
 
 const e2eSecret = "asean-academy-local-e2e-secret-2026-only";
 
@@ -43,6 +44,7 @@ async function onboard(
   await expect(
     page.getByRole("heading", { name: "Activate student access" }),
   ).toBeVisible();
+  await waitForOnboardingForm(page);
   await page
     .getByLabel("Name shown in the academy")
     .fill(identity === identities.studentA ? "Student A" : "Student B");
@@ -106,6 +108,7 @@ test.describe.serial("authenticated beta journeys", () => {
 
     await authenticate(page, identities.studentA);
     await page.goto("/onboarding");
+    await waitForOnboardingForm(page);
     await page.getByLabel("Name shown in the academy").fill("Student A");
     await page
       .getByLabel("Beta invitation code")

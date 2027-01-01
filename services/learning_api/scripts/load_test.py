@@ -428,6 +428,13 @@ async def simulate(args) -> None:
     limits = httpx.Limits(max_connections=args.students, max_keepalive_connections=args.students)
     async with httpx.AsyncClient(base_url=args.target, timeout=args.timeout, limits=limits,
                                  headers={"User-Agent": "nextscholar-load-test/1"}) as client:
+        # Untimed warm-up. A test-mode API loads the content reports (about 6 s) on its first
+        # learner request; hosted APIs do it at start-up, so timing it would skew p95 locally.
+        try:
+            await client.get("/api/v1/learning-home", headers={"Authorization": f"Bearer {token_for[0]}"},
+                             timeout=max(args.timeout, 60))
+        except httpx.HTTPError:
+            pass
         started = time.monotonic()
         deadline = started + args.duration
         students = [Student(i, token_for[i], client, stats, args, answers) for i in range(args.students)]

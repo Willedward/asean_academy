@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 import { e2eSecret } from "./support/sec3-entry";
+import { waitForOnboardingForm } from "./support/onboarding";
 
 test.skip(
   process.env.E2E_LIVING_ISLANDS_UI !== "default",
@@ -19,6 +20,7 @@ test("every old way in opens the new design", async ({ page }) => {
   });
   expect(signIn.status()).toBe(200);
   await page.goto("/onboarding");
+  await waitForOnboardingForm(page);
   await page.getByLabel("Name shown in the academy").fill("Default Tester");
   await page
     .getByLabel("Beta invitation code")

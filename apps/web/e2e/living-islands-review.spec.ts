@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 import { authoredQuestion, correctAnswers, currentQuestion, e2eSecret } from "./support/sec3-entry";
+import { waitForOnboardingForm } from "./support/onboarding";
 
 /* Living Islands port, slice 3b: the Try again list on the real review queue.
    seed_e2e.py gives this learner one N1 Give up that fell due an hour ago (the
@@ -29,6 +30,7 @@ test("a due review shows on Try again with its reason and step, is answered in t
   });
   expect(signIn.status()).toBe(200);
   await page.goto("/onboarding");
+  await waitForOnboardingForm(page);
   await page.getByLabel("Name shown in the academy").fill(learner.displayName);
   await page.getByLabel("Beta invitation code").fill(learner.code);
   await page.getByRole("button", { name: "Join the beta course" }).click();

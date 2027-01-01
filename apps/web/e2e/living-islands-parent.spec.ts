@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 import { e2eSecret } from "./support/sec3-entry";
+import { waitForOnboardingForm } from "./support/onboarding";
 
 /* Parent accounts: the child shares a one-time code, the parent links with their own sign-in, sees progress,
    changes a consent switch, downloads the data and requests deletion; staff see the request.
@@ -26,6 +27,7 @@ test("a parent links with the child's code, manages consent and requests deletio
   await expect(page).toHaveURL(/\/login\?next=/);
   await signIn(page, child);
   await page.goto("/onboarding");
+  await waitForOnboardingForm(page);
   await page.getByLabel("Name shown in the academy").fill("Dimas Parent Test");
   await page.getByLabel("Beta invitation code").fill(child.code);
   await page.getByRole("button", { name: "Join the beta course" }).click();

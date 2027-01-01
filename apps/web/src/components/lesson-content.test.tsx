@@ -4,6 +4,7 @@ import {
   render,
   screen,
   waitFor,
+  within,
 } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
@@ -14,6 +15,15 @@ import type {
 } from "@/lib/api/progress";
 
 import { LessonContent, type LessonContentApi } from "./lesson-content";
+
+/* The fixture renders all 21 sections (KaTeX included); role queries over the
+   whole page took most of the test's time and crossed vitest's 5 s timeout when
+   the full suite ran in parallel. Each query is scoped to the one section it is about. */
+function sectionArticle(stableKey: string) {
+  const article = document.getElementById(stableKey);
+  if (!article) throw new Error(`section ${stableKey} is not rendered`);
+  return within(article);
+}
 
 const initialProgress: LessonSectionProgressResponse = {
   lesson_key: "n1-lesson-01",
@@ -69,11 +79,11 @@ describe("LessonContent", () => {
       expect(api.getProgress).toHaveBeenCalledWith("n1-lesson-01"),
     );
 
-    const firstCompletionButton = screen
-      .getAllByRole("button", { name: "Mark section complete" })
-      .at(0);
-    expect(firstCompletionButton).toBeDefined();
-    fireEvent.click(firstCompletionButton!);
+    fireEvent.click(
+      sectionArticle("n1-01-key-ideas").getByRole("button", {
+        name: "Mark section complete",
+      }),
+    );
     await waitFor(() =>
       expect(api.setCompletion).toHaveBeenCalledWith(
         "n1-lesson-01",
@@ -82,12 +92,11 @@ describe("LessonContent", () => {
       ),
     );
 
-    fireEvent.change(screen.getAllByLabelText("Your answer")[0]!, {
+    const primesCheck = sectionArticle("n1-01-check-primes");
+    fireEvent.change(primesCheck.getByLabelText("Your answer"), {
       target: { value: "4" },
     });
-    fireEvent.click(
-      screen.getAllByRole("button", { name: "Check answer" })[0]!,
-    );
+    fireEvent.click(primesCheck.getByRole("button", { name: "Check answer" }));
 
     await waitFor(() =>
       expect(api.checkRecall).toHaveBeenCalledWith(
@@ -97,7 +106,7 @@ describe("LessonContent", () => {
       ),
     );
     expect(
-      await screen.findByText("Correct", { selector: "p" }),
+      await primesCheck.findByText("Correct", { selector: "p" }),
     ).toBeInTheDocument();
     expect(screen.getByText("2 of 21 sections complete")).toBeInTheDocument();
   });
@@ -122,18 +131,19 @@ describe("LessonContent", () => {
       />,
     );
 
-    fireEvent.change(screen.getAllByLabelText("Your answer")[0]!, {
+    const primesCheck = sectionArticle("n1-01-check-primes");
+    fireEvent.change(primesCheck.getByLabelText("Your answer"), {
       target: { value: "5" },
     });
-    fireEvent.click(
-      screen.getAllByRole("button", { name: "Check answer" })[0]!,
-    );
+    fireEvent.click(primesCheck.getByRole("button", { name: "Check answer" }));
 
     expect(
-      await screen.findByText(
+      await primesCheck.findByText(
         "That answer is not correct yet. Check your working and try again.",
       ),
     ).toBeInTheDocument();
-    expect(screen.getByRole("status")).not.toHaveTextContent(/prime factors/);
+    expect(primesCheck.getByRole("status")).not.toHaveTextContent(
+      /prime factors/,
+    );
   });
 });

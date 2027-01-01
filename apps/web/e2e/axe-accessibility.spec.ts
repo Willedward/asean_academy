@@ -6,6 +6,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
 import { e2eSecret } from "./support/sec3-entry";
+import { waitForOnboardingForm } from "./support/onboarding";
 
 /* Automatic accessibility check (axe-core, WCAG 2.0/2.1 A and AA rules) on the main public, learner,
    parent and administrator pages, at phone and desktop width.
@@ -177,6 +178,7 @@ test.describe("automatic accessibility check (axe)", () => {
     await signIn(page, learner);
     /* the onboarding form, before this spec's own learner joins */
     await check(page, "learner", [goto("/onboarding")]);
+    await waitForOnboardingForm(page);
     await page.getByLabel("Name shown in the academy").fill(learner.displayName);
     await page.getByLabel("Beta invitation code").fill(learner.code);
     await page.getByRole("button", { name: "Join the beta course" }).click();

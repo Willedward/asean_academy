@@ -8,6 +8,7 @@ import {
   WRONG_NUMERIC_ANSWER,
   type NextQuestion,
 } from "./support/sec3-entry";
+import { waitForOnboardingForm } from "./support/onboarding";
 
 /* Living Islands port, slice 3a: a practice paper in the new UI on a real
    session. The server serves one question at a time and marks every Check;
@@ -64,6 +65,7 @@ test("a learner works through a practice paper in the new UI: wrong, hint, right
   });
   expect(signIn.status()).toBe(200);
   await page.goto("/onboarding");
+  await waitForOnboardingForm(page);
   await page.getByLabel("Name shown in the academy").fill(learner.displayName);
   await page.getByLabel("Beta invitation code").fill(learner.code);
   await page.getByRole("button", { name: "Join the beta course" }).click();

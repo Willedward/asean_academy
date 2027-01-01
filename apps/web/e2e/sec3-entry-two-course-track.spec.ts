@@ -19,6 +19,7 @@ import {
   submitAnswer,
   waitForQuestion,
 } from "./support/sec3-entry";
+import { waitForOnboardingForm } from "./support/onboarding";
 
 const learner = sec3Learners.twoCourse;
 const sec1Title = "ASEAN Scholarship Mathematics — Level 1";
@@ -103,6 +104,7 @@ test.describe.serial("Sec 3-entry two-course track", () => {
       learner.sec2Code,
       { timeout: 5_000 },
     );
+    await waitForOnboardingForm(page);
     await page
       .getByLabel("Name shown in the academy")
       .fill(learner.displayName);

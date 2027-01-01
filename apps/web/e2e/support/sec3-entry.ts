@@ -11,6 +11,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { expect, type APIResponse, type Page } from "@playwright/test";
+import { waitForOnboardingForm } from "./onboarding";
 
 export const e2eSecret = "asean-academy-local-e2e-secret-2026-only";
 
@@ -68,6 +69,7 @@ export async function authenticate(page: Page, learner: Sec3Learner) {
 export async function onboardToSec1(page: Page, learner: Sec3Learner) {
   await authenticate(page, learner);
   await page.goto("/onboarding");
+  await waitForOnboardingForm(page);
   await page.getByLabel("Name shown in the academy").fill(learner.displayName);
   await page.getByLabel("Beta invitation code").fill(learner.sec1Code);
   await page.getByRole("button", { name: "Join the beta course" }).click();
