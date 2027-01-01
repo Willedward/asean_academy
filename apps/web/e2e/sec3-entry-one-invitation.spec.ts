@@ -5,6 +5,7 @@
 import { expect, test } from "@playwright/test";
 
 import { apiGet, authenticate, sec3Learners } from "./support/sec3-entry";
+import { waitForOnboardingForm } from "./support/onboarding";
 
 const learner = sec3Learners.oneInvitation;
 
@@ -18,6 +19,7 @@ test("one Sec 3-entry invitation opens both Mathematics courses", async ({
 }) => {
   await authenticate(page, learner);
   await page.goto(`/onboarding?code=${learner.sec1Code}`);
+  await waitForOnboardingForm(page);
   await page.getByLabel("Name shown in the academy").fill(learner.displayName);
   await page.getByRole("button", { name: "Join the beta course" }).click();
   await page.waitForURL("**/home/readiness");

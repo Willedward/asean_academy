@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 import { e2eSecret } from "./support/sec3-entry";
+import { waitForOnboardingForm } from "./support/onboarding";
 
 /* Living Islands port, slice 10: the timed GAT test on the synthetic routes.
    Real learners never see it. This spec owns the enrolled learner below
@@ -32,6 +33,7 @@ test("a timed GAT test keeps its deadline and answers across a reload, recovers,
   });
   expect(signIn.status()).toBe(200);
   await page.goto("/onboarding");
+  await waitForOnboardingForm(page);
   await page.getByLabel("Name shown in the academy").fill(learner.displayName);
   await page.getByLabel("Beta invitation code").fill(learner.code);
   await page.getByRole("button", { name: "Join the beta course" }).click();

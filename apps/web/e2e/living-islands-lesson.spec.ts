@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 import { e2eSecret } from "./support/sec3-entry";
+import { waitForOnboardingForm } from "./support/onboarding";
 
 /* Living Islands port, slice 2: a maths lesson in the new UI on real data.
    Section progress and "Check yourself" are saved and marked by the server.
@@ -27,6 +28,7 @@ test("a learner opens a lesson from the map, saves progress, checks an answer an
   });
   expect(signIn.status()).toBe(200);
   await page.goto("/onboarding");
+  await waitForOnboardingForm(page);
   await page.getByLabel("Name shown in the academy").fill(learner.displayName);
   await page.getByLabel("Beta invitation code").fill(learner.code);
   await page.getByRole("button", { name: "Join the beta course" }).click();

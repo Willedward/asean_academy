@@ -10,6 +10,7 @@ import {
   correctAnswers,
   sec3Learners,
 } from "./support/sec3-entry";
+import { waitForOnboardingForm } from "./support/onboarding";
 
 const learner = sec3Learners.diagnostic;
 
@@ -23,6 +24,7 @@ test("a two-course learner completes one cross-year readiness check", async ({
 }) => {
   await authenticate(page, learner);
   await page.goto(`/onboarding?code=${learner.sec1Code}`);
+  await waitForOnboardingForm(page);
   await page.getByLabel("Name shown in the academy").fill(learner.displayName);
   await page.getByRole("button", { name: "Join the beta course" }).click();
   await page.waitForURL("**/home/readiness");

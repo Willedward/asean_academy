@@ -2,6 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 import { answer, rightAnswers } from "./support/english";
 import { e2eSecret } from "./support/sec3-entry";
+import { waitForOnboardingForm } from "./support/onboarding";
 
 /* Living Islands port, slice 7b: an English checkpoint from the harbour, and
    the English readiness check. The server gives one question at a time and
@@ -85,6 +86,7 @@ test("a learner passes an English checkpoint and takes the readiness check", asy
   });
   expect(signIn.status()).toBe(200);
   await page.goto("/onboarding");
+  await waitForOnboardingForm(page);
   await page.getByLabel("Name shown in the academy").fill(learner.displayName);
   await page.getByLabel("Beta invitation code").fill(learner.code);
   await page.getByRole("button", { name: "Join the beta course" }).click();

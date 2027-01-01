@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 import { e2eSecret } from "./support/sec3-entry";
+import { waitForOnboardingForm } from "./support/onboarding";
 
 /* Living Islands port, slice 1: the map runs on the signed-in learner's own
    profile and course progress, behind the flag, sign-in and enrolment.
@@ -31,8 +32,10 @@ test("an enrolled learner's map shows their own progress and opens their real fi
   /* Signed in but not enrolled: the app asks for the invitation first. */
   await page.goto("/home");
   await expect(page).toHaveURL(/\/onboarding/);
+  await waitForOnboardingForm(page);
   await page.getByLabel("Name shown in the academy").fill(learner.displayName);
   await page.getByLabel("Beta invitation code").fill(learner.code);
+  await expect(page.getByLabel("Name shown in the academy")).toHaveValue(learner.displayName);
   await page.getByRole("button", { name: "Join the beta course" }).click();
   await page.waitForURL("**/home/readiness");
 

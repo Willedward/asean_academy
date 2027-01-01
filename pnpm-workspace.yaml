@@ -21,5 +21,11 @@ minimumReleaseAgeExclude:
   - eslint-config-next@16.3.6
   - next@16.3.6
 
+# Security patches for transitive dependencies (pnpm audit --prod, 1 Jan 2027).
+# vite only arrives as an auto-installed peer of @sentry/cloudflare and vitest.
+overrides:
+  'source-map-js@<1.2.2': 1.2.4
+  'vite@>=8.3.0 <8.3.7': 8.3.8
+
 onlyBuiltDependencies:
   - sharp
