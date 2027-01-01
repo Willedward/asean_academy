@@ -434,17 +434,6 @@ class PostgresPracticeEngine:
         difficulty_counts = dict.fromkeys(DIFFICULTY_LEVELS, 0)
         for row in assigned_rows:
             difficulty_counts[row["difficulty"]] += 1
-        progress_rows = connection.execute(
-            """
-            select questions.stable_key, progress.state::text as state,
-                   progress.last_attempted_at
-            from question_progress progress
-            join math_questions questions on questions.id = progress.question_id
-            where progress.student_id = %s
-            """,
-            (self.learner_id,),
-        ).fetchall()
-        progress = {row["stable_key"]: row for row in progress_rows}
         scope = session["scope"]
         candidates = [
             question
@@ -460,6 +449,20 @@ class PostgresPracticeEngine:
             by_key = {question.stable_key: question for question in candidates}
             selected = next(by_key[key] for key in scope["question_keys"] if key in by_key)
             return selected, scope.get("selection_reason", "configured_lesson_pool")
+        # Only the candidates' progress: the learner's whole history grows with every question
+        # they ever answered, and this runs for every question served.
+        progress_rows = connection.execute(
+            """
+            select questions.stable_key, progress.state::text as state,
+                   progress.last_attempted_at
+            from question_progress progress
+            join math_questions questions on questions.id = progress.question_id
+            where progress.student_id = %s
+              and questions.stable_key = any(%s)
+            """,
+            (self.learner_id, [question.stable_key for question in candidates]),
+        ).fetchall()
+        progress = {row["stable_key"]: row for row in progress_rows}
         ranked = []
         for question in candidates:
             state = progress.get(question.stable_key)
