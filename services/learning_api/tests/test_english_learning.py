@@ -3208,11 +3208,11 @@ def test_e5_7_two_passage_group_is_learner_safe_and_marks_exactly():
 ESSAY_WRITING_LESSONS = [
     ("e6-lesson-01", "E6.1", "What is the question asking?", 2, ["ex-l1-101", "ex-l1-102", "ex-l1-103", "ex-l1-104"], "CCCB"),
     ("e6-lesson-02", "E6.2", "Where do ideas come from?", 2, ["ex-l2-101", "ex-l2-102", "ex-l2-103", "ex-l2-104"], "CBDC"),
-    ("e6-lesson-03", "E6.3", "Put your thoughts in order", 3, ["ex-l3-101", "ex-l3-102", "ex-l3-103", "ex-l3-104"], "BCDB"),
-    ("e6-lesson-04", "E6.4", "Explain your point", 3, ["ex-l4-101", "ex-l4-102", "ex-l4-103", "ex-l4-104"], "BBCB"),
-    ("e6-lesson-05", "E6.5", "Weigh two views", 3, ["ex-l5-101", "ex-l5-102", "ex-l5-103", "ex-l5-104"], "CBCB"),
-    ("e6-lesson-06", "E6.6", "Build the whole essay", 2, ["ex-l5-601", "ex-l5-602", "ex-l5-603", "ex-l5-604"], "CCCB"),
-    ("e6-lesson-07", "E6.7", "Make a moment come alive", 2, ["ex-l5-701", "ex-l5-702", "ex-l5-703", "ex-l5-704"], "CBCB"),
+    ("e6-lesson-03", "E6.3", "Put your thoughts in order", 4, ["ex-l3-101", "ex-l3-102", "ex-l3-103", "ex-l3-104"], "BCDB"),
+    ("e6-lesson-04", "E6.4", "Explain your point", 4, ["ex-l4-101", "ex-l4-102", "ex-l4-103", "ex-l4-104"], "BBCB"),
+    ("e6-lesson-05", "E6.5", "Weigh two views", 4, ["ex-l5-101", "ex-l5-102", "ex-l5-103", "ex-l5-104"], "CBCB"),
+    ("e6-lesson-06", "E6.6", "Build the whole essay", 3, ["ex-l5-601", "ex-l5-602", "ex-l5-603", "ex-l5-604"], "CCCB"),
+    ("e6-lesson-07", "E6.7", "Make a moment come alive", 3, ["ex-l5-701", "ex-l5-702", "ex-l5-703", "ex-l5-704"], "CBCB"),
     ("e6-lesson-08", "E6.8", "Revise and write independently", 1, ["ex-l5-801", "ex-l5-802", "ex-l5-803", "ex-l5-804"], "BCCB"),
 ]
 

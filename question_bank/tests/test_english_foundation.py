@@ -2975,8 +2975,8 @@ RETIRED_ESSAY_QUESTIONS = {
 
 # Chapters 3-7 went up one revision when the "Fix this paragraph" practice tasks were added (31 Dec 2026).
 ESSAY_WRITING_REVISIONS = {
-    "e6-lesson-01": 2, "e6-lesson-02": 2, "e6-lesson-03": 3, "e6-lesson-04": 3,
-    "e6-lesson-05": 3, "e6-lesson-06": 2, "e6-lesson-07": 2, "e6-lesson-08": 1,
+    "e6-lesson-01": 2, "e6-lesson-02": 2, "e6-lesson-03": 4, "e6-lesson-04": 4,
+    "e6-lesson-05": 4, "e6-lesson-06": 3, "e6-lesson-07": 3, "e6-lesson-08": 1,
 }
 
 
@@ -2993,7 +2993,8 @@ def test_essay_writing_island_has_eight_chapters_with_four_question_exit_tickets
     for key, exit_keys in ESSAY_WRITING_EXIT_TICKETS.items():
         lesson = lessons[key]
         assert lesson.revision == ESSAY_WRITING_REVISIONS[key]
-        assert lesson.status == "published"
+        # Chapters 3-7 went back to draft on 1 Jan 2027 for the task-box wording change.
+        assert lesson.status == ("draft" if "e6-lesson-03" <= key <= "e6-lesson-07" else "published")
         assert 25 <= lesson.estimated_minutes <= 35
         assert lesson.sections[-1].question_keys == exit_keys
         assert [k for s in lesson.sections[:-1] for k in s.question_keys] == []
