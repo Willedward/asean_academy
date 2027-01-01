@@ -16,7 +16,7 @@ What it never sends (children use this app):
 
 The rules live in `apps/web/src/lib/monitoring/scrub.ts` and `services/learning_api/src/learning_api/error_reports.py`, each with tests that feed in a child's name, email, essay, answer and WhatsApp number and check none of them comes out.
 
-In the browser, reports are sent from parent and public pages (the same list as the Umami stats) and, on the learner side, only after the learner opts in (browser key `ns-error-reports` = `on`; see `browserReportsAllowed` in `apps/web/src/lib/monitoring/sentry-options.ts`). There is no opt-in switch in Settings yet, so learner pages send nothing for now.
+In the browser, reports are sent from parent and public pages (the same list as the Umami stats) and, on the learner side, only after the learner opts in (browser key `ns-error-reports` = `on`; see `browserReportsAllowed` in `apps/web/src/lib/monitoring/sentry-options.ts`). There is no opt-in switch in Settings yet, so learner pages send nothing for now. Note: the web server falls back to `NEXT_PUBLIC_SENTRY_DSN` when `SENTRY_DSN` is not set, so setting only the browser DSN turns on server reports too.
 
 When it is off, the browser downloads nothing extra. When it is on, the browser loads a small Sentry file (about 34 KB gzipped) after the page starts.
 

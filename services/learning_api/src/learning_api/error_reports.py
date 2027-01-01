@@ -27,7 +27,12 @@ _PHONE = re.compile(r"\+?\d[\d\s().-]{6,}\d")
 _MAX_TEXT = 300
 
 
+_DB_DETAIL = re.compile(r"\n?\s*(DETAIL|HINT|CONTEXT):.*", re.DOTALL)
+
+
 def scrub_text(value: str) -> str:
+    # Database errors (psycopg) can carry row values after DETAIL:, such as a child's name: drop them.
+    value = _DB_DETAIL.sub(" [details removed]", value)
     masked = _PHONE.sub("[number]", _TOKEN.sub("[token]", _EMAIL.sub("[email]", value)))
     return masked if len(masked) <= _MAX_TEXT else masked[:_MAX_TEXT] + "…"
 

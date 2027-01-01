@@ -121,3 +121,12 @@ def test_on_with_dsn_uses_strict_settings(monkeypatch) -> None:
     assert calls["traces_sample_rate"] is None
     assert calls["sample_rate"] == 1.0
     assert calls["before_send"] is error_reports.scrub_event
+
+
+def test_database_error_details_are_dropped():
+    from learning_api.error_reports import scrub_text
+
+    raw = 'duplicate key value violates unique constraint "profiles_pkey"\nDETAIL:  Key (display_name)=(Putri Ayu) already exists.'
+    cleaned = scrub_text(raw)
+    assert "Putri" not in cleaned
+    assert cleaned.startswith("duplicate key value violates unique constraint")
