@@ -2,6 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 import { answer, rightAnswers } from "./support/english";
 import { e2eSecret } from "./support/sec3-entry";
+import { waitForOnboardingForm } from "./support/onboarding";
 
 /* Living Islands port, slice 8: an essay from draft to self-review, and an
    English mock from locked to finished. The essay is handed in once and
@@ -58,6 +59,7 @@ test("a learner hands in and reviews an essay, then takes an English mock", asyn
   });
   expect(signIn.status()).toBe(200);
   await page.goto("/onboarding");
+  await waitForOnboardingForm(page);
   await page.getByLabel("Name shown in the academy").fill(learner.displayName);
   await page.getByLabel("Beta invitation code").fill(learner.code);
   await page.getByRole("button", { name: "Join the beta course" }).click();

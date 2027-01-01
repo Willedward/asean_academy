@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { expect, test, type Page } from "@playwright/test";
 
 import { e2eSecret } from "./support/sec3-entry";
+import { waitForOnboardingForm } from "./support/onboarding";
 
 /* GAT for enrolled learners: practice by type, a timed set, its result, then a different set.
    Named to run last: it publishes synthetic sets in the disposable database, and from then on every
@@ -48,6 +49,7 @@ test("a learner practises one type, takes a timed set across a reload, and gets 
   });
   expect(signIn.status()).toBe(200);
   await page.goto("/onboarding");
+  await waitForOnboardingForm(page);
   await page.getByLabel("Name shown in the academy").fill(learner.displayName);
   await page.getByLabel("Beta invitation code").fill(learner.code);
   await page.getByRole("button", { name: "Join the beta course" }).click();

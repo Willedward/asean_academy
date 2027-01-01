@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 import { e2eSecret } from "./support/sec3-entry";
+import { waitForOnboardingForm } from "./support/onboarding";
 
 /* Living Islands port, slice 6: Me, Plan and the week row on the learner's own
    data. The hornbill's name and the test month are saved on the server.
@@ -27,6 +28,7 @@ test("Me shows the learner's own progress and keeps saved preferences; Plan open
   });
   expect(signIn.status()).toBe(200);
   await page.goto("/onboarding");
+  await waitForOnboardingForm(page);
   await page.getByLabel("Name shown in the academy").fill(learner.displayName);
   await page.getByLabel("Beta invitation code").fill(learner.code);
   await page.getByRole("button", { name: "Join the beta course" }).click();

@@ -2,6 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 import { INTROS_OFF_KEY } from "../src/living-islands/lib/intro-seen";
 import { correctAnswers, currentQuestion, e2eSecret, isAllNumeric, WRONG_NUMERIC_ANSWER } from "./support/sec3-entry";
+import { waitForOnboardingForm } from "./support/onboarding";
 
 /* Living Islands port, slice 9: question reports and the AI maths tutor (the
    synthetic test provider) in practice, and no tutor in a checkpoint. This
@@ -53,6 +54,7 @@ test("a learner reports a question and asks the tutor in practice; a checkpoint 
   });
   expect(signIn.status()).toBe(200);
   await page.goto("/onboarding");
+  await waitForOnboardingForm(page);
   await page.getByLabel("Name shown in the academy").fill(learner.displayName);
   await page.getByLabel("Beta invitation code").fill(learner.code);
   await page.getByRole("button", { name: "Join the beta course" }).click();

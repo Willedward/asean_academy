@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 
 import { answer } from "./support/english";
 import { e2eSecret } from "./support/sec3-entry";
+import { waitForOnboardingForm } from "./support/onboarding";
 
 /* Living Islands port, slice 7a: the English harbour on real data, from the
    map to a finished practice paper. The server marks every answer; this spec
@@ -28,6 +29,7 @@ test("a learner goes from the English harbour through a lesson to a finished pra
   });
   expect(signIn.status()).toBe(200);
   await page.goto("/onboarding");
+  await waitForOnboardingForm(page);
   await page.getByLabel("Name shown in the academy").fill(learner.displayName);
   await page.getByLabel("Beta invitation code").fill(learner.code);
   await page.getByRole("button", { name: "Join the beta course" }).click();

@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 import { correctAnswers, e2eSecret, WRONG_NUMERIC_ANSWER, isAllNumeric } from "./support/sec3-entry";
+import { waitForOnboardingForm } from "./support/onboarding";
 
 /* Living Islands port, slice 4: an island checkpoint in the new UI on a real
    session. The server marks each answer and decides pass or fail. N1's
@@ -62,6 +63,7 @@ test("a learner takes an island checkpoint from the map, passes it on the server
   });
   expect(signIn.status()).toBe(200);
   await page.goto("/onboarding");
+  await waitForOnboardingForm(page);
   await page.getByLabel("Name shown in the academy").fill(learner.displayName);
   await page.getByLabel("Beta invitation code").fill(learner.code);
   await page.getByRole("button", { name: "Join the beta course" }).click();

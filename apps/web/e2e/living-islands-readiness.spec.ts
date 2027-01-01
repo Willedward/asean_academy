@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 import { apiGet, correctAnswers, e2eSecret } from "./support/sec3-entry";
+import { waitForOnboardingForm } from "./support/onboarding";
 
 /* Living Islands port, slice 5: the readiness check in the new UI on the real
    diagnostic. Answers save as the learner moves on, a reload resumes, the
@@ -33,6 +34,7 @@ test("a learner takes the readiness check in the new UI, resumes after a reload 
   });
   expect(signedIn.status()).toBe(200);
   await page.goto("/onboarding");
+  await waitForOnboardingForm(page);
   await page.getByLabel("Name shown in the academy").fill(learner.displayName);
   await page.getByLabel("Beta invitation code").fill(learner.code);
   await page.getByRole("button", { name: "Join the beta course" }).click();
