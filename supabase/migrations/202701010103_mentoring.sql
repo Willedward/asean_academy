@@ -88,7 +88,7 @@ create index mentoring_packs_student_idx on mentoring_packs(student_id, ends_on 
 create table mentoring_sessions (
     id uuid primary key default gen_random_uuid(),
     student_id uuid not null references auth.users(id) on delete cascade,
-    mentor_id uuid not null references mentors(id) on delete restrict,
+    mentor_id uuid references mentors(id) on delete set null, -- null once the mentor deletes their account
     pack_id uuid not null references mentoring_packs(id) on delete cascade,
     starts_at timestamptz not null,
     minutes smallint not null default 60 check (minutes between 30 and 90),
@@ -115,7 +115,7 @@ create index mentoring_sessions_student_idx on mentoring_sessions(student_id, st
 create table mentoring_reports (
     id uuid primary key default gen_random_uuid(),
     session_id uuid not null unique references mentoring_sessions(id) on delete cascade,
-    mentor_id uuid not null references mentors(id) on delete restrict,
+    mentor_id uuid references mentors(id) on delete set null, -- null once the mentor deletes their account
     student_id uuid not null references auth.users(id) on delete cascade,
     status text not null default 'draft' check (status in ('draft', 'sent')),
     language text not null default 'en' check (language in ('en', 'id')),
@@ -134,7 +134,7 @@ create index mentoring_reports_student_idx on mentoring_reports(student_id, sent
 create table mentoring_homework (
     id uuid primary key default gen_random_uuid(),
     student_id uuid not null references auth.users(id) on delete cascade,
-    mentor_id uuid not null references mentors(id) on delete restrict,
+    mentor_id uuid references mentors(id) on delete set null, -- null once the mentor deletes their account
     session_id uuid references mentoring_sessions(id) on delete set null,
     kind text not null check (kind in ('lesson', 'practice', 'try_again')),
     lesson_key text check (lesson_key is null or length(lesson_key) <= 120),

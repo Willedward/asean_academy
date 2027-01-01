@@ -405,7 +405,7 @@ class MentoringRepository:
         mentor = names.get(str(row["mentor_id"]), {"name": "Mentor"})
         now = self._now()
         out = {
-            "session_id": str(row["id"]), "student_id": str(row["student_id"]), "mentor_id": str(row["mentor_id"]),
+            "session_id": str(row["id"]), "student_id": str(row["student_id"]), "mentor_id": str(row["mentor_id"]) if row["mentor_id"] else None,
             "mentor_name": mentor.get("name", "Mentor"), "starts_at": _iso(row["starts_at"]),
             "minutes": row["minutes"], "kind": row["kind"], "status": row["status"],
             "family_note": row["family_note"], "moved_from": _iso(row.get("moved_from")),
@@ -1082,10 +1082,17 @@ class MentoringRepository:
                                  "There are no sessions left in a pack for that day. The team can add a pack.", 409)
         return min(packs, key=lambda p: p["ends_on"])
 
+    @staticmethod
+    def _lock_child(connection, student_id) -> None:
+        connection.execute("select pg_advisory_xact_lock(hashtextextended(%s, 0))", (f"student:{student_id}",))
+
     def book(self, guardian_id: str, body: BookBody) -> dict:
         starts = rules.as_utc(body.starts_at)
         with self._connect() as connection:
             self._require_link(connection, guardian_id, body.student_id)
+            # Child first, then mentor (the same order everywhere): two bookings for one child with two mentors
+            # must not both spend the last pack session or overlap.
+            self._lock_child(connection, body.student_id)
             connection.execute("select pg_advisory_xact_lock(hashtextextended(%s, 0))", (f"mentor:{body.mentor_id}",))
             mentor = next((m for m in self._bookable_mentors(connection) if m["id"] == body.mentor_id), None)
             if mentor is None or not mentor["taking_bookings"]:
@@ -1130,6 +1137,7 @@ class MentoringRepository:
             check = rules.family_can_change(row["status"], row["starts_at"], self._now())
             if check != "ok":
                 raise MentoringError(f"change_{check}", "Less than 24 hours to go. Ask in your WhatsApp group.", 409)
+            self._lock_child(connection, row["student_id"])
             connection.execute("select pg_advisory_xact_lock(hashtextextended(%s, 0))", (f"mentor:{row['mentor_id']}",))
             mentor = connection.execute("select * from mentors where id = %s", (row["mentor_id"],)).fetchone()
             if starts not in self._free_starts(connection, mentor, row["student_id"], exclude_session=row["id"]):
