@@ -15,6 +15,8 @@ from urllib.parse import quote
 from zoneinfo import ZoneInfo
 
 from .email_sender import EmailError, OutgoingEmail
+from .parent_email_templates import day_names, last_day_names, rupiah
+from .parent_email_templates import render as render_template
 
 LOGGER = logging.getLogger("learning_api.payment_emails")
 
@@ -124,6 +126,29 @@ def send_payment_email(repository, sender, payment_id, kind: EmailKind, web_url:
     return outcome
 
 
-def build_email(to: str, subject_and_body: tuple[str, str]) -> OutgoingEmail:
-    subject, body = subject_and_body
-    return OutgoingEmail(to=to, subject=subject, body=body)
+def receipt_email(
+    *,
+    reference: str,
+    plan_label: str,
+    amount_idr: int,
+    approved_at: datetime,
+    access_ends_at: datetime | None,
+    timezone: str,
+    child_email: str,
+    signin_url: str,
+) -> tuple[str, str, str]:
+    """(subject, text, html) for the approval email, which is the parent's receipt. Bahasa first, then English."""
+    paid_id, paid_en = day_names(approved_at, timezone)
+    until_id, until_en = last_day_names(access_ends_at, timezone) if access_ends_at else ("-", "-")
+    text, page = render_template("payment_receipt", {
+        "reference": reference, "plan_label": plan_label, "amount": rupiah(amount_idr),
+        "paid_on_id": paid_id, "paid_on_en": paid_en, "access_until_id": until_id, "access_until_en": until_en,
+        "child_email": child_email, "signin_url": signin_url,
+        "support_email": SUPPORT_EMAIL,
+    })
+    return f"Pembayaran disetujui / Payment approved: {reference}", text, page
+
+
+def build_email(to: str, content: tuple[str, str] | tuple[str, str, str]) -> OutgoingEmail:
+    subject, body, *rest = content
+    return OutgoingEmail(to=to, subject=subject, body=body, html=rest[0] if rest else None)

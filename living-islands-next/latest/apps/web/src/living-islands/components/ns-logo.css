@@ -1,0 +1,30 @@
+/* The NextScholar logo's colours (components/ns-logo.tsx, 25 Dec 2026). Values from William's brand files
+ * (brand/exports/svg/README.txt): teal #0F3D40, ochre #C87A1E; on dark: paper #FBFAF7, light ochre #E3A44B.
+ *
+ * Light mode: two colours. Dark mode: the brand's own reversed version (symbol-reversed.svg), never a recolour of ours.
+ * A logo inside a part that keeps its light colours in dark mode (--dk: 0%, see dark-extra.css: drawings, phone
+ * mockups) stays two-colour, because the mix uses --dk. The landing (.ns-land) sets --dk: 0% for its pictures but has a
+ * dark page of its own, so its header logo gets the reversed colours by name below. */
+.ns-logo {
+  --ns-logo-ink: #0f3d40;
+  --ns-logo-step: #c87a1e;
+  --ns-logo-word: #0f3d40;
+}
+.ns-logo .ns-logo-word { color: var(--ns-logo-word); }
+
+.ns-logo[data-tone="reversed"] {
+  --ns-logo-ink: #fbfaf7;
+  --ns-logo-step: #e3a44b;
+  --ns-logo-word: #fbfaf7;
+}
+
+:root[data-theme="dark"] .ns-logo:not([data-tone]) {
+  --ns-logo-ink: color-mix(in srgb, #fbfaf7 var(--dk, 100%), #0f3d40);
+  --ns-logo-step: color-mix(in srgb, #e3a44b var(--dk, 100%), #c87a1e);
+  --ns-logo-word: color-mix(in srgb, #fbfaf7 var(--dk, 100%), #0f3d40);
+}
+:root[data-theme="dark"] .ns-land .ns-logo:not([data-tone]):not(.phone *) {
+  --ns-logo-ink: #fbfaf7;
+  --ns-logo-step: #e3a44b;
+  --ns-logo-word: #fbfaf7;
+}

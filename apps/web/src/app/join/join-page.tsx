@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 
 import type { WaitlistRequest, WaitlistResult } from "@/living-islands/api-types";
 import { turnstileToken } from "@/lib/turnstile";
+import { browserStorage, campaignTagsEnabled, readFirstTouch, sourceSlug } from "@/lib/analytics/first-touch";
+import { trackEvent } from "@/lib/analytics/umami";
 import { DeviceContext, useMeasuredDevice } from "@/living-islands/lib/viewport";
 import { InterestPage } from "@/living-islands/screens/misc/interest-page";
 import { FreeLessonContext } from "@/living-islands/screens/misc/interest/free-lesson";
@@ -40,9 +42,45 @@ export async function sendSignUp(req: WaitlistRequest, source?: string): Promise
   }
 }
 
+/** The first campaign link this family came from, if campaign tags are on. */
+function firstTouch() {
+  return campaignTagsEnabled() ? readFirstTouch(browserStorage(), Date.now()) : null;
+}
+
+/** Form field names that may be reported as a form error. Only the name of the field, never its value. */
+const REPORTED_FIELDS = new Set(["name", "whatsapp", "grade", "consent"]);
+
 export function JoinPage({ lang, source, tryLesson = false }: { lang: "en" | "id"; source?: string; tryLesson?: boolean }) {
   const router = useRouter();
   const [box, device] = useMeasuredDevice<HTMLDivElement>();
+  /* Funnel events for the parent stats: form started (once) and which field had an error. */
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    let started = false;
+    const reported = new Set<string>();
+    const onFocus = (event: FocusEvent) => {
+      if (started || !(event.target instanceof Element) || !event.target.closest("#inForm")) return;
+      started = true;
+      trackEvent("join_started", { lang }, firstTouch());
+    };
+    const mo = new MutationObserver((records) => {
+      for (const record of records) {
+        const target = record.target as Element;
+        const field = target.getAttribute("name") ?? "";
+        if (target.getAttribute("aria-invalid") !== "true" || !REPORTED_FIELDS.has(field) || reported.has(field)) continue;
+        if (!target.closest("#inForm")) continue;
+        reported.add(field);
+        trackEvent("join_error", { lang, field }, firstTouch());
+      }
+    });
+    el.addEventListener("focusin", onFocus);
+    mo.observe(el, { subtree: true, attributes: true, attributeFilter: ["aria-invalid"] });
+    return () => {
+      el.removeEventListener("focusin", onFocus);
+      mo.disconnect();
+    };
+  }, [box, lang]);
   useEffect(() => {
     const el = box.current;
     if (!el) return;
@@ -63,7 +101,14 @@ export function JoinPage({ lang, source, tryLesson = false }: { lang: "en" | "id
         <div ref={box} className="li-final li-landing fixed inset-0 overflow-hidden bg-[#fffaf0]">
           <InterestPage
             lang={lang}
-            onJoin={(req) => sendSignUp(req, source)}
+            onJoin={async (req) => {
+              const touch = firstTouch();
+              const result = await sendSignUp(req, source ?? sourceSlug(touch));
+              if (result.status !== "error") {
+                trackEvent("join_completed", { lang, status: result.status, grade: req.grade, who: req.who }, touch);
+              }
+              return result;
+            }}
             onAction={(target) => {
               if (target === "sign-in") router.push("/login");
               // With the free lesson on, the maths-check buttons open it, in the language the page is showing now.

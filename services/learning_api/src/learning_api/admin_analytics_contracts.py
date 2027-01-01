@@ -12,7 +12,7 @@ from .contracts import ApiModel
 
 AdminUserRole = Literal["student", "content_admin", "academic_admin"]
 # Parents link to a child themselves; staff cannot give this role.
-ListedUserRole = Literal["student", "content_admin", "academic_admin", "guardian"]
+ListedUserRole = Literal["student", "content_admin", "academic_admin", "guardian", "mentor"]
 AdminEnrolmentStatus = Literal["active", "completed", "withdrawn", "not_enrolled"]
 
 

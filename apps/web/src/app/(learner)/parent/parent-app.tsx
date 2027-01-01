@@ -5,6 +5,7 @@ import { type FormEvent, useCallback, useEffect, useRef, useState } from "react"
 import { fetchOrOffline, OfflineError } from "@/lib/api/errors";
 import type { components } from "@/lib/api/schema";
 import { words, type Lang } from "@/living-islands/screens/parent/parent-data";
+import { FamilyMentoring } from "@/mentor/family/family-mentoring";
 import { B, ConsentSwitch } from "@/living-islands/screens/signup/signup-parts";
 import { CONSENTS, type ConsentKey } from "@/living-islands/screens/signup/signup-rules";
 import { rememberLang } from "@/living-islands/lib/lang-url";
@@ -122,7 +123,7 @@ function SignOut({ lang, label, className }: { lang: Lang; label: string; classN
 /* Consents the beta offers. Recordings belong to human tutoring, which is not offered. */
 const SHOWN = CONSENTS.filter((c) => c.key !== "recordings");
 
-export function ParentApp({ lang: startLang }: { lang: Lang }) {
+export function ParentApp({ lang: startLang, mentoring = false }: { lang: Lang; mentoring?: boolean }) {
   const [lang, setLang] = useState<Lang>(startLang);
   const w = words(lang);
   const [children, setChildren] = useState<Child[] | null>(null);
@@ -296,6 +297,8 @@ export function ParentApp({ lang: startLang }: { lang: Lang }) {
           </section>
         );
       })}
+
+      {mentoring && children && children.length > 0 && <FamilyMentoring lang={lang} />}
 
       <ReadingAtHomeCard lang={lang} w={w} />
 

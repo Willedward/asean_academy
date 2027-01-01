@@ -28,6 +28,8 @@ const FORWARDED_RESPONSE_HEADERS = [
 // The landing page posts sign-ups before anyone has an account, and parents pay without one.
 const PUBLIC_PATHS = new Set([
   "health",
+  // Active mentors' approved public profiles (no slots, no contact details).
+  "mentors",
   "waitlist",
   "payments",
   "payments/amount",

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { requireVerifiedSession } from "@/lib/auth/session";
+import { mentoringEnabled } from "@/lib/features/mentoring";
 
 import { ParentApp } from "./parent-app";
 
@@ -11,5 +12,5 @@ export default async function ParentPage({ searchParams }: { searchParams: Promi
   const { lang } = await searchParams;
   // Keep the language through sign-in.
   await requireVerifiedSession(lang === "id" ? "/parent?lang=id" : "/parent");
-  return <ParentApp lang={lang === "id" ? "id" : "en"} />;
+  return <ParentApp lang={lang === "id" ? "id" : "en"} mentoring={mentoringEnabled()} />;
 }

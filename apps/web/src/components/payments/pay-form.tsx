@@ -3,6 +3,8 @@
 import { type FormEvent, useEffect, useState } from "react";
 
 import { turnstileFailedText, turnstileToken } from "@/lib/turnstile";
+import { browserStorage, campaignTagsEnabled, readFirstTouch } from "@/lib/analytics/first-touch";
+import { trackEvent } from "@/lib/analytics/umami";
 import { B, Logo } from "@/living-islands/screens/signup/signup-parts";
 import {
   type AmountHold,
@@ -20,6 +22,11 @@ import {
 } from "@/lib/api/payments";
 
 import { QrisSvg, useQrisDrawing } from "./qris-code";
+
+/** The first campaign link this family came from, if campaign tags are on. */
+function firstTouch() {
+  return campaignTagsEnabled() ? readFirstTouch(browserStorage(), Date.now()) : null;
+}
 
 /** Where the parent's private status link points. The token stays in the fragment, so no server logs it. */
 export function statusLink(token: string): string {
@@ -245,6 +252,12 @@ export function PayForm({ onSubmitted, choice, lang: initialLang = "en" }: {
         website: String(form.get("website") ?? ""),
         ...(botCheck ? { turnstile_token: botCheck } : {}),
       });
+      // Parent stats only: the plan and payment method, never the names, emails or screenshot.
+      trackEvent(
+        "payment_started",
+        { plan: plan.kind, method: options?.overseas_details && overseas ? "overseas_transfer" : (options?.payment_method ?? "qris") },
+        firstTouch(),
+      );
       if (onSubmitted) onSubmitted(result);
       else window.location.assign(statusLink(result.status_token));
     } catch (caught) {
