@@ -3897,3 +3897,56 @@ def test_mock_expiry_break_and_composition_are_server_timed(monkeypatch):
         final = request(app, "GET", path).json()["session"]["composition"]
         assert not final.get("discursive") and final["text"] == data["text"]
         assert final["submitted_at"]
+
+
+def staff_application():
+    """Signed in as staff: the server-side role decides, as in production."""
+    from learning_api.dependencies import staff_unlock_all
+
+    app = application()
+    app.dependency_overrides[staff_unlock_all] = lambda: True
+    return app
+
+
+def test_staff_open_english_checkpoints_and_mocks_without_prerequisites():
+    app = staff_application()
+    progress = request(app, "GET", "/api/v1/english/progress").json()
+    assert {item["state"] for item in progress["checkpoints"]} == {"available"}
+
+    mocks = request(app, "GET", "/api/v1/english/mocks").json()["mocks"]
+    assert [item["status"] for item in mocks] == ["start"] * len(mocks)
+    mock_b = request(
+        app,
+        "POST",
+        "/api/v1/english/mock-sessions",
+        headers={"Idempotency-Key": "staff-mock-b"},
+        json={"purpose": "mock_b"},
+    )
+    assert mock_b.status_code == 201, mock_b.text
+
+    created = create_checkpoint(app, "staff-e2-early", module_code="E2")
+    assert created.status_code == 201, created.text
+    session_id = created.json()["session_id"]
+    question = request(
+        app, "GET", f"/api/v1/english/checkpoint-sessions/{session_id}/next"
+    ).json()["question"]
+    completed = submit_checkpoint(
+        app,
+        session_id,
+        question,
+        {"1": "B", "2": "D", "3": "A", "4": "C", "5": "B"},
+        "staff-e2-early-attempt",
+    )
+    assert completed.status_code == 200, completed.text
+    assert completed.json()["session"]["passed"] is True
+    # The pass is recorded truthfully, but no lesson gains mastery it did not earn.
+    lessons = request(app, "GET", "/api/v1/english/progress").json()["lessons"]
+    assert not any(item["state"] == "mastered" for item in lessons)
+
+
+def test_students_still_see_english_checkpoints_and_mocks_locked():
+    app = application()
+    progress = request(app, "GET", "/api/v1/english/progress").json()
+    assert "available" not in {item["state"] for item in progress["checkpoints"]}
+    mocks = request(app, "GET", "/api/v1/english/mocks").json()["mocks"]
+    assert mocks[0]["message"] == "Complete your baseline first."

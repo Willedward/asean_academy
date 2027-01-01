@@ -47,6 +47,7 @@ function course(stable_key: string, school_level: "secondary_1" | "secondary_2",
 
 function home(over: Partial<LearningHome> = {}): LearningHome {
   return {
+    unlock_all: false,
     learner_id: "l1",
     course_key: "g3-sec1-math",
     courses: [],
@@ -113,6 +114,13 @@ describe("mathsProgress", () => {
   it("puts a new learner on the first island with nothing done", () => {
     const sec1 = course("g3-sec1-math", "secondary_1", ISLANDS.filter((i) => i.level === 1).map((i, n) => sec1Unit(i.code.toLowerCase(), n + 1, 0)));
     expect(mathsProgress(liveIslands([sec1], home()).islands, home())).toEqual({ island: 0, lessonsDone: 0, done: [] });
+  });
+
+  it("passes the server's staff unlock on, and only when the server says so", () => {
+    const sec1 = course("g3-sec1-math", "secondary_1", [sec1Unit("n1", 1, 0)]);
+    const staff = home({ unlock_all: true });
+    expect(mathsProgress(liveIslands([sec1], staff).islands, staff)).toEqual({ island: 0, lessonsDone: 0, done: [], unlockAll: true });
+    expect(mathsProgress(liveIslands([sec1], home()).islands, home())).not.toHaveProperty("unlockAll");
   });
 
   it("moves on to the next island once an island is done", () => {

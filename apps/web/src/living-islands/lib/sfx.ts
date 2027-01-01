@@ -4,6 +4,7 @@
  * Sounds switch is off or the tab is hidden. Reduced motion and Lite mode do not mute them (the Sounds switch does).
  * The list of sounds and where each one plays is in ../SOUNDS.md. */
 import { audioContext, fxOut, soundsOn } from "./audio";
+import { buzzFor } from "./haptics";
 
 export type SfxName = "right" | "wrong" | "hint" | "showMe" | "lesson" | "level" | "badge" | "streak" | "mastered" | "hatch" | "chirp" | "sail" | "pop";
 
@@ -85,6 +86,9 @@ let level: GainNode | null = null;
 /** Play one sound effect. Silent when the Sounds switch is off, the tab is hidden, or there is no Web Audio
  * (server render, old browsers, tests). Never throws. */
 export function playSfx(name: SfxName): void {
+  /* the phone buzz rides on the same moments (right answers and reward cards only), with its own switch, so it
+     still taps when Sounds are off (lib/haptics.ts) */
+  buzzFor(name);
   try {
     if (typeof window === "undefined" || !soundsOn()) return;
     const c = audioContext(), bus = fxOut(); if (!c || !bus) return;

@@ -18,6 +18,7 @@ import { FeedbackJudgingPanel } from "@/components/feedback-judging-panel";
 import { AdminWaitlistPanel } from "@/components/admin-waitlist-panel";
 import { AdminDeletionRequestsPanel } from "@/components/admin-deletion-requests-panel";
 import { AdminPaymentsPanel } from "@/components/admin-payments-panel";
+import { AdminPlansEndingPanel } from "@/components/admin-plans-ending-panel";
 
 const viewTitles = new Map([
   ["students", "Students"],
@@ -92,7 +93,12 @@ export default async function AdminView({
       title: "Payments",
       description:
         "Check each QRIS screenshot against the bank app, then approve or reject. Approval gives the child access, or an invitation if they have no account yet.",
-      content: <AdminPaymentsPanel />,
+      content: (
+        <div className="space-y-10">
+          <AdminPaymentsPanel />
+          <AdminPlansEndingPanel />
+        </div>
+      ),
     },
     waitlist: {
       title: "Waiting list",

@@ -129,7 +129,7 @@ export function EnglishMock({ sample = false, stage, onClose }: EnglishMockProps
   if (view === "marking") {
     return shell(<>
       {topBar("English Paper 1 mock")}
-      <div className={P.body()}>{buddy(timeUp ? "Time's up! Pens down." : "Marking...")}<div className={P.paper("center")}><h2 className={P.bigIntro}>{timeUp ? "Time's up. Marking your paper" : "Marking your paper"}</h2><div className={P.spin} aria-hidden /></div></div>
+      <div className={P.body()}>{buddy(timeUp ? "Time's up! Pens down." : "Marking…")}<div className={P.paper("center")}><h2 className={P.bigIntro}>{timeUp ? "Time's up. Marking your paper" : "Marking your paper"}</h2><div className={P.spin} aria-hidden /></div></div>
     </>);
   }
 

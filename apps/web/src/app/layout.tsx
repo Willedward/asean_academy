@@ -7,6 +7,8 @@ import { googleVerification, siteUrl } from "@/lib/seo/site";
 import "katex/dist/katex.min.css";
 import "./globals.css";
 
+import { ParentAnalytics } from "@/components/analytics/parent-analytics";
+
 const figtree = localFont({
   src: "../beta-kit/fonts/Figtree-latin-wght.woff2",
   display: "swap",
@@ -40,6 +42,7 @@ export default function RootLayout({
       <body className={figtree.variable} suppressHydrationWarning>
         <ForgetTryLessonOnSignOut />
         {children}
+        <ParentAnalytics />
       </body>
     </html>
   );

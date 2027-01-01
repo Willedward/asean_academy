@@ -23,6 +23,7 @@ const learner = {
 
 const home: LearningHomeResponse = {
   clock: testClock,
+  unlock_all: false,
   learner_id: "learner-1",
   courses: [
     {

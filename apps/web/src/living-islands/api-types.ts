@@ -30,6 +30,8 @@ export interface MathsIsland {
   state: PlaceState; // API: derivable from LessonProgressResponse
   /** Current island only: lessons finished so far. */
   lessonsDone?: number; // API
+  /** Staff view (MapProgress.maths.unlockAll): every lesson stop and the checkpoint are open. */
+  allOpen?: boolean;
 }
 
 /** An English module (harbour stop). */
@@ -67,6 +69,9 @@ export interface MapProgress {
      *  `island` counts as done (the preview's straight-line journey). With it, an island is done only if listed, so a
      *  course that unlocks its islands in another order than they are drawn is still shown truthfully. */
     done?: number[]; // API: units with every lesson learned and the checkpoint passed
+    /** Staff accounts only, when the API's learning home says `unlock_all`: every island, lesson and checkpoint is
+     *  open for checking. The server decides; the app only follows it. */
+    unlockAll?: boolean; // API: LearningHomeResponse.unlock_all
   };
   english: {
     /** Index of the module you are on (0 to 9). */

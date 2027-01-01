@@ -1,0 +1,8 @@
+/* Vercel web interface guidelines (github.com/vercel-labs/web-interface-guidelines, MIT, (c) 2025 Vercel Labs),
+ * the small global ones (GitHub picks trial, 28 Dec 2026):
+ *  - touch-action: manipulation on things you tap, so a quick double tap never zooms the page on phones
+ *  - a soft tap highlight in the app's teal instead of the browser's grey box
+ *  - headings keep clear of the sticky top bar when the page jumps to them */
+:where(button, a, [role="button"], [role="tab"], label, summary, input, select, textarea) { touch-action: manipulation; }
+:where(button, a, [role="button"], [role="tab"], summary) { -webkit-tap-highlight-color: rgb(27 127 136 / 0.12); }
+:where(h1, h2, h3)[id] { scroll-margin-top: 72px; }

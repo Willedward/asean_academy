@@ -8,6 +8,7 @@ import { AdminShell } from "@/beta-kit/live/admin-shell";
 import { Button } from "@/components/ui/button";
 import { requireAdministrator } from "@/lib/auth/admin";
 import { betaLearningUiEnabled } from "@/lib/features/beta-learning-ui";
+import { mentoringEnabled } from "@/lib/features/mentoring";
 
 /* Staff pages: never in search results. */
 export const metadata: Metadata = { robots: { index: false, follow: false } };
@@ -52,6 +53,7 @@ function EstablishedAdminLayout({
     ["/admin/tutor-usage", "Tutor usage"],
     ["/admin/essay-marking", "Essay marking"],
     ["/admin/feedback-judging", "Feedback judging"],
+    ...(mentoringEnabled() && academic ? ([["/admin/mentoring", "Mentoring"]] as [string, string][]) : []),
     ["/admin/invitations", "Invitations"],
     ["/admin/waitlist", "Waiting list"],
     ["/admin/deletion-requests", "Deletion requests"],
@@ -143,6 +145,7 @@ export default async function AdminLayout({
         displayName,
         email: administrator.profile.email,
         role: administrator.profile.role as "content_admin" | "academic_admin",
+        mentoring: mentoringEnabled(),
       }}
     >
       {children}

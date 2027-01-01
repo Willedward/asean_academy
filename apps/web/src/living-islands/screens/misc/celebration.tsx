@@ -18,6 +18,7 @@ import {
   CeleUnlock, CeleWeek,
 } from "../celebrate/cele-parts";
 import { useCompact } from "../../components/compact";
+import { RollingNumber } from "../../components/rolling-number";
 
 /** Phone and tablet: the card fits the screen (narrower, shorter picture, buttons wrap) and scrolls if it must.
  *  Done from here so the shared celebration parts stay as they are on desktop. */
@@ -64,7 +65,7 @@ export function Celebration({ kind, level, onDone, onAction }: {
       <CeleLayer kind="streak" onClose={onDone}>
         <CeleEye>Streak milestone</CeleEye>
         <CeleHero><CeleFlame size={150} /></CeleHero>
-        <CeleTitle>{STREAK.days} days in a row!</CeleTitle>
+        <CeleTitle><RollingNumber value={STREAK.days} from={STREAK.days - 1} delay={600} /> days in a row!</CeleTitle>
         <CeleSub>A whole week of practice. {HORNBILL_NAME} is proud.</CeleSub>
         <CeleWeek />
         <CeleUnlock label="You earned">{STREAK.earned}</CeleUnlock>
@@ -96,7 +97,7 @@ export function Celebration({ kind, level, onDone, onAction }: {
       <CeleEye>Level up</CeleEye>
       <CeleHero><CeleBird stage={stageForLevel(level)} outfit={unlocked?.key} size={200} /></CeleHero>
       <CeleTitle>Level {level}</CeleTitle>
-      <CeleSub>{rankFor(level)} · {LEVEL_XP.xpTotal.toLocaleString("en-US")} XP</CeleSub>
+      <CeleSub>{rankFor(level)} · <RollingNumber value={LEVEL_XP.xpTotal} from={LEVEL_XP.xpTotal - LEVEL_XP.xpIntoLevel} delay={600} /> XP</CeleSub>
       {unlocked && <CeleUnlock label="Unlocked">{unlocked.name} for {HORNBILL_NAME}</CeleUnlock>}
       <CeleBar pct={pct} />
       <CeleNote>{LEVEL_XP.xpIntoLevel.toLocaleString("en-US")} of {LEVEL_XP.xpForLevel.toLocaleString("en-US")} XP to Level {level + 1}{next ? ` · ${next}` : ""}</CeleNote>

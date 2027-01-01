@@ -1,9 +1,12 @@
-import { CalendarCheck, CircleHelp, Map as MapIcon, Target, User, Users } from "lucide-react";
+import { CircleHelp } from "lucide-react";
 import Link from "next/link";
 
 import { standingHornbillMarkup, type Stage } from "../art/hornbill-art";
 import type { Player } from "../types";
 import { HELP_HREF, liveTabs, streakAria, type LiveNav, type RailActive, type RailKey } from "./rail";
+import { DuoIcon, NAV_DUO_BACK } from "./phosphor/duo-icon";
+import type { PhosphorName } from "./phosphor/duotone";
+import { RollingNumber } from "./rolling-number";
 import { MusicIcon } from "./icons";
 import { NsMark } from "./ns-logo";
 
@@ -17,13 +20,13 @@ import { NsMark } from "./ns-logo";
  * XP (the same number as Me) and opens Quests. On phone the logo is left out so the chips and the hornbill fit 390 px.
  * ---------------------------------------------------------------------------------------------- */
 
-const TABS: { key: RailKey; label: string; Icon: typeof MapIcon }[] = [
-  { key: "map", label: "Map", Icon: MapIcon },
-  { key: "plan", label: "Plan", Icon: CalendarCheck },
-  { key: "practise", label: "Practise", Icon: Target },
+const TABS: { key: RailKey; label: string; icon: PhosphorName }[] = [
+  { key: "map", label: "Map", icon: "map-trifold" },
+  { key: "plan", label: "Plan", icon: "calendar-check" },
+  { key: "practise", label: "Practise", icon: "target" },
   /* phase 22: study Groups get their own tab (5 tabs still fit 390 px at 44 px or more each) */
-  { key: "group", label: "Group", Icon: Users },
-  { key: "me", label: "Me", Icon: User },
+  { key: "group", label: "Group", icon: "users-three" },
+  { key: "me", label: "Me", icon: "user" },
 ];
 
 export function TopBar({ player, stage, onChip, onMe, streakLabel, streakDim, music, onMusic, wide, live }: {
@@ -48,7 +51,7 @@ export function TopBar({ player, stage, onChip, onMe, streakLabel, streakDim, mu
     <header className="flex flex-none items-center gap-2 border-b border-[#e4e1d8] bg-white px-3 py-1.5" aria-label="Your day">
       <NsMark size={34} className={wide ? "" : "hidden"} />
       <button type="button" aria-label={streakAria(streakLabel ?? `${player.streakDays} days`)} onClick={() => onChip?.("streak")} className={`${chip} ${streakDim ? "border-[#e4e1d8] bg-[#f1efe8] text-ns-muted" : "border-[#e0b65c] bg-[#fdf0d5] text-[#6b4a10]"}`}>
-        {streakLabel ?? `${player.streakDays} days`}
+        {streakLabel ?? <><RollingNumber value={player.streakDays} /> days</>}
       </button>
       <span className="flex-1" />
       {live && <Link href={HELP_HREF} aria-label="Help" className="inline-flex size-11 flex-none items-center justify-center rounded-full border border-[#e4e1d8] bg-white text-ns-ink hover:bg-[#f6f4ee] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ns-ink"><CircleHelp size={22} aria-hidden /></Link>}
@@ -66,7 +69,7 @@ export function TopBar({ player, stage, onChip, onMe, streakLabel, streakDim, mu
         </svg>
         {live ? <b className="max-w-[120px] truncate text-[14px] font-black text-ns-ink">{live.hornbillName}</b> : <span className="flex flex-col items-start leading-[1.1]">
           <b className="text-[13px] font-black text-ns-ink">Level {player.level}</b>
-          <span className="text-[13px] font-extrabold text-ns-ink tabular-nums">{player.xpTotal.toLocaleString("en-US")} XP</span>
+          <span className="text-[13px] font-extrabold text-ns-ink tabular-nums"><RollingNumber value={player.xpTotal} /> XP</span>
         </span>}
       </button>
     </header>
@@ -76,12 +79,12 @@ export function TopBar({ player, stage, onChip, onMe, streakLabel, streakDim, mu
 export function BottomBar({ active, due, onPick, live }: { active: RailActive; due?: number; onPick?: (k: RailKey) => void; live?: LiveNav }) {
   return (
     <nav aria-label="Main" className="flex flex-none items-stretch justify-around gap-1 border-t border-[#e4e1d8] bg-white px-2 pt-1 pb-[max(6px,env(safe-area-inset-bottom,0px))]">
-      {liveTabs(TABS, live).map(({ key, label, Icon }) => {
+      {liveTabs(TABS, live).map(({ key, label, icon }) => {
         const on = key === active || (key === "me" && active === "league");
         return (
           <button key={key} type="button" aria-current={on ? "page" : undefined} onClick={() => onPick?.(key)}
             className={`relative flex min-h-[52px] max-w-[160px] flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl text-[13px] font-extrabold text-ns-ink focus-visible:outline-3 focus-visible:outline-ns-ink ${on ? "border-[1.5px] border-[#f2a93b] bg-[#fdf0d5]" : "border-[1.5px] border-transparent"}`}>
-            <Icon size={22} aria-hidden />
+            <DuoIcon name={icon} size={22} back={NAV_DUO_BACK} />
             {label}
             {key === "practise" && !!due && <span aria-label={`${due} to review today`} className="absolute top-0.5 left-[calc(50%+6px)] flex h-[20px] min-w-[20px] items-center justify-center rounded-full border-2 border-ns-dark bg-[#b5462d] px-0.5 text-[13px] leading-none font-black text-white">{due}</span>}
           </button>

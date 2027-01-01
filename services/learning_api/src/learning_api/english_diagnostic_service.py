@@ -130,7 +130,7 @@ class EnglishDiagnosticService:
                 "message": "Compare your matched baseline and endline skill profiles.",
             }
 
-        if not self._sprint_mastered():
+        if not self._sprint_mastered() and not self.learning.unlock_all:
             return {
                 "status": "baseline_complete",
                 "purpose": "baseline",
@@ -302,9 +302,9 @@ class EnglishDiagnosticService:
                     "result_session_id": session["session_id"],
                     "message": "Open your results to continue or review the timed composition.",
                 }
-            elif not baseline_done:
+            elif not baseline_done and not self.learning.unlock_all:
                 action |= {"status": "locked", "message": "Complete your baseline first."}
-            elif not previous_done:
+            elif not previous_done and not self.learning.unlock_all:
                 action |= {"status": "locked", "message": f"Complete mock {previous_label} first."}
             else:
                 action |= {

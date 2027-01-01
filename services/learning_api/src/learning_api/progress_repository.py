@@ -669,7 +669,8 @@ class SQLiteProgressRepository:
                     correct, summary.get("incorrect_count", 0), timestamp, session_id,
                 ),
             )
-            if passed:
+            # No lesson keys (a staff check before any lesson) records no mastery.
+            if passed and lesson_keys:
                 placeholders = ",".join("?" for _ in lesson_keys)
                 rows = connection.execute(
                     f"""
@@ -1348,7 +1349,8 @@ class PostgresProgressRepository:
                     "The checkpoint session does not belong to this learner.",
                     404,
                 )
-            if passed:
+            # No lesson keys (a staff check before any lesson) records no mastery.
+            if passed and lesson_keys:
                 progress_rows = connection.execute(
                     """
                     select progress.lesson_id, lessons.lesson_key, progress.state::text as state

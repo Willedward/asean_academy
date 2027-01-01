@@ -183,6 +183,10 @@ export function LivingIslandsLive({ live, learnerId, openOn = "maths", openPage 
                           </div>
                         </LayerHiddenContext.Provider>
                       </div>
+                      {/* staff accounts only: the server's unlock_all (the role is checked there, never here) */}
+                      {page.key === "map" && live.progress.maths.unlockAll && (
+                        <div role="note" className="pointer-events-none absolute top-2 left-1/2 z-40 -translate-x-1/2 rounded-full border-2 border-ns-dark bg-[#fdebc8] px-3 py-1 text-center text-[13px] font-bold text-ns-ink">Staff view: every island is unlocked for checking.</div>
+                      )}
                       {welcome && <WelcomeTour stage={stage} onClose={closeWelcome} />}
                       {student.toast && <div role="status" className="absolute inset-x-3 bottom-4 z-50 rounded-xl bg-ns-dark px-4 py-2 text-center font-bold text-white">{student.toast.text}</div>}
                     </main>

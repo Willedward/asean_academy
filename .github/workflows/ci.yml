@@ -33,6 +33,10 @@ jobs:
           enable-cache: true
       - run: uv sync --project services/learning_api --locked
       - run: pnpm install --frozen-lockfile
+      - name: Parent email templates (React Email) are exported and type-check
+        run: |
+          pnpm --filter @asean-academy/emails typecheck
+          pnpm --filter @asean-academy/emails check
       - name: Run web contract, lint, test and build
         shell: bash
         run: |

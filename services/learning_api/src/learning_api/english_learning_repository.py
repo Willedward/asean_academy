@@ -95,6 +95,7 @@ class EnglishLearningRepository(Protocol):
         answers: dict,
         correct_parts: int,
         total_parts: int,
+        partial_mastery: bool = False,
     ) -> dict: ...
 
 
@@ -561,6 +562,7 @@ class InMemoryEnglishLearningRepository:
         answers: dict,
         correct_parts: int,
         total_parts: int,
+        partial_mastery: bool = False,
     ) -> dict:
         replay = self.checkpoint_attempt_by_idempotency(learner_id, idempotency_key)
         if replay is not None:
@@ -607,7 +609,7 @@ class InMemoryEnglishLearningRepository:
                     if (progress := self.lesson_progress.get((learner_id, lesson_key)))
                     and progress["state"] in {"proficient", "mastered"}
                 }
-                if eligible_lessons != set(session["mastery_lesson_keys"]):
+                if not partial_mastery and eligible_lessons != set(session["mastery_lesson_keys"]):
                     raise EnglishLearningError(
                         "english_checkpoint_prerequisites_changed",
                         "Every scoped lesson must remain proficient before mastery is recorded.",
@@ -632,7 +634,10 @@ class InMemoryEnglishLearningRepository:
             session["completed_at"] = _now()
             if session["passed"]:
                 for lesson_key in session["mastery_lesson_keys"]:
-                    progress = self.lesson_progress[(learner_id, lesson_key)]
+                    progress = self.lesson_progress.get((learner_id, lesson_key))
+                    if progress is None or progress["state"] not in {"proficient", "mastered"}:
+                        # Only reached with partial_mastery: an unreached lesson stays as it is.
+                        continue
                     progress["state"] = "mastered"
                     progress["updated_at"] = _now()
         response = {
@@ -1481,6 +1486,7 @@ class PostgresEnglishLearningRepository:
         answers: dict,
         correct_parts: int,
         total_parts: int,
+        partial_mastery: bool = False,
     ) -> dict:
         with self._connect() as connection, connection.transaction():
             self._set_identity(connection, learner_id)
@@ -1597,7 +1603,7 @@ class PostgresEnglishLearningRepository:
                         """,
                         (learner_id, session["mastery_lesson_keys"]),
                     ).fetchall()
-                    if {row["lesson_key"] for row in updated} != set(
+                    if not partial_mastery and {row["lesson_key"] for row in updated} != set(
                         session["mastery_lesson_keys"]
                     ):
                         raise EnglishLearningError(
