@@ -16,6 +16,7 @@ import { ChestWordsContext, previewChestWords } from "./chest-text";
 import { EnglishQuestionView } from "./english-question";
 import { E, TITLE_FONT } from "./english-ui";
 import { emptyQState, isDone, learnScore, type EnglishQState, type QuestionScore } from "./english-marking";
+import { EssaySection } from "./essay-task";
 import { boxLessonText, REVEAL_SECTIONS, type BoxTone, type LessonBox } from "./lesson-text";
 import { GAME_BACK, backPlace } from "../../components/game-ui";
 import { CheckIcon, GlyphIcon } from "../../components/icons";
@@ -115,8 +116,14 @@ function Box({ b, faded, wide }: { b: LessonBox; faded?: boolean; wide?: boolean
   );
 }
 
-/** One part's text: every box at once, or one idea per tap (shown = how many are visible). */
-function SectionText({ s, shown }: { s: LessonSection; shown?: number }) {
+/** One part's text: every box at once, or one idea per tap (shown = how many are visible). Essay Writing tasks
+ * get a writing box, tick boxes and a hidden model (essay-task.tsx); other text is unchanged. */
+function SectionText({ s, shown, lessonKey }: { s: LessonSection; shown?: number; lessonKey: string }) {
+  if (shown !== undefined) return <SectionBoxes s={s} shown={shown} />;
+  return <EssaySection lessonKey={lessonKey} content={s.content} section={s.section_type} renderText={(content) => <SectionBoxes s={{ ...s, content }} />} />;
+}
+
+function SectionBoxes({ s, shown }: { s: LessonSection; shown?: number }) {
   const compact = useCompact();
   const bits = boxLessonText(s.content, s.section_type);
   const visible = shown === undefined ? bits : bits.slice(0, shown);
@@ -310,7 +317,7 @@ export function EnglishLessonScreen({ lessonKey, plannedTitle, moduleLabel, stag
               <h2 className={compact ? L.h2.replace("text-[26px]", "text-[22px]") : L.h2} id={`es-${s.position}`}>{s.title}</h2>
               {s.question_keys.length > 0 && <span className={E.small}>{questionsOf(s).length} question{questionsOf(s).length === 1 ? "" : "s"}</span>}
             </div>
-            <SectionText s={s} shown={reveal ? nShown : undefined} />
+            <SectionText s={s} shown={reveal ? nShown : undefined} lessonKey={lessonKey} />
             {reveal && !allShown && (
               <div className="flex flex-wrap items-center gap-3">
                 <button className={kb("", true)} type="button" autoFocus onClick={() => showMore()}>Next idea</button>
