@@ -7,7 +7,7 @@ import type { WaitlistRequest, WaitlistResult } from "@/living-islands/api-types
 import { turnstileToken } from "@/lib/turnstile";
 import { browserStorage, campaignTagsEnabled, readFirstTouch, sourceSlug } from "@/lib/analytics/first-touch";
 import { trackEvent } from "@/lib/analytics/umami";
-import { DeviceContext, useMeasuredDevice } from "@/living-islands/lib/viewport";
+import { DeviceContext, useMeasuredDevice, type Device } from "@/living-islands/lib/viewport";
 import { InterestPage } from "@/living-islands/screens/misc/interest-page";
 import { FreeLessonContext } from "@/living-islands/screens/misc/interest/free-lesson";
 import { FinalContext } from "@/living-islands/screens/misc/stage-layer";
@@ -50,9 +50,15 @@ function firstTouch() {
 /** Form field names that may be reported as a form error. Only the name of the field, never its value. */
 const REPORTED_FIELDS = new Set(["name", "whatsapp", "grade", "consent"]);
 
-export function JoinPage({ lang, source, tryLesson = false }: { lang: "en" | "id"; source?: string; tryLesson?: boolean }) {
+export function JoinPage({ lang, source, tryLesson = false, initialDevice = "desktop" }: {
+  lang: "en" | "id";
+  source?: string;
+  tryLesson?: boolean;
+  /** The server's guess from the browser's headers, so a phone's first paint already has the phone layout. */
+  initialDevice?: Device;
+}) {
   const router = useRouter();
-  const [box, device] = useMeasuredDevice<HTMLDivElement>();
+  const [box, device] = useMeasuredDevice<HTMLDivElement>(initialDevice);
   /* Funnel events for the parent stats: form started (once) and which field had an error. */
   useEffect(() => {
     const el = box.current;

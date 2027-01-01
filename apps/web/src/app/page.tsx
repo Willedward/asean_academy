@@ -3,6 +3,7 @@ import "@/living-islands/index.css";
 
 import Image from "next/image";
 import Link from "next/link";
+import { headers } from "next/headers";
 
 import { LiveLandingScreen } from "@/beta-kit/live/live-landing";
 import { HealthPanel } from "@/components/health-panel";
@@ -12,7 +13,7 @@ import { isSupabaseConfigured } from "@/lib/supabase/config";
 
 import { landingFontClasses } from "./join/fonts";
 import { JoinPage } from "./join/join-page";
-import { joinProps, landingPageEnabled } from "./join/landing";
+import { guessDevice, joinProps, landingPageEnabled } from "./join/landing";
 
 function EstablishedHome({
   signInHref,
@@ -70,7 +71,7 @@ export default async function Home({
   if (landingPageEnabled())
     return (
       <div className={landingFontClasses}>
-        <JoinPage {...joinProps(await searchParams)} />
+        <JoinPage {...joinProps(await searchParams)} initialDevice={guessDevice(await headers())} />
       </div>
     );
   const hostedAuth = isSupabaseConfigured();

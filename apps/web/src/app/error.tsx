@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 
-import { fraunces } from "./join/fonts";
+import { frauncesNoPreload as fraunces } from "./join/fonts-no-preload";
 
 export default function ErrorPage({
   error,

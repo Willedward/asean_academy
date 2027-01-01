@@ -1,3 +1,5 @@
+/* The maths styles come with the component that draws the maths, so pages without maths (the landing page) skip them. */
+import "katex/dist/katex.min.css";
 import katex from "katex";
 import { Fragment } from "react";
 

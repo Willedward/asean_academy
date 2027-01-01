@@ -33,10 +33,11 @@ export const isCompact = (d: Device) => d !== "desktop";
 export const DeviceContext = createContext<Device>("desktop");
 export const useDevice = () => useContext(DeviceContext);
 
-/** Measures an element's width and turns it into a Device (for the app shell). */
-export function useMeasuredDevice<T extends HTMLElement>(): [RefObject<T | null>, Device] {
+/** Measures an element's width and turns it into a Device (for the app shell). `initial` is the server's guess, so a
+ * phone's first paint already has the phone layout instead of switching from the desktop one after the scripts load. */
+export function useMeasuredDevice<T extends HTMLElement>(initial: Device = "desktop"): [RefObject<T | null>, Device] {
   const ref = useRef<T>(null);
-  const [device, setDevice] = useState<Device>("desktop");
+  const [device, setDevice] = useState<Device>(initial);
   useLayoutEffect(() => {
     const el = ref.current; if (!el) return;
     const fit = () => setDevice(deviceForWidth(el.clientWidth));
