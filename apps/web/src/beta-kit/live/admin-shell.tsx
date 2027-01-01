@@ -10,6 +10,7 @@ import {
   FlaskConical,
   Gauge,
   GraduationCap,
+  HeartHandshake,
   History,
   LayoutDashboard,
   ListChecks,
@@ -45,6 +46,8 @@ type AdminIdentity = {
   displayName: string;
   email: string;
   role: AdminRole;
+  /** Mentoring is switched on (ASEAN_ACADEMY_MENTORING_ENABLED), so its page shows in the menu. */
+  mentoring?: boolean;
 };
 
 type AdminLink = {
@@ -52,6 +55,7 @@ type AdminLink = {
   label: string;
   icon: ComponentType<{ size?: number; "aria-hidden"?: boolean }>;
   academicOnly?: boolean;
+  mentoringOnly?: boolean;
 };
 
 const links: AdminLink[] = [
@@ -69,6 +73,7 @@ const links: AdminLink[] = [
   { href: "/admin/tutor-usage", label: "Tutor usage", icon: Gauge },
   { href: "/admin/essay-marking", label: "Essay marking", icon: PenLine },
   { href: "/admin/feedback-judging", label: "Feedback judging", icon: MessageSquareText },
+  { href: "/admin/mentoring", label: "Mentoring", icon: HeartHandshake, mentoringOnly: true },
   { href: "/admin/invitations", label: "Invitations", icon: Send },
   { href: "/admin/waitlist", label: "Waiting list", icon: ListChecks },
   { href: "/admin/deletion-requests", label: "Deletion requests", icon: Trash2 },
@@ -124,7 +129,9 @@ function Navigation({
     <nav aria-label="Administrator navigation" className="flex flex-col gap-1">
       {links
         .filter(
-          (item) => !item.academicOnly || identity.role === "academic_admin",
+          (item) =>
+            (!item.academicOnly || identity.role === "academic_admin") &&
+            (!item.mentoringOnly || identity.mentoring === true),
         )
         .map(({ href, label, icon: Icon }) => {
           const active = isActive(pathname, href);

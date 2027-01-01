@@ -101,6 +101,8 @@ class Settings:
     waitlist_early_capacity: int = 30
     # The real league for enrolled learners. Off until the reward rules are approved (January).
     league_enabled: bool = False
+    # Mentoring: alumni mentors, family packs, bookings and reports. Off until Alvaro and William agree to open it.
+    mentoring_enabled: bool = False
     # The paywall. Off: learner access is unchanged. On: students need paid or free-beta access.
     paid_access_enabled: bool = False
     # "Try a free lesson" on the landing page: one short lesson with no account. Off until approved.
@@ -360,6 +362,7 @@ class Settings:
             turnstile_when_down=os.getenv("ASEAN_ACADEMY_TURNSTILE_WHEN_DOWN", "allow").strip().lower() or "allow",
             waitlist_early_capacity=_positive_integer("ASEAN_ACADEMY_WAITLIST_EARLY_CAPACITY", 30),
             league_enabled=_boolean("ASEAN_ACADEMY_LEAGUE_ENABLED", False),
+            mentoring_enabled=_boolean("ASEAN_ACADEMY_MENTORING_ENABLED", False),
             paid_access_enabled=_boolean("ASEAN_ACADEMY_PAID_ACCESS_ENABLED", False),
             try_lesson_enabled=_boolean("ASEAN_ACADEMY_TRY_LESSON_ENABLED", False),
             try_lesson_levels=_csv("ASEAN_ACADEMY_TRY_LESSON_LEVELS", "sec3"),

@@ -30,7 +30,7 @@ class ProfileResponse(ApiModel):
     learner_id: str
     email: str
     display_name: str | None
-    role: Literal["student", "content_admin", "academic_admin", "guardian"]
+    role: Literal["student", "content_admin", "academic_admin", "guardian", "mentor"]
     target_track: str | None
 
 
