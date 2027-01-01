@@ -180,6 +180,19 @@ def test_mentoring_from_invite_to_report(world):
     bad_lesson = call("mentor", "POST", f"/api/v1/mentor/students/{child}/homework",
                       json={"kind": "lesson", "lesson_key": "not-a-lesson"})
     assert bad_lesson.json()["error"]["code"] == "lesson_not_in_course"
+    # Homework may name a session only when that session is this mentor's with this child (audit L5).
+    with psycopg.connect(url) as connection:
+        other_session = connection.execute(
+            """insert into mentoring_sessions (student_id, mentor_id, pack_id, starts_at, status, cancelled_by)
+               select %s, mentor_id, pack_id, starts_at + interval '2 hours', 'cancelled', 'team'
+               from mentoring_sessions where id = %s returning id""",
+            (users["stranger"], session_id)).fetchone()[0]
+    wrong = call("mentor", "POST", f"/api/v1/mentor/students/{child}/homework",
+                 json={"kind": "try_again", "session_id": str(other_session)})
+    assert wrong.status_code == 404 and wrong.json()["error"]["code"] == "session_not_found"
+    right = call("mentor", "POST", f"/api/v1/mentor/students/{child}/homework",
+                 json={"kind": "try_again", "session_id": session_id})
+    assert right.status_code == 200, right.text
 
     # A worry goes to the team's inbox and can be closed.
     call("mentor", "POST", "/api/v1/mentor/concerns",

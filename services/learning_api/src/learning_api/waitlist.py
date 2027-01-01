@@ -18,7 +18,11 @@ from .abuse import POLICIES, RateLimitPolicy, client_ip, opaque_subject
 from .contracts import ApiModel
 from .conventions import current_request_id
 from .db import connect
-from .dependencies import AdminLearnerDependency, AdminWriteRateLimitDependency, rate_limiter
+from .dependencies import (
+    AcademicAdminLearnerDependency,
+    AdminWriteRateLimitDependency,
+    rate_limiter,
+)
 from .turnstile import require_human
 
 LOGGER = logging.getLogger("learning_api.waitlist")
@@ -171,7 +175,7 @@ def join_waitlist(body: WaitlistRequest, request: Request) -> WaitlistResult:
 
 @router.get("/admin/waitlist", operation_id="listWaitlist", response_model=WaitlistList,
             summary="List waiting-list entries for staff")
-def list_waitlist(request: Request, administrator: AdminLearnerDependency,
+def list_waitlist(request: Request, administrator: AcademicAdminLearnerDependency,
                   status: Annotated[Literal["queued", "invited", "withdrawn"] | None, Query()] = None,
                   limit: Annotated[int, Query(ge=1, le=500)] = 200) -> WaitlistList:
     del administrator
@@ -195,7 +199,7 @@ def list_waitlist(request: Request, administrator: AdminLearnerDependency,
 @router.post("/admin/waitlist/{entry_id}/status", operation_id="updateWaitlistEntry", response_model=WaitlistEntry,
              summary="Mark an entry invited or withdrawn. Either erases its name and number")
 def update_waitlist_entry(entry_id: UUID, body: WaitlistStatusRequest, request: Request,
-                          administrator: AdminLearnerDependency, _rate_limit: AdminWriteRateLimitDependency) -> WaitlistEntry:
+                          administrator: AcademicAdminLearnerDependency, _rate_limit: AdminWriteRateLimitDependency) -> WaitlistEntry:
     with _connect(request) as connection:
         row = connection.execute(
             """update waitlist_entries set status = %s, updated_at = now()

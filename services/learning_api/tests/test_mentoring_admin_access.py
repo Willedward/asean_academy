@@ -77,3 +77,12 @@ def test_every_mentoring_admin_route_refuses_content_only_admins():
 def test_academic_admins_can_open_the_mentoring_admin_page():
     app = application()
     assert request(app, "GET", "/api/v1/admin/mentoring", "academic").status_code == 200
+
+
+def test_every_mentoring_write_route_is_rate_limited():
+    """Security audit L4 (Jan 2027): a parent or mentor must not be able to flood the team or a child."""
+    writes = [route for route in mentoring.router.routes if route.methods & {"POST", "PUT", "PATCH", "DELETE"}]
+    assert len(writes) >= 19
+    for route in writes:
+        names = {dependency.name for dependency in route.dependant.dependencies}
+        assert "_rate_limit" in names, route.path

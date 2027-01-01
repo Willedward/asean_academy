@@ -10,6 +10,7 @@ from uuid import uuid4
 
 import psycopg
 import pytest
+from image_fixtures import jpeg, png
 from psycopg.rows import dict_row
 from test_admin import request
 
@@ -25,7 +26,7 @@ from learning_api.paid_access import access_for
 pytestmark = pytest.mark.postgres
 
 SECRET = "synthetic-payment-secret-with-32-characters"
-PNG = b"\x89PNG\r\n\x1a\n" + b"synthetic-screenshot"
+PNG = png(b"synthetic-screenshot")
 TODAY = datetime.now(UTC).date()
 
 
@@ -171,7 +172,7 @@ def test_existing_child_gets_access_at_once_and_monthly_extends(world):
     app, url, email = world["app"], world["url"], world["child_email"]
     child = world["users"]["child"][0]
     first = submit(app, form(world["monthly"], email))
-    second = submit(app, form(world["monthly"], email, screenshot=image(PNG + b"2")))
+    second = submit(app, form(world["monthly"], email, screenshot=image(png(b"2"))))
     listed = request(app, "GET", "/api/v1/admin/payments?status=awaiting_approval").json()["payments"]
     assert all(item["other_pending_for_email"] and item["has_account"] for item in listed)
     one = request(app, "POST", f"/api/v1/admin/payments/{payment_id(url, first)}/approve").json()
@@ -211,7 +212,7 @@ def test_status_transitions(world):
     view = status(app, token).json()
     assert view["status"] == "rejected" and view["rejection_reason"] == "The amount is wrong."
     again = request(app, "POST", "/api/v1/payments/status/screenshot",
-                    json={"token": token, "screenshot": image(PNG + b"retry")}).json()
+                    json={"token": token, "screenshot": image(png(b"retry"))}).json()
     assert again["status"] == "awaiting_approval" and again["rejection_reason"] is None
     assert request(app, "POST", f"{base}/approve").json()["status"] == "approved"
     assert request(app, "POST", f"{base}/approve").status_code == 409
@@ -235,14 +236,10 @@ def test_status_transitions(world):
     refund_event = next(event for event in history if event["event_type"] == "payment_refund")
     assert refund_event["metadata"]["payment_reference"] == refunded["reference"]
     assert refund_event["metadata"]["note"] == "Paid twice."
-    # Content admins see the audit history, but never the payment rows.
+    # Content admins no longer see the audit history at all (security audit M1, Jan 2027).
     world["as_user"](app, "content")
     content_history = request(app, "GET", "/api/v1/admin/audit-events?limit=200")
-    assert content_history.status_code == 200
-    assert not [event for event in content_history.json()["events"]
-                if event["event_type"].startswith("payment_")]
-    assert "Paid twice." not in content_history.text
-    assert refunded["reference"] not in content_history.text
+    assert content_history.status_code == 403
     world["as_user"](app, "staff")
     assert request(app, "POST", "/api/v1/payments/status/screenshot",
                    json={"token": token, "screenshot": image()}).status_code == 409
@@ -263,6 +260,34 @@ def test_status_transitions(world):
         events = [row[0] for row in connection.execute(
             "select action from payment_admin_events where payment_request_id = %s order by id", (pid,))]
     assert events == ["reject", "approve", "refund"]
+
+
+def test_status_links_stop_working_a_month_after_the_payment_closes(world):
+    """Security audit L3 (Jan 2027): the link shows the child's email and onboarding code."""
+    app, url = world["app"], world["url"]
+    token = submit(app, form(world["monthly"], "old-link@example.test"))
+    pid = payment_id(url, token)
+    request(app, "POST", f"/api/v1/admin/payments/{pid}/approve")
+    assert status(app, token).status_code == 200
+    with psycopg.connect(url) as connection:
+        # Access it bought still running: the link works, so the parent can still upgrade.
+        connection.execute("update payment_requests set decided_at = now() - interval '90 days' where id = %s", (pid,))
+        connection.execute("""update payment_access_grants set starts_at = now() - interval '90 days',
+                              ends_at = now() + interval '1 day' where payment_request_id = %s""", (pid,))
+    assert status(app, token).status_code == 200
+    with psycopg.connect(url) as connection:
+        connection.execute("""update payment_access_grants set ends_at = now() - interval '31 days'
+                              where payment_request_id = %s""", (pid,))
+    gone = status(app, token)
+    assert gone.status_code == 404 and gone.json()["error"]["code"] == "payment_not_found"
+    assert request(app, "POST", "/api/v1/payments/status/screenshot",
+                   json={"token": token, "screenshot": image(png(b"late"))}).status_code == 404
+
+    # A rejection that is still open keeps working, so the parent can send a new screenshot.
+    open_token = submit(app, form(world["monthly"], "open-link@example.test"))
+    open_id = payment_id(url, open_token)
+    request(app, "POST", f"/api/v1/admin/payments/{open_id}/reject", json={"reason": "Blurry."})
+    assert status(app, open_token).status_code == 200
 
 
 def test_manual_payment_and_email_correction(world):
@@ -302,7 +327,7 @@ def test_flags_limits_and_admin_only_screenshots(world):
     assert not listed["one@example.test"]["other_pending_for_email"]
     assert listed["one@example.test"]["parent_whatsapp"] == "+6281234567890"
 
-    too_big = b"\x89PNG\r\n\x1a\n" + b"0" * (2 * 1024 * 1024)
+    too_big = png(b"0" * (2 * 1024 * 1024))
     big = request(app, "POST", "/api/v1/payments", json=form(world["monthly"], "big@example.test",
                                                             screenshot=image(too_big)))
     assert big.status_code == 413
@@ -422,7 +447,7 @@ def test_paywall_flag_off_changes_nothing_and_on_puts_students_on_the_free_plan(
 def test_screenshots_are_deleted_ninety_days_after_a_decision(world):
     app, url = world["app"], world["url"]
     decided = payment_id(url, (token := submit(app, form(world["monthly"], "old@example.test"))))
-    waiting = payment_id(url, submit(app, form(world["monthly"], "wait@example.test", screenshot=image(PNG + b"w"))))
+    waiting = payment_id(url, submit(app, form(world["monthly"], "wait@example.test", screenshot=image(png(b"w")))))
     request(app, "POST", f"/api/v1/admin/payments/{decided}/approve")
     repository = ManualPaymentRepository(url, SECRET, "Asia/Jakarta")
     assert repository.purge(datetime.now(UTC) + timedelta(days=89))["deleted_screenshots"] == 0
@@ -483,7 +508,7 @@ def test_overseas_payment_details_and_method(world):
     # Returned as stored text; the page renders it as text, never as HTML.
     assert request(app, "GET", "/api/v1/payments/options").json()["overseas_details"] == details
 
-    receipt = b"\xff\xd8\xff\xe0wise-receipt"
+    receipt = jpeg(b"wise-receipt")
     submit(app, form(world["monthly"], "abroad@example.test", payment_method="overseas_transfer",
                      screenshot=image(receipt, "image/jpeg")))
     submit(app, form(world["monthly"], "home@example.test"))

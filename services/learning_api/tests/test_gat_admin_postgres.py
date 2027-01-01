@@ -256,8 +256,11 @@ def test_real_profile_roles_gate_inventory_activity_and_erasure_preview(database
             }
         ),
     )
-    for path in ("/api/v1/admin/gat/inventory", f"/api/v1/admin/students/{learner}/gat-progress"):
-        for token in ("content", "academic"):
+    progress_path = f"/api/v1/admin/students/{learner}/gat-progress"
+    # A student's GAT activity is for academic admins only (security audit M1, Jan 2027).
+    assert request(app, "GET", progress_path, "content").status_code == 403
+    for path in ("/api/v1/admin/gat/inventory", progress_path):
+        for token in ("content", "academic") if path != progress_path else ("academic",):
             response = request(app, "GET", path, token)
             assert response.status_code == 200, response.text
             assert response.headers["cache-control"] == "private, no-store"

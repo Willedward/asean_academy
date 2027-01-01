@@ -48,7 +48,7 @@ router = APIRouter(prefix="/api/v1/admin", tags=["admin"])
     summary="List privacy-limited learner progress summaries",
 )
 def list_students(
-    administrator: AdminLearnerDependency,
+    administrator: AcademicAdminLearnerDependency,
     repository: AdminAnalyticsRepositoryDependency,
     search: str | None = Query(default=None, min_length=1, max_length=100),
     limit: int = Query(default=50, ge=1, le=200),
@@ -68,7 +68,7 @@ def list_students(
 )
 def student_detail(
     learner_id: UUID,
-    administrator: AdminLearnerDependency,
+    administrator: AcademicAdminLearnerDependency,
     repository: AdminAnalyticsRepositoryDependency,
 ) -> AdminStudentDetailResponse:
     del administrator
@@ -218,6 +218,6 @@ def gat_inventory(administrator: AdminLearnerDependency,
 @router.get("/students/{learner_id}/gat-progress", operation_id="getAdminGatProgress",
             response_model=AdminGatProgressResponse,
             summary="Inspect GAT session activity without learner responses or protected forms")
-def gat_progress(learner_id: UUID, administrator: AdminLearnerDependency,
+def gat_progress(learner_id: UUID, administrator: AcademicAdminLearnerDependency,
                        repository: AdminAnalyticsRepositoryDependency) -> AdminGatProgressResponse:
     return _safe(lambda: repository.gat_progress(learner_id))

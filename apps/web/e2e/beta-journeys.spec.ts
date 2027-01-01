@@ -472,10 +472,13 @@ test.describe.serial("authenticated beta journeys", () => {
       page.locator('option[value="mathematics"]').first(),
     ).toHaveAttribute("disabled", "", { timeout: 15_000 });
 
+    // Student records are for academic administrators only; a content administrator
+    // is sent back to the admin overview.
     await page.goto("/admin/students/" + identities.studentA.learner_id);
+    await expect(page).toHaveURL(/\/admin\/?$/);
     await expect(
       page.getByRole("heading", { name: "Student detail" }),
-    ).toBeVisible();
+    ).toHaveCount(0);
     await expect(
       page.getByRole("heading", { name: "Delete learner account" }),
     ).toHaveCount(0);

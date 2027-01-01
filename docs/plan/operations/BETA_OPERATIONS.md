@@ -13,15 +13,37 @@ still being prepared.
 
 ## What administrators can do
 
-A user with `profiles.role` set to `content_admin` or `academic_admin` can:
+Since the January 2027 security audit (M1), the two administrator roles have
+different powers. Anything that gives access away or shows family details is for
+**academic administrators only**.
 
-- issue an invitation for an exact Google email address;
+An `academic_admin` can:
+
+- issue an invitation for an exact Google email address, including free-beta
+  invitations;
 - choose a 7, 14 or 30 day expiry and a usage limit;
 - copy the raw invitation code or onboarding link immediately after creation;
 - list recent invitations and see active, expired, exhausted or revoked status;
 - revoke an active invitation;
-- view student, recent-enrolment and invitation counts; and
-- inspect recent invitation and onboarding audit events with request IDs.
+- read and update the waiting list (parent names and WhatsApp numbers);
+- read and close parents' deletion requests;
+- open student lists and student detail pages (`/admin/students*`), including
+  GAT progress and readiness evidence;
+- see the parents linked to a student and remove a link;
+- read AI usage per student (`/admin/ai-usage*`) and the audit history
+  (`/admin/audit-events`); and
+- everything a content administrator can do, plus payments, mentoring, users and
+  roles, system status and the essay feedback gate.
+
+A `content_admin` can:
+
+- view student, recent-enrolment and invitation counts and the aggregate
+  analytics overview and question analytics;
+- review content, reports, GAT inventory, the tutor evaluation lab, essay
+  marking and feedback judging; and
+- not see invitations, the waiting list, deletion requests, students, AI usage
+  or the audit history. The API answers `403 academic_administrator_required`,
+  and the web app hides those tabs and sends direct visits back to `/admin`.
 
 The raw invitation code is returned once by the creation endpoint. Only its
 SHA-256 digest is stored. It is excluded from list responses, logs and audit
@@ -33,8 +55,8 @@ FastAPI verifies the Supabase access token first. It then reads `profiles.role`
 from PostgreSQL for every admin request. A role claim supplied by the browser or
 an old token is not sufficient to gain administrator access.
 
-- `content_admin` and `academic_admin`: access `/admin/invitations` and
-  `/api/v1/admin/*`.
+- `academic_admin`: every `/admin` page and `/api/v1/admin/*` route.
+- `content_admin`: the content, analytics and review pages only (see above).
 - `student`: redirected to `/learn` by the web app and receives `403
   administrator_required` from direct API calls.
 - authenticated user without a profile: redirected to onboarding and receives

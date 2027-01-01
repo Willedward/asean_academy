@@ -78,6 +78,7 @@ const eventLabels: Record<
   english_essay_consent_recorded: "Essay processing consent recorded",
   deletion_request_closed: "Deletion request closed",
   league_switch_changed: "League switch changed",
+  guardian_unlinked: "Parent link removed",
   payment_approve: "Payment approved",
   payment_reject: "Payment rejected",
   payment_mark_paid: "Payment marked as paid",

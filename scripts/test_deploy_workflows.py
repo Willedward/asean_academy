@@ -86,3 +86,30 @@ def test_tutor_settings_loop_keeps_railway_off_its_input(name):
     # npx would otherwise read the settings file and silently end the loop early.
     loop = source[source.index("while IFS= read -r setting"):source.index('done < "$RUNNER_TEMP/tutor-settings"')]
     assert "</dev/null" in loop
+
+
+@pytest.mark.parametrize("name", ["beta-release-readiness.yml", "deploy-staging.yml"])
+def test_staging_secret_jobs_wait_for_an_owner_branch_gate(name):
+    """Security audit M3 (Jan 2027): jobs holding the staging database secret run only after the gate."""
+    workflow, _ = load_workflow(name)
+    jobs = workflow["jobs"]
+    assert "needs" not in jobs["authorize"]
+    gate = "\n".join(step.get("run", "") for step in jobs["authorize"]["steps"])
+    for check in ("$ACTOR", "$TRIGGERING_ACTOR", "refs/heads/main",
+                  "refs/heads/feature/bulk-question-authoring-pipeline"):
+        assert check in gate
+    for job_name, job in jobs.items():
+        if job_name != "authorize":
+            needs = job.get("needs")
+            assert "authorize" in ([needs] if isinstance(needs, str) else needs or []), job_name
+
+
+def test_readiness_validates_inputs_and_keeps_them_out_of_scripts():
+    source = (WORKFLOWS / "beta-release-readiness.yml").read_text()
+    assert '"$COHORT_LABEL" =~ ^[a-z0-9-]{1,40}$' in source
+    assert '"$COHORT_SIZE" =~ ^[0-9]{1,6}$' in source
+    assert 'git merge-base --is-ancestor "$RELEASE_SHA" "$GITHUB_SHA"' in source
+    workflow, _ = load_workflow("beta-release-readiness.yml")
+    for job in workflow["jobs"].values():
+        for step in job["steps"]:
+            assert "${{" not in step.get("run", ""), step.get("name")

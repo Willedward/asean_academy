@@ -56,6 +56,7 @@ from .dependencies import (
 )
 from .email_sender import OutgoingEmail, email_sender_for
 from .identity import AuthenticatedLearner
+from .image_metadata import ImageMetadataError, strip_image_metadata
 from .paid_access import TIER_RANK, PlanTier, add_month, end_of_day
 from .payment_emails import (
     EmailKind,
@@ -82,6 +83,7 @@ UPLOAD_PATHS = frozenset({
 IMAGE_TYPES = ("image/jpeg", "image/png", "image/webp")
 SCREENSHOT_RETENTION = timedelta(days=90)
 # A rejected request the parent never re-uploads stops counting as pending after this.
+STATUS_LINK_LIFETIME = timedelta(days=30)
 REJECTED_LIFETIME = timedelta(days=30)
 INVITATION_DAYS = 90
 # Payments enrol the child in the same course as a Sec 3-entry invitation.
@@ -490,7 +492,11 @@ def decode_image(upload: ImageUpload) -> bytes:
     }
     if not signatures[upload.media_type]:
         raise PaymentError("image_type_invalid", "Upload a JPEG, PNG or WebP image.", 415)
-    return data
+    # Phone photos can carry the parent's GPS position and device (security audit L2, Jan 2027).
+    try:
+        return strip_image_metadata(data, upload.media_type)
+    except ImageMetadataError as exc:
+        raise PaymentError("image_invalid", "The image could not be read. Try another file.", 422) from exc
 
 
 def mask_account(number: str | None) -> str | None:
@@ -844,9 +850,28 @@ class ManualPaymentRepository:
             "select * from payment_requests where status_token_sha256 = %s" + (" for update" if lock else ""),
             (_digest(token),),
         ).fetchone()
-        if row is None:
+        if row is None or self._link_expired(connection, row):
             raise PaymentError("payment_not_found", "This status link is not valid.", 404)
         return row
+
+    @staticmethod
+    def _link_expired(connection, row: dict, now: datetime | None = None) -> bool:
+        """A status link shows the child's email, the parent's name and the onboarding code, so it stops
+        working STATUS_LINK_LIFETIME after the payment is closed (security audit L3, Jan 2027). An open or
+        rejected payment never expires here; an approved one lasts while any access it bought lasts, so the
+        parent can still upgrade, and for STATUS_LINK_LIFETIME after that."""
+        if row["status"] in ("awaiting_approval", "rejected"):
+            return False
+        now = now or datetime.now(UTC)
+        root = row["upgrade_of"] or row["id"]
+        last = connection.execute(
+            """select max(g.ends_at) as ends_at from payment_access_grants g
+               join payment_requests r on r.id = g.payment_request_id
+               where (r.id = %(root)s or r.upgrade_of = %(root)s) and g.revoked_at is null""",
+            {"root": root},
+        ).fetchone()["ends_at"]
+        closed = max(filter(None, (row["decided_at"], last)), default=None)
+        return closed is not None and closed + STATUS_LINK_LIFETIME < now
 
     def status(self, token: str) -> dict:
         with self._connect() as connection:

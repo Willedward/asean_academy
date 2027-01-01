@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 
 import { AdminAiUsage } from "@/components/admin-ai-usage";
 import { StudentPanel } from "@/components/admin-dashboard";
-import { requireAdministrator } from "@/lib/auth/admin";
+import { requireAcademicAdministrator } from "@/lib/auth/admin";
 
 export const metadata: Metadata = { title: "Admin · Student detail" };
 
@@ -15,7 +15,7 @@ export default async function StudentPage({
   const { learnerId } = await params;
   if (!/^[0-9a-f-]{36}$/i.test(learnerId)) notFound();
 
-  const administrator = await requireAdministrator();
+  const administrator = await requireAcademicAdministrator();
   if (!administrator) return null;
 
   return (

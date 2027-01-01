@@ -35,7 +35,13 @@ def test_staff_can_read_allowlisted_draft_inventory_and_progress(token):
     }
     inventory = request(app, "GET", "/api/v1/admin/gat/inventory", token)
     progress = request(app, "GET", f"/api/v1/admin/students/{STUDENT_ID}/gat-progress", token)
-    for response in (inventory, progress):
+    # A student's GAT activity is for academic admins only (security audit M1, Jan 2027).
+    if token == "content-admin-token":
+        assert progress.status_code == 403
+        responses = (inventory,)
+    else:
+        responses = (inventory, progress)
+    for response in responses:
         assert response.status_code == 200
         assert response.headers["cache-control"] == "private, no-store"
         assert "PRIVATE" not in response.text and "answers" not in response.text
