@@ -264,6 +264,8 @@ class PostgresAccountDeletionRepository:
             "mentoring_ratings",
             "live_hour_signups",
             "mentor_student_views",
+            "mentor_concerns",
+            "mentor_reviews",
         )
         for table in owned_tables:
             exists = connection.execute(
