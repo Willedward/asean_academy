@@ -64,7 +64,7 @@ def test_all_743_english_records_are_reviewable_and_still_require_humans(catalog
             assert row.source_status == "draft"
             assert row.review_state == "unreviewed"
         assert not row.can_request_publication
-    assert retired == 27
+    assert retired == 35
 
 
 @pytest.mark.parametrize("dependency", ["question", "passage", "profile", "revision"])
