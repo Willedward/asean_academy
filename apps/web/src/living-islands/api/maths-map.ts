@@ -126,8 +126,10 @@ export function mathsProgress(islands: LiveIsland[], home: LearningHome | null):
     inCourseOrder.find((i) => !i.done && i.unitKey === nextUnit)
     ?? inCourseOrder.find((i) => !i.done)
     ?? islands.find((i) => !i.enrolled);
-  if (!current) return { island: islands.length, lessonsDone: 0, done };
-  return { island: current.index, lessonsDone: current.lessonsDone, done };
+  /* staff accounts: the server opens everything (unlock_all); students never get the key */
+  const staff = home?.unlock_all === true ? { unlockAll: true } : {};
+  if (!current) return { island: islands.length, lessonsDone: 0, done, ...staff };
+  return { island: current.index, lessonsDone: current.lessonsDone, done, ...staff };
 }
 
 /**

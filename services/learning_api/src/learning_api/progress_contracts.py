@@ -122,6 +122,8 @@ class LearningHomeResponse(ApiModel):
     course_key: str
     courses: list[ProgressCourseResponse]
     next_action: NextActionResponse
+    # True only for staff accounts: every island, lesson and checkpoint is open for checking.
+    unlock_all: bool = False
     unresolved_retry_count: int
     scheduled_retry_count: int = 0
     next_retry_due_at: str | None = None

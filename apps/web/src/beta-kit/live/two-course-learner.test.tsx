@@ -111,6 +111,7 @@ const progress: ProgressResponse = {
 
 const home: LearningHomeResponse = {
   clock: testClock,
+  unlock_all: false,
   learner_id: "learner-1",
   course_key: "g3-sec1-math",
   courses,

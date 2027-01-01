@@ -414,3 +414,86 @@ def test_failed_checkpoint_preserves_proficiency_and_allows_a_retake(tmp_path, w
     )
     assert retake.status_code == 201, retake.text
     assert retake.json()["session_id"] != checkpoint_id
+
+
+def staff_application(tmp_path: Path):
+    """The same app, signed in as staff: the server-side role decides, as in production."""
+    from learning_api.dependencies import staff_unlock_all
+
+    app, database = application(tmp_path)
+    app.dependency_overrides[staff_unlock_all] = lambda: True
+    return app, database
+
+
+def test_staff_open_every_lesson_and_checkpoint_without_prerequisites(tmp_path):
+    app, _ = staff_application(tmp_path)
+
+    course = request(app, "GET", "/api/v1/courses/g3-sec1-math/map").json()
+    assert all(lesson["unlocked"] for unit in course["units"] for lesson in unit["lessons"])
+    assert all(unit["checkpoint_available"] for unit in course["units"] if unit["lessons"])
+    home = request(app, "GET", "/api/v1/learning-home").json()
+    assert home["unlock_all"] is True
+    assert {checkpoint["state"] for checkpoint in home["checkpoints"]} == {"available"}
+
+    later = create_lesson_session(app, "n1-lesson-02", "staff-later-lesson")
+    assert later.status_code == 201, later.text
+
+    progress = request(app, "GET", "/api/v1/progress").json()
+    # Opening lessons fakes nothing: no lesson is proficient or mastered.
+    assert {lesson["state"] for lesson in progress["lessons"]} <= {"not_started", "in_progress"}
+
+
+def test_staff_checkpoint_pass_masters_no_lesson_they_did_not_reach(tmp_path):
+    app, database = staff_application(tmp_path)
+    created = request(
+        app,
+        "POST",
+        "/api/v1/practice-sessions",
+        headers={"Idempotency-Key": "staff-early-checkpoint"},
+        json={"unit_key": "g3-sec1-n1", "mode": "checkpoint"},
+    )
+    assert created.status_code == 201, created.text
+    checkpoint_id = created.json()["session_id"]
+    for number in range(1, 9):
+        current = request(app, "GET", f"/api/v1/practice-sessions/{checkpoint_id}/next").json()
+        question = current["question"]
+        answered = request(
+            app,
+            "POST",
+            "/api/v1/attempts",
+            headers={"Idempotency-Key": f"staff-checkpoint-answer-{number}"},
+            json={
+                "session_id": checkpoint_id,
+                "question_key": question["stable_key"],
+                "question_revision": question["revision"],
+                "answers": canonical_answers(question["stable_key"]),
+            },
+        )
+        assert answered.status_code == 200, answered.text
+    done = request(app, "GET", f"/api/v1/practice-sessions/{checkpoint_id}/next").json()
+    assert done["status"] == "completed"
+
+    progress = request(app, "GET", "/api/v1/progress").json()
+    assert not any(lesson["state"] == "mastered" for lesson in progress["lessons"])
+    assert not any(lesson["checkpoint_passed"] for lesson in progress["lessons"])
+    with sqlite3.connect(database) as connection:
+        events = connection.execute("select count(*) from learner_mastery_events").fetchone()[0]
+    assert events == 0
+
+
+def test_staff_unlock_trusts_only_the_database_role():
+    from types import SimpleNamespace
+
+    from learning_api.dependencies import staff_unlock_all
+
+    def check(role):
+        request_like = SimpleNamespace(state=SimpleNamespace())
+        if role is not None:
+            request_like.state.database_role = role
+        return staff_unlock_all(request_like, learner=None)
+
+    assert check("content_admin") is True
+    assert check("academic_admin") is True
+    assert check("student") is False
+    # No database lookup happened (development learner or no database): stay locked.
+    assert check(None) is False

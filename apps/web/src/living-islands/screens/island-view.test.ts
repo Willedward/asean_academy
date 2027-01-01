@@ -18,4 +18,10 @@ describe("island view", () => {
     expect(islandProgress(isl(0))).toEqual({ done: 7, allDone: true, cp: "done" });
     expect(arrivalLine(isl(0))).toBe("Island 1 is done. Practise any lesson you like.");
   });
+  it("opens the checkpoint at once on a staff island (the server's unlock_all)", () => {
+    const ahead = { ...isl(5), state: "open" as const, allOpen: true, lessonsDone: undefined };
+    expect(islandProgress(ahead)).toEqual({ done: 0, allDone: false, cp: "open" });
+    expect(islandProgress({ ...isl(2), allOpen: true })).toEqual({ done: 3, allDone: false, cp: "open" });
+    expect(arrivalLine(ahead)).toBe(`Staff view: every lesson on Island ${ahead.n} is open.`);
+  });
 });

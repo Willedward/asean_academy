@@ -8800,6 +8800,11 @@ export interface components {
              * @default 0
              */
             scheduled_retry_count: number;
+            /**
+             * Unlock All
+             * @default false
+             */
+            unlock_all: boolean;
             /** Unresolved Retry Count */
             unresolved_retry_count: number;
         };

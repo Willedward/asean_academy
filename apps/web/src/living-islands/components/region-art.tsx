@@ -42,7 +42,7 @@ function Tag({ x, y, text, sub, cur }: { x: number; y: number; text: string; sub
 
 /* ---------------- maths ---------------- */
 export type MiniState = "done" | "cur" | "lock";
-const mini = (s: PlaceState): MiniState => (s === "done" ? "done" : s === "current" ? "cur" : "lock");
+const mini = (s: PlaceState): MiniState => (s === "done" ? "done" : s === "current" || s === "open" ? "cur" : "lock");
 
 /** A small padlock (cream body, dark outline) for a locked badge. */
 function MiniLock({ x, y }: { x: number; y: number }) {

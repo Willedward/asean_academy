@@ -411,6 +411,8 @@ def enrolled_learner(
             status_code=exc.status,
             detail={"code": exc.code, "message": str(exc)},
         ) from exc
+    # The database role, kept for this request so the services below need no second lookup.
+    request.state.database_role = current["profile"]["role"]
     if not any(item["status"] == "active" for item in current["enrolments"]):
         raise HTTPException(
             status_code=403,
@@ -535,14 +537,32 @@ def progress_repository(request: Request):
     return repository
 
 
+STAFF_ROLES = frozenset({"content_admin", "academic_admin"})
+
+
+def staff_unlock_all(request: Request, learner: EnrolledLearnerDependency) -> bool:
+    """Staff see every island, lesson, checkpoint and mock open, to check the course.
+
+    Only the database role enrolled_learner read (it runs first, as a dependency here)
+    counts; nothing the browser sends does.
+    Without that lookup (development learner, no database) everything stays locked.
+    """
+    return getattr(request.state, "database_role", None) in STAFF_ROLES
+
+
+StaffUnlockAllDependency = Annotated[bool, Depends(staff_unlock_all)]
+
+
 def progress_service(
     request: Request,
     learner: EnrolledLearnerDependency,
+    unlock_all: StaffUnlockAllDependency,
 ) -> ProgressService:
     return ProgressService(
         request.app.state.course_catalogue,
         progress_repository(request),
         learner.learner_id,
+        unlock_all=unlock_all,
     )
 
 
@@ -658,12 +678,14 @@ def english_learning_repository(request: Request):
 def english_learning_service(
     request: Request,
     learner: EnrolledLearnerDependency,
+    unlock_all: StaffUnlockAllDependency,
 ) -> EnglishLearningService:
     return EnglishLearningService(
         request.app.state.course_catalogue,
         english_learning_repository(request),
         learner.learner_id,
         allow_drafts=request.app.state.settings.allow_draft_content,
+        unlock_all=unlock_all,
     )
 
 

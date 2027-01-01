@@ -26,11 +26,14 @@ class EnglishLearningService:
         learner_id: str,
         *,
         allow_drafts: bool,
+        unlock_all: bool = False,
     ):
         self.catalogue = catalogue
         self.repository = repository
         self.learner_id = learner_id
         self.allow_drafts = allow_drafts
+        # Staff inspection mode: checkpoints and mocks open early. Records stay truthful.
+        self.unlock_all = unlock_all
         self.report = catalogue.english_learner_report
         self.questions = {question.stable_key: question for question in self.report.questions}
         self.passages = {
@@ -291,14 +294,14 @@ class EnglishLearningService:
             for key in mastery_keys
             if key not in progress or progress[key]["state"] not in {"proficient", "mastered"}
         ]
-        if missing:
+        if missing and not self.unlock_all:
             raise EnglishLearningError(
                 "english_checkpoint_locked",
                 "Every scoped lesson must be proficient before the checkpoint: "
                 + ", ".join(missing),
                 409,
             )
-        if all(progress[key]["state"] == "mastered" for key in mastery_keys):
+        if not missing and all(progress[key]["state"] == "mastered" for key in mastery_keys):
             raise EnglishLearningError(
                 "english_checkpoint_already_passed",
                 "This English module checkpoint has already been passed.",
@@ -392,6 +395,8 @@ class EnglishLearningService:
         )
         return self.repository.record_checkpoint_attempt(
             self.learner_id,
+            # Staff may sit a checkpoint early: a pass masters only the lessons they reached.
+            partial_mastery=self.unlock_all,
             session_id=session_id,
             question_key=question_key,
             question_revision=question_revision,
@@ -643,7 +648,7 @@ class EnglishLearningService:
                 (session for session in sessions if session["passed"] is True),
                 None,
             )
-            prerequisites_met = all(
+            prerequisites_met = self.unlock_all or all(
                 lessons_by_key.get(lesson_key, {}).get("state") in {"proficient", "mastered"}
                 for lesson_key in canonical.mastery_lesson_keys
             )
