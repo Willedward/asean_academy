@@ -29,7 +29,11 @@ from pydantic import Field, field_validator
 from . import mentoring_rules as rules
 from .contracts import ApiModel
 from .db import connect
-from .dependencies import AcademicAdminLearnerDependency, AdminWriteRateLimitDependency, LearnerDependency
+from .dependencies import (
+    AcademicAdminLearnerDependency,
+    AdminWriteRateLimitDependency,
+    LearnerDependency,
+)
 
 
 class MentoringError(Exception):

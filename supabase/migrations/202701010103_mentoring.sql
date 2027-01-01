@@ -1,8 +1,8 @@
+begin;
 -- Mentoring (25 Dec 2026): alumni mentors teach children one to one on Zoom or Google Meet links the team makes,
 -- write a short report for the parent after each session, set homework inside the app and host the weekly live hour.
 -- Families book from packs the team adds after payment. Nothing here is public: every table has row level security
 -- on and no direct grants, like the parent tables. The API checks who may see what.
-begin;
 
 alter type academy_user_role add value if not exists 'mentor';
 
