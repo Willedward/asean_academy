@@ -253,7 +253,7 @@ export function EnglishPaper({ title, questionKeys, mode, stage, onClose, onFini
   if (view === "marking") {
     return shell(<>
       {top(label, false)}
-      <div className={P.body()}>{buddy("Marking...")}<div className={P.paper("center")}><h2 className={P.bigIntro}>Marking your {label.toLowerCase()}</h2><p>Every answer is checked the same way as in practice.</p><div className={P.spin} aria-hidden /></div></div>
+      <div className={P.body()}>{buddy("Marking…")}<div className={P.paper("center")}><h2 className={P.bigIntro}>Marking your {label.toLowerCase()}</h2><p>Every answer is checked the same way as in practice.</p><div className={P.spin} aria-hidden /></div></div>
     </>);
   }
 

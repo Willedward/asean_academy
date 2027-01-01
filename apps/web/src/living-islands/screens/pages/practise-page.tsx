@@ -17,6 +17,7 @@ import { MasteryLegend, MasteryMeter } from "../../components/mastery-meter";
 import { masteryAt, slipShort, spotOfIslands } from "../review/mastery";
 import { nextBackLine, useTryAgainCounts } from "../../student-store";
 import { CheckIcon } from "../../components/icons";
+import { duotoneSvg } from "../../components/phosphor/duotone";
 import { PAGE_TITLE, SectionLabel } from "../../components/calm/calm";
 import { useLiveData } from "../../api/live-data";
 import { SubjectHero, type SceneSubject } from "../../components/calm/subject-scene";
@@ -94,13 +95,14 @@ const GAT_DAILY_GOT_SAMPLE = 4;
 
 /* ---------------- icons (prototype SUBJ_TABS, psChips, PT_ICON) ---------------- */
 
-/* V-09 (6 Nov 2026): the Full mocks chip is teal #1b7f88 (white text 4.73:1), not purple. */
+/* Icons: Phosphor duotone (MIT, components/phosphor). Off, both layers take the subject accent (the soft one at 0.2);
+ * on, both turn white. V-09 (6 Nov 2026): the Full mocks chip is teal #1b7f88 (white text 4.73:1), not purple. */
 const CHIPS: { key: Chip; label: string; accent: string; fill: string; icon: string }[] = [
-  { key: "all", label: "All", accent: "#0f3d40", fill: "#0f3d40", icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/></g></svg>' },
-  { key: "english", label: "English", accent: "#e07a5f", fill: "#b5462d", icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5 Q8 3 12 6 Q16 3 21 5 V19 Q16 17 12 20 Q8 17 3 19Z" fill="#fffaf0" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6 V20" stroke="currentColor" stroke-width="2"/></svg>' },
-  { key: "maths", label: "Maths", accent: "#2fb5a5", fill: "#17796f", icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20 L3 5 L18 20Z" fill="#fffaf0" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7 16 L7 13 L10 16Z" fill="currentColor"/><rect x="14" y="3" width="7" height="12" rx="1" transform="rotate(30 17 9)" fill="#fffaf0" stroke="currentColor" stroke-width="2"/></svg>' },
-  { key: "patterns", label: "GAT", accent: "#c87a1e", fill: "#94560f", icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><rect x="3" y="3" width="5" height="5"/><rect x="10" y="3" width="5" height="5" opacity=".45"/><rect x="17" y="3" width="4" height="5"/><rect x="3" y="10" width="5" height="5" opacity=".45"/><rect x="10" y="10" width="5" height="5"/><rect x="17" y="10" width="4" height="5" opacity=".45"/><rect x="3" y="17" width="5" height="4"/><rect x="10" y="17" width="5" height="4" opacity=".45"/></g><rect x="16.5" y="16.5" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 1.4"/></svg>' },
-  { key: "mocks", label: "Full mocks", accent: "#1b7f88", fill: "#1b7f88", icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2" fill="#fffaf0" stroke="currentColor" stroke-width="2"/><path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="18" cy="18" r="4" fill="currentColor"/><path d="M18 16v2l1.4 1" stroke="#fffaf0" stroke-width="1.6" stroke-linecap="round"/></svg>' },
+  { key: "all", label: "All", accent: "#0f3d40", fill: "#0f3d40", icon: duotoneSvg("squares-four") },
+  { key: "english", label: "English", accent: "#e07a5f", fill: "#b5462d", icon: duotoneSvg("book-open-text") },
+  { key: "maths", label: "Maths", accent: "#2fb5a5", fill: "#17796f", icon: duotoneSvg("math-operations") },
+  { key: "patterns", label: "GAT", accent: "#c87a1e", fill: "#94560f", icon: duotoneSvg("puzzle-piece") },
+  { key: "mocks", label: "Full mocks", accent: "#1b7f88", fill: "#1b7f88", icon: duotoneSvg("exam") },
 ];
 const chipOf = (k: Chip) => CHIPS.find((c) => c.key === k)!;
 

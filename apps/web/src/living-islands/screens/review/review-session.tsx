@@ -10,6 +10,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
 import { type Stage } from "../../art/hornbill-art";
 import { AssetContext, Blocks } from "../../components/blocks";
+import { RollingNumber } from "../../components/rolling-number";
 import { HornbillPortrait } from "../../components/hornbills";
 import { MathsKeys, acceptsExact, insertAtCaret } from "../../components/maths-keys";
 import type { Question, QuestionPart } from "../../content/types";
@@ -148,7 +149,7 @@ export function ReviewSession({ mode, stage, xp: xp0, onClose, onFinish, progres
         {questions.map((_, i) => <i key={i} className={P.dot(i < n || (i === n && doneQ) || result ? "on" : i === n ? "now" : "")} />)}
       </div>
       <div className={P.roll(roll >= 3)} title="Answers right in a row">{roll >= 3 ? "On a roll!" : "In a row"}{[0, 1, 2, 3, 4].map((i) => <b key={i} className={P.rollDot(i < Math.min(roll, 5))} />)}</div>
-      <span className={P.xp} title="XP"><span>{xp.toLocaleString("en-US")}</span> XP</span>
+      <span className={P.xp} title="XP"><RollingNumber value={xp} /> XP</span>
       {!result && questions.length > 0 && <button className={P.ask} type="button" aria-pressed={chat.open} onClick={() => { if (planGate("tutor")) return; setChat((c) => ({ ...c, open: !c.open })); }}>{free ? <TutorLockLabel /> : "AI tutor"}</button>}
     </div>
   );

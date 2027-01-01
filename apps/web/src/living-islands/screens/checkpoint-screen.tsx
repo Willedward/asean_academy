@@ -185,7 +185,7 @@ export function CheckpointScreen({ island, questions, lessonFor, run, setRun, st
     return shell(<>
       {top("Checkpoint", -1, run.locked)}
       <div className={P.body()}>
-        {buddy("Marking...")}
+        {buddy("Marking…")}
         <div className={P.paper("center")}><h2 className={P.bigIntro}>Marking your checkpoint</h2><p>Every answer goes through the same answer checker as practice.</p><div className={P.spin} aria-hidden /></div>
       </div>
     </>);

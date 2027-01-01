@@ -234,7 +234,7 @@ export function MathsMock({ version, seed: seed0 = 1, sample = false, stage, onC
   if (view === "marking") {
     return shell(<>
       {top(spec.title)}
-      <div className={P.body()}>{buddy(timeUp ? "Time's up! Pencils down." : "Marking...")}<div className={P.paper("center")}><h2 className={P.bigIntro}>{timeUp ? "Time's up. Marking your paper" : "Marking your paper"}</h2><p>Every answer goes through the same answer checker as practice.</p><div className={P.spin} aria-hidden /></div></div>
+      <div className={P.body()}>{buddy(timeUp ? "Time's up! Pencils down." : "Marking…")}<div className={P.paper("center")}><h2 className={P.bigIntro}>{timeUp ? "Time's up. Marking your paper" : "Marking your paper"}</h2><p>Every answer goes through the same answer checker as practice.</p><div className={P.spin} aria-hidden /></div></div>
     </>);
   }
 
