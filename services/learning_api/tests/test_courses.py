@@ -17,13 +17,13 @@ def _authored_lesson(course_dir: str, lesson_key: str) -> dict:
     return json.loads(path.read_text())
 
 
-def get(path: str, *, allow_drafts: bool = True):
+def get(path: str, *, allow_drafts: bool = True, repository_root: Path = REPOSITORY_ROOT):
     application = create_app(
         Settings(
             environment="test",
             cors_origins=("http://localhost:3000",),
             log_level="INFO",
-            repository_root=REPOSITORY_ROOT,
+            repository_root=repository_root,
             allow_draft_content=allow_drafts,
             development_learner_id="development-learner",
         )
@@ -42,8 +42,8 @@ def test_course_map_returns_complete_secondary_1_content_units():
 
     assert response.status_code == 200
     course = response.json()
-    assert course["development_preview"] is True
-    assert course["content_status"] == "draft"
+    assert course["development_preview"] is False
+    assert course["content_status"] == "published"
     assert len(course["units"]) == 10
     assert len(course["units"][0]["lessons"]) == 7
     assert len(course["units"][1]["lessons"]) == 3
@@ -57,6 +57,17 @@ def test_course_map_returns_complete_secondary_1_content_units():
     assert len(course["units"][9]["lessons"]) == 4
     assert [lesson["position"] for lesson in course["units"][0]["lessons"]] == list(range(1, 8))
     assert {lesson["learning_material_state"] for lesson in course["units"][0]["lessons"]} == {
+        "ready"
+    }
+    assert {lesson["availability"] for lesson in course["units"][0]["lessons"]} == {"available"}
+
+
+def test_draft_course_map_marks_lessons_pending_in_the_development_preview(draft_content):
+    course = get("/api/v1/courses/g3-sec1-math/map", repository_root=draft_content).json()
+
+    assert course["development_preview"] is True
+    assert course["content_status"] == "draft"
+    assert {lesson["learning_material_state"] for lesson in course["units"][0]["lessons"]} == {
         "pending"
     }
     assert {lesson["availability"] for lesson in course["units"][0]["lessons"]} == {
@@ -64,8 +75,8 @@ def test_course_map_returns_complete_secondary_1_content_units():
     }
 
 
-def test_draft_lesson_returns_authored_sections_without_private_recall_answer():
-    response = get("/api/v1/lessons/n1-lesson-01")
+def test_draft_lesson_returns_authored_sections_without_private_recall_answer(draft_content):
+    response = get("/api/v1/lessons/n1-lesson-01", repository_root=draft_content)
 
     assert response.status_code == 200
     lesson = response.json()
@@ -114,8 +125,17 @@ def test_n2_lesson_is_available_as_a_complete_reviewed_preview():
     assert "Convert 1.5 kg to 1500 g" not in encoded
 
 
-def test_unpublished_course_is_hidden_when_preview_is_disabled():
+def test_published_course_is_shown_when_preview_is_disabled():
     response = get("/api/v1/courses/g3-sec1-math/map", allow_drafts=False)
+
+    assert response.status_code == 200
+    assert response.json()["content_status"] == "published"
+
+
+def test_unpublished_course_is_hidden_when_preview_is_disabled(draft_content):
+    response = get(
+        "/api/v1/courses/g3-sec1-math/map", allow_drafts=False, repository_root=draft_content
+    )
 
     assert response.status_code == 404
     assert response.json()["error"]["code"] == "course_not_found"
@@ -197,13 +217,13 @@ def test_course_registry_exposes_complete_planned_scope():
     assert all(lesson["available"] is True for lesson in secondary_two["units"][7]["lessons"])
 
 
-def test_secondary_2_authored_units_and_lessons_are_available_in_draft_preview():
+def test_secondary_2_authored_units_and_lessons_are_available():
     course_response = get("/api/v1/courses/g3-sec2-math/map")
 
     assert course_response.status_code == 200
     course = course_response.json()
     assert course["school_level"] == "secondary_2"
-    assert course["content_status"] == "draft"
+    assert course["content_status"] == "published"
     assert len(course["units"]) == 9
     assert course["units"][0]["stable_key"] == "g3-sec2-g2"
     assert len(course["units"][0]["lessons"]) == 5
@@ -257,7 +277,7 @@ def test_secondary_2_authored_units_and_lessons_are_available_in_draft_preview()
     assert s2_lesson["course_key"] == "g3-sec2-math"
     assert s2_lesson["unit_key"] == "g3-sec2-s2"
     assert s2_lesson["practice"]["question_count"] == 20
-    assert s2_lesson["practice"]["development_available"] is True
+    assert s2_lesson["practice"]["available"] is True
 
     n2_response = get("/api/v1/lessons/n2-lesson-04")
     assert n2_response.status_code == 200
@@ -265,7 +285,7 @@ def test_secondary_2_authored_units_and_lessons_are_available_in_draft_preview()
     assert n2_lesson["course_key"] == "g3-sec2-math"
     assert n2_lesson["unit_key"] == "g3-sec2-n2"
     assert n2_lesson["practice"]["question_count"] == 20
-    assert n2_lesson["practice"]["development_available"] is True
+    assert n2_lesson["practice"]["available"] is True
 
     g4_response = get("/api/v1/lessons/g4-lesson-01")
     assert g4_response.status_code == 200
@@ -273,7 +293,7 @@ def test_secondary_2_authored_units_and_lessons_are_available_in_draft_preview()
     assert g4_lesson["course_key"] == "g3-sec2-math"
     assert g4_lesson["unit_key"] == "g3-sec2-g4"
     assert g4_lesson["practice"]["question_count"] == 20
-    assert g4_lesson["practice"]["development_available"] is True
+    assert g4_lesson["practice"]["available"] is True
 
     g5_response = get("/api/v1/lessons/g5-lesson-06")
     assert g5_response.status_code == 200
@@ -281,7 +301,7 @@ def test_secondary_2_authored_units_and_lessons_are_available_in_draft_preview()
     assert g5_lesson["course_key"] == "g3-sec2-math"
     assert g5_lesson["unit_key"] == "g3-sec2-g5"
     assert g5_lesson["practice"]["question_count"] == 20
-    assert g5_lesson["practice"]["development_available"] is True
+    assert g5_lesson["practice"]["available"] is True
 
     n5_response = get("/api/v1/lessons/n5-lesson-09")
     assert n5_response.status_code == 200
@@ -289,7 +309,7 @@ def test_secondary_2_authored_units_and_lessons_are_available_in_draft_preview()
     assert n5_lesson["course_key"] == "g3-sec2-math"
     assert n5_lesson["unit_key"] == "g3-sec2-n5"
     assert n5_lesson["practice"]["question_count"] == 8
-    assert n5_lesson["practice"]["development_available"] is True
+    assert n5_lesson["practice"]["available"] is True
 
     n6_response = get("/api/v1/lessons/n6-lesson-06")
     assert n6_response.status_code == 200
@@ -297,7 +317,7 @@ def test_secondary_2_authored_units_and_lessons_are_available_in_draft_preview()
     assert n6_lesson["course_key"] == "g3-sec2-math"
     assert n6_lesson["unit_key"] == "g3-sec2-n6"
     assert n6_lesson["practice"]["question_count"] == 20
-    assert n6_lesson["practice"]["development_available"] is True
+    assert n6_lesson["practice"]["available"] is True
 
     n7_response = get("/api/v1/lessons/n7-lesson-05")
     assert n7_response.status_code == 200
@@ -305,7 +325,7 @@ def test_secondary_2_authored_units_and_lessons_are_available_in_draft_preview()
     assert n7_lesson["course_key"] == "g3-sec2-math"
     assert n7_lesson["unit_key"] == "g3-sec2-n7"
     assert n7_lesson["practice"]["question_count"] == 10
-    assert n7_lesson["practice"]["development_available"] is True
+    assert n7_lesson["practice"]["available"] is True
 
     s1_response = get("/api/v1/lessons/s1-lesson-05")
     assert s1_response.status_code == 200
@@ -313,7 +333,7 @@ def test_secondary_2_authored_units_and_lessons_are_available_in_draft_preview()
     assert s1_lesson["course_key"] == "g3-sec2-math"
     assert s1_lesson["unit_key"] == "g3-sec2-s1"
     assert s1_lesson["practice"]["question_count"] == 11
-    assert s1_lesson["practice"]["development_available"] is True
+    assert s1_lesson["practice"]["available"] is True
 
 
 def test_validated_geometry_assets_are_served_for_lessons_and_questions():

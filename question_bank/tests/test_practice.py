@@ -104,7 +104,19 @@ def test_public_question_hides_answers_and_solution(engine):
     assert '"solution"' not in encoded
     key = current["question"]["stable_key"]
     assert current["question"]["revision"] == engine.questions[key].revision
-    assert current["session"]["development_drafts"] is True
+    # The bank is published, so the session is not flagged as showing drafts.
+    assert current["session"]["development_drafts"] is False
+
+
+def test_sessions_flag_draft_questions_when_drafts_are_allowed(tmp_path, bank_root):
+    questions = validate_bank(bank_root).questions
+    questions = [questions[0].model_copy(update={"status": "draft"}), *questions[1:]]
+    engine = PracticeEngine(
+        tmp_path / "practice.sqlite3", questions, allow_drafts=True, rng=random.Random(7)
+    )
+    session = engine.create_session(question_count=1)
+
+    assert engine.next_question(session["session_id"])["session"]["development_drafts"] is True
 
 
 def test_correct_attempt_finishes_question_and_is_idempotent(engine):

@@ -201,10 +201,16 @@ def test_applying_a_batch_makes_converse_items_text_only(repository_root, tmp_pa
     question = load(bank, "g4-l1-503")
     assert question["assets"] == []
     assert question["stem"] == []
-    assert question["status"] == "draft"
-    assert question["provenance"]["reviewed_by"] is None
     if before["assets"]:
+        # Removing a figure sends the question back for review.
         assert question["revision"] == before["revision"] + 1
+        assert question["status"] == "draft"
+        assert question["provenance"]["reviewed_by"] is None
+    else:
+        # Already text-only: the question keeps its review, so rerunning never un-publishes it.
+        assert question["revision"] == before["revision"]
+        assert question["status"] == before["status"]
+        assert question["provenance"] == before["provenance"]
     assert (bank / "assets/g4-l1-503-diagram.svg").is_file()
 
     audit = json.loads((bank / "diagram_audit.json").read_text(encoding="utf-8"))

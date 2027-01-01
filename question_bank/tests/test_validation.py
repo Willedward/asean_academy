@@ -26,7 +26,29 @@ def test_authored_n1_bank_is_a_valid_complete_draft(bank_root):
     assert not structural_warnings(report)
 
 
-def test_unreviewed_draft_cannot_be_published(bank_root):
+def copy_bank(bank_root, tmp_path):
+    """Copy one bank with its schema and syllabus, keeping the folder layout validation expects."""
+    resources = bank_root.parents[4]
+    target = tmp_path / "backend_resources"
+    copied = target / bank_root.relative_to(resources)
+    shutil.copytree(bank_root, copied)
+    shutil.copytree(resources / "question_bank/schema", target / "question_bank/schema")
+    shutil.copytree(resources / "syllabi", target / "syllabi")
+    return copied
+
+
+def test_published_n1_bank_passes_the_publish_check(bank_root):
+    report = validate_bank(bank_root, publish=True)
+
+    assert report.valid, report.errors
+
+
+def test_unreviewed_draft_cannot_be_published(bank_root, tmp_path):
+    bank_root = copy_bank(bank_root, tmp_path)
+    draft_path = sorted((bank_root / "questions").glob("*.json"))[0]
+    draft = json.loads(draft_path.read_text())
+    draft["status"] = "draft"
+    draft_path.write_text(json.dumps(draft))
     report = validate_bank(bank_root, publish=True)
 
     assert not report.valid

@@ -256,11 +256,12 @@ def build(catalogue):
     forms = {}
     for n, paper in enumerate(papers, 1):
         paper.sort(key=lambda x: (x[0].difficulty, x[0].school_level, rank(x[0].stable_key)))
+        path = ROOT / MOCK_DIR / f"sec3-entry-{n:02d}.json"
         form = MathsMockForm(
             stable_key=f"maths-sec3-mock-{n:02d}",
             revision=1,
             title=f"Maths mock {n}: Sec 3 entry",
-            status="draft",
+            status=existing_status(path),
             duration_seconds=DURATION_SECONDS,
             instructions=INSTRUCTIONS,
             items=[
@@ -273,8 +274,15 @@ def build(catalogue):
                 for q, source in paper
             ],
         )
-        forms[ROOT / MOCK_DIR / f"sec3-entry-{n:02d}.json"] = form
+        forms[path] = form
     return built, forms
+
+
+def existing_status(path: Path) -> str:
+    """Keep a paper's review status on rebuild, so rerunning never un-publishes it. New papers start as drafts."""
+    if not path.exists():
+        return "draft"
+    return MathsMockForm.model_validate_json(path.read_bytes()).status
 
 
 def subsets(cands, target, taken, others_left, budget, start=0):

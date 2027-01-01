@@ -13,13 +13,13 @@ from learning_api.main import create_app
 REPOSITORY_ROOT = Path(__file__).resolve().parents[3]
 
 
-def application(*, allow_drafts: bool = True):
+def application(*, allow_drafts: bool = True, repository_root: Path = REPOSITORY_ROOT):
     return create_app(
         Settings(
             environment="test",
             cors_origins=("http://localhost:3000",),
             log_level="INFO",
-            repository_root=REPOSITORY_ROOT,
+            repository_root=repository_root,
             allow_draft_content=allow_drafts,
             development_learner_id="english-development-learner",
             rate_limits_enabled=False,
@@ -166,9 +166,11 @@ def test_draft_english_foundation_is_hidden_without_preview_flag():
     assert response.json()["error"]["code"] == "english_course_not_found"
 
 
-def test_essay_prompt_is_hidden_without_preview_flag():
+def test_essay_prompt_is_hidden_without_preview_flag(draft_content):
     response = request(
-        application(allow_drafts=False), "GET", "/api/v1/english/essay-prompts/current"
+        application(allow_drafts=False, repository_root=draft_content),
+        "GET",
+        "/api/v1/english/essay-prompts/current",
     )
 
     assert response.status_code == 404
@@ -182,7 +184,7 @@ def test_owned_essay_draft_is_idempotent_refresh_safe_and_conflict_protected():
     assert prompt.json()["stable_key"] == "english-essay-prompt-school-learning-transfer-v1"
     assert prompt.json()["time_limit_evidence"] == "candidate_reported"
     assert prompt.json()["word_count_status"] == "guidance"
-    assert prompt.json()["development_preview"] is True
+    assert prompt.json()["development_preview"] is False
 
     stale_prompt = request(
         app,
@@ -1039,7 +1041,7 @@ def test_e1_1_course_and_lesson_are_learner_safe_in_development_preview():
             "possible meaning."
         ),
         "route_tags": ["full", "core", "sprint"],
-        "content_status": "draft",
+        "content_status": "published",
         "authored": True,
         "available": True,
         "href": "/english/lessons/e1-lesson-01",
@@ -1051,8 +1053,8 @@ def test_e1_1_course_and_lesson_are_learner_safe_in_development_preview():
     assert lesson.json()["practice"] == {
         "lesson_key": "e1-lesson-01",
         "question_count": 6,
-        "available": False,
-        "development_available": True,
+        "available": True,
+        "development_available": False,
         "retry_question_count": 0,
     }
 
@@ -2260,8 +2262,8 @@ def test_e2_1_grammar_journey_marks_boundaries_and_agreement_deterministically()
     assert lesson.json()["practice"] == {
         "lesson_key": "e2-lesson-01",
         "question_count": 6,
-        "available": False,
-        "development_available": True,
+        "available": True,
+        "development_available": False,
         "retry_question_count": 0,
     }
 

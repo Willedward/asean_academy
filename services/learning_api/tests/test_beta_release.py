@@ -14,7 +14,15 @@ from learning_api.course_catalogue import CourseCatalogue
 REPOSITORY_ROOT = Path(__file__).resolve().parents[3]
 
 
-def test_two_course_catalogue_is_counted_whole_and_blocked_until_published():
+def test_draft_catalogue_is_blocked_until_published(draft_content):
+    catalogue = CourseCatalogue(draft_content, allow_drafts=True)
+    checks, _ = source_checks(catalogue, BetaReleaseRequirements())
+    by_id = {check.check_id: check for check in checks}
+
+    assert not by_id["source.publication_status"].passed
+
+
+def test_two_course_catalogue_is_counted_whole_and_published():
     catalogue = CourseCatalogue(REPOSITORY_ROOT, allow_drafts=True)
     checks, snapshot = source_checks(catalogue, BetaReleaseRequirements())
     by_id = {check.check_id: check for check in checks}
@@ -29,7 +37,7 @@ def test_two_course_catalogue_is_counted_whole_and_blocked_until_published():
     assert all(len(course["course_content_sha256"]) == 64 for course in snapshot["courses"])
     assert by_id["source.full_syllabus"].passed
     assert by_id["source.question_volume"].passed
-    assert not by_id["source.publication_status"].passed
+    assert by_id["source.publication_status"].passed
     assert by_id["source.lesson_materials"].passed
     assert by_id["source.lesson_materials"].details["populated_lessons"] == 87
     assert by_id["source.lesson_materials"].details["thin_lessons"] == []

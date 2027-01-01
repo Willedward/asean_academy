@@ -3,6 +3,7 @@ import json
 import shutil
 
 import pytest
+from conftest import unpublish
 from jsonschema import Draft202012Validator
 from pydantic import ValidationError
 
@@ -45,7 +46,7 @@ def test_integrated_secondary_1_n5_lessons_meet_the_depth_gate(repository_root):
     ]
     for position, path in enumerate(lesson_paths, 1):
         lesson = Lesson.model_validate_json(path.read_text())
-        assert lesson.status == "draft"
+        assert lesson.status == "published"
         assert lesson.position == position
         assert lesson.outcomes == [f"5.{position}"]
         assert lesson_note_depth_shortfalls(lesson) == []
@@ -118,7 +119,7 @@ def test_integrated_secondary_2_s2_lessons_meet_the_depth_and_asset_gates(reposi
     assert [path.stem for path in lesson_paths] == ["s2-lesson-01", "s2-lesson-02"]
     for path in lesson_paths:
         lesson = Lesson.model_validate_json(path.read_text())
-        assert lesson.status == "draft"
+        assert lesson.status == "published"
         assert lesson_note_depth_shortfalls(lesson) == []
         for asset in lesson.assets:
             asset_path = course_root / asset.path
@@ -133,7 +134,7 @@ def test_integrated_secondary_2_n2_lessons_meet_the_depth_and_asset_gates(reposi
     assert [path.stem for path in lesson_paths] == ["n2-lesson-04", "n2-lesson-05"]
     for path in lesson_paths:
         lesson = Lesson.model_validate_json(path.read_text())
-        assert lesson.status == "draft"
+        assert lesson.status == "published"
         assert lesson_note_depth_shortfalls(lesson) == []
         for asset in lesson.assets:
             asset_path = course_root / asset.path
@@ -152,7 +153,7 @@ def test_integrated_secondary_2_g4_lessons_meet_the_depth_and_asset_gates(reposi
     ]
     for path in lesson_paths:
         lesson = Lesson.model_validate_json(path.read_text())
-        assert lesson.status == "draft"
+        assert lesson.status == "published"
         assert lesson_note_depth_shortfalls(lesson) == []
         for asset in lesson.assets:
             asset_path = course_root / asset.path
@@ -165,7 +166,7 @@ def test_integrated_secondary_2_g5_lesson_meets_the_depth_and_asset_gates(reposi
     lesson_path = course_root / "lessons/g5-lesson-06.json"
 
     lesson = Lesson.model_validate_json(lesson_path.read_text())
-    assert lesson.status == "draft"
+    assert lesson.status == "published"
     assert lesson.stable_key == "g5-lesson-06"
     assert lesson.outcomes == ["5.6"]
     assert lesson_note_depth_shortfalls(lesson) == []
@@ -187,7 +188,7 @@ def test_integrated_secondary_2_n5_lessons_meet_the_depth_gate(repository_root):
     ]
     for position, path in enumerate(lesson_paths, 1):
         lesson = Lesson.model_validate_json(path.read_text())
-        assert lesson.status == "draft"
+        assert lesson.status == "published"
         assert lesson.position == position
         assert lesson.outcomes == [f"5.{position + 8}"]
         assert lesson_note_depth_shortfalls(lesson) == []
@@ -215,7 +216,7 @@ def test_integrated_secondary_2_n6_lessons_meet_the_depth_and_asset_gates(reposi
     assert [path.stem for path in lesson_paths] == ["n6-lesson-06", "n6-lesson-07"]
     for position, path in enumerate(lesson_paths, 1):
         lesson = Lesson.model_validate_json(path.read_text())
-        assert lesson.status == "draft"
+        assert lesson.status == "published"
         assert lesson.position == position
         assert lesson.outcomes == [f"6.{position + 5}"]
         assert lesson_note_depth_shortfalls(lesson) == []
@@ -238,7 +239,7 @@ def test_integrated_secondary_2_n7_lessons_meet_the_depth_and_asset_gates(reposi
     ]
     for position, path in enumerate(lesson_paths, 1):
         lesson = Lesson.model_validate_json(path.read_text())
-        assert lesson.status == "draft"
+        assert lesson.status == "published"
         assert lesson.position == position
         assert lesson.outcomes == [f"7.{position + 4}"]
         assert lesson_note_depth_shortfalls(lesson) == []
@@ -260,7 +261,7 @@ def test_integrated_secondary_2_s1_lessons_meet_the_depth_and_asset_gates(reposi
     ]
     for position, path in enumerate(lesson_paths, 1):
         lesson = Lesson.model_validate_json(path.read_text())
-        assert lesson.status == "draft"
+        assert lesson.status == "published"
         assert lesson.position == position
         assert lesson.outcomes == [f"1.{position + 4}"]
         assert lesson_note_depth_shortfalls(lesson) == []
@@ -281,6 +282,8 @@ def test_thin_lesson_notes_block_publication(repository_root, course_bank_root, 
     thin_path = course_root / "lessons/n5-lesson-01.json"
     thin_lesson = json.loads(thin_path.read_text())
     thin_lesson["sections"] = thin_lesson["sections"][:4]
+    # The gate warns on drafts and blocks reviewed lessons, so start from an unreviewed draft.
+    thin_lesson["status"] = "draft"
     thin_path.write_text(json.dumps(thin_lesson))
 
     draft_report = validate_course(course_root, course_bank_root)
@@ -302,11 +305,30 @@ def test_thin_lesson_notes_block_publication(repository_root, course_bank_root, 
     assert "lesson_notes_thin" in {issue.code for issue in reviewed_report.errors}
 
 
-def test_secondary_1_course_cannot_publish_while_course_lessons_and_questions_are_drafts(
-    repository_root, course_bank_root
-):
+def test_secondary_1_course_passes_the_publish_check(repository_root, course_bank_root):
     course_root = repository_root / "backend_resources/courses/g3_math/secondary_1/n1/v1"
     report = validate_course(course_root, course_bank_root, publish=True)
+
+    assert report.valid, report.errors
+
+
+def test_secondary_1_course_cannot_publish_while_course_lessons_and_questions_are_drafts(
+    repository_root, tmp_path
+):
+    source = repository_root / "backend_resources"
+    target = tmp_path / "backend_resources"
+    bank_root = unpublish(
+        shutil.copytree(source / "question_bank/g3_math", target / "question_bank/g3_math")
+    )
+    shutil.copytree(source / "question_bank/schema", target / "question_bank/schema")
+    shutil.copytree(source / "syllabi", target / "syllabi")
+    course_root = unpublish(
+        shutil.copytree(
+            repository_root / "backend_resources/courses/g3_math/secondary_1/n1/v1",
+            tmp_path / "course",
+        )
+    )
+    report = validate_course(course_root, bank_root, publish=True)
 
     assert not report.valid
     codes = {issue.code for issue in report.errors}

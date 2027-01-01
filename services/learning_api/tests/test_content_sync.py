@@ -129,7 +129,8 @@ def test_same_revision_with_changed_hash_or_publication_status_is_rejected():
     with pytest.raises(ContentSyncError):
         check_content(database(catalogue, rows), catalogue)
     rows = imported(catalogue)
-    rows[0] = (*rows[0][:4], "published")
+    other_status = "draft" if rows[0][4] == "published" else "published"
+    rows[0] = (*rows[0][:4], other_status)
     with pytest.raises(ContentSyncError):
         check_content(database(catalogue, rows), catalogue)
 
