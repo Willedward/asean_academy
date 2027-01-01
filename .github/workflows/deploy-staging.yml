@@ -20,8 +20,35 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  authorize:
+    name: Authorize staging release
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    steps:
+      # The release job holds the staging (live beta) database secrets. A manual run must come from the owner
+      # and from main or the deploy branch; CI-triggered runs already come only from pushes to main
+      # (security audit M3, Jan 2027). A manual run releases GITHUB_SHA, the tip of that branch.
+      - name: Require the owner and an allowed branch for manual runs
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          ACTOR: ${{ github.actor }}
+          TRIGGERING_ACTOR: ${{ github.triggering_actor }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          test "$ACTOR" = "$OWNER"
+          test "$TRIGGERING_ACTOR" = "$OWNER"
+          case "$GITHUB_REF" in
+            refs/heads/main|refs/heads/feature/bulk-question-authoring-pipeline) ;;
+            *) echo "Run this from main or the deploy branch." >&2; exit 1 ;;
+          esac
+
   verify:
     name: Verify staging candidate
+    needs: authorize
     if: >-
       github.event_name == 'workflow_dispatch' ||
       (github.event.workflow_run.conclusion == 'success' &&
@@ -82,7 +109,7 @@ jobs:
 
   release:
     name: Migrate, deploy and smoke staging
-    needs: verify
+    needs: [authorize, verify]
     if: >-
       github.event_name == 'workflow_dispatch' ||
       (github.event.workflow_run.event == 'push' &&
@@ -111,6 +138,8 @@ jobs:
       STAGING_API_URL: ${{ vars.STAGING_API_URL }}
       STAGING_DEPLOYMENT_GUARD: ${{ vars.STAGING_DEPLOYMENT_GUARD }}
       STAGING_WEB_URL: ${{ vars.STAGING_WEB_URL }}
+      PRODUCTION_API_URL: ${{ vars.PRODUCTION_API_URL }}
+      PRODUCTION_WEB_URL: ${{ vars.PRODUCTION_WEB_URL }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -142,8 +171,8 @@ jobs:
           : "${STAGING_DEPLOYMENT_GUARD:?Configure STAGING_DEPLOYMENT_GUARD.}"
           test "$STAGING_DEPLOYMENT_GUARD" = "ASEAN_ACADEMY_STAGING"
           test "$STAGING_API_URL" != "$STAGING_WEB_URL"
-          test "$STAGING_API_URL" != "${{ vars.PRODUCTION_API_URL }}"
-          test "$STAGING_WEB_URL" != "${{ vars.PRODUCTION_WEB_URL }}"
+          test "$STAGING_API_URL" != "$PRODUCTION_API_URL"
+          test "$STAGING_WEB_URL" != "$PRODUCTION_WEB_URL"
       - name: Validate tutor provider and model
         run: |
           uv run --project services/learning_api --locked python services/learning_api/scripts/tutor_deploy_settings.py \
