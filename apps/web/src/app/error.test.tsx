@@ -3,7 +3,7 @@ import { afterEach, expect, it, vi } from "vitest";
 import ErrorPage from "./error";
 
 // next/font only runs inside Next; the test needs the class name only.
-vi.mock("./join/fonts", () => ({ fraunces: { variable: "" } }));
+vi.mock("./join/fonts-no-preload", () => ({ frauncesNoPreload: { variable: "" } }));
 
 afterEach(cleanup);
 

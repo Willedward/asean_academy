@@ -4,7 +4,6 @@ import localFont from "next/font/local";
 import { ForgetTryLessonOnSignOut } from "@/components/try-lesson/forget-on-sign-out";
 import { googleVerification, siteUrl } from "@/lib/seo/site";
 
-import "katex/dist/katex.min.css";
 import "./globals.css";
 
 import { ParentAnalytics } from "@/components/analytics/parent-analytics";
