@@ -16,10 +16,14 @@ class ProgressService:
         catalogue: CourseCatalogue,
         repository: ProgressRepository,
         learner_id: str,
+        *,
+        unlock_all: bool = False,
     ):
         self.catalogue = catalogue
         self.repository = repository
         self.learner_id = learner_id
+        # Staff inspection mode: every lesson and checkpoint opens. Records stay truthful.
+        self.unlock_all = unlock_all
 
     @staticmethod
     def _policy(report):
@@ -147,6 +151,8 @@ class ProgressService:
 
     def _lesson_unlocked(self, report, lesson, records: dict) -> bool:
         """A lesson opens after its prerequisites; Mixed problems opens after the whole level."""
+        if self.unlock_all:
+            return True
         if self._is_mixed(lesson.unit_key) and not self._topic_islands_done(report, records):
             return False
         return all(
@@ -328,10 +334,21 @@ class ProgressService:
         if summary.get("mode") == "checkpoint":
             report, unit = self._owned_unit(summary["unit_key"])
             policy = self._policy(report)
+            lesson_keys = [lesson.stable_key for lesson in unit.lessons]
+            if self.unlock_all:
+                # Staff may sit a checkpoint early: a pass masters only the lessons they
+                # really reached, so no lesson gains mastery it did not earn.
+                records = self._lesson_records()
+                lesson_keys = [
+                    key
+                    for key in lesson_keys
+                    if (record := records.get(key)) is not None
+                    and record.state in {"proficient", "mastered"}
+                ]
             return self.repository.sync_checkpoint(
                 self.learner_id,
                 summary,
-                lesson_keys=[lesson.stable_key for lesson in unit.lessons],
+                lesson_keys=lesson_keys,
                 passing_percentage=policy.checkpoint_passing_percentage,
                 policy_key=policy.key,
             )
@@ -396,12 +413,17 @@ class ProgressService:
             records.get(key) is not None and records[key].checkpoint_passed
             for key in lesson_keys
         )
-        available = bool(lesson_keys) and all(
-            records.get(key) is not None
-            and records[key].state in {"proficient", "mastered"}
-            for key in lesson_keys
-        ) and (
-            not self._is_mixed(unit.stable_key) or self._topic_islands_done(report, records)
+        available = bool(lesson_keys) and (
+            self.unlock_all
+            or all(
+                records.get(key) is not None
+                and records[key].state in {"proficient", "mastered"}
+                for key in lesson_keys
+            )
+            and (
+                not self._is_mixed(unit.stable_key)
+                or self._topic_islands_done(report, records)
+            )
         )
         if passed:
             state = "passed"
@@ -628,6 +650,7 @@ class ProgressService:
             "course_key": progress["course_key"],
             "courses": progress["courses"],
             "next_action": action,
+            "unlock_all": self.unlock_all,
             "unresolved_retry_count": sum(
                 lesson["retry_question_count"] for lesson in progress["lessons"]
             ),

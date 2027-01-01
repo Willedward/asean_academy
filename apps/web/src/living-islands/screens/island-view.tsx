@@ -39,9 +39,10 @@ const html = (s: string) => ({ __html: s });
 /** What the island shows for a given island from the map. */
 export function islandProgress(isl: MathsIsland) {
   const n = isl.lessons.length;
-  if (isl.state === "current") {
+  /* "open" is the staff view of an island ahead (the server's unlock_all): nothing done yet, everything open */
+  if (isl.state === "current" || isl.state === "open") {
     const done = Math.min(n, isl.lessonsDone ?? 0);
-    return { done, allDone: done >= n, cp: (done >= n ? "open" : "lock") as CpState };
+    return { done, allDone: done >= n, cp: (done >= n || isl.allOpen ? "open" : "lock") as CpState };
   }
   return { done: n, allDone: true, cp: "done" as CpState };
 }
@@ -247,7 +248,7 @@ export const IslandView = forwardRef<HTMLDivElement, IslandViewProps>(function I
   }, []);
 
   const act = (t: string) => { setPop(null); onAction(t); };
-  const stopState = (i: number): StopState => (allDone || i < done ? "done" : i === done ? "cur" : "lock");
+  const stopState = (i: number): StopState => (allDone || i < done ? "done" : i === done || island.allOpen ? "cur" : "lock");
   const size = 108;
 
   return (
@@ -351,6 +352,7 @@ export const IslandView = forwardRef<HTMLDivElement, IslandViewProps>(function I
 /** What the hornbill says when you land on an island (prototype zoomIn). */
 export function arrivalLine(isl: MathsIsland): string {
   const { done, allDone } = islandProgress(isl);
+  if (isl.state === "open") return `Staff view: every lesson on Island ${isl.n} is open.`;
   if (isl.state !== "current") return `Island ${isl.n} is done. Practise any lesson you like.`;
   return allDone ? "Checkpoint's open. Let's go!" : `Lesson ${done + 1}: ${mathsLessonTitle(isl.key, done, isl.lessons[done] ?? "")}.`;
 }
@@ -369,7 +371,7 @@ export function PhoneIslandView({ island, index, stage, onBack, onAction, checkp
   const rest: [number, number] = allDone ? [scene.cp[0] - 74, scene.cp[1] + 60] : scene.stops[Math.min(done, scene.stops.length - 1)]!;
   const trailTo = allDone ? scene.trailTotal : scene.trail[Math.min(done, scene.stops.length - 1)]!;
   const box = bannerViewBox([...scene.stops, scene.cp]);
-  const stopState = (i: number): StopState => (allDone || i < done ? "done" : i === done ? "cur" : "lock");
+  const stopState = (i: number): StopState => (allDone || i < done ? "done" : i === done || island.allOpen ? "cur" : "lock");
   const pct = Math.round(((allDone ? n : done) / n) * 100), size = 108;
   const curRef = useRef<HTMLLIElement>(null);
   const scroller = useRef<HTMLDivElement>(null);

@@ -114,14 +114,16 @@ function mathsRegion(p: MapProgress["maths"], home: HomeState = "normal"): Regio
   const isDone = (i: number) => finished || (p.done ? p.done.includes(i) && i !== cur : i < cur);
   const islands: MathsIsland[] = ISLANDS.map((isl, i) => ({
     ...isl,
-    state: isDone(i) ? "done" : i === cur ? "current" : "locked",
+    /* staff (the server's unlock_all): islands ahead are open instead of in the mist */
+    state: isDone(i) ? "done" : i === cur ? "current" : p.unlockAll ? "open" : "locked",
     lessonsDone: i === cur ? Math.min(p.lessonsDone, isl.lessons.length) : undefined,
+    ...(p.unlockAll ? { allOpen: true } : {}),
   }));
   const places: MapPlace[] = islands.map((island, i) => {
     const a = MATHS_ISLAND_ART[i]!;
     return { kind: "island", island, hit: { x: a.cx - a.W / 2, y: a.cy - a.H / 2 - 20, w: a.W, h: a.H + 40 } };
   });
-  places.push({ kind: "finale", locked: !finished, hit: { x: SINGAPORE_ART.x - 80, y: SINGAPORE_ART.y - 110, w: 150, h: 180 } });
+  places.push({ kind: "finale", locked: !finished && !p.unlockAll, hit: { x: SINGAPORE_ART.x - 80, y: SINGAPORE_ART.y - 110, w: 150, h: 180 } });
 
   /* one count for the whole course (critique 8 Nov 2026): "2 of 19 islands done" agrees with "Island 3" and Me */
   const t = mathsTally(p);

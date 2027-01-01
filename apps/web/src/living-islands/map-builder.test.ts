@@ -7,6 +7,19 @@ import { sampleMap, sampleProgress } from "./sample-data";
 const states = (m = sampleMap) => m.regions.maths.places.flatMap((p) => (p.kind === "island" ? [p.island.state] : []));
 
 describe("buildMap", () => {
+  it("opens every island, lesson stop and the finale for staff (the server's unlock_all), and no others", () => {
+    const islands = (unlockAll?: boolean) => buildMap(samplePlayer, { ...sampleProgress, maths: { island: 1, lessonsDone: 0, done: [0], ...(unlockAll ? { unlockAll } : {}) } }).regions.maths.places;
+    const staff = islands(true), student = islands();
+    const state = (places: typeof staff) => places.flatMap((p) => (p.kind === "island" ? [p.island.state] : []));
+    expect(state(staff).slice(0, 3)).toEqual(["done", "current", "open"]);
+    expect(state(staff)).not.toContain("locked");
+    expect(staff.every((p) => p.kind !== "island" || p.island.allOpen)).toBe(true);
+    expect(staff.find((p) => p.kind === "finale")).toMatchObject({ locked: false });
+    expect(state(student).slice(0, 3)).toEqual(["done", "current", "locked"]);
+    expect(student.some((p) => p.kind === "island" && "allOpen" in p.island)).toBe(false);
+    expect(student.find((p) => p.kind === "finale")).toMatchObject({ locked: true });
+  });
+
   it("draws the sample student like the prototype", () => {
     expect(states().slice(0, 4)).toEqual(["done", "done", "current", "locked"]);
     /* the hornbill stands where the prototype put it (island 3) */

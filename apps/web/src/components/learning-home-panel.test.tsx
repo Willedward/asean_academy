@@ -10,6 +10,7 @@ describe("LearningHomePanel", () => {
   it("links to the server-recommended active session", async () => {
     const fixture: LearningHomeResponse = {
       clock: testClock,
+      unlock_all: false,
       learner_id: "development-learner",
       courses: [
     {
