@@ -9,7 +9,7 @@
  *
  * Rules:
  *   - It buzzes at the same moment as the matching sound (lib/sfx.ts playSfx calls buzzFor), but it has its own
- *     switch: Sounds start off, the buzz starts on where the phone can buzz.
+ *     switch: Sounds start off, the buzz also starts off; students turn it on in Settings.
  *   - Never on a wrong answer, a hint or anything else: only the names in BUZZ below.
  *   - Reduced motion and Lite mode do not turn it off. Reduced motion is about things moving on screen, not touch
  *     (iOS itself keeps system haptics with Reduce Motion on), and Lite mode keeps sounds for the same reason: a
@@ -77,8 +77,8 @@ export function buzzNote(s: BuzzSupport): string {
 
 /* ---------- the "Phone buzz" switch ----------
  * Kept in memory for the preview, like the Sounds switch (lib/audio.ts soundsStore); in the app it is a student
- * setting. On to start. */
-let wanted = true;
+ * setting. Off to start (William, 1 Jan 2027): students turn it on in Settings. */
+let wanted = false;
 const subs = new Set<() => void>();
 export const hapticsStore = {
   get: () => wanted,
