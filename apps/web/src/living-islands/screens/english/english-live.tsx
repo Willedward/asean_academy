@@ -11,6 +11,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { GAME_BACK } from "../../components/game-ui";
 import { useCompact, kb } from "../learn-ui";
 import { E, TITLE_FONT, useE } from "./english-ui";
+import { EssaySection } from "./essay-task";
 import { boxLessonText, type LessonBox } from "./lesson-text";
 import type { LiveEnglishModule } from "../../api/english";
 
@@ -96,11 +97,25 @@ const BOX: Record<LessonBox["tone"], string> = {
 
 /** The part of an English lesson this screen draws (the API's lesson fits it as is). */
 export interface EnglishLessonView {
+  /** Keys the Essay Writing work saved on this device (falls back to lesson_code). */
+  stable_key?: string;
   lesson_code: string;
   title: string;
   summary: string;
   estimated_minutes: number;
   sections: { position: number; section_type: Parameters<typeof boxLessonText>[1]; title: string; content: string[]; question_count: number }[];
+}
+
+/** A section's text as labelled boxes (lesson-text.ts). */
+function LiveBoxes({ content, section }: { content: string[]; section: Parameters<typeof boxLessonText>[1] }) {
+  return <>{boxLessonText(content, section).map((b, i) => b.tone === "plain"
+    ? <p key={i} className={E.para}>{b.text}</p>
+    : (
+      <div key={i} className={`rounded-[12px] border-l-[5px] px-3.5 py-2.5 text-[16px] leading-[1.55] ${BOX[b.tone]}`}>
+        <span className={E.eye}>{b.label}</span>
+        <p className="m-0">{b.term ? <b>{b.term}: </b> : null}{b.text}</p>
+      </div>
+    ))}</>;
 }
 
 export function EnglishLessonLive({ lesson, stopLabel, questions, retries, busy, error, onBack, onPractise }: {
@@ -126,14 +141,7 @@ export function EnglishLessonLive({ lesson, stopLabel, questions, retries, busy,
       {[...lesson.sections].sort((a, b) => a.position - b.position).map((s) => (
         <section key={s.position} className="flex max-w-[860px] flex-col gap-2.5 rounded-[20px] border-2 border-[#efe4cc] bg-white px-5 py-4" aria-label={s.title}>
           <h2 className={`m-0 ${TITLE_FONT} text-[22px]`}>{s.title}</h2>
-          {boxLessonText(s.content, s.section_type).map((b, i) => b.tone === "plain"
-            ? <p key={i} className={E.para}>{b.text}</p>
-            : (
-              <div key={i} className={`rounded-[12px] border-l-[5px] px-3.5 py-2.5 text-[16px] leading-[1.55] ${BOX[b.tone]}`}>
-                <span className={E.eye}>{b.label}</span>
-                <p className="m-0">{b.term ? <b>{b.term}: </b> : null}{b.text}</p>
-              </div>
-            ))}
+          <EssaySection lessonKey={lesson.stable_key ?? lesson.lesson_code} content={s.content} section={s.section_type} renderText={(content) => <LiveBoxes content={content} section={s.section_type} />} />
           {s.question_count > 0 && <span className={E.small}>You answer this part&rsquo;s {s.question_count === 1 ? "question" : `${s.question_count} questions`} in practice.</span>}
         </section>
       ))}
