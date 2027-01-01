@@ -1,12 +1,10 @@
 /* Phone buzz (haptics) for Living Islands: a soft tap on a right answer and on the reward cards (level up, badge,
  * streak, a Try again question mastered). TRIAL for the GitHub picks (28 Dec 2026), not shipped yet.
  *
- * Built on web-haptics 0.0.6 (MIT, Copyright (c) 2025 Lochie Axon, THIRD-PARTY-haptics.md beside this file):
+ * Plain navigator.vibrate() only (no third-party package; the web-haptics package was dropped on 1 Jan 2027):
  *   Android Chrome / Samsung Internet / Opera: navigator.vibrate().
- *   iPhone Safari: no Vibration API; the library clicks a hidden <input type="checkbox" switch>, which gives a
- *     Taptic tick on iOS 18.0 to 26.4 only. Apple blocked the trick in iOS 26.5 (WebKit PR 65327, May 2026), so
- *     newer iPhones get nothing and the Settings switch says so.
- *   Laptops and desktops: nothing (we never call the library there).
+ *   iPhone Safari: no Vibration API, so iPhones get nothing and the Settings switch says so.
+ *   Laptops and desktops: nothing (we never call vibrate there).
  * Research and sources: design/new-design-seven-2026-12-28/picks/haptics/haptics-support.md.
  *
  * Rules:
@@ -18,9 +16,13 @@
  *     15 to 40 ms tap costs no data and next to no battery. The student's own switch decides.
  *   - Never throws: a buzz must never break a screen. */
 import { useSyncExternalStore } from "react";
-import { WebHaptics, type HapticInput } from "web-haptics";
 
 import type { SfxName } from "./sfx";
+
+/** A buzz: "light" is one tap, "success" two soft taps. */
+export type HapticInput = "light" | "success";
+/** The navigator.vibrate() pattern for each buzz, in milliseconds (vibrate, pause, vibrate). */
+export const PATTERN: Record<HapticInput, number[]> = { light: [15], success: [30, 60, 40] };
 
 /** The moments that buzz, and how. "light" is one 15 ms tap; "success" is two soft taps (30 ms, then 40 ms). */
 export const BUZZ: Partial<Record<SfxName, HapticInput>> = {
@@ -47,7 +49,7 @@ export function iosVersion(ua: string, touchMac = false): number | null {
 export function buzzSupport(env: { ua: string; touchPoints: number; coarse: boolean; vibrate: boolean }): BuzzSupport {
   const touchMac = /Macintosh/.test(env.ua) && env.touchPoints > 1; /* iPadOS asks for the desktop site */
   const ios = iosVersion(env.ua, touchMac);
-  if (ios !== null) return ios >= 18 && ios < 26.05 ? "yes" : "no-iphone"; /* 26.05 = 26.5 in the version maths */
+  if (ios !== null) return "no-iphone"; /* Safari has no Vibration API */
   if (env.touchPoints < 1 || !env.coarse) return "no-desktop";
   if (!env.vibrate) return "no-browser";
   if (/Firefox\//.test(env.ua)) return "no-browser"; /* Firefox for Android answers true but never vibrates (MDN) */
@@ -68,7 +70,7 @@ export const canBuzz = () => deviceBuzzSupport() === "yes";
 
 /** The Settings note under "Phone buzz" when the device can't buzz. */
 export function buzzNote(s: BuzzSupport): string {
-  return s === "no-iphone" ? "Your iPhone does not let websites buzz (iOS 26.5 and later, or older than iOS 18)."
+  return s === "no-iphone" ? "Your iPhone does not let websites buzz."
     : s === "no-browser" ? "This browser can't buzz. Chrome on Android can."
     : "Only on phones. A laptop can't buzz.";
 }
@@ -91,9 +93,8 @@ export function useHapticsSetting(): boolean {
 /* ---------- buzzing ---------- */
 
 type Trigger = (input: HapticInput) => unknown;
-let instance: WebHaptics | null = null;
 let trigger: Trigger | null = null;
-/** For tests: swap the library's trigger for a spy (null puts the real one back). */
+/** For tests: swap the vibrate call for a spy (null puts the real one back). */
 export function setBuzzTrigger(t: Trigger | null) { trigger = t; }
 /** For tests: forget the worked-out support, or pretend a device. */
 export function setBuzzSupportForTest(s: BuzzSupport | null) { support = s; }
@@ -104,8 +105,8 @@ export function buzz(input: HapticInput): void {
     if (!wanted || !canBuzz()) return;
     if (typeof document !== "undefined" && document.visibilityState === "hidden") return;
     if (trigger) { void trigger(input); return; }
-    instance ??= new WebHaptics();
-    void instance.trigger(input).catch(() => undefined);
+    if (typeof navigator === "undefined") return;
+    navigator.vibrate?.(PATTERN[input]);
   } catch { /* a buzz must never break a screen */ }
 }
 

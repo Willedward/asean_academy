@@ -20,9 +20,9 @@ describe("which devices can buzz", () => {
     expect(buzzSupport({ ua: ANDROID, touchPoints: 5, coarse: true, vibrate: false })).toBe("no-browser");
   });
 
-  it("an iPhone only from iOS 18.0 to 26.4", () => {
-    expect(buzzSupport({ ua: IPHONE_18, touchPoints: 5, coarse: true, vibrate: false })).toBe("yes");
-    expect(buzzSupport({ ua: IPHONE_26_4, touchPoints: 5, coarse: true, vibrate: false })).toBe("yes");
+  it("never an iPhone (Safari has no Vibration API)", () => {
+    expect(buzzSupport({ ua: IPHONE_18, touchPoints: 5, coarse: true, vibrate: false })).toBe("no-iphone");
+    expect(buzzSupport({ ua: IPHONE_26_4, touchPoints: 5, coarse: true, vibrate: false })).toBe("no-iphone");
     expect(buzzSupport({ ua: IPHONE_26_5, touchPoints: 5, coarse: true, vibrate: false })).toBe("no-iphone");
     expect(buzzSupport({ ua: IPHONE_17, touchPoints: 5, coarse: true, vibrate: false })).toBe("no-iphone");
     expect(iosVersion(IPHONE_26_5)).toBeCloseTo(26.05);
@@ -34,7 +34,7 @@ describe("which devices can buzz", () => {
 });
 
 describe("buzz", () => {
-  it("calls the library on a phone that can buzz, with the switch on", () => {
+  it("calls vibrate on a phone that can buzz, with the switch on", () => {
     const spy = vi.fn(); setBuzzTrigger(spy); setBuzzSupportForTest("yes");
     buzz("light");
     expect(spy).toHaveBeenCalledWith("light");
@@ -64,7 +64,13 @@ describe("buzz", () => {
     expect(Object.keys(BUZZ).sort()).toEqual(["badge", "level", "mastered", "right", "streak"]);
   });
 
-  it("never throws, even if the library does", () => {
+  it("vibrates with the pattern for the buzz", () => {
+    const vibrate = vi.fn(); vi.stubGlobal("navigator", { vibrate }); setBuzzSupportForTest("yes");
+    buzz("success");
+    expect(vibrate).toHaveBeenCalledWith([30, 60, 40]);
+  });
+
+  it("never throws, even if vibrate does", () => {
     setBuzzTrigger(() => { throw new Error("boom"); }); setBuzzSupportForTest("yes");
     expect(() => buzz("success")).not.toThrow();
   });
