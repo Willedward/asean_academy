@@ -53,7 +53,7 @@ function EstablishedAdminLayout({
     ["/admin/tutor-usage", "Tutor usage"],
     ["/admin/essay-marking", "Essay marking"],
     ["/admin/feedback-judging", "Feedback judging"],
-    ...(mentoringEnabled() ? ([["/admin/mentoring", "Mentoring"]] as [string, string][]) : []),
+    ...(mentoringEnabled() && academic ? ([["/admin/mentoring", "Mentoring"]] as [string, string][]) : []),
     ["/admin/invitations", "Invitations"],
     ["/admin/waitlist", "Waiting list"],
     ["/admin/deletion-requests", "Deletion requests"],

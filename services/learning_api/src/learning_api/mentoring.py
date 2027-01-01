@@ -29,7 +29,7 @@ from pydantic import Field, field_validator
 from . import mentoring_rules as rules
 from .contracts import ApiModel
 from .db import connect
-from .dependencies import AdminLearnerDependency, AdminWriteRateLimitDependency, LearnerDependency
+from .dependencies import AcademicAdminLearnerDependency, AdminWriteRateLimitDependency, LearnerDependency
 
 
 class MentoringError(Exception):
@@ -1726,28 +1726,29 @@ def live_leave(hour_id: UUID, repo: Repo, learner: LearnerDependency) -> dict:
     return _safe(lambda: repo.live_hour_signup(learner.learner_id, hour_id, None))
 
 
-# The team
+# The team. Academic admins only: pay, pack payment references, private ratings, child-safety worries and
+# the mentor view log must never reach a content-only admin (the same check the payment routes use).
 @admin_router.get("", operation_id="getMentoringAdmin", summary="Mentors, invites and everything waiting for the team")
-def admin_overview(repo: Repo, administrator: AdminLearnerDependency) -> dict:
+def admin_overview(repo: Repo, administrator: AcademicAdminLearnerDependency) -> dict:
     del administrator
     return _safe(repo.admin_overview)
 
 
 @admin_router.get("/mentors/{mentor_id}", operation_id="getMentoringAdminMentor",
                   summary="One mentor, with private ratings and who they looked at")
-def admin_mentor(mentor_id: UUID, repo: Repo, administrator: AdminLearnerDependency) -> dict:
+def admin_mentor(mentor_id: UUID, repo: Repo, administrator: AcademicAdminLearnerDependency) -> dict:
     del administrator
     return _safe(lambda: repo.admin_mentor(mentor_id))
 
 
 @admin_router.post("/invites", operation_id="inviteMentor", summary="Invite an alumnus by email")
-def admin_invite(body: InviteBody, repo: Repo, administrator: AdminLearnerDependency,
+def admin_invite(body: InviteBody, repo: Repo, administrator: AcademicAdminLearnerDependency,
                  _rate_limit: AdminWriteRateLimitDependency) -> dict:
     return _safe(lambda: repo.invite(administrator.learner_id, body))
 
 
 @admin_router.delete("/invites/{invite_id}", operation_id="revokeMentorInvite", summary="Take back an invite")
-def admin_revoke(invite_id: UUID, repo: Repo, administrator: AdminLearnerDependency,
+def admin_revoke(invite_id: UUID, repo: Repo, administrator: AcademicAdminLearnerDependency,
                  _rate_limit: AdminWriteRateLimitDependency) -> dict:
     del administrator
     return _safe(lambda: repo.revoke_invite(invite_id))
@@ -1755,7 +1756,7 @@ def admin_revoke(invite_id: UUID, repo: Repo, administrator: AdminLearnerDepende
 
 @admin_router.post("/mentors/{mentor_id}", operation_id="actOnMentor",
                    summary="Team checks, make active, pause, resume, left, or set the room link")
-def admin_action(mentor_id: UUID, body: MentorAction, repo: Repo, administrator: AdminLearnerDependency,
+def admin_action(mentor_id: UUID, body: MentorAction, repo: Repo, administrator: AcademicAdminLearnerDependency,
                  _rate_limit: AdminWriteRateLimitDependency) -> dict:
     del administrator
     return _safe(lambda: repo.mentor_action(mentor_id, body))
@@ -1763,40 +1764,40 @@ def admin_action(mentor_id: UUID, body: MentorAction, repo: Repo, administrator:
 
 @admin_router.post("/profiles/{version_id}", operation_id="decideMentorProfile",
                    summary="Approve a profile edit, or send it back with a note")
-def admin_profile(version_id: int, body: ProfileDecision, repo: Repo, administrator: AdminLearnerDependency,
+def admin_profile(version_id: int, body: ProfileDecision, repo: Repo, administrator: AcademicAdminLearnerDependency,
                   _rate_limit: AdminWriteRateLimitDependency) -> dict:
     return _safe(lambda: repo.decide_profile(administrator.learner_id, version_id, body))
 
 
 @admin_router.post("/packs", operation_id="addMentoringPack", summary="Add a pack to a child after the family pays")
-def admin_pack(body: PackBody, repo: Repo, administrator: AdminLearnerDependency,
+def admin_pack(body: PackBody, repo: Repo, administrator: AcademicAdminLearnerDependency,
                _rate_limit: AdminWriteRateLimitDependency) -> dict:
     return _safe(lambda: repo.add_pack(administrator.learner_id, body))
 
 
 @admin_router.post("/sessions/{session_id}", operation_id="changeMentoringSession",
                    summary="Cancel or move a booked session for the family or mentor")
-def admin_session(session_id: UUID, body: TeamSessionChange, repo: Repo, administrator: AdminLearnerDependency,
+def admin_session(session_id: UUID, body: TeamSessionChange, repo: Repo, administrator: AcademicAdminLearnerDependency,
                   _rate_limit: AdminWriteRateLimitDependency) -> dict:
     del administrator
     return _safe(lambda: repo.team_change(session_id, body))
 
 
 @admin_router.post("/live-hours", operation_id="createLiveHour", summary="Schedule a live hour and pick a host")
-def admin_live_hour(body: LiveHourBody, repo: Repo, administrator: AdminLearnerDependency,
+def admin_live_hour(body: LiveHourBody, repo: Repo, administrator: AcademicAdminLearnerDependency,
                     _rate_limit: AdminWriteRateLimitDependency) -> dict:
     return _safe(lambda: repo.create_live_hour(administrator.learner_id, body))
 
 
 @admin_router.post("/concerns/{concern_id}/close", operation_id="closeMentorConcern", summary="Close a worry")
-def admin_concern(concern_id: UUID, body: ConcernClose, repo: Repo, administrator: AdminLearnerDependency,
+def admin_concern(concern_id: UUID, body: ConcernClose, repo: Repo, administrator: AcademicAdminLearnerDependency,
                   _rate_limit: AdminWriteRateLimitDependency) -> dict:
     del administrator
     return _safe(lambda: repo.close_concern(concern_id, body))
 
 
 @admin_router.post("/reviews/{review_id}", operation_id="decideMentorReview", summary="Approve or hide a review")
-def admin_review(review_id: UUID, body: ReviewDecision, repo: Repo, administrator: AdminLearnerDependency,
+def admin_review(review_id: UUID, body: ReviewDecision, repo: Repo, administrator: AcademicAdminLearnerDependency,
                  _rate_limit: AdminWriteRateLimitDependency) -> dict:
     del administrator
     return _safe(lambda: repo.decide_review(review_id, body))
@@ -1804,7 +1805,7 @@ def admin_review(review_id: UUID, body: ReviewDecision, repo: Repo, administrato
 
 @admin_router.post("/mentors/{mentor_id}/pay/{month}", operation_id="markMentorPay",
                    summary="Mark a month checked or paid")
-def admin_pay(mentor_id: UUID, month: date, body: PayMark, repo: Repo, administrator: AdminLearnerDependency,
+def admin_pay(mentor_id: UUID, month: date, body: PayMark, repo: Repo, administrator: AcademicAdminLearnerDependency,
               _rate_limit: AdminWriteRateLimitDependency) -> dict:
     del administrator
     return _safe(lambda: repo.mark_pay(mentor_id, month, body))
