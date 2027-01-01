@@ -43,7 +43,7 @@ export function inviteState(raw: string, email: string, invites: readonly Invite
   return "ok";
 }
 
-/** "ibu.rahma@gmail.com" -> "i***a@gmail.com": enough to recognise, not enough to copy. */
+/** "ibu.rahma@example.com" -> "i***a@gmail.com": enough to recognise, not enough to copy. */
 export function maskEmail(email: string): string {
   const [user = "", host = ""] = email.split("@");
   if (!host) return email;

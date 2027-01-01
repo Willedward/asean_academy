@@ -40,7 +40,7 @@ export function ParentSignIn({ w, email0, onDone, onHelp }: { w: Words; email0?:
             {err && <p id="ph-err" className={BP.err} role="alert">{err}</p>}
             <button className={BP.btnWide} type="submit">{w.t("Send me a code", "Kirim kode")}</button>
             <div className="flex items-center gap-3 text-[13px] font-semibold text-[#4e6667] before:h-px before:flex-1 before:bg-[#e4e1d8] before:content-[''] after:h-px after:flex-1 after:bg-[#e4e1d8] after:content-['']">{w.t("or", "atau")}</div>
-            <button className={`${BP.btnG} w-full self-stretch`} type="button" onClick={() => onDone(email0 ?? "ibu.rahma@gmail.com")}>{w.t("Continue with Google", "Lanjut dengan Google")}</button>
+            <button className={`${BP.btnG} w-full self-stretch`} type="button" onClick={() => onDone(email0 ?? "ibu.rahma@example.com")}>{w.t("Continue with Google", "Lanjut dengan Google")}</button>
           </form>
         ) : (
           <form className="flex flex-col gap-3" onSubmit={(e) => { e.preventDefault(); check(); }} noValidate>

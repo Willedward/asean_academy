@@ -58,7 +58,7 @@ export function ParentHome({ view: view0 = "sign-in", lang: lang0 = "id", oneChi
   const req = reqs.find((r) => r.id === openId) ?? open[0];
 
   const go = (target: string) => { const msg = onAction(target); if (typeof msg === "string" && msg) setToast(msg); };
-  const parentName = fam.parent?.name ?? "Rahma Sari", email = fam.parent?.email ?? "ibu.rahma@gmail.com";
+  const parentName = fam.parent?.name ?? "Rahma Sari", email = fam.parent?.email ?? "ibu.rahma@example.com";
   const helpSlot = help ?? <HelpCard w={w} onOpen={() => go(HELP_TARGET)} />;
 
   const notes = {

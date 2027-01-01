@@ -26,18 +26,18 @@ export interface FamilyState {
 
 /** Invites the beta team sent. The first one is the sample parent's. */
 export const SAMPLE_INVITES: Invite[] = [ // NEW
-  { code: "NS-7K2P-QX4M", email: "ibu.rahma@gmail.com", until: "2026-12-31", status: "active" },
+  { code: "NS-7K2P-QX4M", email: "ibu.rahma@example.com", until: "2026-12-31", status: "active" },
   { code: "NS-4Q9X-LM2T", email: "budi.santoso@gmail.com", until: "2026-10-15", status: "active" },
   { code: "NS-8HD3-PW7N", email: "sari.dewi@gmail.com", until: "2026-12-31", status: "revoked" },
 ];
 export const SAMPLE_CODES = { ok: "NS-7K2P-QX4M", expired: "NS-4Q9X-LM2T", revoked: "NS-8HD3-PW7N", unknown: "NS-3MZ8-KD5R" }; // NEW
 /** The two accounts on the sample sign-in chooser: the one the invite went to, and a work account. */
 export const SAMPLE_ACCOUNTS = [ // NEW
-  { name: "Rahma Sari", email: "ibu.rahma@gmail.com" },
+  { name: "Rahma Sari", email: "ibu.rahma@example.com" },
   { name: "Rahma Sari (work)", email: "rahma.sari@kantor.co.id" },
 ];
-export const SAMPLE_PARENT: ParentAccount = { name: "Rahma Sari", email: "ibu.rahma@gmail.com", whatsapp: "0812 3456 7890", verifiedWith: "google" }; // NEW
-export const SAMPLE_CHILD: ChildAccount = { name: "Dimas", month: 5, year: 2014, track: "sec1", signIn: "google", login: "dimas.saputra@gmail.com" }; // NEW
+export const SAMPLE_PARENT: ParentAccount = { name: "Rahma Sari", email: "ibu.rahma@example.com", whatsapp: "0812 3456 7890", verifiedWith: "google" }; // NEW
+export const SAMPLE_CHILD: ChildAccount = { name: "Dimas", month: 5, year: 2014, track: "sec1", signIn: "google", login: "dimas.saputra@example.com" }; // NEW
 /** When the sample family signed up: 3 Nov 2026, 09:12 in Jakarta. */
 export const SAMPLE_SIGNUP_AT = new Date(Date.UTC(2026, 10, 3, 2, 12)); // NEW
 /** When Rahma turned the League on: 3 Nov 2026, 09:20 in Jakarta (phase 22). */

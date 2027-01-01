@@ -12,7 +12,7 @@ import { mathsTally, type MathsTally } from "../../../maths-tally";
 /* ---------------- shared sample numbers ---------------- */
 
 export const HORNBILL_NAME = "Enggi"; // NEW: sample until the API has it (the name the student gave the hornbill)
-export const GOOGLE_EMAIL = "dimas.saputra@gmail.com"; // NEW: sample until the API has it (the same as sign-up and billing)
+export const GOOGLE_EMAIL = "dimas.saputra@example.com"; // NEW: sample until the API has it (the same as sign-up and billing)
 export const SELECTION_TESTS = ["March 2027", "April 2027", "May 2027", "Not sure yet"] as const;
 export const SELECTION_TEST = "April 2027"; // NEW: sample until the API has it
 export const QUESTION_REPORTS_SENT = 2; // NEW: sample until the API has it

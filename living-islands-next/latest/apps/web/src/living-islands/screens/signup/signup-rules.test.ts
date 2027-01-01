@@ -7,7 +7,7 @@ import {
 
 const TODAY = new Date(2026, 10, 3); // 3 Nov 2026
 const INVITES: Invite[] = [
-  { code: "NS-7K2P-QX4M", email: "ibu.rahma@gmail.com", until: "2026-12-31", status: "active" },
+  { code: "NS-7K2P-QX4M", email: "ibu.rahma@example.com", until: "2026-12-31", status: "active" },
   { code: "NS-4Q9X-LM2T", email: "budi@gmail.com", until: "2026-10-01", status: "active" },
   { code: "NS-8HD3-PW7N", email: "sari@gmail.com", until: "2026-12-31", status: "revoked" },
   { code: "NS-2RT6-BV9K", email: "ana@gmail.com", until: "2026-12-31", status: "expired" },
@@ -33,18 +33,18 @@ describe("invite state", () => {
     expect(inviteState("NS-8HD3-PW7N", "sari@gmail.com", INVITES, TODAY)).toBe("revoked");
   });
   it("still works on its last day", () => {
-    expect(inviteState("NS-7K2P-QX4M", "ibu.rahma@gmail.com", INVITES, new Date(2026, 11, 31, 23, 0))).toBe("ok");
-    expect(inviteState("NS-7K2P-QX4M", "ibu.rahma@gmail.com", INVITES, new Date(2027, 0, 1))).toBe("expired");
+    expect(inviteState("NS-7K2P-QX4M", "ibu.rahma@example.com", INVITES, new Date(2026, 11, 31, 23, 0))).toBe("ok");
+    expect(inviteState("NS-7K2P-QX4M", "ibu.rahma@example.com", INVITES, new Date(2027, 0, 1))).toBe("expired");
   });
   it("masks emails", () => {
-    expect(maskEmail("ibu.rahma@gmail.com")).toBe("i***a@gmail.com");
+    expect(maskEmail("ibu.rahma@example.com")).toBe("i***a@gmail.com");
     expect(maskEmail("ab@x.id")).toBe("a***@x.id");
   });
 });
 
 describe("simple checks", () => {
   it("email, 6 digits, WhatsApp", () => {
-    expect(isEmail("ibu.rahma@gmail.com")).toBe(true);
+    expect(isEmail("ibu.rahma@example.com")).toBe(true);
     expect(isEmail("ibu.rahma@gmail")).toBe(false);
     expect(isSixDigits("048213")).toBe(true);
     expect(isSixDigits("48213")).toBe(false);
@@ -99,13 +99,13 @@ describe("consent", () => {
     const at = new Date(Date.UTC(2026, 10, 3, 2, 15));
     const r = buildConsentRecord({ by: { name: " Rahma Sari ", email: "Ibu.Rahma@gmail.com", verifiedWith: "google" }, child: "Dimas", choices: { ...defaultChoices(), aiTutor: true }, at, lang: "id", source: "signup", seq: 7 });
     expect(r).toEqual({
-      id: "cr-20261103-007", by: { name: "Rahma Sari", email: "ibu.rahma@gmail.com", verifiedWith: "google" }, child: "Dimas",
+      id: "cr-20261103-007", by: { name: "Rahma Sari", email: "ibu.rahma@example.com", verifiedWith: "google" }, child: "Dimas",
       at: "2026-11-03T02:15:00.000Z", choices: { learning: true, aiTutor: true, recordings: false, monthlyReport: false, marketing: false },
       noticeVersion: "2026-11-v1", lang: "id", source: "signup",
     });
   });
   it("refuses a record without the required consent or the parent's details", () => {
-    const by = { name: "Rahma", email: "ibu.rahma@gmail.com", verifiedWith: "google" as const };
+    const by = { name: "Rahma", email: "ibu.rahma@example.com", verifiedWith: "google" as const };
     expect(() => buildConsentRecord({ by, choices: { ...defaultChoices(), learning: false }, at: TODAY, lang: "en", source: "signup" })).toThrow(/learning/);
     expect(() => buildConsentRecord({ by: { ...by, name: " " }, choices: defaultChoices(), at: TODAY, lang: "en", source: "signup" })).toThrow();
   });

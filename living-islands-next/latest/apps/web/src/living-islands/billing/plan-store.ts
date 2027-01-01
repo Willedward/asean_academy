@@ -54,7 +54,7 @@ export interface PlanState {
   lock: { reason: LockReason; n: number } | null;
 }
 
-export const SAMPLE_CHILD_EMAIL = "dimas.saputra@gmail.com";
+export const SAMPLE_CHILD_EMAIL = "dimas.saputra@example.com";
 export const SAMPLE_PARENT = "Rahma Sari";
 
 const pay = (p: Omit<Payment, "ref" | "token" | "code" | "amount"> & { seed: string }): Payment => {

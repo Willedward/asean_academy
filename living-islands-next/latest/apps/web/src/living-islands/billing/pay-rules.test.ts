@@ -52,7 +52,7 @@ describe("access and reminders", () => {
 });
 
 describe("the pay form", () => {
-  const ok: PayForm = { childEmail: "dimas@gmail.com", childEmail2: "Dimas@gmail.com ", parentName: "Rahma", whatsapp: "0812 3456 7890", birthMonth: "2013-05", privacy: true, tutor: true, screenshot: true };
+  const ok: PayForm = { childEmail: "dimas@example.com", childEmail2: "Dimas@gmail.com ", parentName: "Rahma", whatsapp: "0812 3456 7890", birthMonth: "2013-05", privacy: true, tutor: true, screenshot: true };
   it("passes when everything is there (08 numbers accepted)", () => { expect(payProblems(ok, TUE)).toEqual([]); });
   it("lists what is missing, in order", () => {
     expect(payProblems({ ...ok, childEmail2: "other@gmail.com" }, TUE)).toEqual(["emailMatch"]);
@@ -93,9 +93,9 @@ describe("references, links and link codes", () => {
     expect(a.code).not.toBe(b.code);
   });
   it("the child's message carries the pay link and email, Bahasa first, no prices", () => {
-    const m = askParentMessage("id", "Dimas", "dimas@gmail.com");
+    const m = askParentMessage("id", "Dimas", "dimas@example.com");
     expect(m).toContain("nextscholar.id/pay?lang=id");
-    expect(m).toContain("dimas@gmail.com");
+    expect(m).toContain("dimas@example.com");
     expect(m + askParentMessage("en", "Dimas", "d@g.co")).not.toMatch(/Rp|\u2014/);
   });
 });
