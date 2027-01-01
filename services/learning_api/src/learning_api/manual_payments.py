@@ -61,6 +61,7 @@ from .payment_emails import (
     EmailKind,
     approved_email,
     build_email,
+    receipt_email,
     rejected_email,
     send_payment_email,
     signup_link,
@@ -1234,12 +1235,21 @@ class ManualPaymentRepository:
                 if row["status"] != "approved":
                     return None
                 view = self._status_view(connection, row)
-                content = approved_email(
-                    reference=row["reference"], plan_label=row["plan_label"],
-                    access_ends_at=view["access_ends_at"], timezone=self.timezone,
-                    child_email=row["child_email"], signup_url=signup_link(web_url, view["onboarding_code"]),
-                    web_url=web_url,
-                )
+                signup_url = signup_link(web_url, view["onboarding_code"])
+                if signup_url or web_url:
+                    # The receipt (React Email template, Bahasa and English, with an HTML version).
+                    content = receipt_email(
+                        reference=row["reference"], plan_label=row["plan_label"], amount_idr=row["amount_idr"],
+                        approved_at=row["decided_at"], access_ends_at=view["access_ends_at"],
+                        timezone=self.timezone, child_email=row["child_email"],
+                        signin_url=signup_url or web_url,
+                    )
+                else:
+                    content = approved_email(
+                        reference=row["reference"], plan_label=row["plan_label"],
+                        access_ends_at=view["access_ends_at"], timezone=self.timezone,
+                        child_email=row["child_email"], signup_url=None, web_url=None,
+                    )
             else:
                 if row["status"] != "rejected":
                     return None
