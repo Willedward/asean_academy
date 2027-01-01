@@ -28,7 +28,8 @@ function summary(result: ReminderResult) {
   const parts = [`${result.sent} sent`];
   if (result.failed) parts.push(`${result.failed} failed`);
   if (result.skipped) parts.push(`${result.skipped} skipped`);
-  return `Reminder emails: ${parts.join(", ")}.`;
+  const more = result.remaining ? ` ${result.remaining} more due: press Email all due again.` : "";
+  return `Reminder emails: ${parts.join(", ")}.${more}`;
 }
 
 /**

@@ -38,7 +38,8 @@ RECENTLY_ENDED_DAYS = 7
 REMIND_WITHIN_DAYS = 7
 # A send that never recorded its outcome (the server stopped mid-send) can be tried again after this.
 STALE_PENDING = timedelta(hours=1)
-MAX_PER_BATCH = 50
+# Sends run inside the admin request, so keep each press small (Render request time); press again for the rest.
+MAX_PER_BATCH = 10
 
 ReminderStatus = Literal["pending", "sent", "failed"]
 
@@ -78,6 +79,7 @@ class ReminderResult(ApiModel):
     sent: int
     failed: int
     skipped: int
+    remaining: int = 0  # due families not tried in this press (over MAX_PER_BATCH): press again
     families: list[EndingFamily]
 
 
@@ -219,11 +221,11 @@ class RenewalReminderRepository:
                 failed += 1
                 LOGGER.warning("renewal_reminder_error", extra={"error_type": type(exc).__name__})
             self.record(row["payment_id"], row["access_ends_at"], outcome)
-        skipped += max(0, len(rows) - MAX_PER_BATCH)
+        remaining = max(0, len(rows) - MAX_PER_BATCH)
         if sent:
             LOGGER.info("renewal_reminders_sent", extra={"count": sent})
         listed = self.list(DEFAULT_WINDOW_DAYS, on=True, web_url=web_url, now=now).families
-        return ReminderResult(sent=sent, failed=failed, skipped=skipped, families=listed)
+        return ReminderResult(sent=sent, failed=failed, skipped=skipped, remaining=remaining, families=listed)
 
 
 def blocked_reason(row: dict, now: datetime, days_left: int, *, on: bool, web_url: str | None) -> str | None:

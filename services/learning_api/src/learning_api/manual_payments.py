@@ -587,10 +587,11 @@ ADMIN_SELECT = """
 
 
 class ManualPaymentRepository:
-    def __init__(self, database_url: str, secret: str, timezone: str):
+    def __init__(self, database_url: str, secret: str, timezone: str, *, receipt_template: bool = False):
         self.database_url = database_url
         self.secret = secret
         self.timezone = timezone
+        self.receipt_template = receipt_template
 
     def _connect(self):
         return connect(self.database_url, connect_timeout=10, prepare_threshold=None, row_factory=dict_row)
@@ -1236,8 +1237,10 @@ class ManualPaymentRepository:
                     return None
                 view = self._status_view(connection, row)
                 signup_url = signup_link(web_url, view["onboarding_code"])
-                if signup_url or web_url:
-                    # The receipt (React Email template, Bahasa and English, with an HTML version).
+                if self.receipt_template and (signup_url or web_url):
+                    # The receipt (React Email template, Bahasa and English, with an HTML version). Behind the
+                    # parent-emails switch (ASEAN_ACADEMY_RENEWAL_EMAILS_ENABLED) so live approval emails are
+                    # unchanged until the team turns it on.
                     content = receipt_email(
                         reference=row["reference"], plan_label=row["plan_label"], amount_idr=row["amount_idr"],
                         approved_at=row["decided_at"], access_ends_at=view["access_ends_at"],
@@ -1248,7 +1251,7 @@ class ManualPaymentRepository:
                     content = approved_email(
                         reference=row["reference"], plan_label=row["plan_label"],
                         access_ends_at=view["access_ends_at"], timezone=self.timezone,
-                        child_email=row["child_email"], signup_url=None, web_url=None,
+                        child_email=row["child_email"], signup_url=signup_url, web_url=web_url,
                     )
             else:
                 if row["status"] != "rejected":
@@ -1539,7 +1542,8 @@ def _repository(request: Request) -> ManualPaymentRepository:
     settings = request.app.state.settings
     if not settings.database_url:
         raise HTTPException(503, detail={"code": "payments_unavailable", "message": "Payments are unavailable."})
-    return ManualPaymentRepository(settings.database_url, settings.payment_link_secret, settings.learner_timezone)
+    return ManualPaymentRepository(settings.database_url, settings.payment_link_secret, settings.learner_timezone,
+                                   receipt_template=settings.renewal_emails_enabled)
 
 
 def _email_after_commit(request: Request, tasks: BackgroundTasks, decide, kind: EmailKind) -> dict:
