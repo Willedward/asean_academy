@@ -347,7 +347,7 @@ This lesson teaches you to ask one more question: why was it wrong? The answer t
 
 Two students can miss the same question for completely different reasons. Imagine a cloze gap where the answer is despite.
 
-Read: Adi chose because. He had never learned the word despite, so he did not know it was an option that means “even though there was”.
+Read: Adi chose because. He had never learned the word despite, so he did not know it was an option that means “in spite of”.
 
 Read: Putri knew despite very well. But she was rushing, read the sentence too quickly and missed the word not, which changed the meaning.
 
@@ -533,19 +533,19 @@ Tip: cover the options with your hand while you make your prediction. If you loo
 
 Let us work through two questions slowly. Watch how the clue is used to cross out options that seem sensible.
 
-Example: “The old bridge was precarious: it swayed in the wind, and several planks were missing.” What does precarious most nearly mean? The options are ancient, long, unsafe and beautiful.
+Example: “The old ladder was rickety: it wobbled whenever anyone climbed it, and two of its steps were loose.” What does rickety most nearly mean? The options are ancient, tall, unsteady and beautiful.
 
-Step one: find the clue. There is a colon after precarious, and then an explanation. The bridge swayed and had planks missing. That is a definition clue.
+Step one: find the clue. There is a colon after rickety, and then an explanation. The ladder wobbled and had loose steps. That is a definition clue.
 
-Step two: predict. Something that sways and has missing parts could fall. A prediction is “not safe”.
+Step two: predict. Something that wobbles and has loose parts could fall over. A prediction is “not steady”.
 
-Step three: test each option. Ancient fits the topic, because the bridge is old. But the sentence does not say that being old is what makes it precarious. The explanation is about swaying and missing planks. Long is not mentioned. Beautiful does not fit swaying and missing planks. Unsafe matches the prediction. Answer: unsafe.
+Step three: test each option. Ancient fits the topic, because the ladder is old. But the sentence does not say that being old is what makes it rickety. The explanation is about wobbling and loose steps. Tall is not mentioned. Beautiful does not fit wobbling and loose steps. Unsteady matches the prediction. Answer: unsteady.
 
-Lesson: ancient was a trap. It matched the topic, an old bridge, but not the clue. The right answer must match the evidence, not just the subject of the sentence.
+Lesson: ancient was a trap. It matched the topic, an old ladder, but not the clue. The right answer must match the evidence, not just the subject of the sentence.
 
-Example: “Although the test was tough, Hana remained composed and worked through every question calmly.” What does composed mean?
+Example: “Although the test was tough, Wulan stayed unruffled and worked through every question calmly.” What does unruffled mean?
 
-Step one: the word although signals a contrast. The test was tough, but Hana stayed something. Later the sentence says she worked calmly. So there are two clues, a contrast and a restatement.
+Step one: the word although signals a contrast. The test was tough, but Wulan stayed something. Later the sentence says she worked calmly. So there are two clues, a contrast and a restatement.
 
 Step two: predict “calm, in control”.
 
@@ -595,11 +595,11 @@ Questions: `ev-l1-003`, `ev-l1-004`, `ev-l1-005`
 
 *error_classification*
 
-Guessing from the word alone: “Precarious sounds like precious, so it means valuable.” Fix: ignore what the word looks or sounds like. Find the clue in the sentence first.
+Guessing from the word alone: “Vigilant sounds like village, so it is about the countryside.” Fix: ignore what the word looks or sounds like. Find the clue in the sentence first.
 
 Missed clue: the answer was explained after a dash or colon, but the student did not read that far. Fix: always read the whole sentence, including the part after the word.
 
-Topic trap: choosing an option that matches the subject of the sentence but not the clue, like ancient for an old bridge. Fix: ask “which words in the sentence support this option?” If none do, cross it out.
+Topic trap: choosing an option that matches the subject of the sentence but not the clue, like ancient for an old ladder. Fix: ask “which words in the sentence support this option?” If none do, cross it out.
 
 Tone mismatch: the option has the right basic meaning but the wrong feeling or strength. For example, choosing pleased when the clue shows someone was overjoyed. Fix: check whether the sentence shows a strong or mild feeling, and a good or bad one.
 
@@ -685,9 +685,9 @@ Meaning: patients are people in a hospital. Patience is the ability to wait calm
 
 Lesson: two options can be the same class. When that happens, meaning decides.
 
-Example: “The guide spoke ___ so that the visitors at the back could hear.” The options are loud, loudly, loudness and louder.
+Example: “The guide explained the route ___ so that nobody got lost.” The options are clear, clearly, clearness and clearer.
 
-Slot: spoke is a complete action. The gap tells how she spoke, so it needs an adverb. Form: loudly is the adverb. Loud is an adjective, loudness is a noun, louder compares. Sentence: “The guide spoke loudly so that the visitors at the back could hear.” That sounds natural. Answer: loudly.
+Slot: “explained the route” is a complete action. The gap tells how the guide explained it, so it needs an adverb. Form: clearly is the adverb. Clear is an adjective, clearness is a noun, clearer compares. Sentence: “The guide explained the route clearly so that nobody got lost.” That sounds natural. Answer: clearly.
 
 Example: “The new rules will ___ the canteen queues shorter.” The options are make, making, made and maker.
 
@@ -815,7 +815,7 @@ Suffix -er or -or often means a person who does something: teacher, baker, visit
 
 Suffixes also change the word class. -ness, -ment and -tion usually make nouns: kindness, payment, invention. -ly usually makes adverbs: quickly, calmly.
 
-Word parts are clues, not proof. Some words only look as if they have a prefix. In inside and income, in- means in, not not. In invaluable, in- does not mean not at all. It means very valuable. So always check your idea against the sentence.
+Word parts are clues, not proof. Some words only look as if they have a prefix. In inside and income, in- means in, not not. Invaluable looks as if it means “not valuable”, but it means very valuable indeed. So always check your idea against the sentence.
 
 ### 3. Use the parts, then check the sentence
 
@@ -863,7 +863,7 @@ Some words follow the usual pattern and some do not. Use the parts for your firs
 
 Step one: find the root you know. Step two: find the prefix or suffix and say what it usually means. Step three: put them together into a short meaning. Step four: read the sentence and check that your meaning makes sense.
 
-Example: “The old fan was so noisy that the words of the speaker were inaudible at the back of the hall.” In- means not, aud is a root about hearing, as in audio and audience, and -ible means can be. So inaudible means “cannot be heard”. The noisy fan explains why, so the guess fits.
+Example: “The old fan was so noisy that the speaker’s words were inaudible to most of the audience.” In- means not, aud is a root about hearing, as in audio and audience, and -ible means can be. So inaudible means “cannot be heard”. The noisy fan explains why, so the guess fits.
 
 Try this: “The hawker’s chilli sauce is famous, but for some visitors it is overpowering.” What does overpowering mean?
 
@@ -1247,13 +1247,13 @@ Try this: “The medicine had an immediate effect, and Sari felt better within m
 
 Try this: “The two brothers are inseparable. You never see one without the other.” Inseparable means: always together, always arguing, very tall or very young? Hint: look at the second sentence.
 
-Try this: “The teacher’s instructions were ambiguous, so half the class did the wrong page.” Ambiguous means: clear, unclear, loud or short? Hint: what happened because of the instructions?
+Try this: “The teacher’s instructions were muddled, so half the class did the wrong page.” Muddled means: clear, confusing, loud or short? Hint: what happened because of the instructions?
 
 Answers. 1: instant. Within minutes shows speed. Slow is the opposite, so it fails on logic. Strong and bitter have no evidence in the sentence.
 
 2: always together. The second sentence explains it. Always arguing, very tall and very young have no evidence. Notice the prefix in-, meaning not, and -able, meaning can be. Inseparable means cannot be separated.
 
-3: unclear. Half the class did the wrong page, which is a result of unclear instructions. Clear is the opposite, so it fails on logic. Loud and short have no evidence.
+3: confusing. Half the class did the wrong page, which is a result of confusing instructions. Clear is the opposite, so it fails on logic. Loud and short have no evidence.
 
 If you were unsure about any of these, go back to section 2 and read the step you skipped.
 
@@ -1423,7 +1423,7 @@ Questions: `eg-l1-003`, `eg-l1-004`, `eg-l1-005`
 
 Dependent clause on its own: “Although we left early.” Fix: if it starts with although, because, when or a similar word, it needs a main clause. “Although we left early, we arrived late.”
 
-Comma run-on: “The shop was closed, we went home.” Fix: use a full stop, a semicolon, or a comma with so, but or and. “The shop was closed, so we went home.”
+Comma run-on: “The lift was broken, we took the stairs.” Fix: use a full stop, a semicolon, or a comma with so, but or and. “The lift was broken, so we took the stairs.”
 
 Starting a fragment with and or but: “We bought the tickets. And went inside.” Fix: join the actions. “We bought the tickets and went inside.”
 
@@ -1487,7 +1487,7 @@ A habit or general fact uses the simple present. “The shop opens at nine.” �
 
 A finished event at a past time uses the simple past. “We visited Jakarta last year.”
 
-An action in progress uses is, are, was or were plus an -ing verb. “She is reading now.” “They were playing when it started to rain.” For a short, temporary arrangement, use the present form: “I am staying with my aunt this week.”
+An action in progress uses is, are, was or were plus an -ing verb. “She is reading now.” “They were playing when it started to rain.” For a short, temporary arrangement, use am, is or are plus an -ing verb: “I am staying with my aunt this week.”
 
 An action from the past that is still connected to now uses has or have plus the past participle, the form after have, such as eaten, gone or finished. “I have lived here since 2020.” “She has already finished her homework.”
 
@@ -1567,7 +1567,7 @@ Questions: `eg-l3-003`, `eg-l3-004`, `eg-l3-005`
 
 *error_classification*
 
-Anchor error: missing or misreading a time word, such as using the simple past after since. Fix: circle every time word first. Since and for with a period up to now usually need has or have.
+Anchor error: missing or misreading a time word, such as “I lived here since 2020”. Fix: circle every time word first. Since and for with a period up to now usually need has or have.
 
 Order error: mixing up which event happened first, such as “When I arrived, the show started” when it started before you arrived. Fix: put both events on a timeline. If one was complete before another past event, use had.
 
@@ -1651,9 +1651,9 @@ Example: “My father bought ___ new fan for the living room. ___ fan is very qu
 
 Step one: look at the first gap. Fan is countable and singular, and this is the first time it is mentioned. So use a. Step two: look at the second gap. Now the reader knows which fan, the one father bought. So use The. Answer: a, The.
 
-Example: “We didn’t have ___ time, so we took a taxi.”
+Example: “We didn’t have ___ time, so we took a taxi.” The options are much, many, a few and an.
 
-Step one: can I count time? Not in this meaning. Time is uncountable here. Step two: the sentence is negative, didn’t have. So much fits. Many would need a plural countable noun. Answer: much.
+Step one: can I count time? Not in this meaning. Time is uncountable here. Step two: the sentence is negative, didn’t have. So much fits. Many and a few would need a plural countable noun, and an needs one countable thing. Answer: much.
 
 Example: “The guide gave us ___ useful advice about the hike.” The options are a, an, many and some.
 
@@ -2091,7 +2091,7 @@ Step three: link gaps that depend on each other. If gap 2 is about the problem a
 
 Start with the gaps you are surest of. They use up words from the bank, so the harder gaps have fewer choices left.
 
-Try this: a story says, “The puppy looked so ___ that Ana decided to take it home. It was shaking and had not eaten for days.” The bank has lonely, lively, hungry and heavy. Which two words fit the grammar, and which one fits the story best?
+Try this: a story says, “The puppy looked so ___ that Ana decided to take it home. It was shaking and had not eaten for days.” The bank has lonely, lively, hungry and heavy. Which words fit the grammar, and which one fits the story best?
 
 Answer: all four are adjectives, so the grammar filter keeps them all. The meaning filter uses the next sentence: shaking and had not eaten. Lively is the opposite, and heavy does not fit. Lonely is possible, but hungry matches “had not eaten for days” most directly. Answer: hungry.
 
@@ -2241,9 +2241,9 @@ In longer texts, the bank often has two or three words from the same family. Use
 
 Step one: read the whole text first, as in E3.1. Step two: at each gap, ask what comes before, what comes after, and what form fits. Step three: write the word class beside the gap. Step four: choose from the words of that class. Step five: read each sentence again with your choice in it.
 
-Try this: “The hikers were (1) ___ after the long walk, but the view from the top was (2) ___.” The bank has tired, tiredly, tiredness, amaze, amazing, amazed.
+Try this: “The visitors were (1) ___ after the long queue, but the show itself was (2) ___.” The bank has tired, tiredly, tiredness, amaze, amazing, amazed.
 
-Answer: gap 1 follows were, so it needs an adjective: tired. Gap 2 follows was and describes the view: amazing. Amazed describes how a person feels, not the view. This is a common pair: the view is amazing, and the hikers are amazed.
+Answer: gap 1 follows were, so it needs an adjective: tired. Gap 2 follows was and describes the show: amazing. Amazed describes how a person feels, not the show. This is a common pair: the show is amazing, and the visitors are amazed.
 
 Remember the -ed and -ing pair. Words ending in -ed usually describe how a person feels: bored, excited, tired. Words ending in -ing usually describe the thing that causes the feeling: boring, exciting, tiring.
 
@@ -2327,7 +2327,7 @@ Avoid choosing a word because it is the most interesting or the longest. The rig
 
 Here is how a careful student uses the three checks on a short passage.
 
-Read: “It was Nadia’s first time at the swimming competition. Her stomach was full of (1) ___ as she waited at the edge of the pool. When the whistle blew, she took a (2) ___ breath and dived in. She swam her best and finished third. Her coach gave her a (3) ___ smile and said, ‘I knew you could do it.’”
+Read: “It was Nadia’s first time at the swimming competition. Her stomach was full of (1) ___ as she waited at the edge of the pool. When the whistle blew, she took a (2) ___ breath and dived in. She swam her best and finished third. Her coach was smiling. ‘I am so (3) ___ of you,’ she said.”
 
 The bank for these three gaps includes nerves, food, deep, long, proud, angry and tired.
 
@@ -2335,7 +2335,7 @@ Step one: gap 1. Nerves and food are both nouns, so grammar does not decide. Wor
 
 Step two: gap 2. Deep and long are both adjectives. Word partners: you can take a long breath, but “took a deep breath” is the most natural partner, especially before doing something brave. Answer: deep.
 
-Step three: gap 3. Proud, angry and tired are all adjectives. Feeling: the coach says “I knew you could do it”, which is positive. So angry is wrong. Tired does not fit the words. Proud matches the feeling. Answer: proud.
+Step three: gap 3. Proud, angry and tired are all adjectives. Feeling: the coach is smiling, which is positive. So angry is wrong. Word partners: “so tired of you” is a real phrase, but it means fed up, which does not fit a smiling coach. Proud of you matches the feeling. Answer: proud.
 
 Lesson: in each gap, at least two words passed the grammar filter. Partners, feeling and story sense decided the rest.
 

@@ -24,9 +24,9 @@ Check 1 is agreement. The verb (the action or “being” word, such as runs, is
 
 Check 2 is reference. A pronoun is a short word that stands in for a noun, such as he, she, it, they, them, its, their, this or these. The reader must be able to tell which noun it stands for.
 
-Warm-up. Read this sentence: “The box of old photographs ___ under my grandmother’s bed.” Should the gap be is or are?
+Warm-up. Read this sentence: “The basket of ripe mangoes ___ on the kitchen table.” Should the gap be is or are?
 
-Many students look at the word just before the gap, photographs, and choose are. But what is under the bed? One box. The photographs are inside the box. So the answer is is.
+Many students look at the word just before the gap, mangoes, and choose are. But what is on the table? One basket. The mangoes are inside the basket. So the answer is is.
 
 The word that tells you what the sentence is about is called the subject. It is not always the word nearest the verb. Finding it is the whole skill.
 
@@ -54,7 +54,7 @@ Rule 5, with or and nor, look at the nearer one. When two subjects are joined by
 
 Rule 6, there is and there are. After there, the subject comes after the verb, so look ahead. “There is a cat on the roof.” “There are three cats on the roof.”
 
-Rule 7, one group is singular. Words for a group, such as team, class, family, committee and crowd, usually take a singular verb in the test. “The class is going to the museum.” Keep the pronoun singular too: “The team lost its first match.”
+Rule 7, one group is singular. Words for a group, such as team, class, family, committee and crowd, usually take a singular verb in these questions. “The class is going to the museum.” Keep the pronoun singular too: “The team lost its first match.”
 
 Rule 8, the number of and a number of. “The number of visitors has gone up” is singular: one number. “A number of visitors have complained” is plural: it means “several visitors”.
 

@@ -30,7 +30,7 @@ Prepositions: small words that show place, time or a link, such as in, on, at, w
 
 Conjunctions: joining words that link two ideas, such as and, but, because, although, when and until.
 
-Why this matters in the test: open cloze gaps often test these words, and each gap is one mark. They are easy marks if you know what to look for, and easy to lose if you guess.
+Why this matters in the test: open cloze gaps often test these words, and every gap you get right adds to your score. They are easy marks if you know what to look for, and easy to lose if you guess.
 
 Warm-up. Read this sentence: “Dewi waited at the bus stop ___ the rain stopped.” What kind of word fits?
 
@@ -82,7 +82,7 @@ Step two: is it the first time we hear about the radio? Yes. So it is a or an, n
 
 Step three: listen to the next sound. Old starts with a vowel sound. Answer: an.
 
-Example: “By the time we reached the stall, the nasi lemak ___ sold out.”
+Example: “When we reached the stall, the nasi lemak ___ already sold out.”
 
 Step one: sold is a verb form that needs a helper. So the gap is an auxiliary.
 
@@ -196,7 +196,7 @@ _Infer tense, number, agreement, comparison and derived word forms from anchor w
 
 *retrieval_warmup*
 
-Some open cloze gaps give you a word in capital letters, like “Gap 3 (RUN)”. You must write that word in the form the sentence needs. Other gaps have no word given, but the passage already contains a word you can use.
+In this course, some open cloze practice gaps give you a word in capital letters, like “Gap 3 (RUN)”. You must write that word in the form the sentence needs. The reported test does not say whether it gives words like this, so other gaps have no word given, and you must use a word from the passage or think of one yourself.
 
 Words change shape to fit a sentence. The meaning stays the same. Only the form changes.
 
@@ -406,7 +406,7 @@ Verb + noun: make a decision, keep a secret, pay attention, break a record, catc
 
 Adjective + noun: heavy traffic, high price, close friend, strong wind, deep sleep.
 
-Fixed expressions with prepositions: in charge of, on purpose, by accident, at least, out of breath, in the end.
+Fixed expressions with prepositions: in favour of, on purpose, by accident, at least, out of breath, in the end.
 
 Keep a small notebook of collocations you meet in your reading. Write the whole phrase, not just the new word.
 
@@ -424,13 +424,13 @@ Step two: the meaning is “became angry and could not control it”.
 
 Step three: the fixed expression is “lose your temper”. Answer: temper.
 
-Example: “The ferry to Batam was cancelled because of ___ seas.”
+Example: “We were late for school because of ___ traffic on the main road.”
 
-Step one: the frame is “because of ___ seas”. The gap is an adjective before seas.
+Step one: the frame is “because of ___ traffic”. The gap is an adjective before traffic.
 
-Step two: the meaning is “dangerous, with big waves”.
+Step two: the meaning is “a lot of cars, moving slowly”.
 
-Step three: big, strong and dangerous all carry the meaning. But the natural collocation is “rough seas”. Answer: rough. Stormy may also be accepted.
+Step three: big, strong and busy all carry the meaning. But the natural collocation is “heavy traffic”. Answer: heavy. Bad may also be accepted.
 
 Example: “I know the way to the station ___ heart, so I do not need a map.”
 
@@ -490,13 +490,13 @@ Do not submit after solving only the easy phrases. Follow the story: the problem
 
 Here is why the story matters. Read this short passage with two gaps.
 
-Read: “The school bus broke down halfway to the museum. Our teacher stayed calm and took (1) ___ of the situation. She phoned the driver’s office, and within twenty minutes a second bus came to our (2) ___.”
+Read: “The school bus broke down halfway to the museum. Our teacher stayed calm and phoned the driver’s office straight (1) ___. Within twenty minutes, a second bus came to our (2) ___.”
 
-Gap one: the frame is “took ___ of the situation”. The meaning is “managed it and made decisions”. Answer: control. Charge is also natural.
+Gap one: the frame is “straight ___” at the end of the action. The meaning is “at once, without waiting”. Answer: away, as in “straight away”.
 
 Gap two: the frame is “came to our ___”. The meaning is “helped us when we were in trouble”. Answer: rescue.
 
-Now check against the story. A bus broke down, so there is a problem. The teacher acts calmly, so control fits. A second bus arrives, which is a rescue. Both answers fit the story as well as the sentence.
+Now check against the story. A bus broke down, so there is a problem. The teacher acts at once, so straight away fits. A second bus arrives, which is a rescue. Both answers fit the story as well as the sentence.
 
 Tip: if a phrase fits its sentence but makes the story strange, it is probably wrong. Go back and look at the meaning again.
 
@@ -506,7 +506,7 @@ Tip: if a phrase fits its sentence but makes the story strange, it is probably w
 
 Ignoring the frame: “We arrived ___ time for the film” filled with “at”. Fix: look at the meaning. Arriving early enough is “in time”. “On time” means exactly at the planned time.
 
-Right phrase, wrong meaning: “She took part of the project” when the story shows she was the leader. Fix: check the meaning. The leader “took charge of” it.
+Right phrase, wrong meaning: “She took part in the project” when the story shows she was the leader. Fix: check the meaning. Taking part means joining in. The leader “led” it or “ran” it.
 
 The synonym trap: “a large mistake” or “make a photo”. The meaning is close, but the partnership is not natural. Fix: learn the whole phrase. We say “a big mistake” and “take a photo”.
 
@@ -1162,7 +1162,7 @@ Contrast: “Unlike his noisy brother, Arman was quiet and shy.”
 
 Example: “She enjoys outdoor activities, such as hiking and kayaking.”
 
-Cause and result: “The path was so narrow that we had to walk in single file.”
+Cause and result: “The room was so dim that we could hardly read the menu.”
 
 Do not pick the meaning you know best without checking the sentence. Writers use one meaning of a word at a time.
 
@@ -1236,7 +1236,7 @@ Practise this now.
 
 Read: “At first, Hendra found the new school daunting. The buildings were huge, he did not know anyone, and he got lost twice on the first day. By the end of the month, though, he had made friends and walked around without a map.”
 
-Question: What does daunting mean in this passage?
+Question: What does daunting mean in this passage? The options are exciting, frightening, boring and modern.
 
 Step one: frame. Daunting describes the school, so it is an adjective.
 
@@ -1244,7 +1244,7 @@ Step two: the first sentence alone does not explain it. So read on. The next sen
 
 Step three: the last sentence gives a contrast with “though”. Later he felt at home. So at first he felt the opposite.
 
-Answer: frightening or making him feel nervous and unsure. A good answer could be “scary and hard to cope with”.
+Step four: test the options. Exciting and modern do not fit getting lost and knowing nobody. Boring is not supported. Answer: frightening, because it made him feel nervous and unsure at first.
 
 Tip: ignore meanings the word has in other places if they do not fit here. If you know a meaning that does not match the clues, trust the clues.
 
@@ -1754,7 +1754,7 @@ Good vocabulary in an essay means choosing the word that says exactly what you m
 
 A simple word that names the action exactly is stronger than an unusual word that changes the meaning, sounds odd or claims more than your evidence shows.
 
-Why this matters in the test: markers look for accurate, well-chosen words that fit the task. A fancy word used wrongly loses more than it gains. A plain, exact word always helps.
+Why this matters in the test: in your composition, accurate, well-chosen words help the reader follow and believe you. A fancy word used wrongly does more harm than good. A plain, exact word always helps.
 
 Warm-up. Compare these three sentences about a class project.
 
@@ -1920,7 +1920,7 @@ But variety is only useful when it helps the reader follow your ideas. Making on
 
 A good writer first asks how two ideas are connected. Are they equal? Does one cause the other? Does one happen at the same time as the other? Then the writer chooses a sentence shape that shows that connection.
 
-Why this matters in the test: markers reward varied sentences that are controlled and correct. A long sentence that is broken or confusing loses marks, even if it looks ambitious.
+Why this matters in the test: varied sentences only help your composition when they are controlled and correct. A long sentence that is broken or confusing does more harm than good, even if it looks ambitious.
 
 Warm-up. Compare these two versions.
 
@@ -2008,7 +2008,7 @@ Notice the choices. The first sentence sets the scene. The second joins two link
 
 When you join or move clauses, the subject and the verb can end up far apart. Check that they still agree.
 
-Find the real subject. Ignore the words in between. “The box of old toys was donated.” The subject is box, which is singular, so the verb is was.
+Find the real subject. Ignore the words in between. “The pile of old newspapers was recycled.” The subject is pile, which is singular, so the verb is was.
 
 Words such as each, every and one take a singular verb. “Each of the runners was given a medal.”
 
@@ -2034,7 +2034,7 @@ Answer: 2. She could be Rani or Mei. Write “Rani told Mei, ‘You have won the
 
 Fragment: “Although we practised a lot.” Fix: add an independent clause. “Although we practised a lot, we still felt nervous.”
 
-Comma splice: “The bus was late, we missed the start.” Fix: use a full stop, a joining word such as so, or a word such as because.
+Comma splice: “The printer jammed, we lost ten minutes.” Fix: use a full stop, a joining word such as so, or a word such as because.
 
 Agreement drift: “The group of boys were late.” Fix: find the real subject. One group, so “The group of boys was late.”
 
@@ -2074,7 +2074,7 @@ Then choose a linking word and a sentence shape that show that exact connection.
 
 In E8.2 you used connections to choose sentence shapes. This lesson looks closely at the connections themselves: cause, result, contrast, limits and order.
 
-Why this matters in the test: markers reward writing where the reader never has to guess how one idea leads to the next. A wrong linking word confuses the reader and weakens your argument.
+Why this matters in the test: in a good composition, the reader never has to guess how one idea leads to the next. A wrong linking word confuses the reader and weakens your argument.
 
 Warm-up. Read this: “The school canteen started selling fruit cups. Therefore, students became healthier.”
 
@@ -2112,7 +2112,7 @@ Use because of before a noun or noun phrase. “Because of the rain, …”
 
 Use therefore, as a result or consequently only when your evidence really supports a result. These words do not prove anything on their own.
 
-The grammar of these words matters. However, therefore and as a result usually start a new sentence or follow a semicolon. “The bus was late; as a result, we missed the start.” Writing “The bus was late, as a result we missed the start” is a comma splice.
+The grammar of these words matters. However, therefore and as a result usually start a new sentence or follow a semicolon. “The printer jammed; as a result, we lost ten minutes.” Writing “The printer jammed, as a result we lost ten minutes” is a comma splice.
 
 Avoid using so many linking words that every sentence starts with one. Use them where the connection needs to be clear.
 
@@ -2392,7 +2392,7 @@ Think first: is this a slip or a pattern, and what is the mistake? Decide before
 
 Answer: a pattern. It happens in all three essays. Each time, the student joins two complete sentences with only a comma. This is called a comma splice.
 
-A log entry can be very short. Example: “12 Jan, story essay. Wrote: ‘It was late, the shops were closed.’ Correct: ‘It was late, so the shops were closed.’ Pattern: comma splice.”
+A log entry can be very short. Example: “12 Jan, story essay. Wrote: ‘It was late, the shops were closed.’ Correct: ‘It was late, and the shops were closed.’ Pattern: comma splice.”
 
 ### 2. Name the pattern exactly
 
@@ -2430,13 +2430,13 @@ Can I actually fix it? Choose patterns that have a clear check you can use.
 
 Here is a worked example.
 
-Example: a student’s log from four essays shows: comma splices, 5 times; overstated claims such as “everyone agreed”, 2 times; a spelling slip with “beleive”, 1 time; missing capital letters on place names, 3 times.
+Example: a student’s log from four essays shows: a missing -s on verbs after he, she or it, 5 times; a linking word that shows the wrong connection, such as so where the ideas contrast, 2 times; a spelling slip with “beleive”, 1 time; missing capital letters on place names, 3 times.
 
-Step one: how often? Comma splices are the most frequent, then capital letters.
+Step one: how often? The missing -s is the most frequent, then capital letters.
 
-Step two: how much damage? Overstated claims only appear twice, but they make the writing untrue. That is serious.
+Step two: how much damage? The wrong linking word only appears twice, but it changes what the writer means. That is serious.
 
-Step three: choose. The top two are comma splices and overstated claims. Capital letters are worth watching, but the student keeps them on the list without making them a main focus yet. The one spelling slip stays in the log.
+Step three: choose. The top two are the missing -s and the wrong linking word. Capital letters are worth watching, but the student keeps them on the list without making them a main focus yet. The one spelling slip stays in the log.
 
 Working on too many patterns at once spreads your attention thin. When one pattern improves, you can move another one up.
 
@@ -2486,9 +2486,9 @@ Look at several later attempts before deciding a pattern is fixed. One good piec
 
 If the mistake keeps coming back, change your routine. Do not just write “be more careful”. Ask what would help you notice it, such as a different check question or checking at a different moment.
 
-Example: a student’s log for comma splices shows: Week 1, missed twice. Week 2, caught once, missed once. Week 3, avoided. Week 4, avoided. After two more clean weeks, the student can retire this pattern and move capital letters up to the top two.
+Example: a student’s log for the missing -s shows: Week 1, missed twice. Week 2, caught once, missed once. Week 3, avoided. Week 4, avoided. After two more clean weeks, the student can retire this pattern and move capital letters up to the top two.
 
-Try this: a student’s overstated-claims pattern was avoided in two fresh essays in a row. Should the student retire it now? Decide before you read on.
+Try this: a student’s wrong-linking-word pattern was avoided in two fresh essays in a row. Should the student retire it now? Decide before you read on.
 
 Answer: not yet. Two clean essays is a good sign, but the student should check a few more pieces of work first, especially longer ones written under time pressure.
 
