@@ -159,8 +159,12 @@ def complete_diagnostic(app, session_id: str, key_prefix: str):
         attempts.append((question, attempt.json()))
 
 
-def test_draft_english_foundation_is_hidden_without_preview_flag():
-    response = request(application(allow_drafts=False), "GET", "/api/v1/english/course-map")
+def test_draft_english_foundation_is_hidden_without_preview_flag(draft_content):
+    response = request(
+        application(allow_drafts=False, repository_root=draft_content),
+        "GET",
+        "/api/v1/english/course-map",
+    )
 
     assert response.status_code == 404
     assert response.json()["error"]["code"] == "english_course_not_found"
@@ -1041,7 +1045,7 @@ def test_e1_1_course_and_lesson_are_learner_safe_in_development_preview():
             "possible meaning."
         ),
         "route_tags": ["full", "core", "sprint"],
-        "content_status": "draft",
+        "content_status": "published",
         "authored": True,
         "available": True,
         "href": "/english/lessons/e1-lesson-01",
@@ -1053,8 +1057,8 @@ def test_e1_1_course_and_lesson_are_learner_safe_in_development_preview():
     assert lesson.json()["practice"] == {
         "lesson_key": "e1-lesson-01",
         "question_count": 6,
-        "available": False,
-        "development_available": True,
+        "available": True,
+        "development_available": False,
         "retry_question_count": 0,
     }
 
@@ -2298,8 +2302,8 @@ def test_e2_1_grammar_journey_marks_boundaries_and_agreement_deterministically()
     assert lesson.json()["practice"] == {
         "lesson_key": "e2-lesson-01",
         "question_count": 6,
-        "available": False,
-        "development_available": True,
+        "available": True,
+        "development_available": False,
         "retry_question_count": 0,
     }
 

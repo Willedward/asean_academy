@@ -66,11 +66,7 @@ def test_english_foundation_has_complete_curriculum_and_valid_pilot(english_root
     assert len(report.essay_rubrics) == 1
     assert len(report.essay_prompts) == 43
     assert sum(p.exposure_pool == "full_mock" for p in report.essay_prompts) == 8
-    # The Essay Writing checkpoints went back to draft when the chapters were spread over E6,
-    # E7 and E9 (2 Jan 2027).
-    assert {form.status for form in report.forms if form.module_code not in {"E6", "E7", "E9"}} == {
-        "published"
-    }
+    assert {form.status for form in report.forms} == {"published"}
     assert report.catalogue.route_lesson_codes("core") == [
         "E0.1",
         "E0.2",
@@ -628,8 +624,7 @@ def test_essay_writing_checkpoint_forms_test_their_islands_sprint_chapters(
     assert set(forms[0].question_keys).isdisjoint(forms[1].question_keys)
     for form in forms:
         selected = [questions[key] for key in form.question_keys]
-        # Back to draft when the chapters were spread over E6, E7 and E9 (2 Jan 2027).
-        assert form.status == "draft"
+        assert form.status == "published"
         assert form.protected
         assert not form.tutoring_enabled
         assert form.feedback_timing == "after_form"
@@ -3024,8 +3019,7 @@ def test_essay_writing_chapters_span_three_islands_with_four_question_exit_ticke
         lesson = lessons[key]
         assert lesson.revision == ESSAY_WRITING_REVISIONS[key]
         assert lesson.lesson_code == codes[key].lesson_code
-        # Chapter 2 is the only chapter still published after the 2 Jan 2027 split.
-        assert lesson.status == ("published" if key == "e6-lesson-02" else "draft")
+        assert lesson.status == "published"
         assert 25 <= lesson.estimated_minutes <= 35
         assert lesson.sections[-1].question_keys == exit_keys
         assert [k for s in lesson.sections[:-1] for k in s.question_keys] == []
