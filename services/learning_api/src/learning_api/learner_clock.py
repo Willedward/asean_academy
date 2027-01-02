@@ -105,5 +105,6 @@ class PostgresLearnerClock:
             connect_timeout=10,
             prepare_threshold=None,
             row_factory=dict_row,
+            shared=True,
         ) as connection:
             return clock_from_connection(connection, learner_id, self.default_timezone)

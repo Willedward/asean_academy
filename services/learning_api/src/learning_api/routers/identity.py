@@ -14,6 +14,7 @@ from ..dependencies import (
     LearnerPreferencesRepositoryDependency,
     LearnerPreferencesWriteRateLimitDependency,
     OnboardingRateLimitDependency,
+    SharedRequestConnection,
 )
 from ..identity_contracts import (
     AcceptInvitationRequest,
@@ -79,6 +80,7 @@ def accept_invitation(
 @router.get(
     "/me",
     operation_id="getCurrentLearner",
+    dependencies=[SharedRequestConnection],
     response_model=CurrentLearnerResponse,
     summary="Get the authenticated learner profile, enrolments, preferences and server clock",
 )

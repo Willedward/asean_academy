@@ -8,7 +8,7 @@ from typing import Protocol
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 
-from .db import connect
+from .db import connect, transaction_setup
 from .identity import AuthenticatedLearner
 from .learner_clock import DEFAULT_LEARNER_TIMEZONE, clock_from_connection
 from .learner_preferences_repository import read_preferences
@@ -52,14 +52,16 @@ class PostgresIdentityRepository:
             connect_timeout=10,
             prepare_threshold=None,
             row_factory=dict_row,
+            shared=True,
         )
 
     @staticmethod
     def _set_identity(connection, learner_id: str) -> None:
-        connection.execute(
-            "select set_config('request.jwt.claim.sub', %s, true)",
-            (learner_id,),
-        )
+        if transaction_setup(connection, "claim.sub", learner_id):
+            connection.execute(
+                "select set_config('request.jwt.claim.sub', %s, true)",
+                (learner_id,),
+            )
 
     @staticmethod
     def _response(

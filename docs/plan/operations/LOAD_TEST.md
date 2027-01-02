@@ -111,3 +111,27 @@ errors in any run:
 | realistic (5–30 s think, 180 s) | off | 11.4 | 43 ms | 94 ms | 131 ms |
 | `--fast` stress (120 s) | on | 102.7 | 23 ms | 234 ms | 632 ms |
 | `--fast` stress (120 s) | off | 51.7 | 929 ms | 1448 ms | 1710 ms |
+
+## One connection per request (2 Jan 2027)
+
+The hot learner routes (`/me`, learning home, `/progress`, course map, lesson, practice start /
+resume / next / attempts / hints / give-up) now borrow one pooled connection for the whole
+request and run their repository blocks in one transaction, one savepoint per block
+(`db.RequestConnection`; opt in with `connect(..., shared=True)` in the repository and
+`dependencies=[SharedRequestConnection]` on the route). The learner lock and `set_config`
+claim run once per request; the transaction commits before the response is sent. Other
+routes, workers and scripts are unchanged.
+
+Laptop, fresh migrated and imported database for each run, 100 students, no 5xx or transport
+errors (only the expected 403s on give-up and checkpoint hints):
+
+| Run | Code | req/s | p50 | p95 | p99 | checkouts / request | SQL statements / request |
+|---|---|---|---|---|---|---|---|
+| realistic (180 s) | before | 11.5 | 15 ms | 25 ms | 39 ms | 5.2 | 38.4 |
+| realistic (180 s) | after | 11.5 | 9 ms | 13 ms | 16 ms | 1.0 | 23.6 |
+| `--fast` stress (120 s) | before | 107.0 | 13 ms | 39 ms | 104 ms | 5.2 | 38.8 |
+| `--fast` stress (120 s) | after | 107.3 | 11 ms | 23 ms | 34 ms | 1.0 | 24.2 |
+
+Checkouts counted as `DISCARD ALL` calls (one per returned connection) in
+`pg_stat_statements`. About 15 fewer statements per request means about 15 fewer
+Render-to-Supabase round trips.

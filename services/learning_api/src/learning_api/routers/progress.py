@@ -12,6 +12,7 @@ from ..dependencies import (
     LearnerProgressWriteRateLimitDependency,
     PlanLesson,
     ProgressServiceDependency,
+    SharedRequestConnection,
 )
 from ..practice_contracts import LESSON_KEY_PATTERN
 from ..progress_contracts import (
@@ -117,6 +118,7 @@ def check_lesson_active_recall(
 @router.get(
     "/progress",
     operation_id="getProgress",
+    dependencies=[SharedRequestConnection],
     response_model=ProgressResponse,
     summary="Get authenticated learner progress across the learner's enrolled courses",
 )
@@ -127,6 +129,7 @@ def progress(service: ProgressServiceDependency) -> ProgressResponse:
 @router.get(
     "/learning-home",
     operation_id="getLearningHome",
+    dependencies=[SharedRequestConnection],
     response_model=LearningHomeResponse,
     summary="Get authenticated learner progress and the recommended next action",
 )

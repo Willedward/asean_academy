@@ -37,6 +37,7 @@ class PostgresLearnerPreferencesRepository:
             connect_timeout=10,
             prepare_threshold=None,
             row_factory=dict_row,
+            shared=True,
         )
 
     def get(self, learner_id: str) -> dict:
