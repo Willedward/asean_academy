@@ -126,7 +126,7 @@ AUTHORED_OUTCOMES = {
     "g4-l3-953": "4.2",
     "g4-l3-954": "4.3",
 }
-FORM_REVISIONS = {"baseline": 2, "endline": 2}
+FORM_REVISIONS = {"baseline": 3, "endline": 3}
 
 
 def build_diagnostic_plan(catalogue: SyllabusCatalogue) -> DiagnosticPlan:
