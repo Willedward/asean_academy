@@ -38,7 +38,7 @@ test("a learner goes from the English harbour through a lesson to a finished pra
   /* the harbour shows the learner's own course, without the word chest or board */
   await page.goto("/home");
   await page.getByRole("tab", { name: /^English/ }).click();
-  await expect(page.getByText(/0 of 8 modules done/).first()).toBeVisible();
+  await expect(page.getByText(/0 of 10 modules done/).first()).toBeVisible();
   await expect(page.getByText(/Word chest/)).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Open harbour board" })).toHaveCount(0);
   await page.screenshot({ path: "test-results/living-islands-harbour.png" });
