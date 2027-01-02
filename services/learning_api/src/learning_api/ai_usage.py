@@ -27,7 +27,7 @@ from psycopg.rows import dict_row
 from .ai_spend_alerts import reached
 from .contracts import ApiModel
 from .db import connect
-from .dependencies import AdminLearnerDependency
+from .dependencies import AcademicAdminLearnerDependency
 
 Grain = Literal["day", "week", "month"]
 Feature = Literal["tutor", "essay_feedback"]
@@ -356,7 +356,7 @@ def _report(
 )
 def get_usage(
     request: Request,
-    administrator: AdminLearnerDependency,
+    administrator: AcademicAdminLearnerDependency,
     grain: Grain = "day",
     start: date | None = None,
     end: date | None = None,
@@ -376,7 +376,7 @@ def get_usage(
 )
 def get_usage_csv(
     request: Request,
-    administrator: AdminLearnerDependency,
+    administrator: AcademicAdminLearnerDependency,
     grain: Grain = "day",
     start: date | None = None,
     end: date | None = None,

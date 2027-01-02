@@ -7,12 +7,14 @@ from __future__ import annotations
 
 import hashlib
 import json
+import logging
 import secrets
+from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from typing import Literal
 from uuid import UUID
 
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, BackgroundTasks, HTTPException, Request
 from fastapi.responses import Response
 from psycopg import sql
 from psycopg.rows import dict_row
@@ -24,13 +26,18 @@ from .contracts import ApiModel
 from .conventions import current_request_id
 from .db import connect
 from .dependencies import (
-    AdminLearnerDependency,
+    AcademicAdminLearnerDependency,
     AdminWriteRateLimitDependency,
     LearnerDependency,
+    LearnerProgressWriteRateLimitDependency,
     ParentLinkRateLimitDependency,
 )
+from .email_sender import EmailError, OutgoingEmail, email_sender_for
 from .guardian_consent import parent_turned_off  # noqa: F401 - shared with the tutor check
 from .paid_access import AccessSource, access_for
+from .payment_emails import SUPPORT_EMAIL
+
+LOGGER = logging.getLogger("learning_api.parent_accounts")
 
 ConsentKey = Literal["learning", "aiTutor", "recordings", "monthlyReport", "marketing"]
 CONSENT_KEYS: tuple[str, ...] = ("learning", "aiTutor", "recordings", "monthlyReport", "marketing")
@@ -207,8 +214,23 @@ class ChildrenResponse(ApiModel):
 
 
 class LinkedParent(ApiModel):
+    # So the child (or an academic admin) can remove a parent they don't recognise.
+    guardian_id: UUID
     display_name: str | None
     linked_at: datetime
+
+
+class AdminParentLinks(ApiModel):
+    parents: list[LinkedParent]
+
+
+@dataclass(frozen=True, slots=True)
+class NewLinkNotice:
+    """Tells a parent already linked to the child that another parent account was just linked."""
+
+    to: str
+    child_name: str | None
+    new_parent_name: str
 
 
 class ParentLinkStatus(ApiModel):
@@ -316,11 +338,34 @@ class ParentRepository:
                 (student_id,),
             ).fetchone()
             parents = connection.execute(
-                """select p.display_name, l.linked_at from guardian_links l left join profiles p on p.id = l.guardian_id
+                """select l.guardian_id, p.display_name, l.linked_at from guardian_links l
+                   left join profiles p on p.id = l.guardian_id
                    where l.student_id = %s and l.unlinked_at is null order by l.linked_at""",
                 (student_id,),
             ).fetchall()
         return {"code_expires_at": code["expires_at"], "parents": parents}
+
+    def linked_parents(self, student_id: UUID) -> dict:
+        return {"parents": self.link_status(str(student_id))["parents"]}
+
+    def unlink(self, student_id, guardian_id: UUID, actor_id: str, removed_by: str, request_id: str) -> None:
+        """End one parent's link. From then on the consent, export, deletion-request and mentoring routes
+        refuse that parent, because they all check ``unlinked_at is null``."""
+        with self._connect() as connection:
+            row = connection.execute(
+                """update guardian_links set unlinked_at = now()
+                   where student_id = %s and guardian_id = %s and unlinked_at is null returning guardian_id""",
+                (student_id, guardian_id),
+            ).fetchone()
+            if row is None:
+                raise ParentError("parent_link_not_found", "That parent is not linked to this account.", 404)
+            if audit_event_type_exists(connection, "guardian_unlinked"):
+                connection.execute(
+                    """insert into beta_audit_events (event_type, actor_user_id, target_user_id, request_id, metadata)
+                       values ('guardian_unlinked', %s, %s, %s, %s)""",
+                    (actor_id, student_id, request_id,
+                     Jsonb({"guardian_id": str(guardian_id), "removed_by": removed_by})),
+                )
 
     def create_code(self, student_id: str) -> dict:
         with self._connect() as connection:
@@ -341,7 +386,10 @@ class ParentRepository:
             )
         return {"code": code, "expires_at": expires}
 
-    def link(self, guardian, body: LinkRequest, request_id: str) -> dict:
+    def link(self, guardian, body: LinkRequest, request_id: str,
+             notices: list[NewLinkNotice] | None = None) -> dict:
+        """Link the parent. When ``notices`` is given, it is filled with one email per parent already linked,
+        so a code read out to the wrong adult does not go unnoticed (security audit M2, Jan 2027)."""
         if not guardian.email:
             raise ParentError("verified_email_required", "Sign in with a verified email address.", 409)
         with self._connect() as connection:
@@ -362,6 +410,17 @@ class ParentRepository:
                    on conflict (id) do update set display_name = excluded.display_name, updated_at = now()""",
                 (guardian.learner_id, guardian.email.strip().casefold(), body.display_name),
             )
+            if notices is not None:
+                existing = connection.execute(
+                    """select lower(btrim(p.email)) as email, s.display_name as child_name
+                       from guardian_links l join profiles p on p.id = l.guardian_id
+                       left join profiles s on s.id = l.student_id
+                       where l.student_id = %s and l.unlinked_at is null and l.guardian_id <> %s
+                         and p.email is not null""",
+                    (row["student_id"], guardian.learner_id),
+                ).fetchall()
+                notices.extend(NewLinkNotice(item["email"], item["child_name"], body.display_name)
+                               for item in existing)
             connection.execute(
                 """insert into guardian_links (guardian_id, student_id) values (%s, %s)
                    on conflict (guardian_id, student_id) do update set unlinked_at = null, linked_at = now()""",
@@ -577,6 +636,35 @@ class ParentRepository:
                 )
 
 
+def new_link_email(notice: NewLinkNotice) -> OutgoingEmail:
+    child = notice.child_name or "your child"
+    body = "\n".join([
+        "Halo,",
+        "",
+        f"Akun orang tua baru ({notice.new_parent_name}) baru saja ditautkan ke akun NextScholar {child}.",
+        "Jika Anda tidak mengenalinya, minta anak Anda menghapusnya di Settings (Your parent) di aplikasi,",
+        f"atau balas email ini / tulis ke {SUPPORT_EMAIL}.",
+        "",
+        f"A new parent account ({notice.new_parent_name}) was just linked to {child}'s NextScholar account.",
+        "If you don't recognise it, ask your child to remove it in the app under Settings (Your parent),",
+        f"or reply to this email / write to {SUPPORT_EMAIL}.",
+        "",
+        "NextScholar",
+    ])
+    return OutgoingEmail(to=notice.to, subject="Orang tua baru ditautkan / New parent linked", body=body + "\n")
+
+
+def send_new_link_notices(sender, notices: list[NewLinkNotice]) -> None:
+    """Runs after the response. Never raises, and never logs addresses."""
+    for notice in notices:
+        try:
+            sender.send(new_link_email(notice))
+        except EmailError as exc:
+            LOGGER.warning("parent_link_notice_failed", extra={"error_code": str(exc)})
+        except Exception as exc:  # noqa: BLE001 - email must never break linking
+            LOGGER.warning("parent_link_notice_error", extra={"error_type": type(exc).__name__})
+
+
 router = APIRouter(prefix="/api/v1", tags=["parents"])
 
 
@@ -606,11 +694,26 @@ def create_parent_link_code(request: Request, learner: LearnerDependency) -> Lin
     return _safe(lambda: _repository(request).create_code(learner.learner_id))
 
 
+@router.delete("/me/parent-links/{guardian_id}", operation_id="removeParentLink", status_code=204,
+               summary="Remove a linked parent from this student's account")
+def remove_parent_link(guardian_id: UUID, request: Request, learner: LearnerDependency,
+                       _rate_limit: LearnerProgressWriteRateLimitDependency) -> Response:
+    _safe(lambda: _repository(request).unlink(learner.learner_id, guardian_id, learner.learner_id, "student",
+                                              current_request_id(request)))
+    return Response(status_code=204)
+
+
 @router.post("/parent/links", operation_id="linkParentToChild", response_model=ChildrenResponse,
              summary="Link the signed-in parent to a child with the child's code")
 def link_parent(body: LinkRequest, request: Request, learner: LearnerDependency,
-                _rate_limit: ParentLinkRateLimitDependency) -> ChildrenResponse:
-    return _safe(lambda: _repository(request).link(learner, body, current_request_id(request)))
+                _rate_limit: ParentLinkRateLimitDependency, tasks: BackgroundTasks) -> ChildrenResponse:
+    sender = email_sender_for(request.app.state.settings)
+    notices: list[NewLinkNotice] = []
+    result = _safe(lambda: _repository(request).link(learner, body, current_request_id(request),
+                                                     notices if sender is not None else None))
+    if sender is not None and notices:
+        tasks.add_task(send_new_link_notices, sender, notices)
+    return result
 
 
 @router.get("/parent/children", operation_id="listParentChildren", response_model=ChildrenResponse,
@@ -648,15 +751,33 @@ def request_deletion(student_id: UUID, body: DeletionRequestBody, request: Reque
 
 @router.get("/admin/deletion-requests", operation_id="listDeletionRequests", response_model=DeletionRequestList,
             summary="Deletion requests from parents, open ones first")
-def list_deletion_requests(request: Request, administrator: AdminLearnerDependency) -> DeletionRequestList:
+def list_deletion_requests(request: Request, administrator: AcademicAdminLearnerDependency) -> DeletionRequestList:
     del administrator
     return _repository(request).deletion_requests()
+
+
+@router.get("/admin/students/{student_id}/parent-links", operation_id="listStudentParentLinks",
+            response_model=AdminParentLinks, summary="The parents linked to one student")
+def admin_parent_links(student_id: UUID, request: Request,
+                       administrator: AcademicAdminLearnerDependency) -> AdminParentLinks:
+    del administrator
+    return _safe(lambda: _repository(request).linked_parents(student_id))
+
+
+@router.delete("/admin/students/{student_id}/parent-links/{guardian_id}", operation_id="adminRemoveParentLink",
+               status_code=204, summary="Remove a parent's link to a student")
+def admin_remove_parent_link(student_id: UUID, guardian_id: UUID, request: Request,
+                             administrator: AcademicAdminLearnerDependency,
+                             _rate_limit: AdminWriteRateLimitDependency) -> Response:
+    _safe(lambda: _repository(request).unlink(student_id, guardian_id, administrator.learner_id, "admin",
+                                              current_request_id(request)))
+    return Response(status_code=204)
 
 
 @router.post("/admin/deletion-requests/{request_id}", operation_id="closeDeletionRequest", status_code=204,
              summary="Mark a request done after deleting the account, or declined")
 def close_deletion_request(request_id: UUID, body: DeletionRequestClose, request: Request,
-                           administrator: AdminLearnerDependency,
+                           administrator: AcademicAdminLearnerDependency,
                            _rate_limit: AdminWriteRateLimitDependency) -> Response:
     _safe(lambda: _repository(request).close_request(request_id, body.status, administrator.learner_id,
                                                      current_request_id(request)))

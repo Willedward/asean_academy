@@ -44,23 +44,24 @@ function EstablishedAdminLayout({
   const academic = administrator.profile.role === "academic_admin";
   const links: [string, string][] = [
     ["/admin", "Overview"],
-    ["/admin/students", "Students"],
     ["/admin/questions", "Question analytics"],
     ["/admin/reports", "Reports inbox"],
     ["/admin/content", "Content review"],
     ["/admin/gat", "GAT inventory"],
     ["/admin/tutor-evaluation", "Tutor evaluation"],
-    ["/admin/tutor-usage", "Tutor usage"],
     ["/admin/essay-marking", "Essay marking"],
     ["/admin/feedback-judging", "Feedback judging"],
     ...(mentoringEnabled() && academic ? ([["/admin/mentoring", "Mentoring"]] as [string, string][]) : []),
-    ["/admin/invitations", "Invitations"],
-    ["/admin/waitlist", "Waiting list"],
-    ["/admin/deletion-requests", "Deletion requests"],
     ["/admin/league", "League"],
-    ["/admin/audit", "Audit history"],
     ...(academic
       ? ([
+          // Family details and free access (security audit M1, Jan 2027).
+          ["/admin/students", "Students"],
+          ["/admin/tutor-usage", "Tutor usage"],
+          ["/admin/invitations", "Invitations"],
+          ["/admin/waitlist", "Waiting list"],
+          ["/admin/deletion-requests", "Deletion requests"],
+          ["/admin/audit", "Audit history"],
           ["/admin/users", "Users & roles"],
           ["/admin/payments", "Payments"],
           ["/admin/essay-feedback", "Essay feedback gate"],

@@ -57,8 +57,10 @@ export default async function AdminView({
   const administrator = await requireAdministrator();
   if (!administrator) return null;
   if (
-    // Payments: bank details, QRIS and approvals are for full administrators only.
-    ["users", "operations", "essay-feedback", "payments"].includes(view) &&
+    // Payments: bank details, QRIS and approvals are for full administrators only. So are family details:
+    // students, the waiting list, deletion requests and the audit history (security audit M1, Jan 2027).
+    ["users", "operations", "essay-feedback", "payments", "students", "waitlist", "deletion-requests", "audit"]
+      .includes(view) &&
     administrator.profile.role !== "academic_admin"
   )
     redirect("/admin");

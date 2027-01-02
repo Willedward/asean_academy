@@ -75,8 +75,44 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  authorize:
+    name: Authorize staging evidence run
+    runs-on: ubuntu-latest
+    steps:
+      # This job reads the staging (live beta) database secret, so only the owner may run it, only from the
+      # deploy branch or main, and only for a commit already on that branch (security audit M3, Jan 2027).
+      - name: Require the owner, an allowed branch and well-formed inputs
+        env:
+          ACTOR: ${{ github.actor }}
+          TRIGGERING_ACTOR: ${{ github.triggering_actor }}
+          OWNER: ${{ github.repository_owner }}
+          RELEASE_SHA: ${{ inputs.release_sha }}
+          PHASE: ${{ inputs.phase }}
+          COHORT_LABEL: ${{ inputs.cohort_label }}
+          COHORT_SIZE: ${{ inputs.cohort_size }}
+        run: |
+          test "$ACTOR" = "$OWNER"
+          test "$TRIGGERING_ACTOR" = "$OWNER"
+          case "$GITHUB_REF" in
+            refs/heads/main|refs/heads/feature/bulk-question-authoring-pipeline) ;;
+            *) echo "Run this from main or the deploy branch." >&2; exit 1 ;;
+          esac
+          [[ "$RELEASE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$PHASE" =~ ^(founder_alpha|friendly_users|beta_cohort)$ ]]
+          [[ "$COHORT_LABEL" =~ ^[a-z0-9-]{1,40}$ ]]
+          [[ "$COHORT_SIZE" =~ ^[0-9]{1,6}$ ]]
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require the release SHA to be on the triggering branch
+        env:
+          RELEASE_SHA: ${{ inputs.release_sha }}
+        run: git merge-base --is-ancestor "$RELEASE_SHA" "$GITHUB_SHA"
+
   evidence:
     name: Prove controlled-pilot readiness
+    needs: authorize
     runs-on: ubuntu-latest
     timeout-minutes: 45
     environment: staging
@@ -168,10 +204,16 @@ jobs:
           CONFIRM_TUTOR_SAFETY_REVIEW: ${{ inputs.tutor_safety_review }}
           CONFIRM_FOUNDER_RELEASE_SIGNOFF: ${{ inputs.founder_release_signoff }}
           CONFIRM_RATE_LIMIT_REHEARSED: ${{ inputs.rate_limit_rehearsed }}
+          PHASE: ${{ inputs.phase }}
+          COHORT_LABEL: ${{ inputs.cohort_label }}
+          COHORT_SIZE: ${{ inputs.cohort_size }}
+          SMOKE_OUTCOME: ${{ steps.deployment_smoke.outcome }}
+          RESTORE_OUTCOME: ${{ steps.restore_drill.outcome }}
+          LOAD_OUTCOME: ${{ steps.load_smoke.outcome }}
         run: |
           confirmations=()
-          if [[ "${{ steps.deployment_smoke.outcome }}" = success ]]; then confirmations+=(--confirm deployed_release_smoke); fi
-          if [[ "${{ steps.restore_drill.outcome }}" = success ]]; then confirmations+=(--confirm restore_drill); fi
+          if [[ "$SMOKE_OUTCOME" = success ]]; then confirmations+=(--confirm deployed_release_smoke); fi
+          if [[ "$RESTORE_OUTCOME" = success ]]; then confirmations+=(--confirm restore_drill); fi
           if [[ "$CONFIRM_HOSTED_GOOGLE_OAUTH" = true ]]; then confirmations+=(--confirm hosted_google_oauth); fi
           if [[ "$CONFIRM_AUTHENTICATED_E2E" = true ]]; then confirmations+=(--confirm authenticated_e2e); fi
           if [[ "$CONFIRM_ACCESSIBILITY" = true ]]; then confirmations+=(--confirm accessibility); fi
@@ -179,13 +221,13 @@ jobs:
           if [[ "$CONFIRM_SCHEMA_CONTENT_FREEZE" = true ]]; then confirmations+=(--confirm schema_content_freeze); fi
           if [[ "$CONFIRM_TUTOR_SAFETY_REVIEW" = true ]]; then confirmations+=(--confirm tutor_safety_review); fi
           if [[ "$CONFIRM_FOUNDER_RELEASE_SIGNOFF" = true ]]; then confirmations+=(--confirm founder_release_signoff); fi
-          if [[ "$CONFIRM_RATE_LIMIT_REHEARSED" = true && "${{ steps.load_smoke.outcome }}" = success ]]; then confirmations+=(--confirm rate_limit_and_load); fi
+          if [[ "$CONFIRM_RATE_LIMIT_REHEARSED" = true && "$LOAD_OUTCOME" = success ]]; then confirmations+=(--confirm rate_limit_and_load); fi
           uv run --project services/learning_api --locked \
             python services/learning_api/scripts/beta_release_gate.py \
             --release-sha "$RELEASE_SHA" \
-            --phase "${{ inputs.phase }}" \
-            --cohort-label "${{ inputs.cohort_label }}" \
-            --cohort-size "${{ inputs.cohort_size }}" \
+            --phase "$PHASE" \
+            --cohort-label "$COHORT_LABEL" \
+            --cohort-size "$COHORT_SIZE" \
             --attested-by "$GITHUB_ACTOR" \
             --output-json beta-release-evidence.json \
             --output-markdown beta-release-evidence.md \

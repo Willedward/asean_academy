@@ -6,6 +6,7 @@ import logging
 
 import psycopg
 import pytest
+from image_fixtures import png
 from psycopg.rows import dict_row
 from test_admin import request
 from test_manual_payments_postgres import (  # noqa: F401
@@ -147,7 +148,7 @@ def test_each_payment_gets_a_unique_amount_that_is_stored_and_shown(world):  # n
     assert status(app, token).json()["amount_idr"] == first["amount_idr"]
     used = request(app, "POST", "/api/v1/payments",
                    json=form(monthly, "b@example.test", amount_hold_token=first["hold_token"],
-                             screenshot=image(PNG + b"b")))
+                             screenshot=image(png(b"b"))))
     assert used.status_code == 409 and used.json()["error"]["code"] == "amount_hold_invalid"
     # A pending payment keeps its code: a new hold never repeats it.
     with psycopg.connect(url) as connection:
@@ -162,7 +163,7 @@ def test_each_payment_gets_a_unique_amount_that_is_stored_and_shown(world):  # n
     assert "amount_code" in rows[0].split(",")
 
     # A page from before codes still works, at the plain price and with no code.
-    plain = submit(app, form(monthly, "c@example.test", screenshot=image(PNG + b"c")))
+    plain = submit(app, form(monthly, "c@example.test", screenshot=image(png(b"c"))))
     assert status(app, plain).json()["amount_idr"] == 299000
 
 
@@ -193,7 +194,7 @@ def test_codes_never_collide_and_run_out_safely(world, monkeypatch):  # noqa: F8
     late = submit(app, form(monthly, "late@example.test", amount_hold_token=last["hold_token"]))
     assert status(app, late).json()["amount_idr"] == 299999
     submit(app, form(monthly, "fresh@example.test", amount_hold_token=fresh["hold_token"],
-                     screenshot=image(PNG + b"f")))
+                     screenshot=image(png(b"f"))))
     flagged = [item for item in request(app, "GET", "/api/v1/admin/payments").json()["payments"]
                if item["amount_idr"] == 299999]
     assert len(flagged) == 2 and all(item["duplicate_amount"] for item in flagged)
@@ -211,7 +212,7 @@ def test_upgrades_get_a_code_too(world):  # noqa: F811
     assert quote["base_amount_idr"] == 250_000 and quote["amount_idr"] == 250_000 + quote["amount_code"]
     # A first-payment hold does not pay for an upgrade.
     plain_hold = hold(app, target)
-    body = {"token": token, "plan_id": target, "agreed_tutor": True, "screenshot": image(PNG + b"u")}
+    body = {"token": token, "plan_id": target, "agreed_tutor": True, "screenshot": image(png(b"u"))}
     wrong = request(app, "POST", "/api/v1/payments/upgrade", json={**body, "amount_hold_token": plain_hold["hold_token"]})
     assert wrong.status_code == 409 and wrong.json()["error"]["code"] == "amount_hold_invalid"
     made = request(app, "POST", "/api/v1/payments/upgrade", json={**body, "amount_hold_token": quote["hold_token"]})

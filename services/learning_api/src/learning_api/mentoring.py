@@ -33,6 +33,7 @@ from .dependencies import (
     AcademicAdminLearnerDependency,
     AdminWriteRateLimitDependency,
     LearnerDependency,
+    LearnerProgressWriteRateLimitDependency,
 )
 
 
@@ -872,7 +873,10 @@ class MentoringRepository:
                 title = ("Lesson: " if body.kind == "lesson" else "Practice: ") + choice["title"]
                 key = body.lesson_key
             if body.session_id is not None:
-                self._own_session(connection, mentor_id, body.session_id)
+                session = self._own_session(connection, mentor_id, body.session_id)
+                # The session must be this child's too, not another child the mentor teaches (audit L5).
+                if str(session["student_id"]) != str(student_id):
+                    raise MentoringError("session_not_found", "No session with that id.", 404)
             connection.execute(
                 """insert into mentoring_homework (student_id, mentor_id, session_id, kind, lesson_key, title, note)
                    values (%s, %s, %s, %s, %s, %s, %s)""",
@@ -1554,7 +1558,8 @@ def _safe(call):
 
 # The mentor's own app
 @router.post("/mentor/accept-invite", operation_id="acceptMentorInvite", summary="Become a mentor with an invited email")
-def accept_invite(body: AcceptInvite, repo: Repo, learner: LearnerDependency) -> dict:
+def accept_invite(body: AcceptInvite, repo: Repo, learner: LearnerDependency,
+                  _rate_limit: LearnerProgressWriteRateLimitDependency) -> dict:
     return _safe(lambda: repo.accept_invite(learner, body))
 
 
@@ -1564,24 +1569,28 @@ def get_mentor(repo: Repo, learner: LearnerDependency) -> dict:
 
 
 @router.put("/mentor/me/training/{key}", operation_id="tickMentorTraining", summary="Tick a training card as read")
-def tick_training(key: str, repo: Repo, learner: LearnerDependency) -> dict:
+def tick_training(key: str, repo: Repo, learner: LearnerDependency,
+                  _rate_limit: LearnerProgressWriteRateLimitDependency) -> dict:
     return _safe(lambda: repo.tick_training(learner.learner_id, key))
 
 
 @router.post("/mentor/me/agreement", operation_id="signMentorAgreement", summary="Sign the mentor agreement")
-def sign_agreement(body: AgreementSign, repo: Repo, learner: LearnerDependency) -> dict:
+def sign_agreement(body: AgreementSign, repo: Repo, learner: LearnerDependency,
+                   _rate_limit: LearnerProgressWriteRateLimitDependency) -> dict:
     return _safe(lambda: repo.sign_agreement(learner.learner_id, body))
 
 
 @router.put("/mentor/me/profile", operation_id="saveMentorProfile",
             summary="Save the profile as a draft, or send it to the team to check")
-def save_profile(body: ProfileDraft, repo: Repo, learner: LearnerDependency) -> dict:
+def save_profile(body: ProfileDraft, repo: Repo, learner: LearnerDependency,
+                 _rate_limit: LearnerProgressWriteRateLimitDependency) -> dict:
     return _safe(lambda: repo.save_profile(learner.learner_id, body))
 
 
 @router.put("/mentor/me/availability", operation_id="setMentorAvailability",
             summary="Weekly free times, away days, time zone and the weekly limit")
-def set_availability(body: Availability, repo: Repo, learner: LearnerDependency) -> dict:
+def set_availability(body: Availability, repo: Repo, learner: LearnerDependency,
+                     _rate_limit: LearnerProgressWriteRateLimitDependency) -> dict:
     return _safe(lambda: repo.set_availability(learner.learner_id, body))
 
 
@@ -1604,13 +1613,15 @@ def mentor_session(session_id: UUID, repo: Repo, learner: LearnerDependency) -> 
 
 @router.post("/mentor/sessions/{session_id}/outcome", operation_id="setMentorSessionOutcome",
              summary="Taught, the child didn't come, or the mentor couldn't make it")
-def mentor_outcome(session_id: UUID, body: OutcomeBody, repo: Repo, learner: LearnerDependency) -> dict:
+def mentor_outcome(session_id: UUID, body: OutcomeBody, repo: Repo, learner: LearnerDependency,
+                   _rate_limit: LearnerProgressWriteRateLimitDependency) -> dict:
     return _safe(lambda: repo.set_outcome(learner.learner_id, session_id, body))
 
 
 @router.put("/mentor/sessions/{session_id}/report", operation_id="saveMentorReport",
             summary="Save the parent report as a draft, or send it")
-def mentor_report(session_id: UUID, body: ReportBody, repo: Repo, learner: LearnerDependency) -> dict:
+def mentor_report(session_id: UUID, body: ReportBody, repo: Repo, learner: LearnerDependency,
+                  _rate_limit: LearnerProgressWriteRateLimitDependency) -> dict:
     return _safe(lambda: repo.save_report(learner.learner_id, session_id, body))
 
 
@@ -1626,7 +1637,8 @@ def mentor_student(student_id: UUID, repo: Repo, learner: LearnerDependency) -> 
 
 @router.post("/mentor/students/{student_id}/homework", operation_id="setMentorHomework",
              summary="Set a lesson, its practice or a Try again set")
-def mentor_homework(student_id: UUID, body: HomeworkBody, repo: Repo, learner: LearnerDependency) -> dict:
+def mentor_homework(student_id: UUID, body: HomeworkBody, repo: Repo, learner: LearnerDependency,
+                    _rate_limit: LearnerProgressWriteRateLimitDependency) -> dict:
     return _safe(lambda: repo.set_homework(learner.learner_id, student_id, body))
 
 
@@ -1643,7 +1655,8 @@ def mentor_live_hour(hour_id: UUID, repo: Repo, learner: LearnerDependency) -> d
 
 @router.post("/mentor/live-hours/{hour_id}/after", operation_id="saveMentorLiveHourAfter",
              summary="How many came and a note to the team")
-def mentor_live_hour_after(hour_id: UUID, body: LiveHourAfter, repo: Repo, learner: LearnerDependency) -> dict:
+def mentor_live_hour_after(hour_id: UUID, body: LiveHourAfter, repo: Repo, learner: LearnerDependency,
+                           _rate_limit: LearnerProgressWriteRateLimitDependency) -> dict:
     return _safe(lambda: repo.live_hour_after(learner.learner_id, hour_id, body))
 
 
@@ -1658,7 +1671,8 @@ def mentor_concerns(repo: Repo, learner: LearnerDependency) -> dict:
 
 
 @router.post("/mentor/concerns", operation_id="raiseMentorConcern", summary="Tell the team about a worry")
-def mentor_concern(body: ConcernBody, repo: Repo, learner: LearnerDependency) -> dict:
+def mentor_concern(body: ConcernBody, repo: Repo, learner: LearnerDependency,
+                   _rate_limit: LearnerProgressWriteRateLimitDependency) -> dict:
     return _safe(lambda: repo.raise_concern(learner.learner_id, body))
 
 
@@ -1681,37 +1695,43 @@ def family_mentors(student_id: UUID, repo: Repo, learner: LearnerDependency) -> 
 
 
 @router.post("/parent/mentoring/sessions", operation_id="bookMentoringSession", summary="Book a session from a pack")
-def book(body: BookBody, repo: Repo, learner: LearnerDependency) -> dict:
+def book(body: BookBody, repo: Repo, learner: LearnerDependency,
+         _rate_limit: LearnerProgressWriteRateLimitDependency) -> dict:
     return _safe(lambda: repo.book(learner.learner_id, body))
 
 
 @router.post("/parent/mentoring/sessions/{session_id}/cancel", operation_id="cancelMentoringSession",
              summary="Cancel up to 24 hours before: the session goes back to the pack")
-def cancel(session_id: UUID, repo: Repo, learner: LearnerDependency) -> dict:
+def cancel(session_id: UUID, repo: Repo, learner: LearnerDependency,
+           _rate_limit: LearnerProgressWriteRateLimitDependency) -> dict:
     return _safe(lambda: repo.family_cancel(learner.learner_id, session_id))
 
 
 @router.post("/parent/mentoring/sessions/{session_id}/move", operation_id="moveMentoringSession",
              summary="Move up to 24 hours before")
-def move(session_id: UUID, body: MoveBody, repo: Repo, learner: LearnerDependency) -> dict:
+def move(session_id: UUID, body: MoveBody, repo: Repo, learner: LearnerDependency,
+         _rate_limit: LearnerProgressWriteRateLimitDependency) -> dict:
     return _safe(lambda: repo.family_move(learner.learner_id, session_id, body))
 
 
 @router.post("/parent/mentoring/sessions/{session_id}/mentor-absent", operation_id="sayMentorAbsent",
              summary="The mentor didn't come: the session goes back to the pack and the team is told")
-def mentor_absent(session_id: UUID, repo: Repo, learner: LearnerDependency) -> dict:
+def mentor_absent(session_id: UUID, repo: Repo, learner: LearnerDependency,
+                  _rate_limit: LearnerProgressWriteRateLimitDependency) -> dict:
     return _safe(lambda: repo.family_mentor_absent(learner.learner_id, session_id))
 
 
 @router.put("/parent/mentoring/sessions/{session_id}/rating", operation_id="rateMentoringSession",
             summary="The private three-question rating, or skip it")
-def rate(session_id: UUID, body: RatingBody, repo: Repo, learner: LearnerDependency) -> dict:
+def rate(session_id: UUID, body: RatingBody, repo: Repo, learner: LearnerDependency,
+         _rate_limit: LearnerProgressWriteRateLimitDependency) -> dict:
     return _safe(lambda: repo.rate(learner.learner_id, session_id, body))
 
 
 @router.post("/parent/mentoring/reviews", operation_id="writeMentorReview",
              summary="A written review; shown after the team approves it")
-def review(body: ReviewBody, repo: Repo, learner: LearnerDependency) -> dict:
+def review(body: ReviewBody, repo: Repo, learner: LearnerDependency,
+           _rate_limit: LearnerProgressWriteRateLimitDependency) -> dict:
     return _safe(lambda: repo.review(learner.learner_id, body))
 
 
@@ -1723,18 +1743,21 @@ def my_mentoring(repo: Repo, learner: LearnerDependency) -> dict:
 
 @router.post("/me/mentoring/homework/{homework_id}/done", operation_id="markMentorHomeworkDone",
              summary="Tick homework as done")
-def my_homework_done(homework_id: UUID, repo: Repo, learner: LearnerDependency) -> dict:
+def my_homework_done(homework_id: UUID, repo: Repo, learner: LearnerDependency,
+                     _rate_limit: LearnerProgressWriteRateLimitDependency) -> dict:
     return _safe(lambda: repo.homework_done(learner.learner_id, homework_id))
 
 
 @router.put("/me/live-hours/{hour_id}/signup", operation_id="signUpForLiveHour",
             summary="Sign up for a live hour, with up to three questions")
-def live_signup(hour_id: UUID, body: LiveHourSignup, repo: Repo, learner: LearnerDependency) -> dict:
+def live_signup(hour_id: UUID, body: LiveHourSignup, repo: Repo, learner: LearnerDependency,
+                _rate_limit: LearnerProgressWriteRateLimitDependency) -> dict:
     return _safe(lambda: repo.live_hour_signup(learner.learner_id, hour_id, body))
 
 
 @router.delete("/me/live-hours/{hour_id}/signup", operation_id="leaveLiveHour", summary="Stop going to a live hour")
-def live_leave(hour_id: UUID, repo: Repo, learner: LearnerDependency) -> dict:
+def live_leave(hour_id: UUID, repo: Repo, learner: LearnerDependency,
+               _rate_limit: LearnerProgressWriteRateLimitDependency) -> dict:
     return _safe(lambda: repo.live_hour_signup(learner.learner_id, hour_id, None))
 
 

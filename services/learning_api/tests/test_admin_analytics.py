@@ -232,19 +232,20 @@ def test_student_cannot_access_admin_analytics():
     assert response.json()["error"]["code"] == "administrator_required"
 
 
-def test_content_admin_can_read_student_and_aggregate_analytics():
+def test_admins_read_student_and_aggregate_analytics():
+    # Student pages are academic-only (security audit M1); aggregates stay open to content admins.
     app, _ = application()
     students = request(
         app,
         "GET",
         "/api/v1/admin/students?search=Student",
-        "content-admin-token",
+        "academic-admin-token",
     )
     detail = request(
         app,
         "GET",
         f"/api/v1/admin/students/{STUDENT_ID}",
-        "content-admin-token",
+        "academic-admin-token",
     )
     overview = request(
         app,
@@ -268,6 +269,10 @@ def test_content_admin_can_read_student_and_aggregate_analytics():
     assert questions.status_code == 200
     assert questions.json()["questions"][0]["question_key"] == "n1-l1-01"
     assert "answers" not in questions.text
+    for path in ("/api/v1/admin/students", f"/api/v1/admin/students/{STUDENT_ID}"):
+        refused = request(app, "GET", path, "content-admin-token")
+        assert refused.status_code == 403
+        assert refused.json()["error"]["code"] == "academic_administrator_required"
 
 
 def test_only_academic_admin_can_change_roles():

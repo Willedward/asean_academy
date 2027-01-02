@@ -33,3 +33,13 @@ export async function requireAdministrator() {
   }
   return learner;
 }
+
+/**
+ * Pages with family details (students, invitations, waiting list, deletion requests, AI usage, audit history)
+ * are for academic administrators only; the API refuses content administrators too (security audit M1).
+ */
+export async function requireAcademicAdministrator() {
+  const administrator = await requireAdministrator();
+  if (administrator && administrator.profile.role !== "academic_admin") redirect("/admin");
+  return administrator;
+}

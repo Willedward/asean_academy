@@ -229,7 +229,7 @@ def record_english_essay_processing_consent(
     summary="List beta invitations for authorized administrators",
 )
 def list_invitations(
-    administrator: AdminLearnerDependency,
+    administrator: AcademicAdminLearnerDependency,
     repository: BetaOperationsRepositoryDependency,
     invitation_status: Literal["active", "expired", "exhausted", "revoked"] | None = Query(
         default=None, alias="status"
@@ -257,7 +257,7 @@ def list_invitations(
 def create_invitation(
     body: CreateInvitationRequest,
     request: Request,
-    administrator: AdminLearnerDependency,
+    administrator: AcademicAdminLearnerDependency,
     repository: BetaOperationsRepositoryDependency,
     _rate_limit: AdminWriteRateLimitDependency,
 ) -> CreatedInvitationResponse:
@@ -287,7 +287,7 @@ def create_invitation(
 def revoke_invitation(
     invitation_id: UUID,
     request: Request,
-    administrator: AdminLearnerDependency,
+    administrator: AcademicAdminLearnerDependency,
     repository: BetaOperationsRepositoryDependency,
     _rate_limit: AdminWriteRateLimitDependency,
 ) -> InvitationResponse:
@@ -359,7 +359,7 @@ def deployment_status(
     summary="List recent immutable beta audit events",
 )
 def audit_events(
-    administrator: AdminLearnerDependency,
+    administrator: AcademicAdminLearnerDependency,
     repository: BetaOperationsRepositoryDependency,
     limit: int = Query(default=50, ge=1, le=200),
 ) -> AuditEventListResponse:

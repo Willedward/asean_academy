@@ -60,7 +60,7 @@ type AdminLink = {
 
 const links: AdminLink[] = [
   { href: "/admin", label: "Overview", icon: LayoutDashboard },
-  { href: "/admin/students", label: "Students", icon: GraduationCap },
+  { href: "/admin/students", label: "Students", icon: GraduationCap, academicOnly: true },
   { href: "/admin/questions", label: "Question analytics", icon: BarChart3 },
   { href: "/admin/reports", label: "Reports inbox", icon: FileQuestion },
   { href: "/admin/content", label: "Content review", icon: BookOpenCheck },
@@ -70,17 +70,18 @@ const links: AdminLink[] = [
     label: "Tutor evaluation",
     icon: FlaskConical,
   },
-  { href: "/admin/tutor-usage", label: "Tutor usage", icon: Gauge },
+  { href: "/admin/tutor-usage", label: "Tutor usage", icon: Gauge, academicOnly: true },
   { href: "/admin/essay-marking", label: "Essay marking", icon: PenLine },
   { href: "/admin/feedback-judging", label: "Feedback judging", icon: MessageSquareText },
   { href: "/admin/mentoring", label: "Mentoring", icon: HeartHandshake, academicOnly: true, mentoringOnly: true },
-  { href: "/admin/invitations", label: "Invitations", icon: Send },
-  { href: "/admin/waitlist", label: "Waiting list", icon: ListChecks },
-  { href: "/admin/deletion-requests", label: "Deletion requests", icon: Trash2 },
+  // Family details and free access: academic administrators only (security audit M1, Jan 2027).
+  { href: "/admin/invitations", label: "Invitations", icon: Send, academicOnly: true },
+  { href: "/admin/waitlist", label: "Waiting list", icon: ListChecks, academicOnly: true },
+  { href: "/admin/deletion-requests", label: "Deletion requests", icon: Trash2, academicOnly: true },
   // Bank details and approvals: full administrators only.
   { href: "/admin/payments", label: "Payments", icon: CreditCard, academicOnly: true },
   { href: "/admin/league", label: "League", icon: Trophy },
-  { href: "/admin/audit", label: "Audit history", icon: History },
+  { href: "/admin/audit", label: "Audit history", icon: History, academicOnly: true },
   {
     href: "/admin/users",
     label: "Users & roles",
