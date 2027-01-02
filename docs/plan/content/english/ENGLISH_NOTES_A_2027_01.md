@@ -12,6 +12,12 @@ How it looks in the app: a line that starts with a short label and a colon (Step
 | E0.1 | Know the paper | 177 | 1,956 |
 | E0.2 | Baseline objective check | 121 | 1,520 |
 | E0.3 | Diagnose the mistake | 273 | 1,400 |
+| E1.1 | Meaning from local context | 279 | 1,416 |
+| E1.2 | Word class and word family | 407 | 1,439 |
+| E1.3 | Roots and affixes | 277 | 1,294 |
+| E1.4 | Synonym precision | 430 | 1,342 |
+| E1.5 | Collocation and register | 419 | 1,399 |
+| E1.6 | Unknown-word protocol | 122 | 1,485 |
 
 
 ## E0.1 Know the paper (e0-lesson-01, revision 2)
@@ -457,3 +463,837 @@ Do not skip the log after a good test. The few mistakes you made are still clues
 Read one new case and choose the reason and the next step together. If you need a hint or get it wrong, you will try a different case.
 
 Questions: `ex-l1-206`
+
+---
+
+## E1.1 Meaning from local context (e1-lesson-01, revision 2)
+
+**Status:** draft · **About 30 min** · **About 1,416 words**
+
+_Use definitions, examples, contrast, cause and tone around an unfamiliar word to test its likely meaning instead of guessing from the word alone._
+
+### 1. The sentence is your dictionary
+
+*retrieval_warmup*
+
+In the vocabulary part of the test, you will meet words you have never seen. You cannot use a dictionary. But the sentence around the word usually gives you clues about what it means. Using those clues is called reading the context.
+
+This lesson teaches you to find the clue first, guess a simple meaning, and then test each option. It also helps in the reading passages, where questions ask what a word means in the text.
+
+Warm-up. Read this sentence: “The soup was so bland that my father added chilli, salt and soy sauce before he could eat it.” What might bland mean?
+
+Look at what the father did. He added chilli, salt and soy sauce. People do that when food has very little taste. So bland probably means “without much flavour”.
+
+Notice what you just did. You did not know the word, but you pointed to words in the sentence that explained it. Those words are your evidence.
+
+Why this matters in the test: the wrong options are often words that fit the topic. A student who guesses from the topic alone might choose spicy, because the sentence mentions chilli. The clue shows the opposite.
+
+Think first: in “The library was hushed, and even the smallest cough sounded loud”, what does hushed mean? Which words tell you? Decide before you read on.
+
+Answer: hushed means very quiet. The clue is that even a small cough sounded loud, which only happens in a very quiet place.
+
+### 2. Five useful context clues
+
+*explicit_model*
+
+Writers give clues in five common ways. Once you know them, you can find the clue quickly.
+
+Clue 1, a definition. The sentence explains the word directly, often after a dash, a comma, a colon or the words that is or which means. “The road was congested, packed with cars and buses that barely moved.”
+
+Clue 2, an example. The sentence gives examples of things that share the meaning. “My aunt grows many herbs, such as basil, mint and lemongrass.” The examples show that herbs are plants used to add flavour.
+
+Clue 3, a contrast. A signal word such as but, although, however, unlike or instead tells you the word means the opposite of something nearby. “Unlike his timid sister, Dimas was happy to sing on stage.” Dimas is happy to perform, so timid means shy or easily frightened.
+
+Clue 4, a cause or result. The sentence shows what the word makes happen, or what caused it. “The floor was so slick that two waiters slipped.” Slipping is the result, so slick means smooth and slippery.
+
+Clue 5, the tone. Tone means the feeling in the sentence. Is the situation happy, sad, angry or calm? “She was elated when she saw her name on the winners’ list.” Winning is good news, so elated is a strong happy feeling.
+
+Now the routine. Use the same three steps for every question.
+
+Step one: find the clue. Point to the words that explain the new word, and name the clue type.
+
+Step two: predict a simple meaning in two or three words of your own, before you look at the options.
+
+Step three: test every option in the original sentence. The right answer fits the clue and the whole sentence.
+
+Tip: cover the options with your hand while you make your prediction. If you look at them too early, a tempting option can push your thinking in the wrong direction.
+
+### 3. Why a tempting option can still be wrong
+
+*worked_analysis*
+
+Let us work through two questions slowly. Watch how the clue is used to cross out options that seem sensible.
+
+Example: “The old bridge was precarious: it swayed in the wind, and several planks were missing.” What does precarious most nearly mean? The options are ancient, long, unsafe and beautiful.
+
+Step one: find the clue. There is a colon after precarious, and then an explanation. The bridge swayed and had planks missing. That is a definition clue.
+
+Step two: predict. Something that sways and has missing parts could fall. A prediction is “not safe”.
+
+Step three: test each option. Ancient fits the topic, because the bridge is old. But the sentence does not say that being old is what makes it precarious. The explanation is about swaying and missing planks. Long is not mentioned. Beautiful does not fit swaying and missing planks. Unsafe matches the prediction. Answer: unsafe.
+
+Lesson: ancient was a trap. It matched the topic, an old bridge, but not the clue. The right answer must match the evidence, not just the subject of the sentence.
+
+Example: “Although the test was tough, Hana remained composed and worked through every question calmly.” What does composed mean?
+
+Step one: the word although signals a contrast. The test was tough, but Hana stayed something. Later the sentence says she worked calmly. So there are two clues, a contrast and a restatement.
+
+Step two: predict “calm, in control”.
+
+Step three: test the options. If the options were nervous, calm, tired and clever, nervous is the opposite of the clue. Tired and clever are not supported. Calm fits. Answer: calm.
+
+Lesson: one sentence can hold two clues. When it does, use both. Here, the contrast told you the direction and calmly confirmed the meaning.
+
+### 4. Name the clue before answering
+
+*guided_practice*
+
+Practise with two warm-up sentences. Say the clue type out loud before you guess the meaning. A hint follows each one, and the answers come after both.
+
+Try this: “The twins are identical: even their own grandmother sometimes mixes them up.” What does identical mean? Hint: what comes after the colon?
+
+Try this: “Instead of rushing, the old man walked at a leisurely pace along the beach.” What does leisurely mean? Hint: which word signals a contrast?
+
+Answers. 1: definition clue after the colon. If even their grandmother mixes them up, they look exactly the same. Identical means exactly alike.
+
+2: contrast clue. Instead of rushing means he did the opposite of rushing. Leisurely means slow and relaxed.
+
+Now try the two questions below. Before you choose, point to the words that carry the clue, then check every option against them.
+
+Questions: `ev-l1-001`, `ev-l1-002`
+
+### 5. Use the routine on your own
+
+*independent_application*
+
+Now work without clue labels. For every sentence, follow the three steps in your head.
+
+Step one: find the clue and name it. Step two: write a two- or three-word prediction. Step three: test each option in the sentence.
+
+Some sentences give only a small clue. Then tone is often your best help. Ask whether the situation is good or bad, and whether the feeling is strong or mild.
+
+Example: “When the rain started on sports day, a glum crowd packed away their picnic mats.” There is no definition here. But rain on sports day is disappointing, and people packing away suggests the fun has ended. So glum means sad or disappointed.
+
+Try this: “After walking all day in the heat, the hikers were parched and drank two bottles of water each.” What does parched mean?
+
+Answer: very thirsty. The cause is walking all day in the heat, and the result is drinking two bottles each. It is a cause-and-result clue.
+
+Now try the three questions below. Make your prediction before you read the options.
+
+Questions: `ev-l1-003`, `ev-l1-004`, `ev-l1-005`
+
+### 6. Common mistakes and how to fix them
+
+*error_classification*
+
+Guessing from the word alone: “Precarious sounds like precious, so it means valuable.” Fix: ignore what the word looks or sounds like. Find the clue in the sentence first.
+
+Missed clue: the answer was explained after a dash or colon, but the student did not read that far. Fix: always read the whole sentence, including the part after the word.
+
+Topic trap: choosing an option that matches the subject of the sentence but not the clue, like ancient for an old bridge. Fix: ask “which words in the sentence support this option?” If none do, cross it out.
+
+Tone mismatch: the option has the right basic meaning but the wrong feeling or strength. For example, choosing pleased when the clue shows someone was overjoyed. Fix: check whether the sentence shows a strong or mild feeling, and a good or bad one.
+
+Missing the signal word: reading past but, although or unlike and taking the meaning in the wrong direction. Fix: circle contrast words in your head, because they flip the meaning.
+
+Do not choose the longest or most difficult-looking word just because it seems impressive. The right answer is the one the clue supports.
+
+After each mistake, write the type and one action. For example, “Missed clue. Next time, read past the dash before predicting.”
+
+### 7. Try a new sentence
+
+*exit_ticket*
+
+Answer one new question with no clue label. Find the clue, predict the meaning, then test every option. If you get it wrong, you will try a fresh sentence later.
+
+Questions: `ev-l1-006`
+
+---
+
+## E1.2 Word class and word family (e1-lesson-02, revision 2)
+
+**Status:** draft · **About 30 min** · **About 1,439 words**
+
+_Identify the noun, verb, adjective or adverb slot in a sentence, then use word-family form, meaning and collocation to eliminate impossible options._
+
+### 1. What job does the gap need?
+
+*retrieval_warmup*
+
+Many vocabulary and cloze questions give you four options from the same word family. A word family is a group of words built from the same root, such as decide, decision, decisive and decisively. They share one idea, but each one does a different job in a sentence.
+
+The job a word does is called its word class. The four you need most are noun, verb, adjective and adverb.
+
+A noun is a person, place, thing or idea: decision, happiness, teacher. A verb is an action or a state: decide, run, seem. An adjective describes a noun: a decisive leader, a happy child. An adverb usually describes how, when or how much something happens: she decided quickly, he spoke clearly.
+
+Warm-up. Read these four sentences. Each uses a member of the same family.
+
+Read: “Maya will succeed.” “Her success surprised nobody.” “She is a successful swimmer.” “She trained successfully for a year.”
+
+Succeed is a verb, the action. Success is a noun, the thing. Successful is an adjective, describing swimmer. Successfully is an adverb, describing how she trained.
+
+Why this matters in the test: in a word-family question, the meaning of all four options is similar. So meaning alone cannot choose. The grammar of the sentence around the gap tells you which job is needed.
+
+Think first: in “The ___ of the new park made the neighbours happy”, which word class fits the gap? Decide before you read on.
+
+Answer: a noun. The word the comes before it, and of comes after it, so the gap names a thing. A word such as opening or creation fits.
+
+### 2. Read the words around the gap
+
+*explicit_model*
+
+The words just before and after a gap are called the sentence frame. The frame gives strong signals about what word class is needed.
+
+Signal 1, a, an, the, this, my, her or their before the gap usually means a noun. “The ___ was clear.” “Her ___ impressed the judges.” If an adjective comes in between, the noun still comes after it: “a final ___”.
+
+Signal 2, a modal verb before the gap means the base form of a verb. Modals are words such as can, must, should, will and might. The base form is the plain verb with no ending, such as check, not checks or checked. “You must ___ your answers.”
+
+Signal 3, to before a verb gap also means the base form. “She wants to ___ the problem.”
+
+Signal 4, a linking verb before the gap often means an adjective. Linking verbs join the subject to a description, such as is, are, was, seem, look, feel and become. “The water seemed ___.” “The task became ___.”
+
+Signal 5, after a complete action, a gap that tells how, when or how often it happens needs an adverb. “He closed the door ___.” “They worked ___ all morning.”
+
+Signal 6, very, too, so or more before the gap usually means an adjective or adverb. “The room was very ___.” “She ran more ___ than before.”
+
+Word endings help too. Many nouns end in -tion, -ment, -ness or -ity. Many adjectives end in -ful, -ous, -ive, -able or -al. Many adverbs end in -ly. Many verbs end in -ise, -ify or -en.
+
+But endings are clues, not rules. Friendly and lovely end in -ly but are adjectives. Fast and hard can be adverbs without -ly. Some words, such as change or plan, can be a noun or a verb.
+
+So use four checks in order. Slot: what class does the frame need? Form: which option is that class, in the right form? Meaning: does it say what the writer means? Sentence: does the whole sentence sound natural with it?
+
+### 3. Use one family without mixing up its members
+
+*worked_analysis*
+
+Here is how a careful student solves three word-family questions. The four checks are the same each time.
+
+Example: “The shop owner thanked us for our ___ during the busy holiday.” The options are patient, patiently, patience and patients.
+
+Slot: our comes before the gap, and there is no noun after it. So the gap needs a noun. Form: patience and patients are both nouns. Patient is an adjective and patiently is an adverb, so they are out.
+
+Meaning: patients are people in a hospital. Patience is the ability to wait calmly. A shop owner in a busy holiday would thank customers for waiting calmly. Answer: patience.
+
+Lesson: two options can be the same class. When that happens, meaning decides.
+
+Example: “The guide spoke ___ so that the visitors at the back could hear.” The options are loud, loudly, loudness and louder.
+
+Slot: spoke is a complete action. The gap tells how she spoke, so it needs an adverb. Form: loudly is the adverb. Loud is an adjective, loudness is a noun, louder compares. Sentence: “The guide spoke loudly so that the visitors at the back could hear.” That sounds natural. Answer: loudly.
+
+Example: “The new rules will ___ the canteen queues shorter.” The options are make, making, made and maker.
+
+Slot: will is a modal verb, so the gap needs the base form. Form: make is the base form. Making and made have endings, and maker is a noun. Answer: make.
+
+Lesson: always finish by reading the complete sentence with your answer in it. A word can match the class but still sound wrong, and the full sentence will show you.
+
+### 4. Label the gap and explain each wrong option
+
+*guided_practice*
+
+Practise with two warm-up questions. First name the signal, then the class, then cross out the family members that fail. Answers come after both.
+
+Try this: “The children waited ___ for the fireworks to begin.” Options: excited, excitement, excitedly, excite. Hint: what does the gap tell you about waited?
+
+Try this: “Nobody could explain the ___ of the old clock, which kept stopping at midnight.” Options: strange, strangely, strangeness, stranger. Hint: look at the and of.
+
+Answers. 1: excitedly. Waited is the action, and the gap tells how they waited, so it needs an adverb. Excited is an adjective, excitement a noun, excite a verb.
+
+2: strangeness. The and of frame a noun. Strange is an adjective and strangely an adverb. Stranger is a noun too, but it means a person you do not know, which does not fit a clock.
+
+Now try the two questions below. Do not choose a word just because it looks familiar. Say why each other option fails.
+
+Questions: `ev-l2-001`, `ev-l2-002`
+
+### 5. Slot, form, meaning, sentence
+
+*independent_application*
+
+Now work without labels. For each question, cover the options first and decide the word class from the frame. Then uncover the options.
+
+Step one: slot. Read the words before and after the gap and name the class.
+
+Step two: form. Find the option that is that class. If there are two, keep both for the next check.
+
+Step three: meaning. Choose the one that says what the writer means.
+
+Step four: sentence. Read the whole sentence with your answer in it.
+
+Try this: “The volunteers were very ___ to everyone who visited the centre.” Options: help, helpful, helpfully, helpless.
+
+Answer: helpful. Were very signals an adjective. Helpful and helpless are both adjectives, so meaning decides. Helpless means unable to help yourself, which does not fit. Helpful does.
+
+Now try the three questions below. Predict the word class before you look at the options.
+
+Questions: `ev-l2-003`, `ev-l2-004`, `ev-l2-005`
+
+### 6. Common mistakes and how to fix them
+
+*error_classification*
+
+Slot error: reading only the word next to the gap and missing the signal further away. Fix: read at least three words before and after the gap, and look for a, the, a modal, a linking verb or a complete action.
+
+Family mix-up: choosing the right root but the wrong class, such as “She spoke confident” instead of confidently. Fix: after choosing the family, check the class again against the frame.
+
+Form error: the class is right, but the form is wrong, such as “You should checks it.” Fix: after a modal or to, always use the base form of the verb.
+
+Ending trap: thinking every -ly word is an adverb, so choosing friendly where an adverb is needed. Fix: test the word in the sentence. You cannot say “she smiled friendly”, so write “in a friendly way”.
+
+Meaning mismatch: the class fits, but the meaning does not, such as patients for patience. Fix: when two options are the same class, ask which one says what the writer means.
+
+Do not stop after spotting a suffix. Always read the complete sentence with your choice in it before you move on.
+
+After each mistake, write the earliest step that went wrong. If it was the slot, practise finding the signals. If it was meaning, learn the two words side by side with an example each.
+
+### 7. Try a new word family
+
+*exit_ticket*
+
+Answer one new word-family question with no class label. Name the slot before you look at the options. If you get it wrong, you will try a fresh sentence later.
+
+Questions: `ev-l2-006`
+
+---
+
+## E1.3 Roots and affixes (e1-lesson-03, revision 2)
+
+**Status:** draft · **About 30 min** · **About 1,294 words**
+
+_Use prefixes, suffixes and roots as clues to a word’s meaning, and check them against the sentence._
+
+### 1. Words are built from parts
+
+*retrieval_warmup*
+
+Many English words are built from smaller parts, like blocks. If you know the parts, you can often work out a word you have never seen.
+
+There are three kinds of part. The root is the main part that carries the basic meaning. A prefix is a part added to the start. A suffix is a part added to the end.
+
+Look at unkindness. The root is kind. The prefix un- means not. The suffix -ness turns the word into a noun, a thing. So unkindness is “the quality of not being kind”.
+
+Warm-up. You know the word kind. What do these mean? Unkind, kindly, kindness.
+
+Answer: unkind means not kind. Kindly means in a kind way. Kindness is the quality of being kind. The root stays the same, and the prefix or suffix changes it.
+
+Why this matters in the test: you cannot use a dictionary, and the vocabulary questions often use words you may not know. Word parts give you a first idea. The sentence then helps you check it.
+
+Think first: what might a preview be? You know view. What does pre- add? Decide before you read on.
+
+Answer: pre- often means before, so a preview is a look at something before everyone else sees it, such as a short clip of a film before it comes out.
+
+### 2. Common prefixes and suffixes
+
+*explicit_model*
+
+Here are the word parts that appear most often. Learn each one with its example.
+
+Prefixes meaning not: un-, in-, im-, il-, ir- and dis-. Unfair, incomplete, impossible, illegal, irregular, dishonest.
+
+Re- often means again: rebuild, reheat, replay.
+
+Mis- often means wrongly or badly: misspell, misunderstand, mislead.
+
+Pre- often means before: prepaid, preview, prehistoric.
+
+Over- often means too much: overcooked, overcrowded. Under- often means too little or below: underpaid, underground.
+
+Suffix -less means without: hopeless, fearless, useless.
+
+Suffix -ful means full of or having: hopeful, fearful, useful. Notice that hopeful and hopeless are opposites.
+
+Suffix -able or -ible means can be done: washable means it can be washed, readable means it can be read. Combined with un-, unbreakable means it cannot be broken.
+
+Suffix -er or -or often means a person who does something: teacher, baker, visitor, inventor.
+
+Suffixes also change the word class. -ness, -ment and -tion usually make nouns: kindness, payment, invention. -ly usually makes adverbs: quickly, calmly.
+
+Word parts are clues, not proof. Some words only look as if they have a prefix. In inside and income, in- means in, not not. In invaluable, in- does not mean not at all. It means very valuable. So always check your idea against the sentence.
+
+### 3. Use the parts, then check the sentence
+
+*worked_analysis*
+
+Here is how a careful student uses word parts on three new words. Each time the steps are the same.
+
+Example: “After the heavy rain, the stall owner found that the cardboard boxes were unusable.”
+
+Step one: break the word into parts. Un- plus use plus -able. Step two: put the meanings together. Un- means not, use is the root, and -able means can be done. So unusable means “cannot be used”. Step three: check the sentence. Cardboard that has been soaked in heavy rain is too soft and wet to use. The guess fits.
+
+Example: “The guide warned us that the ice on the lake was dangerously thin, and we must not misjudge how strong it was.”
+
+Take misjudge. Mis- means wrongly, and judge means decide or estimate. So misjudge means “guess wrongly”. The sentence supports it, because the guide is worried we might think the ice is stronger than it is.
+
+Example: “The ring belonged to my great-grandmother, so to our family it is priceless.”
+
+Step one: price plus -less. Step two: -less means without, so a first guess is “without a price”, which could mean cheap or free. Step three: check the sentence. The ring is a family treasure, and the family value it highly. A cheap ring would not be described this way. So priceless here means “too valuable to put a price on”.
+
+Lesson: the parts gave a first guess, but the sentence corrected it. Priceless and invaluable both look as if they mean “not worth much”, but they mean the opposite. This is why the check step matters.
+
+### 4. Name the part first
+
+*guided_practice*
+
+Practise with two warm-up words. Find the part you know and say what it adds. The answers come after both.
+
+Try this: “The teacher asked us to retell the story to a partner after we had read it.” What does re- add to tell? Hint: how many times has the story been told?
+
+Try this: “The crowded bus was so uncomfortable that Ibu Rina stood for the whole journey.” What does un- add to comfortable? Hint: would she stand if the seat was comfortable?
+
+Answers. 1: again. The story was told once by the writer, and now the students tell it again.
+
+2: not. The bus was not comfortable, which is why she chose to stand.
+
+Now try the two questions below. Find the part you know, say what it might mean, and then check the sentence.
+
+Questions: `ev-l3-001`, `ev-l3-002`
+
+### 5. Check your guess
+
+*independent_application*
+
+Some words follow the usual pattern and some do not. Use the parts for your first idea, then let the sentence decide.
+
+Step one: find the root you know. Step two: find the prefix or suffix and say what it usually means. Step three: put them together into a short meaning. Step four: read the sentence and check that your meaning makes sense.
+
+Example: “The old fan was so noisy that the words of the speaker were inaudible at the back of the hall.” In- means not, aud is a root about hearing, as in audio and audience, and -ible means can be. So inaudible means “cannot be heard”. The noisy fan explains why, so the guess fits.
+
+Try this: “The hawker’s chilli sauce is famous, but for some visitors it is overpowering.” What does overpowering mean?
+
+Answer: too strong. Over- means too much, and powering suggests strength. The word but shows a contrast: the sauce is famous, but some people find it too strong.
+
+Try this: “Pak Budi is a tireless volunteer who cleans the beach every weekend, rain or shine.” Does tireless mean he is never tired, or something else?
+
+Answer: tire plus -less means without tiring. The sentence shows he keeps working every weekend in any weather. So tireless means he works very hard and does not give up. It does not mean he never feels tired at all. The sentence helps you choose the sensible meaning.
+
+Now try the three questions below. Watch for one where the usual meaning of a word part does not apply.
+
+Questions: `ev-l3-003`, `ev-l3-004`, `ev-l3-005`
+
+### 6. Common mistakes and how to fix them
+
+*error_classification*
+
+Part error: not knowing what the prefix or suffix means, such as thinking pre- means after. Fix: learn the common parts in section 2, each with one example word.
+
+Overconfidence: trusting the word part and ignoring the sentence, such as deciding priceless means cheap. Fix: always do the check step. If your meaning does not fit the sentence, the sentence wins.
+
+False prefix: treating letters at the start as a prefix when they are just part of the word, such as the in- in inside or the re- in ready. Fix: a real prefix leaves a root you recognise. Ready without re- is not a word.
+
+Reading error: missing a clue in the sentence that explained the word. Fix: read the whole sentence before you use word parts. Sometimes the sentence tells you the meaning directly.
+
+Avoid guessing a meaning from how the word sounds. Use its parts and its sentence.
+
+Keep a word-parts page in your notebook. Each time you meet a new prefix or suffix, add it with one example word and one example sentence.
+
+### 7. Try a new word
+
+*exit_ticket*
+
+Work out the meaning of one new word from its parts and its sentence. If you need a hint or get it wrong, you will try a new word.
+
+Questions: `ev-l3-006`
+
+---
+
+## E1.4 Synonym precision (e1-lesson-04, revision 2)
+
+**Status:** draft · **About 25 min** · **About 1,342 words**
+
+_Distinguish near-synonyms by their core meaning, degree and emotional colouring before testing the best fit in a complete sentence._
+
+### 1. Close in meaning is not the same
+
+*retrieval_warmup*
+
+Synonyms are words with similar meanings, such as big and large, or happy and glad. But very few synonyms mean exactly the same thing. Words that are close but not identical are called near-synonyms.
+
+In the vocabulary part of the test, all four options are often near-synonyms. They all seem to fit, so you must find the one that fits best. This lesson shows you how.
+
+Warm-up. Read these three phrases: “a slim girl”, “a skinny girl” and “a thin girl”. All three say she does not weigh much. What is different?
+
+Slim sounds positive, like a compliment. Skinny often sounds negative, as if she is too thin. Thin is neutral, neither good nor bad. The basic meaning is the same, but the feeling is different.
+
+Now compare “a cool drink”, “a cold drink” and “a freezing drink”. All three are about low temperature. But they are different strengths. Cool is a little cold. Freezing is extremely cold.
+
+So near-synonyms can differ in three ways: what exactly they describe, how strong they are, and what feeling they carry.
+
+Why this matters in the test: the wrong options are usually close enough to seem right. If you stop at “that means roughly the same”, you will often choose a word that is too strong, too weak or carries the wrong feeling.
+
+Think first: a teacher describes a student’s essay as “fine”. Another teacher calls it “excellent”. Do they mean the same thing? Decide before you read on.
+
+Answer: no. Both are positive, but excellent is much stronger. Fine means acceptable. Excellent means very good indeed.
+
+### 2. Four checks for the best word
+
+*explicit_model*
+
+Use these four checks, in this order, whenever the options are near-synonyms.
+
+Check 1, core meaning. Ask what exactly the word describes. Narrow describes a small width, such as a path. Cramped describes a space that is too small for the people or things inside it. Both are about limited space, but not the same kind.
+
+Check 2, degree. Degree means how strong the word is. Put the options on a scale from weak to strong. Warm, hot, scorching. Damp, wet, soaked. Dislike, hate, detest. Then ask how strong the sentence is.
+
+Check 3, attitude. Ask whether the word sounds approving, neutral or critical. Confident is approving. Arrogant is critical, because it means too proud of yourself. Economical praises someone for saving money. Stingy criticises them for not wanting to share it.
+
+Check 4, sentence. Put the word into the full sentence and read it again with all the evidence. Reject a word that changes the facts, is too strong or too weak, or adds a judgement the sentence does not make.
+
+Tip: before you look at the options, describe the meaning the sentence needs in a few words of your own, such as “a little wet” or “proud in a bad way”. Then find the option that matches your description.
+
+Avoid choosing the most impressive or dramatic word. Test writers often include a strong, exciting word when the sentence only supports a milder one.
+
+### 3. Worked example: careful or fussy?
+
+*worked_analysis*
+
+Here is how a careful student chooses between near-synonyms. Watch the four checks in action.
+
+Example: “Before the school trip, Mr Tan checked every bus, counted the students twice and made sure each child had water. He was ___.” The options are fussy, careful, nervous and strict.
+
+Check 1, core meaning. What does the sentence show? Mr Tan checked things thoroughly to keep the trip safe. Careful and fussy both describe paying close attention. Nervous is about feeling worried, and strict is about making people follow rules. The sentence shows neither, so those two are out.
+
+Check 2, degree. Is the checking too much, or the right amount? For a school trip, checking buses and water is sensible. Nothing suggests he went too far.
+
+Check 3, attitude. Fussy is critical. It suggests caring too much about small, unimportant details. Careful is approving. The sentence presents his checks as sensible, not annoying.
+
+Check 4, sentence. “He was careful” matches all the evidence. Answer: careful.
+
+Lesson: fussy was the trap. It has a similar core meaning but adds a criticism that the sentence does not support.
+
+Example: “The puppy was ___ when it saw its owner come home, jumping and spinning in circles.” The options are content, pleased, overjoyed and relieved.
+
+Core: all four are positive feelings. Degree: jumping and spinning in circles shows a very strong feeling. Content and pleased are mild. Relieved is about worry ending, which is not mentioned. Overjoyed is very strong happiness. Answer: overjoyed.
+
+Lesson: here the strong word is right, because the evidence is strong. Let the sentence decide the degree, not your own taste.
+
+### 4. Name the deciding difference
+
+*guided_practice*
+
+Practise with two warm-up questions. For each wrong option, say which check it fails: core meaning, degree or attitude. Answers come after both.
+
+Try this: “After the light drizzle, the grass was slightly ___.” Options: soaked, flooded, damp, drenched. Hint: how strong is light drizzle?
+
+Try this: “My grandfather is ___ with money. He repairs old things instead of buying new ones, but he is always generous to others.” Options: stingy, economical, mean, greedy. Hint: which word praises careful spending?
+
+Answers. 1: damp. Light drizzle and slightly both show a small amount of water. Soaked, flooded and drenched are far too strong, so they fail on degree.
+
+2: economical. The sentence shows careful spending and generosity. Stingy and mean fail on attitude, because they criticise him for not sharing, and he is generous. Greedy fails on core meaning, because it means wanting too much.
+
+Now try the two questions below. Point to the words in the sentence that settle the choice.
+
+Questions: `ev-l4-001`, `ev-l4-002`
+
+### 5. Predict before you compare
+
+*independent_application*
+
+Now work without labels. For each question, write a short prediction before looking at the options.
+
+Step one: read the sentence and find the evidence. Step two: describe the meaning you need in a few words, including its strength and feeling. Step three: compare the options with your prediction. Step four: test the best one in the sentence.
+
+Example: “The manager’s reply was polite but brief, just two lines long.” A good prediction for brief is “short, but not rude”. That helps you reject a word like abrupt, which means short in a rude way.
+
+Some questions give only a short sentence with little evidence. Then think about what the word usually describes, and choose the narrowest meaning that fits. Do not add extra ideas, such as danger, cost or emotion, that the sentence does not mention.
+
+Try this: “The hall was packed, so a few latecomers had to stand at the back.” A student chooses overflowing for packed. Is that the best match?
+
+Answer: probably not. Packed means very full. Overflowing suggests people spilling out of the hall, which is too strong, because the latecomers are still inside at the back.
+
+Now try the three questions below. Choose the option that matches your prediction in meaning, strength and feeling.
+
+Questions: `ev-l4-003`, `ev-l4-004`, `ev-l4-005`
+
+### 6. Common mistakes and how to fix them
+
+*error_classification*
+
+Core meaning shift: choosing a word from the same topic that describes a different thing, such as cramped for a path. Fix: ask exactly what the word describes, a width, a space, a person or an action.
+
+Degree shift: choosing a word that is too strong or too weak, such as furious when the person was only a little annoyed. Fix: put the options on a scale and match the strength of the evidence.
+
+Attitude shift: choosing a word that adds praise or criticism, such as stubborn when the person was simply determined. Fix: check whether the sentence approves, criticises or stays neutral.
+
+Familiarity trap: choosing the word you know best, not the one that fits best. Fix: do all four checks, even when one option feels comfortable.
+
+Do not reward a dramatic word just because it sounds impressive. The test rewards the precise word.
+
+After a mistake, write one contrast sentence. For example, “Careful fits because his checks were sensible, whereas fussy would mean he worried about unimportant details.”
+
+### 7. Try a new sentence
+
+*exit_ticket*
+
+Answer one new near-synonym question with no labels. Check the core meaning, the strength and the feeling. If you need a hint or get it wrong, you will try a different sentence later.
+
+Questions: `ev-l4-006`
+
+---
+
+## E1.5 Collocation and register (e1-lesson-05, revision 2)
+
+**Status:** draft · **About 25 min** · **About 1,399 words**
+
+_Select a word or phrase that expresses the intended meaning, forms a natural partnership and matches the formality of the situation._
+
+### 1. Words that belong together
+
+*retrieval_warmup*
+
+Some English words like to go with particular partners. We say “heavy rain”, not “strong rain”. We say “make a mistake”, not “do a mistake”. A natural word partnership like this is called a collocation.
+
+Both words in “strong rain” are correct English, and the meaning is clear. But English speakers do not say it. In the test, an option can have the right meaning and still be wrong because it is not the natural partner.
+
+There is a second idea in this lesson, called register. Register means how formal or casual the language is. The same message can be said in different ways, depending on who you are talking to.
+
+Read: to a close friend, “Let me know if you can come.” In a school notice, “Please inform the office if you are able to attend.” Both mean the same thing, but each suits a different situation.
+
+Warm-up. Which sounds natural? “Fast food” or “quick food”? “Do your homework” or “make your homework”?
+
+Answer: fast food and do your homework. Quick means almost the same as fast, and make is a common verb, but these are not the usual partners.
+
+Why this matters in the test: vocabulary questions and cloze passages often test collocations, such as the verb that goes with a noun, or the adjective that goes with evidence. Some questions also test whether a word suits a formal report or a friendly message.
+
+Think first: which verb fits “___ a photo”? Is it make, take or do? Decide before you read on.
+
+Answer: take. In English we take a photo. Make a photo and do a photo sound wrong, even though a student might say them when translating from another language.
+
+### 2. Four checks for the right phrase
+
+*explicit_model*
+
+Use these four checks, in order, when the options all have a similar meaning.
+
+Check 1, meaning. Decide what idea the gap needs before you look at the options. For example, “a large amount of rain”.
+
+Check 2, partnership. Read the gap together with the words around it, as one phrase. Ask which option is the normal partner. Heavy rain, heavy traffic and a heavy smoker are natural. Strong rain is not.
+
+Check 3, audience. Ask who is speaking, to whom, and why. A school notice, a report or a letter to an official is formal. A chat with a friend is informal. Most writing is neutral, in between.
+
+Check 4, sentence. Put the whole option into the sentence and read it again. Check the grammar, any small words it needs, such as in, on or of, the meaning and the register, all together.
+
+Here are some common partnerships to learn. Make a decision, make a mistake, make progress, make an effort. Do homework, do your best, do a favour. Take a photo, take a break, take part, take place. Pay attention, pay a visit. Catch a cold, catch a bus.
+
+And some adjective partners. Heavy rain, strong wind, high temperature, deep sleep, close friend, strong evidence, serious problem.
+
+Register does not mean that longer words are better. A formal word in a friendly message sounds odd. For example, “I shall notify you of the arrival time” is far too stiff for a text to a friend. Clear, neutral language is often the best choice.
+
+Tip: read the phrase aloud in your head. If it sounds strange, check whether the words are natural partners, even if each word is correct on its own.
+
+### 3. Match the partner and the situation
+
+*worked_analysis*
+
+Here is how a careful student solves two questions, one about a partnership and one about register.
+
+Example: “The school will ___ a fun run next month to raise money for the library.” The options are hold, do, make and put.
+
+Check 1, meaning. The school will organise an event. Check 2, partnership. We hold an event, a meeting or a competition. Do a fun run is possible for a runner taking part, but not for the school organising it. Make and put are not used with events. Check 3, audience. This is a neutral school announcement, so hold suits it. Check 4, sentence. “The school will hold a fun run next month.” Answer: hold.
+
+Lesson: do is a common verb and seems possible, but it is not the partner for organising an event.
+
+Example: a formal letter from the town council says, “Residents are asked to ___ any damaged streetlights to the council office.” The options are report, tell about, shout out and grab.
+
+Check 1, meaning. Residents should give information about the damage. Check 2, partnership. You report a problem to someone. Tell about does not work, because the sentence would need “tell the council about”. Shout out and grab have the wrong meaning.
+
+Check 3, audience. It is a formal letter from a council, so neutral or formal language fits. Report does. Answer: report.
+
+Lesson: the grammar around the gap matters too. Tell about has the right idea, but it does not fit the pattern “___ something to someone”.
+
+### 4. Test the phrase aloud
+
+*guided_practice*
+
+Practise with two warm-up questions. Read the gap and its neighbours as one phrase, and name the situation. Answers come after both.
+
+Try this: “Please ___ attention to the safety briefing before the boat leaves.” Options: give, pay, take, put. Hint: which verb goes with attention?
+
+Try this: a WhatsApp message to a cousin says, “The film starts at seven, so let’s ___ at six thirty.” Options: convene, meet up, assemble, gather ourselves. Hint: is this formal or casual?
+
+Answers. 1: pay. We pay attention. Give attention is sometimes heard, but pay is the natural, expected partner.
+
+2: meet up. It is a casual message to a cousin. Convene and assemble are far too formal for a chat, and gather ourselves is not a normal phrase for meeting.
+
+Now try the two questions below. Remove an option only when you can say why: it is not a natural partner, the grammar does not fit, or the register is wrong.
+
+Questions: `ev-l5-008`, `ev-l5-009`
+
+### 5. Choose natural words, not fancy words
+
+*independent_application*
+
+Now work without labels. For each question, first check the partnership, then the register.
+
+Step one: read the gap with two or three words on each side, as one phrase. Step two: cross out options that are not natural partners. Step three: look at the situation. Is it a report, a notice, a letter or a message to a friend? Step four: choose the option that fits both.
+
+Example: a science report says, “The temperature rose steadily during the experiment.” Rose steadily is measured and neutral, which suits a report. Skyrocketed or went crazy would be too dramatic for a report, even though the meaning is similar.
+
+Try this: a note to parents says, “The class trip has been ___ because of the heavy rain.” Options: called off, postponed, binned, chucked. Which is best for a note to parents, and why?
+
+Answer: postponed. It is a formal note, and postponed means moved to a later date. Called off is informal and means cancelled, which is different. Binned and chucked are slang.
+
+Now try the three questions below. Reject dramatic words when the situation is calm, and reject stiff words in a friendly message.
+
+Questions: `ev-l5-010`, `ev-l5-011`, `ev-l5-012`
+
+### 6. Common mistakes and how to fix them
+
+*error_classification*
+
+Meaning mismatch: choosing a word that says something different, such as cancelled when the event was only moved to another day. Fix: predict the meaning first.
+
+Partnership error: choosing words that are correct alone but do not go together, such as make a photo or strong rain. Fix: read the gap with its neighbours as one phrase and ask if it sounds natural. Learn common partnerships in groups, such as make, do and take.
+
+Grammar-frame error: forgetting a small word the phrase needs, such as “discuss about the plan” instead of “discuss the plan”, or “tell about it” without a person. Fix: check the pattern of the phrase, not only its meaning.
+
+Register mismatch: using slang in a report, or very formal words in a message to a friend. Fix: ask who is writing to whom, and choose language that suits them.
+
+Avoid translating word by word from Bahasa Indonesia or another language. Partnerships are different in each language, so learn the English ones as whole phrases.
+
+After each mistake, write the earliest check that failed and one repair. For example, “Both are understandable, but take is the natural partner for photo.”
+
+### 7. Try a new phrase
+
+*exit_ticket*
+
+Answer one new question set in a formal situation, with no labels. Check the meaning, the partner word, the audience and the whole sentence. If you get it wrong, you will try a different phrase later.
+
+Questions: `ev-l5-013`
+
+---
+
+## E1.6 Unknown-word protocol (e1-lesson-06, revision 2)
+
+**Status:** draft · **About 30 min** · **About 1,485 words**
+
+_Use structure, context and elimination to keep moving when a tested word is unfamiliar._
+
+### 1. You still know a lot
+
+*retrieval_warmup*
+
+Sometimes you will meet a test word you have never seen, and the sentence gives no obvious definition. It is easy to panic, guess wildly or spend five minutes staring at it. This lesson gives you a calm routine instead.
+
+The key idea is simple. Even when one word is unknown, most of the sentence is not. You can still see what kind of word it is, what is happening in the sentence, and which options make no sense.
+
+Warm-up. Read this sentence with a made-up word in it: “The hikers were so blorp after the climb that they lay on the grass and could not speak.”
+
+You have never seen blorp, because it is not a real word. But you can still work out a lot. It describes the hikers, so it is an adjective. They lay down and could not speak after a climb, so it means something like very tired. If the options were excited, exhausted, lost and angry, you would choose exhausted.
+
+That is exactly what to do with a real unknown word. Treat it like blorp and let the sentence work for you.
+
+Why this matters in the test: every unknown word you get stuck on takes time from other questions. A quick, sensible routine keeps you moving and still gives you a good chance of the right answer.
+
+Think first: “The old shophouse was ramshackle, with a leaking roof and broken shutters.” What can you tell about ramshackle, even if you have never seen it? Decide before you read on.
+
+Answer: it describes the shophouse, so it is an adjective. The leaking roof and broken shutters show that it is in bad condition. So ramshackle means badly looked after and falling apart.
+
+### 2. Four steps: S-C-A-N
+
+*explicit_model*
+
+Use the four letters S-C-A-N to remember the routine. Each letter is one step.
+
+S is for structure. Ask what kind of word it is. Is it a noun, a verb, an adjective or an adverb? Look at the words around it. After the, it is usually a noun. After was or seemed, it is often an adjective. An ending such as -ly, -tion or -ful can help too.
+
+C is for context. Say in simple words what the rest of the sentence is telling you. Look for the clues from lesson E1.1: a definition, an example, a contrast, a cause or result, and the tone. Then make a rough prediction of the meaning, such as “in bad condition” or “something good”.
+
+A is for alternatives. Look at the options and cross out the ones that clearly fail. An option fails if it is the wrong word class, if it does not fit the logic of the sentence, if it has the wrong feeling, or if nothing in the sentence supports it.
+
+N is for next. Choose the best option that is left, mark the question if you are unsure, and move on. Come back only if you have time at the end.
+
+Tip: you do not need to know the exact meaning to get the question right. You only need to find the option that fits best and cross out the ones that do not.
+
+Avoid spending more than about a minute on one vocabulary question. If S-C-A-N does not settle it, choose the best option, mark it and keep going.
+
+### 3. Test a meaning, step by step
+
+*worked_analysis*
+
+Here is how a student uses S-C-A-N on two unknown words. Watch how much can be worked out without knowing the word.
+
+Example: “The recipe was so intricate that it took my aunt a whole afternoon to follow every step.” What does intricate most nearly mean? The options are tasty, simple, detailed and old.
+
+Structure: intricate comes after was so and describes the recipe, so it is an adjective.
+
+Context: the recipe took a whole afternoon, and there were many steps. So intricate suggests complicated, with many parts.
+
+Alternatives: simple is the opposite of the clue, so cross it out. Tasty and old are about the recipe, but nothing in the sentence supports them. The afternoon of work is about difficulty, not taste or age. Detailed matches the prediction.
+
+Next: choose detailed and move on. Answer: detailed.
+
+Example: “Despite the heavy rain, the volunteers remained undaunted and finished cleaning the beach.” What does undaunted most nearly mean?
+
+Structure: it describes the volunteers after remained, so it is an adjective. Context: despite signals a contrast. The rain was bad, but the volunteers still finished. The prefix un- suggests not. So undaunted probably means not discouraged, or not put off.
+
+Alternatives: if the options were soaked, not discouraged, annoyed and careless, soaked fits the rain but not the contrast, because the sentence is about their attitude. Annoyed and careless are not supported. Answer: not discouraged.
+
+Lesson: the signal word despite did most of the work. Always look for small words such as despite, although, because and so, because they show the logic of the sentence.
+
+### 4. Explain every wrong option
+
+*guided_practice*
+
+Practise S-C-A-N with a hint for each question. For every option you cross out, say why it fails: grammar, logic, feeling or no evidence. The answers come after all three.
+
+Try this: “The medicine had an immediate effect, and Sari felt better within minutes.” Immediate means: slow, instant, strong or bitter? Hint: how quickly did she feel better?
+
+Try this: “The two brothers are inseparable. You never see one without the other.” Inseparable means: always together, always arguing, very tall or very young? Hint: look at the second sentence.
+
+Try this: “The teacher’s instructions were ambiguous, so half the class did the wrong page.” Ambiguous means: clear, unclear, loud or short? Hint: what happened because of the instructions?
+
+Answers. 1: instant. Within minutes shows speed. Slow is the opposite, so it fails on logic. Strong and bitter have no evidence in the sentence.
+
+2: always together. The second sentence explains it. Always arguing, very tall and very young have no evidence. Notice the prefix in-, meaning not, and -able, meaning can be. Inseparable means cannot be separated.
+
+3: unclear. Half the class did the wrong page, which is a result of unclear instructions. Clear is the opposite, so it fails on logic. Loud and short have no evidence.
+
+If you were unsure about any of these, go back to section 2 and read the step you skipped.
+
+### 5. Use a time limit
+
+*independent_application*
+
+In the real test, you must balance care with speed. Use this stop rule for every unknown word.
+
+Step one: do one full S-C-A-N. This should take less than a minute.
+
+Step two: choose the option with the best support, even if you are not sure.
+
+Step three: mark the question so you can find it again.
+
+Step four: move on. Come back to marked questions only when you have finished the section and have time left.
+
+Try this: for each sentence, do one S-C-A-N and choose an answer in under a minute. Then check.
+
+1. “The cat was nocturnal, sleeping all day and hunting at night.” Nocturnal means: active at night, very hungry, very old, or friendly?
+
+2. “The speaker was so verbose that a five-minute talk lasted half an hour.” Verbose means: quiet, using too many words, nervous, or funny?
+
+3. “After weeks without rain, the soil was arid and cracked.” Arid means: very dry, very rich, very dark, or very soft?
+
+Answers. 1: active at night. The definition follows the comma. 2: using too many words. The result is that a short talk became very long. 3: very dry. The cause is weeks without rain, and the result is cracked soil.
+
+If one question took you much longer than a minute, practise the stop rule. A marked question with a sensible answer is better than an unanswered question at the end.
+
+### 6. Common mistakes and how to fix them
+
+*error_classification*
+
+Unknown meaning: the word was new and you did not use the routine, so you guessed. Fix: do S-C-A-N every time. Start with structure, which you can always work out.
+
+Missed clue: the sentence had a signal word, such as despite, because or unlike, and you read past it. Fix: look for small linking words first. They show whether the meaning goes with or against the rest of the sentence.
+
+Option trap: choosing an option that matches the topic, such as soaked for a sentence about rain, when the word is about something else. Fix: ask which words in the sentence support the option.
+
+Tone mismatch: the meaning is close, but the feeling is wrong, such as choosing happy when the clue shows a strong feeling like delighted. Fix: check whether the situation is good or bad, and strong or mild.
+
+Time trap: spending three minutes on one word and rushing the rest of the section. Fix: use the stop rule. Choose, mark and move on.
+
+Do not leave a vocabulary question blank. After one S-C-A-N, always choose the best-supported option.
+
+### 7. Five new words
+
+*exit_ticket*
+
+Use S-C-A-N on five unfamiliar words in different sentences. Work out the word class, use the sentence, cross out options that fail, then choose. Your feedback appears after all five.
+
+Questions: `ev-l5-001`
