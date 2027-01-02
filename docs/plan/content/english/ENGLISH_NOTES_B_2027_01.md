@@ -1342,11 +1342,11 @@ Step one: locate. The search words are “not count” and “two days”. They 
 
 Step two: link. The sentence says the gardeners were cutting the grass. The word because gives the reason: the noise scared the birds away.
 
-Step three: prove and paraphrase. A good answer: the noise from the gardeners cutting the grass scared the birds away, so the count would not be fair.
+Step three: prove and match. The right option says the same thing in different words, for example: “The gardeners’ noise frightened the birds, so a count would not be fair.”
 
-Check the answer against the text. It keeps who made the noise (the gardeners), what caused the problem (the noise) and what happened (the birds left).
+Check the option against the text. It keeps who made the noise (the gardeners), what caused the problem (the noise) and what happened (the birds left).
 
-Here are weaker answers and what is wrong with each.
+Here are wrong options and what is wrong with each.
 
 “It was raining.” This is not in the passage at all.
 
@@ -1354,13 +1354,13 @@ Here are weaker answers and what is wrong with each.
 
 “The birds never come back to the garden.” This changes the meaning. The passage only says the birds were scared away on those days.
 
-Lesson: a good paraphrase changes the words but keeps every fact, including its limits.
+Lesson: the right option usually changes the words but keeps every fact, including its limits. A wrong option often copies words from the passage but changes the meaning.
 
 ### 4. Build a fact frame
 
 *guided_practice*
 
-Before you write your answer, make a quick fact frame in your head or in the margin: who, plus what they did or found, plus any condition.
+Before you look at the options, make a quick fact frame in your head or in the margin: who, plus what they did or found, plus any condition. Then pick the option that matches your frame.
 
 For a why question, add the reason the text gives. For a comparison question, add both sides and what was compared.
 
@@ -1772,7 +1772,7 @@ Think first: which word in “The trip was nice” could be more exact, and what
 
 Answer: nice. It could become relaxing, tiring, exciting or eye-opening, depending on what actually happened on the trip.
 
-One more point. Decide what your paragraph is saying first, as you learned in E7. Then improve the words. Polished words cannot rescue a paragraph with no clear point.
+One more point. Decide what your paragraph is saying first, as you learned in E7 Paragraphs. Then improve the words. Polished words cannot rescue a paragraph with no clear point.
 
 ### 2. Climb the exactness ladder
 
