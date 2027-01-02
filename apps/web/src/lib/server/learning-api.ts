@@ -75,12 +75,35 @@ async function parseError(response: Response): Promise<ServerLearningApiError> {
   );
 }
 
+// Lesson bodies are the same for every learner allowed to see them, and the API sends an
+// ETag for them (services/learning_api/src/learning_api/http_cache.py). The API still checks
+// the learner's access on every request before it answers 304, so keeping the last body per
+// path here only saves re-sending it. Bounded; only paths passed with `revalidate`.
+const REVALIDATED_BODY_LIMIT = 200;
+const revalidatedBodies = new Map<string, { etag: string; body: unknown }>();
+
+function rememberRevalidatedBody(path: string, etag: string, body: unknown) {
+  revalidatedBodies.delete(path);
+  revalidatedBodies.set(path, { etag, body });
+  if (revalidatedBodies.size > REVALIDATED_BODY_LIMIT) {
+    const oldest = revalidatedBodies.keys().next().value;
+    if (oldest !== undefined) revalidatedBodies.delete(oldest);
+  }
+}
+
+/** For tests. */
+export function clearRevalidatedBodies() {
+  revalidatedBodies.clear();
+}
+
 async function getServerJson<T>(
   session: VerifiedSession,
   path: string,
+  { revalidate = false }: { revalidate?: boolean } = {},
 ): Promise<T> {
   const apiBaseUrl = baseUrl();
   const requestId = crypto.randomUUID();
+  const remembered = revalidate ? revalidatedBodies.get(path) : undefined;
   let response: Response;
   try {
     await ensureLearningApiReady(apiBaseUrl);
@@ -90,6 +113,7 @@ async function getServerJson<T>(
         Accept: "application/json",
         Authorization: `Bearer ${session.accessToken}`,
         "X-Request-ID": requestId,
+        ...(remembered ? { "If-None-Match": remembered.etag } : {}),
       },
     });
   } catch {
@@ -100,8 +124,14 @@ async function getServerJson<T>(
       requestId,
     );
   }
+  if (response.status === 304 && remembered) {
+    return structuredClone(remembered.body) as T;
+  }
   if (!response.ok) throw await parseError(response);
-  return (await response.json()) as T;
+  const body = (await response.json()) as T;
+  const etag = response.headers.get("etag");
+  if (revalidate && etag) rememberRevalidatedBody(path, etag, structuredClone(body));
+  return body;
 }
 
 export async function getServerLearner(
@@ -223,6 +253,7 @@ export async function getServerLesson(
   return getServerJson(
     session,
     `/api/v1/lessons/${encodeURIComponent(lessonKey)}`,
+    { revalidate: true },
   );
 }
 

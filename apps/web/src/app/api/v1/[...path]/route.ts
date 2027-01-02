@@ -47,6 +47,19 @@ const PUBLIC_PATHS = new Set([
   "try-lesson/finish",
 ]);
 
+// Content reads that are the same for every learner allowed to see them. The API sends an
+// ETag and checks access on every request, so the browser may keep a private copy and
+// revalidate it (304, no body). Everything else stays private, no-store.
+const REVALIDATED_PATHS = [/^courses$/, /^lessons\/[a-z0-9-]+$/];
+const REVALIDATED_CACHE_CONTROL = "private, no-cache";
+
+function isRevalidatedRead(method: string, relativePath: string): boolean {
+  return (
+    method === "GET" &&
+    REVALIDATED_PATHS.some((pattern) => pattern.test(relativePath))
+  );
+}
+
 // Public, but a signed-in parent's holds are kept per account rather than per network.
 const OPTIONAL_AUTH_PATHS = new Set(["payments/amount"]);
 
@@ -135,6 +148,11 @@ async function forward(
     if (value) headers.set(name, value);
   });
   setClientAddress(request, headers);
+  const revalidated = isRevalidatedRead(request.method, relativePath);
+  if (revalidated) {
+    const ifNoneMatch = request.headers.get("if-none-match");
+    if (ifNoneMatch) headers.set("if-none-match", ifNoneMatch);
+  }
 
   if (isAuthenticationConfigured() && !PUBLIC_PATHS.has(relativePath)) {
     const session = await getVerifiedSession();
@@ -199,6 +217,15 @@ async function forward(
     const value = upstream.headers.get(name);
     if (value) responseHeaders.set(name, value);
   });
+  const etag = upstream.headers.get("etag");
+  if (
+    revalidated &&
+    etag &&
+    (upstream.status === 200 || upstream.status === 304)
+  ) {
+    responseHeaders.set("ETag", etag);
+    responseHeaders.set("Cache-Control", REVALIDATED_CACHE_CONTROL);
+  }
   return new Response(emptyBody ? null : upstream.body, {
     status: upstream.status,
     statusText: upstream.statusText,

@@ -1376,6 +1376,55 @@ def test_postgres_lesson_section_completion_is_revision_pinned_and_owner_isolate
 
 
 @pytest.mark.postgres
+def test_postgres_sync_session_returns_the_stored_lesson_progress():
+    # sync_session builds its record from the UPDATE ... RETURNING row (no second read).
+    database_url = _database_url()
+    learner_id = str(uuid4())
+    with psycopg.connect(database_url) as connection:
+        connection.execute(
+            "insert into auth.users (id, email) values (%s, %s)",
+            (learner_id, f"{learner_id}@example.test"),
+        )
+        connection.execute(
+            """
+            insert into course_enrolments(student_id, course_id, course_version_id)
+            select %s, course_id, id from course_versions where is_current
+            """,
+            (learner_id,),
+        )
+    questions = validate_bank(BANK_ROOT).questions
+    engine = PostgresPracticeEngine(database_url, questions, learner_id, allow_drafts=True)
+    created = engine.create_session(
+        question_count=1,
+        ordered_question_keys=["n1-l1-02"],
+        context={"lesson_key": "n1-lesson-01", "mode": "guided_practice"},
+        idempotency_key="postgres-sync-returning",
+    )
+    repository = PostgresProgressRepository(database_url)
+    repository.attach_session(
+        learner_id, "n1-lesson-01", 3, created["session_id"], created["question_count"]
+    )
+    summary = {
+        "session_id": created["session_id"],
+        "question_count": 1,
+        "resolved_count": 1,
+        "correct_count": 1,
+        "gave_up_count": 0,
+        "status": "completed",
+    }
+    returned = repository.sync_session(learner_id, summary, minimum_percentage=80)
+    (stored,) = [
+        record
+        for record in repository.lesson_progress(learner_id)
+        if record.lesson_key == "n1-lesson-01"
+    ]
+    assert returned == stored
+    assert returned.state == "proficient"
+    assert returned.last_session_id == created["session_id"]
+    assert returned.eventual_correct_percentage == 100
+
+
+@pytest.mark.postgres
 def test_postgres_repeated_format_errors_end_a_checkpoint_question():
     from question_bank.practice import MAX_UNCOUNTED_FORMAT_ERRORS
 
