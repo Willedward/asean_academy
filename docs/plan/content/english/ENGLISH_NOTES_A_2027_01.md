@@ -18,6 +18,11 @@ How it looks in the app: a line that starts with a short label and a colon (Step
 | E1.4 | Synonym precision | 430 | 1,342 |
 | E1.5 | Collocation and register | 419 | 1,399 |
 | E1.6 | Unknown-word protocol | 122 | 1,485 |
+| E2.1 | Sentence and clause boundaries | 483 | 1,493 |
+| E2.3 | Time and viewpoint | 442 | 1,389 |
+| E2.4 | Noun phrases | 289 | 1,432 |
+| E2.5 | Prepositions and patterns | 253 | 1,294 |
+| E2.6 | Logical connections | 415 | 1,455 |
 
 
 ## E0.1 Know the paper (e0-lesson-01, revision 2)
@@ -1297,3 +1302,703 @@ Do not leave a vocabulary question blank. After one S-C-A-N, always choose the b
 Use S-C-A-N on five unfamiliar words in different sentences. Work out the word class, use the sentence, cross out options that fail, then choose. Your feedback appears after all five.
 
 Questions: `ev-l5-001`
+
+---
+
+## E2.1 Sentence and clause boundaries (e2-lesson-01, revision 3)
+
+**Status:** draft · **About 30 min** · **About 1,493 words**
+
+_Recognise complete and dependent clauses, repair fragments and run-ons, and use agreement as one check that a clause contains a complete finite verb._
+
+### 1. Is it a complete sentence?
+
+*retrieval_warmup*
+
+This lesson is about where one sentence ends and the next begins. In the grammar questions, you often choose the option that makes a complete, correct sentence. In the cloze passages, a missing word such as and, but or because can decide whether a sentence works.
+
+Warm-up. Read these two groups of words.
+
+Read: “The stall owner closed the shutters.” “When the stall owner closed the shutters.”
+
+The first one is complete. It tells you a whole message: who did what. The second one makes you wait. When he closed the shutters, what happened? The word when turns it into half a sentence, and it needs another part to finish it.
+
+Every complete sentence needs at least one part that can stand alone. Finding that part is the main skill in this lesson.
+
+To find it, look for two things. The subject is who or what the sentence is about. The verb is the action or state, such as closed, runs, is or has been. In “The stall owner closed the shutters”, the subject is the stall owner and the verb is closed.
+
+Think first: is “Because the rain stopped” a complete sentence? What is missing? Decide before you read on.
+
+Answer: no. It has a subject, the rain, and a verb, stopped. But because makes you wait for the result. A complete version is “Because the rain stopped, we walked home.”
+
+### 2. Clauses, fragments and run-ons
+
+*explicit_model*
+
+A clause is a group of words with its own subject and verb. There are two kinds.
+
+An independent clause can stand alone as a sentence. It has a subject, a verb and a complete message. “The bus arrived.” “My sister is learning to swim.”
+
+A dependent clause also has a subject and a verb, but it starts with a word that makes it wait for more. Common starting words are because, although, while, when, if, after, before, since and unless. “When the bus arrived” is dependent. It cannot stand alone.
+
+A fragment is a piece of a sentence written as if it were complete. “Although the food was cold.” “After the long journey.” “Running to the gate.” To fix a fragment, join it to the idea it belongs to, or add what is missing. “Although the food was cold, we ate every bit.”
+
+A run-on is two independent clauses pushed together with no proper join. “The rain stopped we went outside.” A very common kind uses only a comma: “The rain stopped, we went outside.” A comma alone is not strong enough to join two complete sentences.
+
+There are three correct ways to join two independent clauses. Use a full stop: “The rain stopped. We went outside.” Use a semicolon: “The rain stopped; we went outside.” Or use a comma with and, but, or, so or yet: “The rain stopped, so we went outside.”
+
+You can also turn one clause into a dependent clause: “When the rain stopped, we went outside.”
+
+If two actions share the same subject, you can often join them with and and no second subject. “Ravi finished his lunch and washed his plate.” Writing “Ravi finished his lunch, he washed his plate” is a run-on.
+
+Agreement is one more useful check. Every independent clause needs a verb that matches its subject, as you will see in E2.2. “The box of books is heavy” has a complete verb, is, that matches the box. If you cannot find a verb that matches a subject, you may not have a complete clause.
+
+Tip: a semicolon works like a full stop in these questions. If the two parts on either side could not each be a sentence, the semicolon is wrong.
+
+### 3. Fix the meaning, not just the punctuation
+
+*worked_analysis*
+
+Here is how a careful student works through three sentences. The aim is a correct sentence that also keeps the right meaning.
+
+Example: “The power went off, the fans stopped turning.”
+
+Step one: find the clauses. “The power went off” has a subject and verb and stands alone. “The fans stopped turning” also stands alone. Step two: check the join. Only a comma joins them, so this is a run-on.
+
+Step three: choose a repair that keeps the meaning. The power going off caused the fans to stop. “The power went off, so the fans stopped turning” shows cause and result clearly. “The power went off; the fans stopped turning” is also correct, but the link is less clear. “The power went off, but the fans stopped turning” is wrong, because but shows a surprise, and there is no surprise here.
+
+Example: “Because the queue was so long.”
+
+Step one: find the clauses. There is one clause, and it starts with because. Step two: it is dependent, so this is a fragment. Step three: repair it. You could add a main clause: “Because the queue was so long, we ate at another stall.” Or remove because: “The queue was so long.” Changing the full stop to a comma does not fix it on its own, because there is still no main clause.
+
+Example: which option completes the sentence? “Dina packed her bag ___ left for the airport.” The options are “and”, “, she”, “. And” and “, then she”.
+
+The two actions share one subject, Dina, so and joins them neatly. “, she” makes a run-on with a comma alone. “. And” leaves “And left for the airport” as a fragment with no subject. “, then she” is also a comma run-on, because then is not a joining word like and or so. Answer: and.
+
+Lesson: always check both halves. A repair is only correct if every part is a complete clause or is properly attached to one.
+
+### 4. Name the clauses first
+
+*guided_practice*
+
+Before you try the questions below, warm up with two short examples. Mark the subject and verb in each clause and decide whether it is independent or dependent. The answers come after both.
+
+Try this: “While my mother cooked the rice.” Complete or not? Hint: look at the first word.
+
+Try this: “Amir missed the bus, he walked to school.” Complete and correct, or not? Hint: how many independent clauses are there, and how are they joined?
+
+Answers. 1: not complete. While makes it a dependent clause. A complete version: “While my mother cooked the rice, I set the table.”
+
+2: not correct. There are two independent clauses joined only by a comma, which is a run-on. Correct versions: “Amir missed the bus, so he walked to school.” Or “Amir missed the bus. He walked to school.”
+
+Now try the two questions below. Say which rule rules out each wrong option.
+
+Questions: `eg-l1-001`, `eg-l1-002`
+
+### 5. Complete new sentences on your own
+
+*independent_application*
+
+Now work without hints. For each question, check that every part is complete first, then check the join.
+
+Step one: find every subject and verb. Step two: label each clause as independent or dependent. Step three: make sure there is at least one independent clause. Step four: check that independent clauses are joined by a full stop, a semicolon, or a comma with and, but, or, so or yet.
+
+Sometimes more than one join is grammatical. Then choose the one that keeps the meaning. So shows a result. But shows a contrast or surprise. And simply adds another idea.
+
+Try this: which is correct? A: “The test was hard, most students finished it.” B: “The test was hard, but most students finished it.” C: “The test was hard but. Most students finished it.”
+
+Answer: B. A is a comma run-on. C leaves “The test was hard but” as a broken piece. B joins two complete clauses with a comma and but, which shows the surprise that students still finished.
+
+Now try the three questions below. Some ask you to find a complete sentence, and one may ask you to choose two correct answers.
+
+Questions: `eg-l1-003`, `eg-l1-004`, `eg-l1-005`
+
+### 6. Common mistakes and how to fix them
+
+*error_classification*
+
+Dependent clause on its own: “Although we left early.” Fix: if it starts with although, because, when or a similar word, it needs a main clause. “Although we left early, we arrived late.”
+
+Comma run-on: “The shop was closed, we went home.” Fix: use a full stop, a semicolon, or a comma with so, but or and. “The shop was closed, so we went home.”
+
+Starting a fragment with and or but: “We bought the tickets. And went inside.” Fix: join the actions. “We bought the tickets and went inside.”
+
+Joining with then or however: “It was late, however we kept working.” Fix: these words do not join clauses. Use a semicolon or a full stop. “It was late; however, we kept working.”
+
+Agreement slip inside a clause: “The pile of papers need sorting, so I started.” Fix: find the real subject, the pile, and make the verb match. “The pile of papers needs sorting.”
+
+Avoid choosing an option just because it sounds smooth. Check that the join also keeps the meaning, such as so for a result and but for a surprise.
+
+### 7. One complete sentence
+
+*exit_ticket*
+
+Complete one new sentence. You will need to choose a verb that matches its subject and a correct link between two clauses. If you get it wrong, you will try a different sentence later.
+
+Questions: `eg-l1-006`
+
+---
+
+## E2.3 Time and viewpoint (e2-lesson-03, revision 2)
+
+**Status:** draft · **About 30 min** · **About 1,389 words**
+
+_Use time anchors, event order and viewpoint to select tense and aspect and maintain a coherent timeline._
+
+### 1. Put the events on a timeline
+
+*retrieval_warmup*
+
+This lesson is about choosing the right verb form for time. Tense means the form of the verb that shows when something happens: walk, walked, will walk. English also shows how we look at an action: as finished, as still going on, or as a habit.
+
+In the grammar questions and the open cloze, you often have to choose or write the verb form that fits the time. The words around the gap tell you which form is right.
+
+Warm-up. Read these two sentences.
+
+Read: “Ibu Sari cooked dinner.” “Ibu Sari was cooking dinner when the doorbell rang.”
+
+Both are about the past. The first tells you a finished event. The second shows the cooking was in the middle of happening when something shorter, the doorbell, interrupted it.
+
+So choosing a verb form is not just past, present or future. You also need to see whether the action was finished, in progress, a habit, or still connected to now.
+
+A good way to work this out is to draw a simple timeline in your head. Put now in the middle. Put each event on the line, in order.
+
+Think first: in “Every morning, my grandfather ___ the garden before breakfast”, is this one event or a habit? Which form fits? Decide before you read on.
+
+Answer: it is a habit, because of every morning. So the simple present fits: “my grandfather waters the garden”.
+
+### 2. Four checks: anchor, order, view, verify
+
+*explicit_model*
+
+Use these four checks to choose a verb form. Each check uses evidence in the sentence.
+
+Check 1, anchor. Find the time words. They anchor the sentence to a time. Look for words like yesterday, last week, every Friday, now, at the moment, since 2024, for three years, already, by the time and when.
+
+Check 2, order. If there are two events, decide which happened first. Is one before, during or after the other?
+
+Check 3, view. Decide what kind of action it is. There are four common views.
+
+A habit or general fact uses the simple present. “The shop opens at nine.” “Water boils at 100 degrees.”
+
+A finished event at a past time uses the simple past. “We visited Jakarta last year.”
+
+An action in progress uses is, are, was or were plus an -ing verb. “She is reading now.” “They were playing when it started to rain.” For a short, temporary arrangement, use the present form: “I am staying with my aunt this week.”
+
+An action from the past that is still connected to now uses has or have plus the past participle, the form after have, such as eaten, gone or finished. “I have lived here since 2020.” “She has already finished her homework.”
+
+When one past event happened before another past event, the earlier one can use had plus the past participle. “By the time we arrived, the film had started.” The film started first, then we arrived.
+
+Check 4, verify. Put the form into the sentence and read everything again. The whole timeline should make sense.
+
+Tip: since and for with a time up to now usually need has or have. “Since January” and “for two years” tell you a period that reaches the present.
+
+Remember that the verbs in a passage do not all have to be the same tense. They change when the time changes. What matters is that the timeline makes sense.
+
+### 3. Let the timeline choose the form
+
+*worked_analysis*
+
+Here is how a careful student chooses verb forms in three sentences. Watch the four checks.
+
+Example: “When the teacher walked in, the students ___ quietly.” The options are read, were reading, have read and will read.
+
+Anchor: when the teacher walked in, a moment in the past. Order: the reading was already going on when she entered. View: an action in progress at a past moment. So the form is were reading. Verify: “When the teacher walked in, the students were reading quietly.” That makes sense. Answer: were reading.
+
+Example: “By the time the ambulance arrived, a neighbour ___ the injured cyclist.” The options are helps, has helped, had helped and is helping.
+
+Anchor: by the time the ambulance arrived, a past moment. Order: the neighbour helped first, before the ambulance came. View: a past event finished before another past event. So the form is had helped. Answer: had helped.
+
+Compare this with “A neighbour was helping the cyclist when the ambulance arrived.” Now the helping was still going on at the arrival. Both sentences are correct, but they describe different timelines. The words by the time show the helping was already complete.
+
+Example: “My cousin ___ the piano for five years, and she still has lessons every week.” The options are learned, has learned, had learned and learns.
+
+Anchor: for five years. Order and view: the learning started in the past and continues now, because she still has lessons. So has learned fits. Learned would suggest she stopped. Answer: has learned.
+
+Lesson: do not choose a form by matching the nearest verb. Let the time words and the order of events decide.
+
+### 4. Name the anchor and the view
+
+*guided_practice*
+
+Warm up with two sentences before the questions below. Say the anchor, the order and the view before choosing. The answers come after both.
+
+Try this: “Right now, my brother ___ his bicycle in the garage.” Options: fixes, is fixing, fixed, had fixed. Hint: what does right now tell you?
+
+Try this: “Yesterday, Pak Joko ___ his car to the workshop.” Options: takes, has taken, took, is taking. Hint: is yesterday finished?
+
+Answers. 1: is fixing. Right now shows an action in progress at this moment.
+
+2: took. Yesterday is a finished past time, so the simple past fits. Has taken does not go with a finished time word like yesterday.
+
+Now try the two questions below. Use the whole sentence as evidence, not just one word next to the gap.
+
+Questions: `eg-l3-001`, `eg-l3-002`
+
+### 5. Work out new timelines
+
+*independent_application*
+
+Now work without labels. Watch out for three pairs that are easy to mix up.
+
+Pair 1, earlier past or interrupted past. Had finished means the action was complete before another past event. Was finishing means it was still in progress.
+
+Pair 2, habit or temporary. Walks to school means a usual routine. Is walking to school this week means a short, temporary change.
+
+Pair 3, finished period or period up to now. Lived there for ten years, with no connection to now, means that time is over. Has lived there for ten years means it is still true.
+
+Try this: “This month, because the usual road is closed, our school bus ___ a longer route.” Options: takes, is taking, took, had taken.
+
+Answer: is taking. This month and because the usual road is closed show a temporary arrangement happening now. Takes would suggest it is the normal route.
+
+Try this: “The hall was empty when we got there. Everyone ___ home.” Options: goes, has gone, had gone, is going.
+
+Answer: had gone. We got there in the past, and everyone left before that. Had gone shows the earlier past event.
+
+Now try the three questions below. Reject a form that is correct grammar on its own but does not fit the time words.
+
+Questions: `eg-l3-003`, `eg-l3-004`, `eg-l3-005`
+
+### 6. Common mistakes and how to fix them
+
+*error_classification*
+
+Anchor error: missing or misreading a time word, such as using the simple past after since. Fix: circle every time word first. Since and for with a period up to now usually need has or have.
+
+Order error: mixing up which event happened first, such as “When I arrived, the show started” when it started before you arrived. Fix: put both events on a timeline. If one was complete before another past event, use had.
+
+View error: treating a habit as an action in progress, such as “Every Sunday, we are visiting Grandma.” Fix: every Sunday shows a routine, so use the simple present, “we visit”.
+
+Finished-time mix-up: “I have seen that film last week.” Fix: last week is a finished time, so use the simple past, “I saw that film last week.”
+
+Sequence error: one verb breaks the timeline of the passage, such as a story in the past that suddenly jumps into the present. Fix: read the sentences before and after, and keep the timeline clear.
+
+Do not copy the tense of the nearest verb automatically. Redraw the timeline and choose the form that shows the right relationship.
+
+### 7. One new timeline
+
+*exit_ticket*
+
+Choose the verb form that makes one new past sequence clear. If you get it wrong, you will try a different set of events later.
+
+Questions: `eg-l3-006`
+
+---
+
+## E2.4 Noun phrases (e2-lesson-04, revision 2)
+
+**Status:** draft · **About 30 min** · **About 1,432 words**
+
+_Use articles, quantity words and countable or uncountable nouns accurately._
+
+### 1. Can you count it?
+
+*retrieval_warmup*
+
+This lesson is about the small words that come before a noun: a, an, the, some, much, many, a few and a little. They are tested often in the grammar questions and in the open cloze, where you must write the word yourself.
+
+A noun phrase is a noun with the small words that go with it, such as “a cold drink”, “the last bus” or “much homework”.
+
+Warm-up. Say these out loud: “three books” and “three homeworks”.
+
+Three books sounds right, because you can count books: one book, two books. Three homeworks sounds wrong, because in English homework is not counted in this way. You say “three pieces of homework” instead.
+
+This is the first big idea. Some nouns can be counted, and some cannot. It decides which small words you can use.
+
+The second big idea is whether the reader already knows which thing you mean. That decides between a and the.
+
+Why this matters in the test: many wrong options use a word that works with a countable noun, such as many, in front of an uncountable one, such as traffic. If you know the noun type, you can cross them out quickly.
+
+Think first: can you say “two furnitures”? What would you say instead? Decide before you read on.
+
+Answer: no. Furniture cannot be counted in English. You can say “two pieces of furniture”, or name the things, such as “two chairs”.
+
+### 2. Two questions to ask about every noun
+
+*explicit_model*
+
+Before you fill a gap in front of a noun, ask two questions.
+
+Question 1, can I count it? A countable noun can have a number in front of it and a plural form: one chair, two chairs; a child, three children.
+
+An uncountable noun cannot be counted in this way and has no plural. Common ones in the test are water, rice, money, time, traffic, advice, information, news, homework, furniture, equipment, luggage and weather.
+
+Here is which small words go with each. With a single countable noun, use a, an or the: a chair, an egg, the chair. With plural countable nouns, use many, a few, few, some or the: many chairs, a few eggs. With uncountable nouns, use much, a little, little, some or the: much water, a little rice, some advice.
+
+Some and the work with both kinds. “Some books.” “Some water.” “The books.” “The water.”
+
+A few and a little mean “a small amount, but enough”. Few and little, without a, mean “hardly any”, and they often sound negative. “A few friends came, so we had fun.” “Few friends came, so the party was quiet.”
+
+Much is common in questions and negative sentences, such as “not much time”. In positive sentences, a lot of often sounds more natural, and it works with both kinds: a lot of chairs, a lot of water.
+
+Question 2, does the reader already know which one? Use a or an when you mention something for the first time, or when it could be any one. Use the when the reader already knows which one you mean, because you mentioned it before, or because there is only one, such as the moon or the principal of our school.
+
+Choose a or an by the sound at the start of the next word, not the letter. Use an before a vowel sound: an apple, an hour, an honest man. Use a before a consonant sound: a book, a university, a one-way street.
+
+Tip: an hour takes an because the h is silent, so the word starts with an “ow” sound. A university takes a because it starts with a “you” sound.
+
+### 3. Work through some examples
+
+*worked_analysis*
+
+Here is how a careful student fills gaps in front of nouns. The two questions are used each time.
+
+Example: “My father bought ___ new fan for the living room. ___ fan is very quiet.”
+
+Step one: look at the first gap. Fan is countable and singular, and this is the first time it is mentioned. So use a. Step two: look at the second gap. Now the reader knows which fan, the one father bought. So use The. Answer: a, The.
+
+Example: “We didn’t have ___ time, so we took a taxi.”
+
+Step one: can I count time? Not in this meaning. Time is uncountable here. Step two: the sentence is negative, didn’t have. So much fits. Many would need a plural countable noun. Answer: much.
+
+Example: “The guide gave us ___ useful advice about the hike.” The options are a, an, many and some.
+
+Advice is uncountable, so a and an are out, even though useful starts with a vowel letter. Many needs a plural countable noun, so it is out too. Some works with uncountable nouns. Answer: some.
+
+Notice the trap. A student who only looked at useful might choose an, because u is a vowel letter. But useful starts with a “you” sound, and in any case advice cannot take a or an.
+
+Example: “There were ___ empty seats on the bus, so we could all sit down.” The options are a little, a few, much and an.
+
+Seats are countable and plural, because of were and the -s. So a little and much are out. An needs a single noun. A few means a small number but enough, which fits “we could all sit down”. Answer: a few.
+
+Lesson: the clue can come after the gap. Here, were and seats told you the noun was plural and countable.
+
+### 4. Say what the noun is first
+
+*guided_practice*
+
+Warm up with two gaps before the questions below. For each noun, say whether it can be counted and whether the reader already knows it. The answers come after both.
+
+Try this: “Can you lend me ___ money for the bus?” Options: a, many, some, few. Hint: can you count money in this way?
+
+Try this: “I saw ___ eagle above the river this morning.” Options: a, an, the, much. Hint: listen to the first sound of eagle, and think about whether the reader knows which eagle.
+
+Answers. 1: some. Money is uncountable, so a, many and few are out. Some works with uncountable nouns.
+
+2: an. Eagle starts with a vowel sound, and this is the first time it is mentioned.
+
+Now try the two questions below. Decide what kind of noun it is before you look at the options.
+
+Questions: `eg-l4-001`, `eg-l4-002`
+
+### 5. Choose without the label
+
+*independent_application*
+
+Now work without hints. Read the whole sentence first, because the clue about the noun often comes after the gap.
+
+Step one: find the noun the gap belongs to. It may be a few words after the gap, with an adjective in between. Step two: ask whether it can be counted, and whether it is singular or plural. Step three: ask whether the reader already knows which one. Step four: read the sentence again with your choice in it.
+
+Try this: “There is ___ traffic on the highway today, so we should leave early.” Options: many, a lot of, a few, an.
+
+Answer: a lot of. Traffic is uncountable, so many, a few and an are out. A lot of works with uncountable nouns and fits a positive sentence.
+
+Try this: “___ moon looked huge and orange last night.” Options: A, An, The, Some.
+
+Answer: The. There is only one moon, so the reader already knows which one.
+
+Now try the three questions below. One of them has a negative sentence, so think about which quantity words fit after not.
+
+Questions: `eg-l4-003`, `eg-l4-004`, `eg-l4-005`
+
+### 6. Common mistakes and how to fix them
+
+*error_classification*
+
+Count error: treating an uncountable noun as countable, such as “many informations” or “an advice”. Fix: learn the common uncountable nouns. Write “a lot of information” and “some advice”.
+
+First-mention error: using the for something new, or a for something the reader already knows. “I bought the shirt yesterday. A shirt is blue.” Fix: use a for the first mention, then the.
+
+Sound error: choosing a or an by the letter, such as “an university” or “a hour”. Fix: say the word aloud in your head and listen to the first sound.
+
+Quantity mix-up: using much with plural nouns, or many with uncountable ones, such as “much students”. Fix: many for things you can count, much for things you cannot.
+
+Missed clue: not reading past the gap, so missing that the noun was plural. Fix: always read to the end of the noun phrase before choosing.
+
+Do not choose a word just because it sounds familiar with the adjective. Check the noun itself, which may come after one or two describing words.
+
+### 7. Try a new text
+
+*exit_ticket*
+
+Complete one new short text with three gaps. For each noun, decide whether it can be counted and whether the reader already knows it. If you need a hint or get it wrong, you will try a new text with different nouns.
+
+Questions: `eg-l4-006`
+
+---
+
+## E2.5 Prepositions and patterns (e2-lesson-05, revision 2)
+
+**Status:** draft · **About 30 min** · **About 1,294 words**
+
+_Learn common word patterns as whole phrases, and choose the preposition or verb form each one needs._
+
+### 1. Words that travel together
+
+*retrieval_warmup*
+
+Some English words almost always bring a particular small word with them. We say “listen to music”, not “listen music”. We say “interested in art”, not “interested on art”. These small words, such as in, on, at, to, for, of and with, are called prepositions.
+
+This lesson also covers the verb form that follows some words. After enjoy, we use an -ing verb: “enjoy swimming”. After want, we use to: “want to swim”.
+
+Warm-up. Which sounds right? “She arrived to the station” or “She arrived at the station”?
+
+Answer: arrived at. English uses arrive at for a place such as a station, and arrive in for a city or country. Arrive to is a common mistake.
+
+Why do students find these hard? Because a rule rarely explains them, and other languages use different patterns. In Bahasa Indonesia, tergantung pada might suggest depend to or depend at, but English uses depend on. Translating word by word often gives the wrong preposition.
+
+So the best approach is to learn these as whole phrases, like one long word: depend on, afraid of, good at, look forward to.
+
+Why this matters in the test: prepositions and verb patterns are some of the most common gaps in the open cloze, because there is only one correct word. They also appear in grammar multiple-choice questions.
+
+Think first: which word fits “My little brother is afraid ___ the dark”? Decide before you read on.
+
+Answer: of. The pattern is afraid of.
+
+### 2. Three patterns to look for
+
+*explicit_model*
+
+Most gaps in this area follow one of three patterns. Learn the common examples of each.
+
+Pattern 1, verb plus preposition. Some verbs need a particular preposition before the next noun. Listen to, wait for, belong to, rely on, depend on, agree with, apologise for, laugh at, look after, pay for, complain about.
+
+Pattern 2, adjective plus preposition. Some describing words need a particular preposition. Good at, bad at, afraid of, proud of, tired of, full of, interested in, keen on, famous for, responsible for, similar to, different from, angry with a person, angry about a thing.
+
+Pattern 3, verb plus -ing or verb plus to. Some verbs are followed by an -ing verb: enjoy, finish, avoid, suggest, mind, keep, practise and consider. “She finished writing.” “He suggested leaving early.”
+
+Other verbs are followed by to and the base verb: want, decide, hope, plan, agree, refuse, promise, manage and offer. “They decided to stay.” “I hope to win.”
+
+There is one more rule that helps a lot. After a preposition, a verb takes the -ing form. “Good at drawing.” “Thank you for helping.” “Instead of waiting.”
+
+This rule includes to when it is a preposition, as in look forward to and used to meaning familiar with. “I look forward to seeing you.” “She is used to waking up early.”
+
+Tip: to test whether to is a preposition, try putting a noun after it. You can say “I look forward to the holiday”, so to is a preposition there, and a verb after it takes -ing.
+
+Some words change meaning with a different preposition. “Look at the board” means direct your eyes. “Look after your sister” means take care of her. “Look for your keys” means try to find them.
+
+### 3. Work through some examples
+
+*worked_analysis*
+
+Here is how a careful student fills gaps with prepositions and verb forms. Each time, find the word that controls the gap first.
+
+Example: “Siti is very proud ___ her grandmother’s cooking.”
+
+Step one: find the word that controls the gap. It is the adjective proud. Step two: recall the whole phrase, proud of. Step three: check the sentence. “Siti is very proud of her grandmother’s cooking.” Answer: of.
+
+Example: “The twins are interested in ___ a robotics club.” The options are join, to join, joining and joined.
+
+Step one: the word just before the gap is in, a preposition. It belongs to the phrase interested in. Step two: after a preposition, a verb takes -ing. Answer: joining. Writing interested in join or interested to join is a common mistake.
+
+Example: “Our class has finished ___ the mural, so we can start the next project.” The options are paint, to paint, painting and painted.
+
+Step one: the controlling word is finished. Step two: finish is followed by an -ing verb. Step three: “finished painting the mural” makes sense. Answer: painting.
+
+Example: “My cousin promised ___ me with my maths homework.” The options are helping, to help, help and helped.
+
+The controlling word is promised. Promise is followed by to and the base verb. Answer: to help.
+
+Lesson: the gap is usually controlled by the word just before it, but sometimes a word or two earlier. Find it, then say the whole pattern in your head.
+
+### 4. Find the word that controls the gap
+
+*guided_practice*
+
+Warm up with two gaps before the questions below. Find the controlling word, then recall the whole phrase. The answers come after both.
+
+Try this: “You can rely ___ Arif. He always keeps his promises.” Hint: which preposition goes with rely?
+
+Try this: “The hawker centre is famous ___ its chicken rice.” Hint: which preposition goes with famous when you give the reason?
+
+Answers. 1: on. The pattern is rely on.
+
+2: for. The pattern is famous for, followed by the thing it is known for.
+
+Now try the two questions below. Look at the word just before the gap and ask which word usually follows it.
+
+Questions: `eg-l5-001`, `eg-l5-002`
+
+### 5. Check the verb form too
+
+*independent_application*
+
+Now some gaps test the preposition and some test the verb form. Use this routine for every gap.
+
+Step one: find the controlling word. Step two: decide what it needs. A preposition? An -ing verb? To and the base verb? Step three: if the controlling word is a preposition, remember that a verb after it takes -ing. Step four: read the sentence again with your choice.
+
+Try this: “Please avoid ___ your phone while crossing the road.” Options: use, to use, using, used.
+
+Answer: using. Avoid is followed by an -ing verb.
+
+Try this: “After the long meeting, everyone was tired ___ listening.” Options: of, with, from, at.
+
+Answer: of. The pattern is tired of, meaning bored or fed up with something. It is followed by the -ing verb listening.
+
+Try this: “Ibu Wati apologised to the customers ___ the long wait.” Options: for, of, about, with.
+
+Answer: for. You apologise to a person for a thing. Notice that one verb can use two prepositions: to for the person and for for the reason.
+
+Now try the three questions below. Some test the small word, and some test the form of the verb after it.
+
+Questions: `eg-l5-003`, `eg-l5-004`, `eg-l5-005`
+
+### 6. Common mistakes and how to fix them
+
+*error_classification*
+
+Pattern error: not knowing the pair, such as “discuss about the plan” instead of “discuss the plan”. Fix: learn the whole phrase with one example sentence. Note that discuss needs no preposition.
+
+Translation error: copying the pattern from another language, such as “depend to” or “married with”. Fix: learn the English pattern as a whole, depend on and married to.
+
+Form error: using the right pair but the wrong verb form after it, such as “good at draw” or “look forward to see”. Fix: after a preposition, always use -ing.
+
+Verb pattern mix-up: using to after an -ing verb, or -ing after a to verb, such as “enjoy to read” or “decide going”. Fix: learn the two groups of verbs in section 2.
+
+Extra preposition: adding one where none is needed, such as “enter into the room” or “reach to the top”. Fix: some verbs take the noun directly. Enter the room, reach the top.
+
+Avoid guessing by sound alone. Write each new phrase in your notebook as a complete example, not only the small word.
+
+### 7. Try a new text
+
+*exit_ticket*
+
+Complete one new short text with three gaps. For each gap, find the controlling word and recall the whole phrase. If you need a hint or get it wrong, you will try a new text with different patterns.
+
+Questions: `eg-l5-006`
+
+---
+
+## E2.6 Logical connections (e2-lesson-06, revision 2)
+
+**Status:** draft · **About 30 min** · **About 1,455 words**
+
+_Choose linking words that show contrast, cause, condition, addition and sequence, and that keep the meaning clear across sentences._
+
+### 1. What is the link?
+
+*retrieval_warmup*
+
+Linking words join ideas and show how they are connected. Words such as but, because, so, although, if, unless and however are all linking words. Choosing the right one is tested in the grammar questions and in both cloze passages.
+
+Warm-up. Read these two ideas: “It was raining. We played football.”
+
+We can join them in different ways, and each way changes the meaning. “It was raining, so we played football” sounds strange. It says the rain was the reason for playing. “It was raining, but we played football” makes sense. It shows a surprise: rain usually stops a game, but it did not.
+
+So before you choose a linking word, ask one question: what does the second idea do to the first? Does it give a surprise, a reason, a result, a condition, an extra point or the next step?
+
+Why this matters in the test: the wrong options are often real linking words that are correct grammar. Only one shows the right link in meaning. If you name the link first, the wrong options become easy to spot.
+
+Think first: “The museum was free, ___ very few people visited.” Is the link a surprise or a result? Decide before you read on.
+
+Answer: a surprise. You would expect a free museum to be busy, but it was not. So a contrast word such as but or yet fits.
+
+### 2. Five common links
+
+*explicit_model*
+
+Most linking words show one of five kinds of link. Learn the common words for each.
+
+Link 1, contrast. It shows a surprise or a difference. But, yet, although, though, even though, however, even so, despite, in spite of, while and whereas. “Although the food was cheap, it was delicious.”
+
+Link 2, cause and result. It shows why something happened, or what happened because of it. Cause: because, since, as, because of, due to. Result: so, therefore, as a result, so that for a purpose. “The road was flooded, so the bus was late.”
+
+Link 3, condition. It shows what must be true for something to happen. If, unless, as long as, provided that. Unless means “if not”. “We will swim unless it rains” means we will swim if it does not rain.
+
+Link 4, addition. It adds another point in the same direction. And, also, too, as well as, in addition, moreover, besides. “The hotel was clean. In addition, the staff were friendly.”
+
+Link 5, sequence. It shows order in time. First, then, next, after that, before, after, finally, meanwhile. “First, wash the rice. Then, add the water.”
+
+Now the grammar. Some linking words join two clauses inside one sentence: and, but, so, because, although, if, unless and when. “I stayed at home because I was ill.”
+
+Other linking words usually start a new sentence and are followed by a comma: however, therefore, in addition, as a result, even so, for example. “I was ill. Therefore, I stayed at home.” You cannot join two clauses with a comma and however alone.
+
+Despite and because of are followed by a noun or an -ing form, not by a full clause. “Despite the rain, we went.” “Because of the traffic, we were late.”
+
+Joining words also link extra details to a noun. Use who for people, which for things, where for places and whose for belonging. “The girl who won the race is my cousin.” “The stall where we ate sells laksa.”
+
+Tip: so and because point in opposite directions. Cause, so result. Result, because cause. If you swap them, the sentence says the wrong thing.
+
+### 3. Test the meaning, then the grammar
+
+*worked_analysis*
+
+Here is how a careful student chooses linking words in three examples. Meaning first, grammar second.
+
+Example: “The hotel was close to the beach. ___, it was very expensive.” The options are Therefore, However, For example and Also.
+
+Step one: name the link. Being close to the beach is good. Being expensive is bad. That is a difference, so the link is contrast. Step two: choose a contrast word. However is the only contrast option. Step three: check the grammar. It starts a new sentence and is followed by a comma, which is correct for however. Answer: However.
+
+Example: “Dian studied every evening ___ she wanted to win the scholarship.” The options are so, because, although and unless.
+
+Step one: name the link. Wanting the scholarship is the reason she studied. So the link is cause. Step two: because gives a reason. So would mean studying caused her to want the scholarship, which is the wrong direction. Although shows a surprise, and unless a condition. Answer: because.
+
+Example: “The market is busy in the morning. ___, it is quiet after lunch.”
+
+The two ideas are different: busy in the morning, quiet after lunch. So the link is contrast. If the options were In contrast, As a result, In addition and Finally, the answer is In contrast. As a result would say that the busy morning causes the quiet afternoon, which the sentence does not claim.
+
+Lesson: several options can be real linking words that fit the grammar. Only one fits the meaning, so always name the link first.
+
+Example: “The man ___ fixed our roof left his ladder behind.” The options are which, who, where and whose.
+
+The gap links a detail to a person, the man. So who fits. Which is for things, where for places, and whose shows belonging. Answer: who.
+
+### 4. Name the link first
+
+*guided_practice*
+
+Warm up with two gaps before the questions below. Say the link in a word or two, such as surprise, reason, condition, extra point or order, before you choose. The answers come after both.
+
+Try this: “You will miss the ferry ___ you leave now.” Options: because, unless, although, so. Hint: what must happen for you to catch the ferry?
+
+Try this: “The sky turned dark, ___ we hurried home.” Options: although, because, so, unless. Hint: which idea is the cause and which is the result?
+
+Answers. 1: unless. It means “if you do not leave now, you will miss the ferry”. That is a condition.
+
+2: so. The dark sky is the cause, and hurrying home is the result. So points from cause to result.
+
+Now try the two questions below. Name the link before you look at the options.
+
+Questions: `eg-l5-101`, `eg-l5-102`
+
+### 5. Choose without the label
+
+*independent_application*
+
+Now work without naming the link for you. Read both ideas, or both sentences, before choosing.
+
+Step one: read the whole sentence, or both sentences if the gap starts the second one. Step two: ask what the second idea does to the first. Step three: cross out options that show the wrong link. Step four: check the grammar. Does the word join two clauses, or start a new sentence with a comma?
+
+If two options seem possible, read the full text again and ask which one keeps the writer’s meaning.
+
+Try this: “Hasan practised the song every day. ___, he forgot the words on stage.” Options: As a result, Even so, In addition, Because.
+
+Answer: Even so. Practising every day should help, but he still forgot the words. That is a surprise, so a contrast link fits. As a result would mean practising caused him to forget. Because, followed by a comma, does not make a correct sentence here.
+
+Now try the three questions below. One links a detail to a person, so think about who, which and where.
+
+Questions: `eg-l5-103`, `eg-l5-104`, `eg-l5-105`
+
+### 6. Common mistakes and how to fix them
+
+*error_classification*
+
+Meaning error: choosing a word that shows the wrong link, such as a result where the text shows a surprise. Fix: name the link in a word or two before looking at the options.
+
+Direction error: choosing the right kind of link but reversing it, such as “I was hungry because I ate” instead of “I was hungry, so I ate”. Fix: find which idea is the cause, then check the arrow of your linking word.
+
+Grammar error: the meaning is right, but the word does not fit the sentence, such as “It was late, however we stayed.” Fix: however, therefore and in addition start a new sentence or follow a semicolon, and take a comma after them.
+
+Despite with a clause: “Despite it was raining, we went out.” Fix: use a noun or an -ing form after despite. “Despite the rain” or “Despite it raining.” Or use although: “Although it was raining, we went out.”
+
+Reading error: looking only at the words next to the gap and missing the idea in the next sentence. Fix: read both ideas in full before choosing.
+
+Do not pick a linking word because it sounds formal or impressive. The right one shows the real link between the ideas.
+
+### 7. Try a new text
+
+*exit_ticket*
+
+Complete one new short text with two linked gaps. Name each link before you choose. If you need a hint or get it wrong, you will try a new text with different events, so you practise the skill and not the answer.
+
+Questions: `eg-l5-106`
