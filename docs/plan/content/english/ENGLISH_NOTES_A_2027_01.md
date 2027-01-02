@@ -9,7 +9,7 @@ How it looks in the app: a line that starts with a short label and a colon (Step
 ---
 | Lesson | Title | Old words | New words |
 |---|---|---|---|
-| E0.1 | Know the paper | 177 | 1,956 |
+| E0.1 | Know the paper | 177 | 1,944 |
 | E0.2 | Baseline objective check | 121 | 1,520 |
 | E0.3 | Diagnose the mistake | 273 | 1,400 |
 | E1.1 | Meaning from local context | 279 | 1,416 |
@@ -23,11 +23,15 @@ How it looks in the app: a line that starts with a short label and a colon (Step
 | E2.4 | Noun phrases | 289 | 1,432 |
 | E2.5 | Prepositions and patterns | 253 | 1,294 |
 | E2.6 | Logical connections | 415 | 1,455 |
+| E3.1 | Read the whole story first | 365 | 1,445 |
+| E3.2 | Apply the grammar filter | 424 | 1,406 |
+| E3.3 | Apply the meaning filter | 285 | 1,338 |
+| E3.4 | Solve globally | 384 | 1,427 |
 
 
 ## E0.1 Know the paper (e0-lesson-01, revision 2)
 
-**Status:** draft · **About 30 min** · **About 1,956 words**
+**Status:** draft · **About 30 min** · **About 1,944 words**
 
 _Identify the purpose, format and timing of every reported test part without treating provisional counts as official facts._
 
@@ -45,7 +49,7 @@ Warm-up. Sort these three statements into official, reported or uncertain.
 
 Read: “There is a composition in the English paper.” “My friend’s brother said there are exactly 25 vocabulary questions.” “The reading passages are always about animals.”
 
-Answer: the first is reported. The candidate described a composition, and it fits the applicant guide. The second is uncertain. It is one person remembering a number, second-hand. The third is uncertain too. Nobody can promise what topic the passages will be about.
+Answer: the first is reported. The candidate described a composition. The second is uncertain. It is one person remembering a number, second-hand. The third is uncertain too. Nobody can promise what topic the passages will be about.
 
 Why does this matter? If you build your study plan on a number that turns out to be wrong, you may run out of time or practise the wrong thing. If you build it on the type of task, you are ready whatever the exact numbers are.
 
@@ -91,9 +95,9 @@ Step one: read the whole sentence, not just the words beside the gap. Step two: 
 
 Lesson: in vocabulary questions, the sentence gives you evidence. Use it to cross out options, not just to pick the word you like best.
 
-Example: banked cloze. A passage about a school fun fair has six gaps, and the bank has nine words. One gap says “The stalls opened at ten and ___ by noon most of the food was sold.” The bank includes because, although and and.
+Example: banked cloze. A passage about a school sports day has six gaps, and the bank has nine words. One gap says “The races started at eight, ___ by noon every medal had been won.” The bank includes because, although and and.
 
-The grammar and the meaning both point to and, which joins two events in order. Because and although do not fit the meaning. Lesson: in a banked cloze, every gap competes for the same bank. Three words will be left over, so do not expect every word to fit somewhere.
+The meaning points to and, which joins two events in order. Because and although do not fit the meaning. Lesson: in a banked cloze, every gap competes for the same bank. Three words will be left over, so do not expect every word to fit somewhere.
 
 Example: open cloze. “My grandmother has lived in Bandung ___ she was a young girl.” There is no bank, so you must produce the word.
 
@@ -2002,3 +2006,527 @@ Do not pick a linking word because it sounds formal or impressive. The right one
 Complete one new short text with two linked gaps. Name each link before you choose. If you need a hint or get it wrong, you will try a new text with different events, so you practise the skill and not the answer.
 
 Questions: `eg-l5-106`
+
+---
+
+## E3.1 Read the whole story first (e3-lesson-01, revision 2)
+
+**Status:** draft · **About 30 min** · **About 1,445 words**
+
+_Build a quick story map before filling any gap, then test each word against grammar, meaning and the passage as a whole._
+
+### 1. Know the story before you fill it
+
+*retrieval_warmup*
+
+This lesson starts the banked cloze part. A banked cloze is a short story with words taken out. Above it is a word bank, a box of words to choose from. The bank has more words than gaps, so some words are left over.
+
+The most common mistake is to start at gap 1 and fill each gap one by one, looking only at its sentence. But a cloze passage is one connected story. A word that fits one sentence can still be wrong for the story.
+
+Warm-up. Read this tiny story and fill the gap in your head.
+
+Read: “Lina walked into the kitchen. Everything was ___. Someone had left the tap running all night, and water covered the floor.”
+
+If you read only the first two sentences, you might think of tidy, quiet or dark. All of them fit the grammar. But the last sentence tells you there was water all over the floor. So the gap needs a word like wet or flooded.
+
+That is why you read the whole story first. The clue for a gap is often in a later sentence.
+
+Why this matters in the test: the wrong words in the bank are chosen to fit the topic. If you do not know the whole story, they are very tempting.
+
+Think first: after reading a whole cloze story once, what four things should you be able to say about it? Decide before you read on.
+
+Answer: who is in it, where it happens, what the problem is, and how it ends. If you can say these, you are ready to start filling gaps.
+
+### 2. Three filters for every gap
+
+*explicit_model*
+
+Use three filters for every gap. A filter removes words that cannot be right, until only the best one is left.
+
+Filter 1, the whole story. Before you fill any gap, read the passage once from start to end without stopping. Make a quick story map in your head: the setting, who is in it, the order of events, the problem and how it ends. Notice the mood too. Does it start worried and end happy?
+
+Filter 2, grammar. For each gap, decide what kind of word it needs: a noun, a verb, an adjective or an adverb. Check the form too: past or present, one or many. You will practise this filter in E3.2.
+
+Filter 3, meaning. Put the word into the sentence, then read the sentence before and the sentence after it. The word must make sense in the story, not just in its own sentence. You will practise this filter in E3.3.
+
+Each word in the bank is used once at most. If a word fits two gaps, decide which gap needs it more, then find another word for the other.
+
+Do not grab the first word that seems to fit. The bank has extra words on purpose, and several are chosen to fit the topic but not the exact gap.
+
+Tip: write the story map in your head in one line. For example: “Market, morning; Ravi and his mother; lost wallet; found by a stall owner; worry, then thanks.”
+
+### 3. Map the story before you open the bank
+
+*worked_analysis*
+
+Here is a short passage with three gaps. Watch how a careful student uses the story map.
+
+Read: “On the morning of the school fun fair, the sky was (1) ___. There was not a single cloud, and the sun was already warm. By ten o’clock, the field was full of families. Then, just as the games began, dark clouds rolled in. Everyone (2) ___ the stalls under the covered walkway. When the sun came out again, the children cheered, and the fair (3) ___ until evening.”
+
+The bank has these words: clear, cloudy, moved, moving, continued, angry, quickly.
+
+Step one: make the story map. Setting: a school field on fun fair day. Events: sunny start, busy by ten, clouds and rain, stalls moved, sun returns, fair goes on. Mood: calm, then worried, then happy.
+
+Step two: gap 1. The grammar filter says after was we need an adjective, so clear, cloudy or angry. The meaning filter uses the next sentence: not a single cloud. So the sky was clear. Cloudy is a trap. It is true later in the story, when dark clouds roll in, but not at the start. Answer: clear.
+
+Step three: gap 2. After Everyone, we need a verb in the past, because the story is in the past. Moved fits. Moving is the wrong form. Answer: moved.
+
+Step four: gap 3. After the fair, we need a verb in the past. The children cheered when the sun came back, so the fair went on. Answer: continued.
+
+Three words are left over: cloudy, angry and quickly. That is normal.
+
+Lesson: cloudy was the trap because it belonged to the story, just at a different time. Only the story map shows you that.
+
+### 4. Make a note beside each gap
+
+*guided_practice*
+
+In this practice, make a short note for each gap before you choose. It takes a few seconds and stops most mistakes.
+
+Step one: write the word class the gap needs, such as N for noun, V for verb, Adj or Adv.
+
+Step two: write one clue from the story, such as “next sentence: a few teachers” or “mood: happy now”.
+
+Step three: link gaps that depend on each other. If gap 2 is about the problem and gap 6 is about the solution, their words must fit together.
+
+Start with the gaps you are surest of. They use up words from the bank, so the harder gaps have fewer choices left.
+
+Try this: a story says, “The puppy looked so ___ that Ana decided to take it home. It was shaking and had not eaten for days.” The bank has lonely, lively, hungry and heavy. Which two words fit the grammar, and which one fits the story best?
+
+Answer: all four are adjectives, so the grammar filter keeps them all. The meaning filter uses the next sentence: shaking and had not eaten. Lively is the opposite, and heavy does not fit. Lonely is possible, but hungry matches “had not eaten for days” most directly. Answer: hungry.
+
+If you are stuck on a gap, leave it and come back. When fewer words are left, the choice is often easier.
+
+### 5. Complete a whole passage
+
+*independent_application*
+
+In the test, you will complete a whole passage at once. Use the same order every time.
+
+Step one: read the whole passage once without filling anything. Say the story map in one line.
+
+Step two: go through the gaps and fill the ones you are sure of.
+
+Step three: for the harder gaps, use the grammar filter and then the meaning filter on the words that are left.
+
+Step four: read the completed story from beginning to end. Check that it makes sense as a story, not just sentence by sentence.
+
+Step five: check that you have not used any word twice.
+
+Try this: a student finishes a passage and reads it back. The story says a girl was nervous before a race, she won, and she felt disappointed at the end. What should she check?
+
+Answer: the ending. Winning a race and then feeling disappointed does not match, unless the story gives a reason. She has probably put a word in the wrong gap. Perhaps relieved or proud belongs at the end, and disappointed belongs somewhere else, or nowhere.
+
+Remember: some words in the bank are meant to be left over. Do not force every word into a gap.
+
+### 6. Common mistakes and how to fix them
+
+*error_classification*
+
+Missed clue: the answer depended on a later sentence, but the student only read the sentence with the gap. Fix: read the whole story first, and always read the sentence after the gap.
+
+Topic trap: choosing a word that belongs to the topic but not to this moment, such as cloudy when the sky was still clear. Fix: use the story map to check the time and order of events.
+
+Tone mismatch: the word has the right meaning but the wrong feeling or strength, such as cheerful in a worried part of the story. Fix: check the mood at that point in the story.
+
+Unknown meaning: the student did not know a word in the bank, or a close alternative. Fix: use the grammar filter to cross out words first, then the S-C-A-N steps from E1.6.
+
+Using a word twice: filling two gaps with the same word. Fix: cross each word off the bank as you use it.
+
+Do not check only each sentence on its own at the end. Read the whole story again to make sure it flows.
+
+### 7. A story with eight gaps
+
+*exit_ticket*
+
+Complete one new story. Read it all first and make a story map before you fill any gap. Feedback appears only after every gap has an answer, so that no early result gives away a later choice.
+
+Questions: `eb-l1-001`
+
+---
+
+## E3.2 Apply the grammar filter (e3-lesson-02, revision 2)
+
+**Status:** draft · **About 30 min** · **About 1,406 words**
+
+_Use the words around a gap to work out what kind of word and what form it needs, before you look at the meaning._
+
+### 1. What kind of word goes here?
+
+*retrieval_warmup*
+
+In E3.1 you learned to read the whole story first. This lesson is about the second filter, grammar. Before you think about meaning, use the words around the gap to decide what kind of word fits.
+
+Warm-up. Read this sentence: “The hungry children ___ their noodles in five minutes.”
+
+Before you think of any word, ask what is missing. The sentence has a subject, the hungry children, but no verb. So the gap needs a verb. The sentence is about something that happened, so it should be in the past, such as finished or ate.
+
+That took a few seconds. But if the bank has twelve words, and only four are verbs, you have already crossed out eight.
+
+This is called the grammar filter. It does not always give you the answer, but it quickly removes words that cannot fit.
+
+Why this matters in the test: the word bank mixes nouns, verbs, adjectives and adverbs, and often includes several words from the same family, such as decide, decision and decisive. The grammar filter is the fastest way to deal with them.
+
+Think first: in “She smiled ___ at the baby”, what kind of word fits? Decide before you read on.
+
+Answer: an adverb. “She smiled at the baby” is already complete. The gap adds how she smiled, so a word like warmly or gently fits.
+
+### 2. Three questions at every gap
+
+*explicit_model*
+
+At every gap, ask three questions. Together they tell you the word class and the form.
+
+Question 1, what comes before the gap? After a, an, the, my, her or their, expect a noun, or an adjective followed by a noun. After was, is, seemed, felt or looked, expect an adjective. After to, a verb usually takes its base form, such as to run or to open. After will, can, must or should, use the base form too.
+
+Question 2, what comes after the gap? If a noun comes straight after, the gap may be an adjective describing it, as in “a ___ morning”. If the sentence has a subject but no verb, the gap is the verb. If the sentence is already complete without the gap, it is probably an adverb that adds how, when or where.
+
+Question 3, what form fits? Check the time: past or present. Check the number: one or many, as in “the boy runs” and “the boys run”. Check the ending: -ing, -ed, -s or none.
+
+Word families are the biggest trap. Words from the same family look similar but do different jobs. Decide is a verb, decision a noun, decisive an adjective and decisively an adverb. The grammar filter tells you which member you need.
+
+Here is a quick guide to common endings. Nouns often end in -tion, -ment, -ness or -ity. Adjectives often end in -ful, -ous, -ive, -able or -y. Adverbs often end in -ly. But check the sentence too, because friendly and lonely end in -ly and are adjectives.
+
+Tip: cover the word bank with your hand, decide the word class, then uncover it. This stops a tempting word from pulling you in the wrong direction.
+
+### 3. Cross out words that cannot fit
+
+*worked_analysis*
+
+Here is how a careful student uses the grammar filter on a short passage.
+
+Read: “Every Saturday, Bayu helps at his uncle’s noodle stall. He (1) ___ the tables before the first customers arrive. The stall is always (2) ___ at lunchtime, so Bayu works (3) ___ to keep up. His uncle says Bayu’s (4) ___ has made the stall more popular.”
+
+The bank has these words: wipes, wiping, busy, business, quick, quickly, cheer, cheerfulness.
+
+Step one: gap 1. He is the subject, and there is no verb yet. So the gap needs a verb. The story is about every Saturday, a habit, so use the present with -s for he. Wipes fits. Wiping has the wrong form, because “He wiping” is not a sentence. Answer: wipes.
+
+Step two: gap 2. After is always, expect an adjective. Busy is an adjective. Business is a noun, and “the stall is always business” makes no sense. Answer: busy.
+
+Step three: gap 3. “Bayu works to keep up” is already complete. The gap tells how he works, so it needs an adverb. Quickly is an adverb. Quick is an adjective. Answer: quickly.
+
+Step four: gap 4. After Bayu’s, a possessive, expect a noun. It is also the subject of has made. Cheerfulness is a noun. Cheer can be a noun too, but “Bayu’s cheer” usually means a shout of support, which does not make the stall popular. So meaning decides here. Answer: cheerfulness.
+
+Four words are left: wiping, business, quick and cheer. Each is a family member of a word that was used.
+
+Lesson: the grammar filter removed most wrong options in a few seconds. When two words of the right class were left, meaning made the last choice. That is the next lesson.
+
+### 4. Say the word class first
+
+*guided_practice*
+
+Before you try the questions below, practise with three single gaps. Say the word class before you choose. The answers come after all three.
+
+Try this: “The ___ of the new library took two years.” Options: build, building, built, builds. Hint: look at the and of.
+
+Try this: “The water in the pool felt ___.” Options: warm, warmly, warmth, warms. Hint: which kind of word comes after felt?
+
+Try this: “My sister wants to ___ a doctor.” Options: become, becoming, became, becomes. Hint: what form follows to?
+
+Answers. 1: building. The and of frame a noun. Building is the noun here, meaning the process of building.
+
+2: warm. After felt, a linking verb, use an adjective. Warmly is an adverb and warmth is a noun.
+
+3: become. After to, a verb takes its base form.
+
+Now try the two short texts below. At each gap, say noun, verb, adjective or adverb, then cross out the words in the bank that cannot fit.
+
+Questions: `eb-l2-001`, `eb-l2-002`
+
+### 5. Use the check on longer texts
+
+*independent_application*
+
+In longer texts, the bank often has two or three words from the same family. Use all three questions, and check the form carefully.
+
+Step one: read the whole text first, as in E3.1. Step two: at each gap, ask what comes before, what comes after, and what form fits. Step three: write the word class beside the gap. Step four: choose from the words of that class. Step five: read each sentence again with your choice in it.
+
+Try this: “The hikers were (1) ___ after the long walk, but the view from the top was (2) ___.” The bank has tired, tiredly, tiredness, amaze, amazing, amazed.
+
+Answer: gap 1 follows were, so it needs an adjective: tired. Gap 2 follows was and describes the view: amazing. Amazed describes how a person feels, not the view. This is a common pair: the view is amazing, and the hikers are amazed.
+
+Remember the -ed and -ing pair. Words ending in -ed usually describe how a person feels: bored, excited, tired. Words ending in -ing usually describe the thing that causes the feeling: boring, exciting, tiring.
+
+Now try the three texts below. These banks have words from the same family, so check the form as well as the class. Read your answers back in the sentence before you submit.
+
+Questions: `eb-l2-003`, `eb-l2-004`, `eb-l2-005`
+
+### 6. Common mistakes and how to fix them
+
+*error_classification*
+
+Word class error: choosing a noun where the gap needed a verb, such as “He decision to leave.” Fix: check whether the sentence already has a verb. If it does not, the gap is probably the verb.
+
+Form error: choosing the right family but the wrong form, such as “She has decide” instead of decided, or “The film was excited” instead of exciting. Fix: check the time, the number and the ending.
+
+Reading error: looking only at the word before the gap and missing the word after it. Fix: read at least to the end of the phrase. “A ___ idea” needs an adjective because idea comes after it.
+
+Ending trap: choosing a word because of its ending without checking the sentence, such as treating lovely as an adverb. Fix: test the word in the sentence.
+
+Meaning error: the word fits the grammar but not the story. This is not a grammar mistake. Note it, and use the meaning filter from E3.3.
+
+Do not skip the grammar filter because a word looks right. It takes a few seconds and stops many mistakes.
+
+### 7. Try a new story
+
+*exit_ticket*
+
+Complete one new story with eight gaps. At each gap, decide the word class and the form before you choose. You will see your feedback only after you answer every gap. If you need more practice, you will get a new story.
+
+Questions: `eb-l2-006`
+
+---
+
+## E3.3 Apply the meaning filter (e3-lesson-03, revision 2)
+
+**Status:** draft · **About 30 min** · **About 1,338 words**
+
+_When several words fit the grammar, use word pairs, feeling and the meaning of the sentence to choose._
+
+### 1. Same grammar, different meaning
+
+*retrieval_warmup*
+
+In E3.2 you used grammar to cross out words. But often two or three words are left that all fit the grammar. This lesson is about the third filter, meaning.
+
+Warm-up. Read this: “The cake was ___.” Think of the words sweet, huge and burnt. All three are adjectives, so grammar cannot choose between them.
+
+Now add the next sentence: “Everyone had a slice, and there was still half left.” Which word fits best now?
+
+Answer: huge. Sweet and burnt could both describe a cake, but only a huge cake has half left after everyone has a slice. The next sentence finishes the job that grammar started.
+
+Meaning is not just “does this word make sense on its own?” It is “does this word fit this sentence, with these partner words, and this story?”
+
+Why this matters in the test: the best distractors in the bank are the right word class and are about the right topic. Only the meaning checks can separate them from the answer.
+
+Think first: in “The baby was fast ___”, which word fits, asleep or sleeping? Both are about sleep. Decide before you read on.
+
+Answer: asleep. The natural partner is fast asleep, meaning deeply asleep. “Fast sleeping” is not what English speakers say.
+
+### 2. Three meaning checks
+
+*explicit_model*
+
+When several words fit the grammar, use these three checks.
+
+Check 1, word partners. Some words naturally go together, and others do not. We say heavy rain, not strong rain. We say make a mistake, not do a mistake. We say a strong wind, a deep breath, a close friend, pay attention and take a photo. If a word sounds odd next to its partner, it is probably wrong, even if the meaning is close.
+
+Check 2, feeling. Words can feel positive, negative or neutral. Slim and skinny both mean thin, but slim sounds positive and skinny can sound negative. Curious and nosy both mean wanting to know, but nosy is negative. Words can also be stronger or weaker, such as warm, hot and boiling. Match the feeling and strength of the story at that point.
+
+Check 3, story sense. The word must agree with the events before and after the gap. If a character is crying two sentences later, the gap before it probably does not say she was cheerful. If the story ends with a celebration, an earlier word should not suggest failure, unless something changes in between.
+
+Use the checks in order. Partners first, because they are quick to test by reading the phrase aloud in your head. Then feeling. Then story sense, which needs you to look further away.
+
+Tip: read the whole sentence with each remaining word in it, and then read the next sentence. The clue is very often in the sentence after the gap.
+
+Avoid choosing a word because it is the most interesting or the longest. The right word fits the partners, the feeling and the story.
+
+### 3. Work through an example
+
+*worked_analysis*
+
+Here is how a careful student uses the three checks on a short passage.
+
+Read: “It was Nadia’s first time at the swimming competition. Her stomach was full of (1) ___ as she waited at the edge of the pool. When the whistle blew, she took a (2) ___ breath and dived in. She swam her best and finished third. Her coach gave her a (3) ___ smile and said, ‘I knew you could do it.’”
+
+The bank for these three gaps includes nerves, food, deep, long, proud, angry and tired.
+
+Step one: gap 1. Nerves and food are both nouns, so grammar does not decide. Word partners: “a stomach full of food” is possible, but this story is about waiting nervously before a race. “Full of nerves” is a common phrase for feeling nervous. Story sense: her first competition, waiting at the edge. Answer: nerves.
+
+Step two: gap 2. Deep and long are both adjectives. Word partners: you can take a long breath, but “took a deep breath” is the most natural partner, especially before doing something brave. Answer: deep.
+
+Step three: gap 3. Proud, angry and tired are all adjectives. Feeling: the coach says “I knew you could do it”, which is positive. So angry is wrong. Tired does not fit the words. Proud matches the feeling. Answer: proud.
+
+Lesson: in each gap, at least two words passed the grammar filter. Partners, feeling and story sense decided the rest.
+
+Notice that food was a topic trap. It goes with stomach, but not with this moment in the story.
+
+### 4. Check the partner words
+
+*guided_practice*
+
+Before you try the texts below, warm up with three gaps. Say the whole phrase quietly to yourself, and listen for the natural partner. The answers come after all three.
+
+Try this: “We had to shout because of the ___ wind.” Options: heavy, strong, big. Hint: which word usually goes with wind?
+
+Try this: “Please ___ attention to the instructions.” Options: give, pay, make. Hint: which verb goes with attention?
+
+Try this: “Arif and Dimas have been ___ friends since primary school.” Options: near, close, tight. Hint: which word describes a friendship that is very strong?
+
+Answers. 1: strong. We say strong wind and heavy rain.
+
+2: pay. The phrase is pay attention.
+
+3: close. We say close friends. Near friends is not used, and tight friends is very informal.
+
+Now try the two texts below. At each gap, find the word that the missing word goes with, and test each option with it.
+
+Questions: `eb-l3-001`, `eb-l3-002`
+
+### 5. Use all three checks
+
+*independent_application*
+
+In these texts, the banks have several words of the same kind, so grammar alone will not decide. Use all three meaning checks at every gap.
+
+Step one: use the grammar filter to keep only the words of the right class. Step two: test each remaining word with its partner words. Step three: check the feeling and strength. Step four: read the sentence before and after the gap. Step five: when you finish, read the whole text once more.
+
+Try this: “The old man was ___ about the noise from the building site next door. He had already written two letters to the council.” Options: pleased, annoyed, furious, calm.
+
+Answer: annoyed is a good fit. Pleased and calm have the wrong feeling, because he has written two complaint letters. Furious is possible, but the story shows steady complaints, not rage. If the bank has both annoyed and furious, look for clues about strength, such as shouting, which would point to furious.
+
+Some texts are not stories. They may describe a place or explain how something works. The same checks still apply. Instead of the events, look at the topic of each paragraph and what the writer is explaining.
+
+Now try the three texts below. Use word partners, feeling and the meaning of the whole text.
+
+Questions: `eb-l3-003`, `eb-l3-004`, `eb-l3-005`
+
+### 6. Common mistakes and how to fix them
+
+*error_classification*
+
+Partner error: the word fits the meaning but is not what English usually says, such as “strong rain” or “do a photo”. Fix: read the phrase aloud in your head, and learn common partners as whole phrases.
+
+Feeling error: the word is too positive, too negative, too strong or too weak, such as thrilled when the character is only mildly pleased. Fix: check the feeling of the sentences around the gap.
+
+Story error: the word disagrees with what happens next, such as “the room was silent” just before “everyone was laughing loudly”. Fix: always read the sentence after the gap before you decide.
+
+Topic trap: choosing a word that belongs to the topic but not to this moment, such as food next to stomach in a story about nerves. Fix: ask what is happening at this point in the story.
+
+Do not stop at the first word that makes sense. Test every remaining word, because the bank often has two that almost fit.
+
+Keep a page of word partners in your notebook. Write the whole phrase, such as heavy traffic or make progress, with one example sentence.
+
+### 7. Try a new story
+
+*exit_ticket*
+
+Complete one new story with eight gaps. Use grammar first, then partners, feeling and story sense. You will see your feedback only after you answer every gap. If you need more practice, you will get a new story.
+
+Questions: `eb-l3-006`
+
+---
+
+## E3.4 Solve globally (e3-lesson-04, revision 2)
+
+**Status:** draft · **About 30 min** · **About 1,427 words**
+
+_Use later sentences and the words left in the bank to check and change earlier choices._
+
+### 1. An answer can change
+
+*retrieval_warmup*
+
+In the last three lessons, you used the story, grammar and meaning to fill each gap. This lesson puts them together across the whole passage. Sometimes a later sentence shows that an earlier choice was wrong.
+
+Have you ever changed your mind about a film after seeing the ending? A cloze passage can work the same way. A word that looks right at gap 2 may be wrong once you read gap 7.
+
+There is a second reason to think about the whole passage. In a banked cloze, each word is used only once. So every choice uses up a word. If you put the wrong word in an early gap, a later gap may be left with no good word.
+
+Warm-up. Read this: “Hana opened the letter with ___ hands. She read the first line and burst into tears of joy. She had won the scholarship.”
+
+If you stop after the first sentence, shaking, steady and cold could all fit. But the ending shows this is a big, emotional moment. Shaking fits best, because she was nervous before she knew the result.
+
+Why this matters in the test: banked cloze passages are built so that some gaps can only be solved using clues from later in the passage, or by seeing which words are left.
+
+Think first: you have filled seven of eight gaps, and the last gap needs a happy adjective. The only word left is disappointed. What should you do? Decide before you read on.
+
+Answer: do not force disappointed into the gap. Go back and check your earlier choices. You probably used the happy word somewhere else by mistake.
+
+### 2. Three passes through the text
+
+*explicit_model*
+
+Use three passes through every banked cloze. Each pass has one job.
+
+Pass 1, read. Read the whole text from start to end without filling any gap. Ask how the story starts, what changes and how it ends. Say the story map in one line, as in E3.1.
+
+Pass 2, fill the sure gaps. Go through the gaps and fill only the ones you are sure of. Use the grammar filter and the meaning checks. Cross each word off the bank as you use it. Every word you use makes the bank smaller, so the harder gaps get easier.
+
+Then fill the harder gaps. For each one, look only at the words still left in the bank. Often only one or two of them fit the grammar.
+
+Pass 3, check the whole text. Read the complete passage again with all your words in place. Check that it makes sense from start to end, that the feelings change in a sensible way, and that no word is used twice.
+
+If something does not fit in pass 3, do not only change the last gap. Go back and check the earlier gaps that use a similar kind of word. The real mistake is often earlier.
+
+Tip: the gaps you are surest about are often the ones with strong grammar clues, such as a gap after the, or a gap that must be a past-tense verb.
+
+Avoid filling gaps in strict order from 1 to 8 and never looking back. The best students move around the passage and change answers when a later clue shows them a better fit.
+
+### 3. Let the ending decide
+
+*worked_analysis*
+
+Here is how a careful student uses three passes on a short passage where an early choice must change.
+
+Read: “Pak Harun had run the village bookshop for forty years. On his last day, the shop was (1) ___. Nobody came in all morning, and he sat alone behind the counter, feeling (2) ___. Then, at noon, the door opened. Dozens of his old customers walked in, carrying flowers and a cake. Pak Harun was so (3) ___ that he could not speak.”
+
+The bank for these gaps includes quiet, crowded, lonely, moved and tired.
+
+First pass: the story starts with a quiet, sad morning and ends with a surprise party. The mood changes from sad to deeply touched.
+
+Second pass: gap 1. After was, expect an adjective. Nobody came in all morning, so the shop was quiet. Crowded is a trap. It becomes true at noon, but not on the morning described here. Answer: quiet.
+
+Gap 2: after feeling, expect an adjective. He sat alone, so lonely fits. Tired is possible, but the story is about being alone, not about work. Answer: lonely.
+
+Gap 3: after so, an adjective, and the result is that he could not speak. Moved means touched by strong feelings. It fits a surprise party from old friends. Answer: moved.
+
+Now imagine a student who put moved in gap 2, thinking “he was moved to sit down”. In pass 3, gap 3 would only have tired or crowded left, and “so tired that he could not speak” misses the point of the surprise. The ending shows the mistake was at gap 2.
+
+Lesson: when the last gap looks wrong, the problem may be earlier. Check the earlier gaps that use similar words before you change the last one.
+
+### 4. Fill the sure gaps first
+
+*guided_practice*
+
+In this practice, start with the gap you are most sure about. Then see what is left in the bank.
+
+Step one: read the whole text once. Step two: mark the gap that has the strongest clue, and fill it. Step three: cross the word off the bank. Step four: look at the next easiest gap, with the smaller bank.
+
+Try this: a short passage has three gaps. Gap 1 comes after the, and gap 3 comes after she. Gap 2 comes after felt. The bank has run, ran, garden, happy and quickly. Which gap should you fill first, and why?
+
+Answer: any of them can be done quickly, because each has a strong grammar clue. Gap 1 after the needs a noun, so garden. Gap 2 after felt needs an adjective, so happy. Gap 3 after she needs a verb, and the past form ran fits a story in the past. The bank words that are left over, run and quickly, show the traps.
+
+Now try the two texts below. Mark the gap you are most sure about and fill it first.
+
+Questions: `eb-l4-001`, `eb-l4-002`
+
+### 5. Check the whole text
+
+*independent_application*
+
+In these texts, there are two words that can both seem right at one gap. Only one arrangement works for the whole text.
+
+Step one: use all three passes. Step two: when two words both seem to fit one gap, look for another gap where one of them is clearly needed. Step three: put that word in the gap where it is needed most, and use the other word for the first gap. Step four: read the complete text once more before you submit.
+
+Try this: a story has two gaps that both need feelings. Gap 2 is at the start, before a difficult exam. Gap 6 is at the end, after getting a good result. The bank has worried and relieved. Both seem possible at gap 2. Which goes where?
+
+Answer: relieved means happy because a worry has ended, so it only fits after the good result, at gap 6. That leaves worried for gap 2, before the exam. Thinking about both gaps together solves them both.
+
+Now try the three texts below. Use all three passes, and read the complete text once more before you submit.
+
+Questions: `eb-l4-003`, `eb-l4-004`, `eb-l4-005`
+
+### 6. Common mistakes and how to fix them
+
+*error_classification*
+
+Stopped too soon: choosing a word without reading what came after it. Fix: always do pass 1 and read the whole text before filling anything.
+
+Used up a word: putting a word in an early gap when a later gap needed it more. Fix: when two gaps want the same word, decide which needs it more, and find another word for the other.
+
+Did not go back: seeing a problem at the end but only changing the last gap. Fix: in pass 3, check earlier gaps with similar words first.
+
+Forced a leftover word: putting the last word in the last gap even though it does not fit. Fix: remember that some bank words are meant to be left over. If the last word is wrong, an earlier choice is probably wrong too.
+
+Grammar or meaning error: the mistake was at one gap only, not about the whole text. Fix: use the grammar filter from E3.2 and the meaning checks from E3.3.
+
+Do not submit without reading the completed story once from beginning to end.
+
+### 7. Try a new story
+
+*exit_ticket*
+
+Complete one new story with eight gaps. Use all three passes, and be ready to change an earlier answer if a later clue shows a better fit. You will see your feedback only after you answer every gap. If you need more practice, you will get a new story.
+
+Questions: `eb-l4-006`
