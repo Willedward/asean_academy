@@ -102,21 +102,18 @@ class DiagnosticFormImporter:
                 outcomes[item.stable_key] = row[0]
         return outcomes
 
-    def _same_definition(self, form_id, form, questions, outcomes) -> bool:
-        """True when the stored form has the same fields, items and question revisions."""
+    def _definition_difference(self, form_id, form, questions, outcomes) -> str:
+        """Describe the first difference between the stored form and this one ('' if none)."""
 
         row = self.connection.execute(
             "select purpose, title, estimated_minutes, band_policy_version "
             "from diagnostic_forms where id = %s",
             (form_id,),
         ).fetchone()
-        if tuple(row) != (
-            form.purpose,
-            form.title,
-            form.estimated_minutes,
-            form.band_policy_version,
-        ):
-            return False
+        fields = ("purpose", "title", "estimated_minutes", "band_policy_version")
+        for name, stored_value in zip(fields, row, strict=True):
+            if stored_value != getattr(form, name):
+                return f"{name} differs"
         stored = self.connection.execute(
             """
             select items.position, questions.stable_key, versions.revision,
@@ -138,7 +135,18 @@ class DiagnosticFormImporter:
             )
             for item in form.items
         )
-        return [tuple(item) for item in stored] == wanted
+        stored = [tuple(item) for item in stored]
+        if len(stored) != len(wanted):
+            return f"{len(stored)} stored items, {len(wanted)} in the plan"
+        for have, want in zip(stored, wanted, strict=True):
+            if have != want:
+                parts = ("position", "question", "question revision", "outcome")
+                name = next(p for p, a, b in zip(parts, have, want, strict=True) if a != b)
+                return (
+                    f"item {want[0]} {want[1]}: {name} "
+                    f"stored {have[parts.index(name)]}, plan {want[parts.index(name)]}"
+                )
+        return ""
 
     def _import_form(self, plan, form, course_version_id, questions, outcomes) -> str:
         digest = _form_hash(plan, form, questions, outcomes)
@@ -148,10 +156,11 @@ class DiagnosticFormImporter:
             (form.stable_key, form.revision),
         ).fetchone()
         if existing is not None and existing[1] != digest:
-            if not self._same_definition(existing[0], form, questions, outcomes):
+            difference = self._definition_difference(existing[0], form, questions, outcomes)
+            if difference:
                 raise ValueError(
-                    f"Diagnostic form {form.stable_key} revision {form.revision} changed; "
-                    "increment its revision"
+                    f"Diagnostic form {form.stable_key} revision {form.revision} changed "
+                    f"({difference}); increment its revision"
                 )
             # Same form, same question revisions: only a question's publication metadata
             # (status, review details) moved its content hash. The question importer already
