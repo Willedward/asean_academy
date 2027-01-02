@@ -154,7 +154,9 @@ def access_for(connection, student_id: str, timezone: str, *, now: datetime | No
 def learner_access(database_url: str, student_id: str, role: str | None, timezone: str) -> AccessView:
     if role in STAFF_ROLES:
         return AccessView(allowed=True, source="staff", ends_at=None, renewal_due=False, plan="practice_tutor")
-    with connect(database_url, connect_timeout=10, prepare_threshold=None, row_factory=dict_row) as connection:
+    with connect(
+        database_url, connect_timeout=10, prepare_threshold=None, row_factory=dict_row, shared=True
+    ) as connection:
         return access_for(connection, student_id, timezone)
 
 
@@ -208,6 +210,8 @@ def learner_access_with_solutions(database_url: str, student_id: str, role: str 
     """learner_access, with the free plan's worked solutions left this week (for /me and the give-up check)."""
     if role in STAFF_ROLES:
         return learner_access(database_url, student_id, role, timezone)
-    with connect(database_url, connect_timeout=10, prepare_threshold=None, row_factory=dict_row) as connection:
+    with connect(
+        database_url, connect_timeout=10, prepare_threshold=None, row_factory=dict_row, shared=True
+    ) as connection:
         return with_worked_solutions(connection, access_for(connection, student_id, timezone), student_id, timezone)
 

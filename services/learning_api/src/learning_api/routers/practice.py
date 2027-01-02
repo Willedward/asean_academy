@@ -16,6 +16,7 @@ from ..dependencies import (
     PracticeServiceDependency,
     PracticeSessionRateLimitDependency,
     PracticeSupportRateLimitDependency,
+    SharedRequestConnection,
     require_lesson,
     require_plan,
     worked_solution_limit,
@@ -54,6 +55,7 @@ def _safe(call):
 @router.post(
     "/practice-sessions",
     operation_id="createPracticeSession",
+    dependencies=[SharedRequestConnection],
     response_model=PracticeSessionResponse,
     status_code=201,
     summary="Start or replay an idempotent learner-owned practice session",
@@ -85,6 +87,7 @@ def create_session(
 @router.get(
     "/practice-sessions/{session_id}",
     operation_id="getPracticeSession",
+    dependencies=[SharedRequestConnection],
     response_model=PracticeSessionSummary,
     summary="Resume an owned practice session",
 )
@@ -98,6 +101,7 @@ def get_session(
 @router.get(
     "/practice-sessions/{session_id}/next",
     operation_id="getNextPracticeQuestion",
+    dependencies=[SharedRequestConnection],
     response_model=NextQuestionResponse,
     summary="Get or assign the next question in an owned session",
 )
@@ -111,6 +115,7 @@ def next_question(
 @router.post(
     "/attempts",
     operation_id="submitPracticeAttempt",
+    dependencies=[SharedRequestConnection],
     response_model=AttemptResponse,
     summary="Submit typed final answers for deterministic marking",
 )
@@ -134,6 +139,7 @@ def submit_attempt(
 @router.post(
     "/practice-sessions/{session_id}/questions/{question_key}/hints/{stage}",
     operation_id="revealPracticeHint",
+    dependencies=[SharedRequestConnection],
     response_model=HintResponse,
     summary="Reveal the next authored hint in an owned session",
 )
@@ -156,6 +162,7 @@ def reveal_hint(
 @router.post(
     "/practice-sessions/{session_id}/questions/{question_key}/give-up",
     operation_id="giveUpPracticeQuestion",
+    dependencies=[SharedRequestConnection],
     response_model=GiveUpResponse,
     summary="Unlock the authored solution after two incorrect attempts",
 )

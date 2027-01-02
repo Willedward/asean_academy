@@ -187,6 +187,7 @@ class PostgresRateLimiter:
             connect_timeout=5,
             prepare_threshold=None,
             row_factory=dict_row,
+            shared=True,
         ) as connection:
             row = connection.execute(
                 """

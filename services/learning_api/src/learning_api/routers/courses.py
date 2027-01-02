@@ -12,6 +12,7 @@ from ..dependencies import (
     EnrolledLearnerDependency,
     LearnerDependency,
     ProgressServiceDependency,
+    SharedRequestConnection,
     require_lesson,
 )
 from ..http_cache import content_response
@@ -51,6 +52,7 @@ def courses(
 @router.get(
     "/courses/{course_key}/map",
     operation_id="getCourseMap",
+    dependencies=[SharedRequestConnection],
     response_model=CourseMapResponse,
     summary="Get the authenticated learner's safe course map",
 )
@@ -67,6 +69,7 @@ def course_map(
 @router.get(
     "/lessons/{lesson_key}",
     operation_id="getLesson",
+    dependencies=[SharedRequestConnection],
     response_model=LessonResponse,
     summary="Get an authenticated learner-safe lesson revision",
 )

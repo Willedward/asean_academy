@@ -12,7 +12,7 @@ from typing import Protocol
 import psycopg
 from psycopg.rows import dict_row
 
-from .db import connect
+from .db import connect, transaction_setup
 
 
 def _now() -> str:
@@ -830,16 +830,20 @@ class PostgresProgressRepository:
             connect_timeout=10,
             prepare_threshold=None,
             row_factory=dict_row,
+            shared=True,
         )
 
     @staticmethod
     def _set_identity(connection, learner_id: str) -> None:
-        connection.execute("select pg_advisory_xact_lock(hashtextextended(%s, 0))",
-                           (f"curriculum:{learner_id}",))
-        connection.execute(
-            "select set_config('request.jwt.claim.sub', %s, true)",
-            (learner_id,),
-        )
+        # Once per transaction: on a shared request connection the lock and claim are held.
+        if transaction_setup(connection, "curriculum_lock", learner_id):
+            connection.execute("select pg_advisory_xact_lock(hashtextextended(%s, 0))",
+                               (f"curriculum:{learner_id}",))
+        if transaction_setup(connection, "claim.sub", learner_id):
+            connection.execute(
+                "select set_config('request.jwt.claim.sub', %s, true)",
+                (learner_id,),
+            )
 
     @staticmethod
     def _lesson(row) -> LessonProgressRecord:

@@ -22,7 +22,7 @@ from question_bank.practice import (
     unlocked_hints_for,
 )
 
-from .db import connect
+from .db import connect, transaction_setup
 from .paid_access import worked_solutions_used
 from .retry_policy import transition_retry
 
@@ -66,15 +66,19 @@ class PostgresPracticeEngine:
             connect_timeout=10,
             prepare_threshold=None,
             row_factory=dict_row,
+            shared=True,
         )
 
     def _set_identity(self, connection) -> None:
-        connection.execute("select pg_advisory_xact_lock(hashtextextended(%s, 0))",
-                           (f"curriculum:{self.learner_id}",))
-        connection.execute(
-            "select set_config('request.jwt.claim.sub', %s, true)",
-            (self.learner_id,),
-        )
+        # Once per transaction: on a shared request connection the lock and claim are held.
+        if transaction_setup(connection, "curriculum_lock", self.learner_id):
+            connection.execute("select pg_advisory_xact_lock(hashtextextended(%s, 0))",
+                               (f"curriculum:{self.learner_id}",))
+        if transaction_setup(connection, "claim.sub", self.learner_id):
+            connection.execute(
+                "select set_config('request.jwt.claim.sub', %s, true)",
+                (self.learner_id,),
+            )
 
     def _daily_retry_capacity(self, connection) -> int:
         reserved = connection.execute(

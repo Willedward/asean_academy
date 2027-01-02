@@ -1311,8 +1311,9 @@ def test_postgres_progress_reads_all_units_with_constant_connections(monkeypatch
 
     assert response.status_code == 200, response.text
     assert len(response.json()["checkpoints"]) > 1
-    # Enrolment check plus five progress reads, whatever the number of units.
-    assert len(connections) == 6
+    # The enrolment check and the five progress reads share the request's one connection,
+    # whatever the number of units (db.RequestConnection).
+    assert len(connections) == 1
 
 
 @pytest.mark.postgres

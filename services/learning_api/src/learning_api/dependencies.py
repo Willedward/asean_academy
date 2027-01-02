@@ -26,6 +26,7 @@ from .admin_analytics_repository import PostgresAdminAnalyticsRepository
 from .admin_repository import PostgresBetaOperationsRepository
 from .ai_spend_alerts import AiSpendAlerts
 from .conventions import current_request_id
+from .db import share_request_connection
 from .diagnostic_repository import PostgresDiagnosticRepository
 from .english_diagnostic_repository import (
     InMemoryEnglishDiagnosticRepository,
@@ -93,6 +94,11 @@ from .tutor_routing import (
 from .tutor_service import TutorService
 
 bearer = HTTPBearer(auto_error=False)
+
+# A route dependency for hot learner routes: their repository blocks share one connection and
+# one transaction (db.RequestConnection). Listed in the route's ``dependencies=``, so it runs
+# before the route's other dependencies.
+SharedRequestConnection = Depends(share_request_connection)
 LOGGER = logging.getLogger("learning_api.abuse")
 
 

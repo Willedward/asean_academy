@@ -7,6 +7,7 @@ from contextlib import asynccontextmanager
 from datetime import UTC, datetime
 from time import monotonic, perf_counter
 
+import anyio
 import psycopg
 from fastapi import FastAPI, HTTPException, Request, status
 from fastapi.exceptions import RequestValidationError
@@ -34,7 +35,7 @@ from .conventions import (
     request_id_from,
 )
 from .course_catalogue import CourseCatalogue
-from .db import close_pools, connect, open_pool
+from .db import close_pools, connect, open_pool, request_connection_scope
 from .english_essay_live_worker import start_background_worker
 from .error_reports import init_error_reports
 from .identity import E2ETokenVerifier, SupabaseTokenVerifier, TokenVerifier
@@ -151,6 +152,62 @@ def _error_response(
     return response
 
 
+class RequestConnectionMiddleware:
+    """Commit the request's shared connection (db.RequestConnection) before the response goes out.
+
+    Committing at ``http.response.start`` means a learner who gets an answer can rely on it
+    being saved: the next request always sees it. If that commit fails the learner gets a 500
+    instead of the response, as when a block's own COMMIT failed before. Background tasks run
+    after the response and never see the shared connection.
+    """
+
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+        with request_connection_scope() as lender:
+            replaced = False
+
+            async def send_after_commit(message):
+                nonlocal replaced
+                if replaced:
+                    return
+                if message["type"] == "http.response.start" and not lender.closed:
+                    try:
+                        await self._finish(lender)
+                    except Exception:
+                        LOGGER.exception("request_connection_commit_failed")
+                        replaced = True
+                        response = _error_response(
+                            Request(scope),
+                            status_code=500,
+                            code="internal_error",
+                            message="The request could not be saved. Try again.",
+                        )
+                        await response(scope, receive, send)
+                        return
+                await send(message)
+
+            try:
+                await self.app(scope, receive, send_after_commit)
+            finally:
+                if not lender.closed:
+                    try:
+                        await self._finish(lender)
+                    except Exception:
+                        LOGGER.exception("request_connection_commit_failed")
+
+    @staticmethod
+    async def _finish(lender) -> None:
+        if lender.holds_connection:
+            await anyio.to_thread.run_sync(lender.finish)
+        else:
+            lender.closed = True
+
+
 def create_app(
     settings: Settings | None = None,
     *,
@@ -220,6 +277,8 @@ def create_app(
         allow_drafts=settings.allow_draft_content,
         mixed_islands_enabled=settings.mixed_islands_enabled,
     )
+    # Innermost, so the shared connection commits before any outer middleware sends the response.
+    application.add_middleware(RequestConnectionMiddleware)
     application.add_middleware(
         CORSMiddleware,
         allow_origins=list(settings.cors_origins),
