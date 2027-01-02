@@ -161,8 +161,10 @@ export const ENGLISH_MODULE_TITLES: Readonly<Record<string, string>> = {
   E3: "Fill gaps from a word bank",
   E4: "Fill gaps with your own words",
   E5: "Reading and understanding",
-  E6: "Essay Writing",
+  E6: "Plan your essay",
+  E7: "Strong paragraphs",
   E8: "Clear, accurate writing",
+  E9: "Stories and timed writing",
 };
 
 const pick = (map: Readonly<Record<string, string>>, key: string | undefined, full: string) => (key && map[key]) || full;

@@ -47,13 +47,13 @@ def test_english_foundation_has_complete_curriculum_and_valid_pilot(english_root
 
     assert report.valid
     assert [module.module_code for module in report.catalogue.modules] == [
-        "E0", "E1", "E2", "E3", "E4", "E5", "E6", "E8"
+        "E0", "E1", "E2", "E3", "E4", "E5", "E6", "E7", "E8", "E9"
     ]
-    assert [module.position for module in report.catalogue.modules] == [0, 1, 2, 3, 4, 5, 6, 8]
+    assert [module.position for module in report.catalogue.modules] == list(range(10))
     assert sum(len(module.lessons) for module in report.catalogue.modules) == 44
     assert len(report.lessons) == 44
     assert len(report.passages) == 142
-    assert len(report.questions) == 490
+    assert len(report.questions) == 496
     assert report.exam_profile is not None
     assert report.exam_profile.profile_key == "asean-english-sec3-id-reported-v1"
     assert set(report.exam_profile.excluded_task_types) == {
@@ -62,11 +62,15 @@ def test_english_foundation_has_complete_curriculum_and_valid_pilot(english_root
     }
     # Mocks C and D may be pinned before their questions land; they wait outside the report.
     pending = [i for i in report.warnings if i.code == "assessment_form_questions_pending"]
-    assert len(report.forms) + len(pending) == 23
+    assert len(report.forms) + len(pending) == 27
     assert len(report.essay_rubrics) == 1
     assert len(report.essay_prompts) == 43
     assert sum(p.exposure_pool == "full_mock" for p in report.essay_prompts) == 8
-    assert {form.status for form in report.forms} == {"published"}
+    # The Essay Writing checkpoints went back to draft when the chapters were spread over E6,
+    # E7 and E9 (2 Jan 2027).
+    assert {form.status for form in report.forms if form.module_code not in {"E6", "E7", "E9"}} == {
+        "published"
+    }
     assert report.catalogue.route_lesson_codes("core") == [
         "E0.1",
         "E0.2",
@@ -94,12 +98,12 @@ def test_english_foundation_has_complete_curriculum_and_valid_pilot(english_root
         "E5.7",
         "E6.1",
         "E6.3",
-        "E6.4",
-        "E6.5",
-        "E6.6",
-        "E6.7",
-        "E6.8",
+        "E7.1",
+        "E7.2",
+        "E7.3",
         "E8.4",
+        "E9.1",
+        "E9.2",
     ]
     assert report.catalogue.route_lesson_codes("sprint") == [
         "E0.1",
@@ -114,10 +118,10 @@ def test_english_foundation_has_complete_curriculum_and_valid_pilot(english_root
         "E5.3",
         "E5.7",
         "E6.1",
-        "E6.4",
-        "E6.6",
-        "E6.8",
+        "E7.1",
+        "E7.3",
         "E8.4",
+        "E9.2",
     ]
     summary = report.as_dict()
     assert summary["route_lesson_counts"] == {"full": 44, "core": 32, "sprint": 16}
@@ -583,47 +587,58 @@ def test_e5_checkpoint_forms_use_fresh_paired_passages_and_scope_sprint_reading(
     }
 
 
-def test_e6_checkpoint_forms_decode_and_plan_two_original_composition_prompts(
-    english_root,
+ESSAY_CHECKPOINTS = {
+    # module: (form slug, mastery lessons, outcome codes, parts per question, published)
+    "E6": ("e6-planning", ["e6-lesson-01"], ["EW6.1", "EW6.1"], [3, 2]),
+    "E7": ("e7-development", ["e6-lesson-04", "e6-lesson-06"], ["EW6.4", "EW6.6", "EW6.6"],
+           [1, 1, 3]),
+    "E9": ("e9-simulation", ["e6-lesson-08"], ["EW6.8"], [5]),
+}
+
+
+@pytest.mark.parametrize("module_code", sorted(ESSAY_CHECKPOINTS))
+def test_essay_writing_checkpoint_forms_test_their_islands_sprint_chapters(
+    english_root, module_code
 ):
+    slug, mastery, outcomes, part_counts = ESSAY_CHECKPOINTS[module_code]
     report = validate_english_foundation(english_root)
     questions = {question.stable_key: question for question in report.questions}
+    exit_tickets = {
+        key for lesson in report.lessons for section in lesson.sections for key in section.question_keys
+    }
     forms = sorted(
         (
             form
             for form in report.forms
-            if form.form_type == "checkpoint" and form.module_code == "E6"
+            if form.form_type == "checkpoint" and form.module_code == module_code
         ),
         key=lambda form: form.form_key,
     )
 
     assert [form.form_key for form in forms] == [
-        "english-checkpoint-e6-planning-a-v1",
-        "english-checkpoint-e6-planning-b-v1",
+        f"english-checkpoint-{slug}-a-v1",
+        f"english-checkpoint-{slug}-b-v1",
     ]
     assert forms[0].paired_form_key == forms[1].form_key
     assert forms[1].paired_form_key == forms[0].form_key
-    assert forms[0].mastery_lesson_keys == forms[1].mastery_lesson_keys == [
-        "e6-lesson-01",
-        "e6-lesson-04",
-        "e6-lesson-06",
-    ]
+    assert forms[0].mastery_lesson_keys == forms[1].mastery_lesson_keys == mastery
     assert forms[0].task_part_distribution == forms[1].task_part_distribution == {
         "composition_planning": 5
     }
     assert set(forms[0].question_keys).isdisjoint(forms[1].question_keys)
     for form in forms:
         selected = [questions[key] for key in form.question_keys]
-        assert form.status == "published"
+        # Back to draft when the chapters were spread over E6, E7 and E9 (2 Jan 2027).
+        assert form.status == "draft"
         assert form.protected
         assert not form.tutoring_enabled
         assert form.feedback_timing == "after_form"
-        assert [question.outcome_code for question in selected] == ["EW6.1", "EW6.4", "EW6.6"]
-        assert [question.difficulty for question in selected] == [4, 3, 3]
-        assert [len(question.parts) for question in selected] == [3, 1, 1]
+        assert [question.outcome_code for question in selected] == outcomes
+        assert [len(question.parts) for question in selected] == part_counts
         assert {question.exposure_pool for question in selected} == {
             "module_checkpoint"
         }
+        assert exit_tickets.isdisjoint(form.question_keys)
 
 
 def test_e8_checkpoint_forms_prioritise_composition_revision_without_new_task_type(
@@ -1644,8 +1659,9 @@ def test_english_pilot_has_complete_reviewable_batches(english_root):
         "english-ex-b047",
         "english-ex-b048",
         "english-ex-b049",
+        "english-ex-b050",
     ]
-    assert len(report.questions) == 490
+    assert len(report.questions) == 496
     assert not report.duplicates
 
 
@@ -1775,10 +1791,10 @@ def test_sprint_route_reviewer_export_pins_complete_review_evidence(
 
     assert result["packet_key"] == "english-sprint-route-v3b-review"
     assert result["lesson_count"] == 16
-    assert result["checkpoint_form_count"] == 16
+    assert result["checkpoint_form_count"] == 20
     assert result["parallel_retry_count"] == 16
-    assert result["question_count"] == 73
-    assert result["review_item_count"] == 125
+    assert result["question_count"] == 79
+    assert result["review_item_count"] == 135
     assert {path.name for path in output.iterdir()} == {
         "index.html",
         "manifest.json",
@@ -1802,14 +1818,14 @@ def test_sprint_route_reviewer_export_pins_complete_review_evidence(
         "E5.3",
         "E5.7",
         "E6.1",
-        "E6.4",
-        "E6.6",
-        "E6.8",
+        "E7.1",
+        "E7.3",
         "E8.4",
+        "E9.2",
     ]
     assert {
         form["module_code"] for form in manifest["checkpoint_forms"]
-    } == {"E0", "E1", "E2", "E3", "E4", "E5", "E6", "E8"}
+    } == {"E0", "E1", "E2", "E3", "E4", "E5", "E6", "E7", "E8", "E9"}
     assert all(len(item["fingerprint"]) == 64 for item in manifest["lessons"])
     assert all(
         len(item["fingerprint"]) == 64 for item in manifest["checkpoint_forms"]
@@ -1819,7 +1835,7 @@ def test_sprint_route_reviewer_export_pins_complete_review_evidence(
 
     page = (output / "index.html").read_text()
     assert "PROTECTED REVIEWER EVIDENCE · DRAFT ONLY" in page
-    assert "E6 Essay Writing checkpoint form A" in page
+    assert "E7 Paragraphs checkpoint form A" in page
     assert "<strong>Answer:</strong>" in page
     assert "Option rationales" in page
     second = export_english_route_reviewer_packet(
@@ -2973,28 +2989,43 @@ RETIRED_ESSAY_QUESTIONS = {
 }
 
 
-# Chapters 3-7 went up one revision when the "Fix this paragraph" practice tasks were added (31 Dec 2026).
+# Chapters 3-7 went up one revision when the "Fix this paragraph" practice tasks were added (31 Dec 2026);
+# chapters 1 and 4-8 went up one more when the chapters were spread over E6, E7 and E9 (2 Jan 2027).
 ESSAY_WRITING_REVISIONS = {
-    "e6-lesson-01": 2, "e6-lesson-02": 2, "e6-lesson-03": 4, "e6-lesson-04": 4,
-    "e6-lesson-05": 4, "e6-lesson-06": 3, "e6-lesson-07": 3, "e6-lesson-08": 1,
+    "e6-lesson-01": 3, "e6-lesson-02": 2, "e6-lesson-03": 4, "e6-lesson-04": 5,
+    "e6-lesson-05": 5, "e6-lesson-06": 4, "e6-lesson-07": 4, "e6-lesson-08": 2,
+}
+# The eight chapters keep their e6- keys and EW6 outcomes on three islands (map order E6, E7, E9).
+ESSAY_WRITING_ISLANDS = {
+    "E6": ("Plan your essay", ["e6-lesson-01", "e6-lesson-02", "e6-lesson-03"]),
+    "E7": ("Paragraphs", ["e6-lesson-04", "e6-lesson-05", "e6-lesson-06"]),
+    "E9": ("Stories and timed writing", ["e6-lesson-07", "e6-lesson-08"]),
 }
 
 
-def test_essay_writing_island_has_eight_chapters_with_four_question_exit_tickets(english_root):
+def test_essay_writing_chapters_span_three_islands_with_four_question_exit_tickets(english_root):
     report = validate_english_foundation(english_root)
-    module = next(m for m in report.catalogue.modules if m.module_code == "E6")
+    modules = {m.module_code: m for m in report.catalogue.modules}
     lessons = {lesson.stable_key: lesson for lesson in report.lessons}
     questions = {question.stable_key: question for question in report.questions}
 
-    assert module.title == "Essay Writing"
-    assert module.position == 6
-    assert [lesson.lesson_code for lesson in module.lessons] == [f"E6.{n}" for n in range(1, 9)]
-    assert [lesson.outcome_code for lesson in module.lessons] == [f"EW6.{n}" for n in range(1, 9)]
+    codes = {}
+    for code, (title, keys) in ESSAY_WRITING_ISLANDS.items():
+        module = modules[code]
+        assert module.title == title
+        assert module.position == int(code[1:])
+        assert [lesson.stable_key for lesson in module.lessons] == keys
+        assert [lesson.lesson_code for lesson in module.lessons] == [
+            f"{code}.{n}" for n in range(1, len(keys) + 1)
+        ]
+        codes |= {lesson.stable_key: lesson for lesson in module.lessons}
+    assert [codes[key].outcome_code for key in sorted(codes)] == [f"EW6.{n}" for n in range(1, 9)]
     for key, exit_keys in ESSAY_WRITING_EXIT_TICKETS.items():
         lesson = lessons[key]
         assert lesson.revision == ESSAY_WRITING_REVISIONS[key]
-        # Chapters 3-7 went back to draft on 1 Jan 2027 for the task-box wording change.
-        assert lesson.status == ("draft" if "e6-lesson-03" <= key <= "e6-lesson-07" else "published")
+        assert lesson.lesson_code == codes[key].lesson_code
+        # Chapter 2 is the only chapter still published after the 2 Jan 2027 split.
+        assert lesson.status == ("published" if key == "e6-lesson-02" else "draft")
         assert 25 <= lesson.estimated_minutes <= 35
         assert lesson.sections[-1].question_keys == exit_keys
         assert [k for s in lesson.sections[:-1] for k in s.question_keys] == []

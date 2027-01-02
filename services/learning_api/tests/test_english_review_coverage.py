@@ -49,14 +49,14 @@ def changed(catalogue):
     return clone
 
 
-def test_all_743_english_records_are_reviewable_and_still_require_humans(draft_catalogue):
+def test_all_753_english_records_are_reviewable_and_still_require_humans(draft_catalogue):
     catalogue = draft_catalogue
     items = english(catalogue)
     assert Counter(item.kind for item in items) == {
         "english_lesson": 44,
-        "english_question": 490,  # includes 27 retired E6/E7/E9 items (Essay Writing island)
+        "english_question": 496,  # includes 27 retired E6/E7/E9 items (Essay Writing island)
         "english_passage": 142,
-        "english_checkpoint_form": 16,
+        "english_checkpoint_form": 20,
         "english_assessment_form": 7,  # baseline, endline, reserve, mocks A–D
         "english_essay_prompt": 43,  # 35 practice + 8 mock-only
         "english_essay_rubric": 1,

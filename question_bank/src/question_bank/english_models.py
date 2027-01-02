@@ -23,13 +23,16 @@ ESSAY_PROMPT_KEY_PATTERN = r"^english-essay-prompt-[a-z0-9-]+$"
 ESSAY_RUBRIC_KEY_PATTERN = r"^english-essay-rubric-[a-z0-9-]+$"
 ROUTE_TAG_ORDER = ("full", "core", "sprint")
 ROUTE_SIZE_BOUNDS = {"core": (28, 32), "sprint": (14, 16)}
-# E7 and E9 were folded into the eight-lesson Essay Writing island (E6) on 25 December 2026.
-# Their database rows keep positions 7 and 9, so E8 must stay at position 8 and no module may
-# reuse those positions.
-CATALOGUE_MODULES = ("E0", "E1", "E2", "E3", "E4", "E5", "E6", "E8")
+# The eight Essay Writing chapters (e6-lesson-01..08) were spread over E6, E7 and E9 on
+# 2 January 2027 (map order E6, E7, E8, E9). Each module keeps its number as its position, as
+# in the database rows.
+CATALOGUE_MODULES = ("E0", "E1", "E2", "E3", "E4", "E5", "E6", "E7", "E8", "E9")
 CATALOGUE_LESSON_COUNT = 44
 REQUIRED_ROUTE_MODULES = set(CATALOGUE_MODULES)
-REQUIRED_ROUTE_ANCHORS = {"E0.1", "E0.2", "E6.8"}
+REQUIRED_ROUTE_ANCHORS = {"E0.1", "E0.2", "E9.2"}
+# Lessons that moved module keep their stable keys: old e7-/e9- keys were imported before, and
+# reusing them for new content would clash with those database revisions.
+MOVED_LESSON_KEY_PREFIXES = {"E7": "e6-lesson-", "E9": "e6-lesson-"}
 
 
 class EnglishModel(BaseModel):
@@ -124,7 +127,10 @@ class CurriculumModule(EnglishModel):
         for lesson in self.lessons:
             if not lesson.lesson_code.startswith(f"{self.module_code}."):
                 raise ValueError("Lesson code must belong to its module")
-            if not lesson.stable_key.startswith(f"{self.module_code.lower()}-lesson-"):
+            prefixes = {f"{self.module_code.lower()}-lesson-"}
+            if self.module_code in MOVED_LESSON_KEY_PREFIXES:
+                prefixes.add(MOVED_LESSON_KEY_PREFIXES[self.module_code])
+            if not lesson.stable_key.startswith(tuple(prefixes)):
                 raise ValueError("Lesson stable key must belong to its module")
         return self
 
