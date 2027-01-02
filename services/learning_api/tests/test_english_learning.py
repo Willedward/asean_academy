@@ -1041,7 +1041,7 @@ def test_e1_1_course_and_lesson_are_learner_safe_in_development_preview():
             "possible meaning."
         ),
         "route_tags": ["full", "core", "sprint"],
-        "content_status": "published",
+        "content_status": "draft",
         "authored": True,
         "available": True,
         "href": "/english/lessons/e1-lesson-01",
@@ -1053,8 +1053,8 @@ def test_e1_1_course_and_lesson_are_learner_safe_in_development_preview():
     assert lesson.json()["practice"] == {
         "lesson_key": "e1-lesson-01",
         "question_count": 6,
-        "available": True,
-        "development_available": False,
+        "available": False,
+        "development_available": True,
         "retry_question_count": 0,
     }
 
@@ -2298,8 +2298,8 @@ def test_e2_1_grammar_journey_marks_boundaries_and_agreement_deterministically()
     assert lesson.json()["practice"] == {
         "lesson_key": "e2-lesson-01",
         "question_count": 6,
-        "available": True,
-        "development_available": False,
+        "available": False,
+        "development_available": True,
         "retry_question_count": 0,
     }
 
